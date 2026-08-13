@@ -1,0 +1,494 @@
+"""Loopback JSON API for the first AltBench browser demo."""
+
+from __future__ import annotations
+
+import concurrent.futures
+import hashlib
+import json
+import threading
+import uuid
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Mapping
+
+from fastapi import Body, FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
+
+from .contracts import ModelChoice, RunState, SourceInput
+from .harness import ArmResult, BenchmarkRun, ExperimentHarness, build_memory_strategy, parse_harness_toml
+from .judge import BlindedJudge
+from .providers import model_client_factory, provider_options
+from .sources import DirectSourceLoader, DuckDuckGoSearchTransport
+from .stages import build_stages
+from .trace import JsonlTrace
+
+
+STARTER_QUESTION = (
+    "We’re launching an automated prequalification flow that uses credit-report and "
+    "bank-transaction data. If the system declines an applicant or offers a smaller loan "
+    "than requested, what notices and specific reasons must we provide under Regulation B, "
+    "and how quickly must we provide them?"
+)
+STARTER_SOURCES = [
+    {"kind": "url", "value": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"},
+    {"kind": "url", "value": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2/"},
+]
+DEFAULT_MODEL = {"provider": "opencode-zen", "model": "deepseek-v4-flash-free", "effort": "minimal"}
+PROMPT_NAMES = ("core", "analyze", "research", "judge")
+
+
+class PromptStore:
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self._lock = threading.Lock()
+        self._values = self._load()
+        # Startup must fail clearly if the checked-in starter is invalid.
+        _validate_harness(self._values["harness"])
+
+    def _load(self) -> dict[str, str]:
+        values = {name: (self.root / "prompts" / f"{name}.md").read_text(encoding="utf-8")
+                  for name in PROMPT_NAMES}
+        values["harness"] = (self.root / "config" / "harness.toml").read_text(encoding="utf-8")
+        return values
+
+    def values(self) -> dict[str, str]:
+        with self._lock:
+            return dict(self._values)
+
+    def save(self, supplied: Mapping[str, Any]) -> dict[str, str]:
+        values = _prompt_files(supplied)
+        # Validate before changing any in-memory or on-disk value. This is what
+        # keeps the last valid TOML active when the editor contains an error.
+        _validate_harness(values["harness"])
+        with self._lock:
+            for name in PROMPT_NAMES:
+                (self.root / "prompts" / f"{name}.md").write_text(values[name], encoding="utf-8")
+            (self.root / "config" / "harness.toml").write_text(values["harness"], encoding="utf-8")
+            self._values = values
+            return dict(self._values)
+
+
+@dataclass
+class RunEntry:
+    run: BenchmarkRun
+    judge_prompt: str
+    harness: ExperimentHarness | None = None
+    evaluation: dict[str, Any] = field(default_factory=lambda: {"status": "idle"})
+    evaluations: list[dict[str, Any]] = field(default_factory=list)
+    resource_at_evaluation: dict[str, dict[str, float | None]] = field(default_factory=dict)
+    action_running: bool = True
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+
+def _prompt_files(value: Mapping[str, Any]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for name in (*PROMPT_NAMES, "harness"):
+        item = value.get(name)
+        if not isinstance(item, str):
+            raise ValueError(f"{name} must be text")
+        result[name] = item
+    return result
+
+
+def _validate_harness(text: str) -> Any:
+    """Validate syntax and the two constructible first-demo extension seams."""
+    config = parse_harness_toml(text)
+    try:
+        build_memory_strategy(config)
+        build_stages(config.stages, object())
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Harness configuration needs fixing: {exc}") from exc
+    return config
+
+
+def _discover_providers() -> list[dict[str, Any]]:
+    """Best-effort live catalogs without allowing one provider to break bootstrap."""
+    from playmaker.provider_models import query_provider_models
+    from .providers import _provider_settings, _resolve_selected_provider
+
+    options = provider_options()
+    settings = _provider_settings()
+    results: dict[str, list[str]] = {}
+
+    def query(name: str) -> tuple[str, list[str]]:
+        configured = settings.get(name, {})
+        fallbacks = [str(configured["model"])] if configured.get("model") else []
+        try:
+            resolved = _resolve_selected_provider(configured)
+            return name, query_provider_models(resolved)
+        except Exception:
+            return name, fallbacks
+
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=min(8, max(1, len(options))))
+    futures = [pool.submit(query, option["name"]) for option in options]
+    done, _ = concurrent.futures.wait(futures, timeout=20)
+    for future in done:
+        try:
+            name, models = future.result()
+            results[name] = models
+        except Exception:
+            continue
+    pool.shutdown(wait=False, cancel_futures=True)
+    catalog = []
+    for option in options:
+        models = list(dict.fromkeys(results.get(option["name"], [])))
+        if option["name"] == DEFAULT_MODEL["provider"] and DEFAULT_MODEL["model"] not in models:
+            models.insert(0, DEFAULT_MODEL["model"])
+        catalog.append({"name": option["name"], "models": models, "efforts": option["efforts"]})
+    if not any(item["name"] == DEFAULT_MODEL["provider"] for item in catalog):
+        catalog.append({"name": DEFAULT_MODEL["provider"], "models": [DEFAULT_MODEL["model"]],
+                        "efforts": [DEFAULT_MODEL["effort"]]})
+    return catalog
+
+
+def _artifact_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _persist_discoveries(run: BenchmarkRun, *, turn: int) -> None:
+    """Keep discovered full text replayable outside the in-memory source store."""
+    for index, source_id in enumerate(run.staged.state.discoveries):
+        source = run.staged.state.sources.get(source_id)
+        if source is None:
+            continue
+        name = f"discovered-source-{index}-{source.sha256[:12]}.txt"
+        path = run.trace.run_dir / name
+        if not path.exists():
+            run.trace.write_artifact(name, source.text)
+
+
+def _arm_snapshot(arm: ArmResult) -> dict[str, Any]:
+    result = {
+        "status": arm.status,
+        "messages": [dict(item) for item in arm.state.history],
+        "calls": arm.calls,
+        "latency_ms": round(arm.latency_ms, 3),
+        "tokens": arm.tokens,
+        "cost": arm.cost,
+        "diagnostics": list(arm.diagnostics),
+    }
+    if arm.answer:
+        result["answer"] = arm.answer
+    return result
+
+
+def _snapshot(entry: RunEntry) -> dict[str, Any]:
+    with entry.lock:
+        return {
+            "run_id": entry.run.run_id,
+            "turn": entry.run.turn,
+            "raw": _arm_snapshot(entry.run.raw),
+            "staged": _arm_snapshot(entry.run.staged),
+            "evaluation": dict(entry.evaluation),
+            "events": entry.run.trace.events(),
+        }
+
+
+def _plain_error(status: int, message: str) -> HTTPException:
+    # The application exception handler below intentionally makes operator
+    # validation failures plain text instead of FastAPI's nested detail JSON.
+    return HTTPException(status_code=status, detail=message)
+
+
+def create_app(
+    *,
+    root: str | Path | None = None,
+    trace_root: str | Path | None = None,
+    model_factory_builder: Callable[[ModelChoice], Callable[[], Any]] = model_client_factory,
+    source_loader_factory: Callable[[], Any] = DirectSourceLoader,
+    search_transport_factory: Callable[[], Any] = DuckDuckGoSearchTransport,
+    judge_factory: Callable[[], Any] = BlindedJudge,
+    providers_factory: Callable[[], list[dict[str, Any]]] = _discover_providers,
+) -> FastAPI:
+    project_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    runs_root = Path(trace_root) if trace_root is not None else project_root / ".altbench" / "runs"
+    prompts = PromptStore(project_root)
+    entries: dict[str, RunEntry] = {}
+    entries_lock = threading.Lock()
+    provider_cache: list[dict[str, Any]] | None = None
+    provider_lock = threading.Lock()
+
+    app = FastAPI(title="AltBench", docs_url=None, redoc_url=None)
+
+    @app.exception_handler(HTTPException)
+    async def plain_http_error(_request: Any, exc: HTTPException) -> PlainTextResponse:
+        return PlainTextResponse(str(exc.detail), status_code=exc.status_code)
+
+    def providers() -> list[dict[str, Any]]:
+        nonlocal provider_cache
+        with provider_lock:
+            if provider_cache is None:
+                provider_cache = providers_factory()
+            return [dict(item) for item in provider_cache]
+
+    def bootstrap() -> dict[str, Any]:
+        return {
+            "question": STARTER_QUESTION,
+            "sources": list(STARTER_SOURCES),
+            "model": dict(DEFAULT_MODEL),
+            "providers": providers(),
+            "prompts": prompts.values(),
+        }
+
+    def entry_for(run_id: str) -> RunEntry:
+        with entries_lock:
+            entry = entries.get(run_id)
+        if entry is None:
+            raise _plain_error(404, "Run not found.")
+        return entry
+
+    @app.get("/api/bootstrap")
+    def get_bootstrap() -> dict[str, Any]:
+        return bootstrap()
+
+    @app.post("/api/prompts")
+    def save_prompts(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        try:
+            prompts.save(body)
+        except ValueError as exc:
+            raise _plain_error(400, str(exc)) from exc
+        return bootstrap()
+
+    @app.post("/api/runs")
+    def start_run(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        question = body.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise _plain_error(400, "Add a non-empty question before starting a run.")
+        model_value = body.get("model")
+        if not isinstance(model_value, Mapping):
+            raise _plain_error(400, "Choose a provider and model before starting a run.")
+        try:
+            choice = ModelChoice(
+                provider=str(model_value.get("provider", "")).strip(),
+                model=str(model_value.get("model", "")).strip(),
+                effort=str(model_value.get("effort", "default")).strip() or "default",
+            )
+            if not choice.provider or not choice.model:
+                raise ValueError("provider and model must be non-empty")
+            supplied_prompts = _prompt_files(body.get("prompts", prompts.values()))
+        except ValueError as exc:
+            raise _plain_error(400, str(exc)) from exc
+        active_harness = supplied_prompts["harness"]
+        try:
+            config = _validate_harness(active_harness)
+        except ValueError as exc:
+            raise _plain_error(400, str(exc)) from exc
+        source_values = body.get("sources", [])
+        if not isinstance(source_values, list):
+            raise _plain_error(400, "Sources must be a list.")
+        source_inputs: list[SourceInput] = []
+        try:
+            for value in source_values:
+                if not isinstance(value, Mapping) or value.get("kind") not in {"url", "local_text"}:
+                    raise ValueError("Each source must be a web URL or local text file.")
+                source_inputs.append(SourceInput(
+                    kind=value["kind"], value=str(value.get("value", "")),
+                    name=str(value["name"]) if value.get("name") is not None else None,
+                ))
+        except ValueError as exc:
+            raise _plain_error(400, str(exc)) from exc
+
+        run_id = uuid.uuid4().hex
+        trace = JsonlTrace(runs_root / run_id)
+        raw_state = RunState(run_id=run_id, arm="raw", question=question.strip(), sources={})
+        staged_state = RunState(run_id=run_id, arm="staged", question=question.strip(), sources={})
+        run = BenchmarkRun(
+            run_id, trace,
+            ArmResult("raw", raw_state, status="running"),
+            ArmResult("staged", staged_state, status="running"),
+        )
+        entry = RunEntry(run=run, judge_prompt=supplied_prompts["judge"])
+        with entries_lock:
+            entries[run_id] = entry
+
+        # Freeze operator-controlled material before any candidate call. Source
+        # contents are added to this snapshot after their best-effort load and
+        # before either arm receives them.
+        for name in PROMPT_NAMES:
+            trace.write_artifact(f"prompt-{name}.md", supplied_prompts[name])
+        trace.write_artifact("harness.toml", active_harness)
+        trace.append({"type": "run_requested", "run_id": run_id, "question": question.strip(),
+                      "model": asdict(choice), "prompt_hashes": {
+                          name: _artifact_hash(supplied_prompts[name]) for name in (*PROMPT_NAMES, "harness")
+                      }})
+        def worker() -> None:
+            try:
+                loader = source_loader_factory()
+                loaded = {}
+                failures = []
+                for index, source_input in enumerate(source_inputs):
+                    try:
+                        source = loader.load(source_input)
+                        loaded[source.id] = source
+                        trace.write_artifact(f"starting-source-{index}.txt", source.text)
+                        trace.append({"type": "starting_source_loaded", "source": asdict(source)})
+                    except Exception as exc:
+                        failure = f"{type(exc).__name__}: {exc}"
+                        failures.append({"input": asdict(source_input), "error": failure})
+                        trace.append({"type": "starting_source_error", "input": asdict(source_input),
+                                      "error": failure})
+                snapshot_value = {
+                    "run_id": run_id, "question": question.strip(), "model": asdict(choice),
+                    "prompts": {name: {"sha256": _artifact_hash(supplied_prompts[name])}
+                                for name in PROMPT_NAMES},
+                    "harness": {"text": active_harness, "sha256": _artifact_hash(active_harness)},
+                    "sources": [asdict(source) for source in loaded.values()],
+                    "source_failures": failures,
+                }
+                trace.write_artifact("starting-snapshot.json", json.dumps(snapshot_value, indent=2))
+                raw_state.sources = dict(loaded)
+                staged_state.sources = dict(loaded)
+                harness = ExperimentHarness(
+                    prompts=supplied_prompts,
+                    config=config,
+                    memory=build_memory_strategy(config),
+                    trace_root=runs_root,
+                    model_factory=model_factory_builder(choice),
+                    search_transport=search_transport_factory(),
+                    source_loader=loader,
+                )
+                entry.harness = harness
+                trace.append({"type": "run_started", "run_id": run_id, "question": question.strip(),
+                              "model": asdict(choice), "memory": {"strategy": config.memory_strategy,
+                              **dict(config.memory_settings)}, "stages": list(config.stages),
+                              "source_ids": sorted(loaded)})
+                harness._run_pair(run, message=question.strip(), initial=True)
+                _persist_discoveries(run, turn=0)
+                for arm in (run.raw, run.staged):
+                    if arm.answer:
+                        trace.write_artifact(f"answer-{arm.arm}-turn-0.md", arm.answer)
+            except Exception as exc:
+                message = f"Run setup failed: {type(exc).__name__}: {exc}"
+                for arm in (run.raw, run.staged):
+                    if arm.status == "running":
+                        arm.status = "no_answer"
+                        arm.diagnostics.append(message)
+                trace.append({"type": "run_setup_error", "error": message})
+            finally:
+                with entry.lock:
+                    entry.action_running = False
+
+        threading.Thread(target=worker, name=f"altbench-run-{run_id[:8]}", daemon=True).start()
+        return _snapshot(entry)
+
+    @app.get("/api/runs/{run_id}")
+    def get_run(run_id: str) -> dict[str, Any]:
+        return _snapshot(entry_for(run_id))
+
+    @app.post("/api/runs/{run_id}/cancel")
+    def cancel_run(run_id: str) -> dict[str, Any]:
+        """Ask active candidate arms to stop optional work and answer now."""
+        entry = entry_for(run_id)
+        with entry.lock:
+            if not entry.action_running or not (
+                entry.run.raw.status == "running" or entry.run.staged.status == "running"
+            ):
+                raise _plain_error(409, "There is no active candidate work to cancel.")
+            entry.run.raw.state.metadata["cancel_requested"] = True
+            entry.run.staged.state.metadata["cancel_requested"] = True
+            entry.run.trace.append({
+                "type": "run_cancellation_requested",
+                "turn": entry.run.turn,
+                "message": "Stop optional work and make a best-effort answer.",
+            })
+        return _snapshot(entry)
+
+    @app.post("/api/runs/{run_id}/follow-ups")
+    def follow_up(run_id: str, body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        entry = entry_for(run_id)
+        message = body.get("message")
+        if not isinstance(message, str) or not message.strip():
+            raise _plain_error(400, "Add a non-empty follow-up message.")
+        with entry.lock:
+            if entry.action_running or entry.harness is None:
+                raise _plain_error(409, "This run is still working. Try again when the current action finishes.")
+            entry.action_running = True
+            entry.run.turn += 1
+            entry.run.raw.status = "running"
+            entry.run.staged.status = "running"
+            entry.run.raw.state.metadata.pop("cancel_requested", None)
+            entry.run.staged.state.metadata.pop("cancel_requested", None)
+            entry.evaluation = {"status": "idle"}
+            turn = entry.run.turn
+
+        def worker() -> None:
+            try:
+                assert entry.harness is not None
+                entry.harness._run_pair(entry.run, message=message.strip(), initial=False)
+                _persist_discoveries(entry.run, turn=turn)
+                for arm in (entry.run.raw, entry.run.staged):
+                    if arm.answer:
+                        entry.run.trace.write_artifact(f"answer-{arm.arm}-turn-{turn}.md", arm.answer)
+            finally:
+                with entry.lock:
+                    entry.action_running = False
+
+        threading.Thread(target=worker, name=f"altbench-followup-{run_id[:8]}", daemon=True).start()
+        return _snapshot(entry)
+
+    @app.post("/api/runs/{run_id}/evaluate")
+    def evaluate(run_id: str) -> dict[str, Any]:
+        entry = entry_for(run_id)
+        with entry.lock:
+            if entry.action_running:
+                raise _plain_error(409, "This run is still working. Try again when it finishes.")
+            if not entry.run.raw.answer and not entry.run.staged.answer:
+                raise _plain_error(400, "Neither arm produced an answer to evaluate.")
+            entry.action_running = True
+            entry.evaluation = {"status": "running"}
+            frozen_resources = {
+                arm.arm: {"calls": arm.calls, "latency_ms": arm.latency_ms,
+                          "tokens": arm.tokens, "cost": arm.cost}
+                for arm in (entry.run.raw, entry.run.staged)
+            }
+            prior = entry.evaluations[-1] if entry.evaluations else None
+
+        def worker() -> None:
+            try:
+                result = judge_factory().evaluate(
+                    run=entry.run, judge_prompt=entry.judge_prompt, prior=prior,
+                )
+                previous_resources = entry.resource_at_evaluation
+                incremental = {
+                    arm: {
+                        name: (
+                            None
+                            if value is None
+                            else round(
+                                value - (
+                                    previous_resources.get(arm, {}).get(name)
+                                    if isinstance(previous_resources.get(arm, {}).get(name), (int, float))
+                                    else 0.0
+                                ),
+                                3,
+                            )
+                        )
+                        for name, value in metrics.items()
+                    }
+                    for arm, metrics in frozen_resources.items()
+                }
+                result["incremental_resources"] = incremental
+                entry.run.trace.append({"type": "evaluation_resource_delta", "turn": entry.run.turn,
+                                        "resources": incremental})
+                with entry.lock:
+                    entry.evaluation = result
+                    entry.evaluations.append(result)
+                    entry.resource_at_evaluation = frozen_resources
+            except Exception as exc:
+                with entry.lock:
+                    entry.evaluation = {"status": "error", "error":
+                                        f"Judge failed: {type(exc).__name__}: {exc}"}
+            finally:
+                with entry.lock:
+                    entry.action_running = False
+
+        threading.Thread(target=worker, name=f"altbench-evaluate-{run_id[:8]}", daemon=True).start()
+        return _snapshot(entry)
+
+    # Exposed only for in-process integration tests and local diagnostics.
+    app.state.altbench_runs = entries
+    app.state.altbench_prompts = prompts
+    return app
+
+
+app = create_app()

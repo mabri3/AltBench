@@ -1,0 +1,31 @@
+import type { BootstrapData, PromptFiles, RunSnapshot, StartRunRequest } from "./types";
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    ...init,
+  });
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(body || `Request failed (${response.status})`);
+  }
+  return response.json() as Promise<T>;
+}
+
+export const api = {
+  bootstrap: () => request<BootstrapData>("/bootstrap"),
+  savePrompts: (prompts: PromptFiles) =>
+    request<BootstrapData>("/prompts", { method: "POST", body: JSON.stringify(prompts) }),
+  startRun: (run: StartRunRequest) =>
+    request<RunSnapshot>("/runs", { method: "POST", body: JSON.stringify(run) }),
+  run: (runId: string) => request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}`),
+  cancel: (runId: string) =>
+    request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}/cancel`, { method: "POST" }),
+  followUp: (runId: string, message: string) =>
+    request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}/follow-ups`, {
+      method: "POST",
+      body: JSON.stringify({ message }),
+    }),
+  evaluate: (runId: string) =>
+    request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}/evaluate`, { method: "POST" }),
+};

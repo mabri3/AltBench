@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "altbench"
+version = "0.1.0"
+description = "A minimal harness for controlled legal-assistant experiments."
+requires-python = ">=3.12"
+dependencies = [
+  "ddgs==9.14.4",
+  "fastapi==0.116.1",
+  "httpx==0.28.1",
+  "playmaker",
+  "pydantic==2.11.7",
+  "uvicorn==0.35.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1"]
+
+[project.scripts]
+altbench = "altbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+playmaker = { path = "../../../Programs/PlayMaker", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
