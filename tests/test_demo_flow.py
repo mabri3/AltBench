@@ -14,6 +14,7 @@ from altbench.judge import BlindedJudge, _output_schema
 from altbench.providers import PlayMakerModelClient, _preserve_raw_provider_text
 from altbench.trace import redact
 from playmaker.providers.opencode_api import OpenCodeAPIProvider
+from playmaker.providers.openai_compatible import OpenAICompatibleProvider
 
 
 def _record(source: SourceInput) -> SourceRecord:
@@ -42,6 +43,80 @@ class FakeSearch:
         return [SearchHit("FCRA authority", "https://example.test/fcra", "adjacent law")]
 
 
+class FailingSearch:
+    backend = "fixture_failure"
+    transport_version = "1"
+
+    def __init__(self) -> None:
+        self.queries: list[str] = []
+
+    def search(self, query: str) -> list[SearchHit]:
+        self.queries.append(query)
+        raise RuntimeError("fixture transport unavailable")
+
+
+class BoundFailureModel:
+    def __init__(self, choice: ModelChoice, arm_index: int, requests: list[str]):
+        self.choice = choice
+        self.arm_index = arm_index
+        self.requests = requests
+        self.research_calls = 0
+
+    def call(self, messages, schema=None):
+        del schema
+        system = messages[0]["content"]
+        request = messages[-1]["content"]
+        self.requests.append(request)
+        metrics = {"input_tokens": 1, "output_tokens": 1, "latency_ms": 1}
+        if self.arm_index == 0:
+            return ModelCallResult(json.dumps({
+                "answer": "Raw remains isolated.", "notes": [],
+                "search_queries": [], "memory_operations": [], "fetch_result_ids": [],
+            }), metrics)
+        if "planning stage" in system:
+            return ModelCallResult(json.dumps({
+                "answer": "", "notes": ["Research the discovery gap."], "search_queries": [],
+                "memory_operations": [], "fetch_result_ids": [],
+            }), metrics)
+        if "research stage" in system:
+            self.research_calls += 1
+            query_number = min(self.research_calls, 7)
+            queries = [f"query {query_number}"]
+            if query_number == 1:
+                queries.append("query 1")
+            return ModelCallResult(json.dumps({
+                "answer": "", "notes": [], "search_queries": queries,
+                "memory_operations": [], "fetch_result_ids": [],
+            }), metrics)
+        return ModelCallResult(json.dumps({
+            "answer": "Staged answered with available evidence.", "notes": [],
+            "search_queries": [], "memory_operations": [], "fetch_result_ids": [],
+        }), metrics)
+
+
+class UrlOnlyModel:
+    def __init__(self, choice: ModelChoice, arm_index: int, system_prompts: list[str]):
+        self.choice = choice
+        self.arm_index = arm_index
+        self.system_prompts = system_prompts
+
+    def call(self, messages, schema=None):
+        del schema
+        system = messages[0]["content"]
+        self.system_prompts.append(system)
+        metrics = {"input_tokens": 1, "output_tokens": 1, "latency_ms": 1}
+        if "planning stage" in system or "research stage" in system:
+            return ModelCallResult(json.dumps({
+                "answer": "", "notes": ["Used the supplied source."],
+                "search_queries": [], "memory_operations": [], "fetch_result_ids": [],
+            }), metrics)
+        answer = "Raw URL-only answer." if self.arm_index == 0 else "Staged URL-only answer."
+        return ModelCallResult(json.dumps({
+            "answer": answer, "notes": [], "search_queries": [], "memory_operations": [],
+            "fetch_result_ids": [],
+        }), metrics)
+
+
 class FakeModel:
     def __init__(self, choice: ModelChoice, arm_index: int, *, raw_no_answer: bool = False):
         self.choice = choice
@@ -55,13 +130,13 @@ class FakeModel:
         metrics = {"input_tokens": 10, "output_tokens": 5, "cost_usd": 0.001, "latency_ms": 2}
         if "planning stage" in system:
             value = {"answer": "", "notes": ["Application and adverse-action issues."],
-                     "search_queries": [], "memory_operations": []}
+                     "search_queries": [], "memory_operations": [], "fetch_result_ids": []}
         elif "research stage" in system:
             researched = "source-discovered_url" in request or "Adjacent FCRA authority" in request
             value = {"answer": "", "notes": ["Adjacent FCRA authority reviewed." if researched
                                                 else "Check adjacent FCRA authority."],
                      "search_queries": [] if researched else ["FCRA adverse action"],
-                     "memory_operations": []}
+                     "memory_operations": [], "fetch_result_ids": []}
         else:
             if self.arm_index == 0 and self.raw_no_answer:
                 return ModelCallResult("", metrics)
@@ -72,7 +147,8 @@ class FakeModel:
                 if follow_up else
                 ("Staged initial answer using discovered FCRA authority." if staged else "Raw initial answer.")
             )
-            value = {"answer": answer, "notes": [], "search_queries": [], "memory_operations": []}
+            value = {"answer": answer, "notes": [], "search_queries": [],
+                     "memory_operations": [], "fetch_result_ids": []}
         return ModelCallResult(json.dumps(value), metrics)
 
 
@@ -115,7 +191,7 @@ def _judge_factory():
     return BlindedJudge(runner=runner, shuffle=lambda arms: None)
 
 
-def _project(root: Path) -> None:
+def _project(root: Path, *, search_transports: str = '["official_federal"]') -> None:
     (root / "prompts").mkdir(parents=True)
     (root / "config").mkdir()
     values = {
@@ -127,7 +203,12 @@ def _project(root: Path) -> None:
     for name, text in values.items():
         (root / "prompts" / f"{name}.md").write_text(text, encoding="utf-8")
     (root / "config" / "harness.toml").write_text(
-        'stages = ["analyze", "research", "answer"]\n[memory]\nstrategy = "lexical_tools"\nslice_chars = 500\n',
+        'stages = ["analyze", "research", "answer"]\n'
+        '[memory]\nstrategy = "lexical_tools"\nslice_chars = 500\n'
+        f'[research]\nsearch_transports = {search_transports}\n'
+        'selection = "first_fetchable"\nmax_queries_per_turn = 6\n'
+        'max_results_per_transport = 5\nmax_fetches_per_query = 3\n'
+        'max_no_progress_iterations = 2\n',
         encoding="utf-8",
     )
 
@@ -139,7 +220,7 @@ def _wait(client: TestClient, run_id: str, *, evaluation: bool = False) -> dict:
         if evaluation:
             if snapshot["evaluation"]["status"] != "running":
                 return snapshot
-        elif snapshot["raw"]["status"] != "running" and snapshot["staged"]["status"] != "running":
+        elif not snapshot["action_running"]:
             return snapshot
         time.sleep(0.01)
     raise AssertionError("background API action did not finish")
@@ -171,6 +252,33 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
     ).call([{"role": "user", "content": "Answer."}], schema={"type": "object"})
     assert bridged.text == "Useful answer despite invalid JSON."
     assert provider_requests == 1
+
+    compatible_requests = 0
+
+    def compatible_response(request):
+        nonlocal compatible_requests
+        compatible_requests += 1
+        return httpx.Response(200, json={
+            "choices": [{
+                "message": {"content": "Exact truncated candidate."},
+                "finish_reason": "length",
+            }],
+            "usage": {"prompt_tokens": 11, "completion_tokens": 7, "total_tokens": 18},
+        }, request=request)
+
+    compatible = OpenAICompatibleProvider(
+        "https://example.test", "small", "fixture-key",
+        transport=httpx.MockTransport(compatible_response),
+    )
+    compatible_result = PlayMakerModelClient(
+        compatible, ModelChoice("fixture", "small", "default"),
+    ).call([{"role": "user", "content": "Answer."}], schema={"type": "object"})
+    assert compatible_result.text == "Exact truncated candidate."
+    assert compatible_result.metrics["finish_reason"] == "length"
+    assert compatible_result.metrics["input_tokens"] == 11
+    assert compatible_result.metrics["output_tokens"] == 7
+    assert compatible_result.metrics["total_tokens"] == 18
+    assert compatible_requests == 1
     assert redact("https://example.test/data?api_key=private&item=public") == (
         "https://example.test/data?api_key=%5BREDACTED%5D&item=public"
     )
@@ -226,6 +334,8 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         model_call = next(json.loads(line) for line in before if json.loads(line)["type"] == "model_call")
         assert model_call["metrics"]["input_tokens"] == 10
         assert model_call["metrics"]["output_tokens"] == 5
+        assert isinstance(model_call["raw_output"], str)
+        assert model_call["raw_output"]
 
         assert client.post(f"/api/runs/{run_id}/evaluate").status_code == 200
         evaluated = _wait(client, run_id, evaluation=True)
@@ -279,3 +389,90 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         evaluated = _wait(client, run_id, evaluation=True)
         assert set(evaluated["evaluation"]["profiles"]) == {"staged"}
         assert "raw" not in evaluated["evaluation"]["aggregates"]
+
+    failure_root = tmp_path / "bounded-failure"
+    _project(failure_root)
+    requests: list[str] = []
+    model_index = 0
+
+    def bounded_builder(choice: ModelChoice):
+        def factory():
+            nonlocal model_index
+            model = BoundFailureModel(choice, model_index, requests)
+            model_index += 1
+            return model
+        return factory
+
+    failing_search = FailingSearch()
+    failure_app = create_app(
+        root=failure_root, trace_root=failure_root / "runs",
+        model_factory_builder=bounded_builder,
+        source_loader_factory=FakeLoader,
+        search_transport_factory=lambda: failing_search,
+        judge_factory=_judge_factory,
+        providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}],
+    )
+    with TestClient(failure_app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        response = client.post("/api/runs", json={
+            "question": "Answer despite failed discovery.", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"},
+            "prompts": prompts,
+        })
+        run_id = response.json()["run_id"]
+        completed = _wait(client, run_id)
+        assert completed["raw"]["answer"] == "Raw remains isolated."
+        assert completed["staged"]["answer"] == "Staged answered with available evidence."
+        assert failing_search.queries == ["query 1", "query 2"]
+        assert any("Search produced no new results" in request for request in requests)
+        assert not failure_app.state.altbench_runs[run_id].run.raw.state.observations
+        events = completed["events"]
+        assert len([event for event in events if event["type"] == "search_attempt"]) == 2
+        assert len([event for event in events if event["type"] == "search_duplicate"]) == 1
+        assert len([event for event in events if event["type"] == "research_no_progress"]) == 1
+        assert all(event.get("arm") != "raw" for event in events if event["type"].startswith("search"))
+        client.post(f"/api/runs/{run_id}/evaluate")
+        _wait(client, run_id, evaluation=True)
+        judge_input = (failure_root / "runs" / run_id / "judge-turn-0-input.txt").read_text()
+        assert "Search produced no new results" not in judge_input
+
+    url_only_root = tmp_path / "url-only"
+    _project(url_only_root, search_transports="[]")
+    url_only_prompts: list[str] = []
+    url_only_index = 0
+
+    def url_only_builder(choice: ModelChoice):
+        def factory():
+            nonlocal url_only_index
+            model = UrlOnlyModel(choice, url_only_index, url_only_prompts)
+            url_only_index += 1
+            return model
+        return factory
+
+    url_only_app = create_app(
+        root=url_only_root, trace_root=url_only_root / "runs",
+        model_factory_builder=url_only_builder,
+        source_loader_factory=FakeLoader,
+        judge_factory=_judge_factory,
+        providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}],
+    )
+    with TestClient(url_only_app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        response = client.post("/api/runs", json={
+            "question": "Answer only from my URL.",
+            "sources": [{"kind": "url", "value": "https://example.test/reg-b"}],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"},
+            "prompts": prompts,
+        })
+        run_id = response.json()["run_id"]
+        completed = _wait(client, run_id)
+        assert completed["raw"]["answer"] == "Raw URL-only answer."
+        assert completed["staged"]["answer"] == "Staged URL-only answer."
+        assert any("Automated discovery is disabled for this run" in prompt
+                   for prompt in url_only_prompts)
+        assert not any(event["type"] in {"search_attempt", "research_unavailable"}
+                       for event in completed["events"])
+        snapshot = json.loads(
+            (url_only_root / "runs" / run_id / "starting-snapshot.json").read_text()
+        )
+        assert snapshot["research"]["search_transports"] == []

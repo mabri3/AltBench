@@ -9,6 +9,7 @@ import threading
 import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Callable, Mapping
 
 from fastapi import Body, FastAPI, HTTPException
@@ -17,8 +18,16 @@ from fastapi.responses import PlainTextResponse
 from .contracts import ModelChoice, RunState, SourceInput
 from .harness import ArmResult, BenchmarkRun, ExperimentHarness, build_memory_strategy, parse_harness_toml
 from .judge import BlindedJudge
+from .memory import PluginMemoryStrategy
+from .plugins import (
+    ActiveSourceLoader,
+    PluginCatalog,
+    PluginSearchTransport,
+    resolve_plugins,
+)
 from .providers import model_client_factory, provider_options
-from .sources import DirectSourceLoader, DuckDuckGoSearchTransport
+from .search import build_search_transports
+from .sources import DirectSourceLoader
 from .stages import build_stages
 from .trace import JsonlTrace
 
@@ -67,11 +76,27 @@ class PromptStore:
             self._values = values
             return dict(self._values)
 
+    def refresh_unchanged(
+        self, supplied: Mapping[str, Any], baseline: Mapping[str, Any] | None = None
+    ) -> dict[str, str]:
+        """Pick up direct file edits while preserving unsaved browser edits."""
+        values = _prompt_files(supplied)
+        base = _prompt_files(baseline) if baseline is not None else None
+        disk = self._load()
+        with self._lock:
+            for name in (*PROMPT_NAMES, "harness"):
+                unchanged = values[name] == (base[name] if base is not None else self._values[name])
+                if unchanged:
+                    values[name] = disk[name]
+            self._values = dict(disk)
+        return values
+
 
 @dataclass
 class RunEntry:
     run: BenchmarkRun
     judge_prompt: str
+    condition: Mapping[str, Any]
     harness: ExperimentHarness | None = None
     evaluation: dict[str, Any] = field(default_factory=lambda: {"status": "idle"})
     evaluations: list[dict[str, Any]] = field(default_factory=list)
@@ -95,7 +120,11 @@ def _validate_harness(text: str) -> Any:
     config = parse_harness_toml(text)
     try:
         build_memory_strategy(config)
-        build_stages(config.stages, object())
+        build_stages(
+            config.stages,
+            object(),
+            {name: "" for name in config.stages if name.startswith("plugin:")},
+        )
     except (TypeError, ValueError) as exc:
         raise ValueError(f"Harness configuration needs fixing: {exc}") from exc
     return config
@@ -145,6 +174,28 @@ def _artifact_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _frozen_condition(choice: ModelChoice, config: Any) -> Mapping[str, Any]:
+    """Capture the effective experiment condition once, before run setup begins."""
+    memory_policy = (
+        "full source text"
+        if config.memory_strategy == "full_context"
+        else "catalog plus list/search/read"
+    )
+    return MappingProxyType({
+        "provider": choice.provider,
+        "model": choice.model,
+        "effort": choice.effort,
+        "memory_strategy": config.memory_strategy,
+        "memory_policy": memory_policy,
+        "research_transports": tuple(config.search_transports),
+        "research_selection": str(
+            config.research_settings.get("selection", "first_fetchable")
+        ),
+        "carry_stage_notes": config.carry_stage_notes,
+        "stages": tuple(config.stages),
+    })
+
+
 def _persist_discoveries(run: BenchmarkRun, *, turn: int) -> None:
     """Keep discovered full text replayable outside the in-memory source store."""
     for index, source_id in enumerate(run.staged.state.discoveries):
@@ -177,9 +228,11 @@ def _snapshot(entry: RunEntry) -> dict[str, Any]:
         return {
             "run_id": entry.run.run_id,
             "turn": entry.run.turn,
+            "condition": dict(entry.condition),
             "raw": _arm_snapshot(entry.run.raw),
             "staged": _arm_snapshot(entry.run.staged),
             "evaluation": dict(entry.evaluation),
+            "action_running": entry.action_running,
             "events": entry.run.trace.events(),
         }
 
@@ -196,13 +249,14 @@ def create_app(
     trace_root: str | Path | None = None,
     model_factory_builder: Callable[[ModelChoice], Callable[[], Any]] = model_client_factory,
     source_loader_factory: Callable[[], Any] = DirectSourceLoader,
-    search_transport_factory: Callable[[], Any] = DuckDuckGoSearchTransport,
+    search_transport_factory: Callable[[], Any] | None = None,
     judge_factory: Callable[[], Any] = BlindedJudge,
     providers_factory: Callable[[], list[dict[str, Any]]] = _discover_providers,
 ) -> FastAPI:
     project_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
     runs_root = Path(trace_root) if trace_root is not None else project_root / ".altbench" / "runs"
     prompts = PromptStore(project_root)
+    plugin_catalog = PluginCatalog(project_root / "plugins")
     entries: dict[str, RunEntry] = {}
     entries_lock = threading.Lock()
     provider_cache: list[dict[str, Any]] | None = None
@@ -265,7 +319,9 @@ def create_app(
             )
             if not choice.provider or not choice.model:
                 raise ValueError("provider and model must be non-empty")
-            supplied_prompts = _prompt_files(body.get("prompts", prompts.values()))
+            supplied_prompts = prompts.refresh_unchanged(
+                body.get("prompts", prompts.values()), body.get("prompt_baseline")
+            )
         except ValueError as exc:
             raise _plain_error(400, str(exc)) from exc
         active_harness = supplied_prompts["harness"]
@@ -273,17 +329,32 @@ def create_app(
             config = _validate_harness(active_harness)
         except ValueError as exc:
             raise _plain_error(400, str(exc)) from exc
+        try:
+            # Manifest discovery is deliberately repeated for every run. This
+            # makes a newly delivered ready plugin visible without restarting.
+            resolve_plugins(
+                plugin_catalog,
+                stage_refs=config.stages,
+                source_refs=config.source_loaders,
+                transport_refs=config.search_transports,
+                retriever_refs=config.retrievers,
+                reranker_ref=config.reranker,
+                configured_settings=config.plugin_settings,
+            )
+        except ValueError as exc:
+            raise _plain_error(400, f"Harness configuration needs fixing: {exc}") from exc
         source_values = body.get("sources", [])
         if not isinstance(source_values, list):
             raise _plain_error(400, "Sources must be a list.")
         source_inputs: list[SourceInput] = []
         try:
             for value in source_values:
-                if not isinstance(value, Mapping) or value.get("kind") not in {"url", "local_text"}:
-                    raise ValueError("Each source must be a web URL or local text file.")
+                if not isinstance(value, Mapping) or value.get("kind") not in {"url", "local_text", "local_document"}:
+                    raise ValueError("Each source must be a web URL, local text file, PDF, or DOCX.")
                 source_inputs.append(SourceInput(
                     kind=value["kind"], value=str(value.get("value", "")),
                     name=str(value["name"]) if value.get("name") is not None else None,
+                    media_type=str(value["media_type"]) if value.get("media_type") is not None else None,
                 ))
         except ValueError as exc:
             raise _plain_error(400, str(exc)) from exc
@@ -297,7 +368,11 @@ def create_app(
             ArmResult("raw", raw_state, status="running"),
             ArmResult("staged", staged_state, status="running"),
         )
-        entry = RunEntry(run=run, judge_prompt=supplied_prompts["judge"])
+        entry = RunEntry(
+            run=run,
+            judge_prompt=supplied_prompts["judge"],
+            condition=_frozen_condition(choice, config),
+        )
         with entries_lock:
             entries[run_id] = entry
 
@@ -313,7 +388,27 @@ def create_app(
                       }})
         def worker() -> None:
             try:
-                loader = source_loader_factory()
+                resolved_plugins = resolve_plugins(
+                    plugin_catalog,
+                    stage_refs=config.stages,
+                    source_refs=config.source_loaders,
+                    transport_refs=config.search_transports,
+                    retriever_refs=config.retrievers,
+                    reranker_ref=config.reranker,
+                    configured_settings=config.plugin_settings,
+                    trace=trace,
+                )
+                frozen_plugins = resolved_plugins.frozen()
+                trace.write_artifact("plugins.json", json.dumps(frozen_plugins, indent=2))
+                for plugin in frozen_plugins:
+                    trace.append({"type": "plugin_resolved", "plugin": plugin})
+                loader = ActiveSourceLoader(
+                    source_loader_factory(), config.source_loaders, resolved_plugins.source_loaders,
+                    cancel_check=lambda: (
+                        raw_state.metadata.get("cancel_requested") is True
+                        or staged_state.metadata.get("cancel_requested") is True
+                    ),
+                )
                 loaded = {}
                 failures = []
                 for index, source_input in enumerate(source_inputs):
@@ -332,25 +427,77 @@ def create_app(
                     "prompts": {name: {"sha256": _artifact_hash(supplied_prompts[name])}
                                 for name in PROMPT_NAMES},
                     "harness": {"text": active_harness, "sha256": _artifact_hash(active_harness)},
+                    "research": {
+                        "search_transports": list(config.search_transports),
+                        "mode": config.research_mode,
+                        "selection": entry.condition["research_selection"],
+                        "max_queries_per_turn": config.max_queries_per_turn,
+                        "max_results_per_transport": config.max_results_per_transport,
+                        "max_fetches_per_query": config.max_fetches_per_query,
+                        "max_iterations_per_stage": config.max_iterations_per_stage,
+                    },
+                    "stage_notes": {"carry": config.carry_stage_notes},
                     "sources": [asdict(source) for source in loaded.values()],
                     "source_failures": failures,
+                    "plugins": frozen_plugins,
                 }
                 trace.write_artifact("starting-snapshot.json", json.dumps(snapshot_value, indent=2))
                 raw_state.sources = dict(loaded)
                 staged_state.sources = dict(loaded)
+                builtin_transport_ids = [
+                    item.split(":", 1)[1] if item.startswith("builtin:") else item
+                    for item in config.search_transports if not item.startswith("plugin:")
+                ]
+                selected_transports = (
+                    [] if search_transport_factory is not None
+                    else build_search_transports(
+                        builtin_transport_ids,
+                        max_results=config.max_results_per_transport,
+                    )
+                )
+                plugin_transports = {
+                    f"plugin:{item.manifest.id}": PluginSearchTransport(item)
+                    for item in resolved_plugins.research_transports
+                }
+                builtin_by_id = {
+                    f"builtin:{getattr(item, 'backend', '')}": item for item in selected_transports
+                }
+                ordered_transports = [search_transport_factory()] if search_transport_factory is not None else []
+                if search_transport_factory is None:
+                    for reference in config.search_transports:
+                        selected = plugin_transports.get(reference) or builtin_by_id.get(reference)
+                        if selected is None and reference == "official_federal":
+                            selected = builtin_by_id.get("builtin:official_federal")
+                        if selected is not None:
+                            ordered_transports.append(selected)
+                base_memory = build_memory_strategy(config)
+                memory = (
+                    PluginMemoryStrategy(
+                        base=base_memory,
+                        retrievers=tuple(resolved_plugins.retrievers),
+                        include_builtin_lexical="builtin:lexical" in config.retrievers,
+                        reranker=resolved_plugins.reranker,
+                        max_context_chars=int(config.memory_settings.get("max_context_chars", 18_000)),
+                    )
+                    if resolved_plugins.retrievers or resolved_plugins.reranker is not None
+                    else base_memory
+                )
                 harness = ExperimentHarness(
                     prompts=supplied_prompts,
                     config=config,
-                    memory=build_memory_strategy(config),
+                    memory=memory,
                     trace_root=runs_root,
                     model_factory=model_factory_builder(choice),
-                    search_transport=search_transport_factory(),
+                    search_transports=ordered_transports,
                     source_loader=loader,
+                    plugin_prompts=resolved_plugins.prompt_stages,
                 )
                 entry.harness = harness
                 trace.append({"type": "run_started", "run_id": run_id, "question": question.strip(),
                               "model": asdict(choice), "memory": {"strategy": config.memory_strategy,
                               **dict(config.memory_settings)}, "stages": list(config.stages),
+                              "research": snapshot_value["research"],
+                              "stage_notes": snapshot_value["stage_notes"],
                               "source_ids": sorted(loaded)})
                 harness._run_pair(run, message=question.strip(), initial=True)
                 _persist_discoveries(run, turn=0)

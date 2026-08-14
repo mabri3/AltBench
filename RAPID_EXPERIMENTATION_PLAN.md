@@ -1,5 +1,7 @@
 # AltBench Rapid Plugin Experimentation Plan
 
+Status: implemented and verified on 2026-08-13; all candidates remain experimental and disabled by default.
+
 Status: approved on 2026-08-13. The user authorized the initial baseline commit and push in this task and will execute the implementation in a different task.
 
 ## 1. Thesis

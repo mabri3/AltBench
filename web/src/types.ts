@@ -7,9 +7,10 @@ export interface ModelChoice {
 }
 
 export interface SourceInput {
-  kind: "url" | "local_text";
+  kind: "url" | "local_text" | "local_document";
   value: string;
   name?: string;
+  media_type?: string;
 }
 
 export interface PromptFiles {
@@ -25,6 +26,7 @@ export interface StartRunRequest {
   sources: SourceInput[];
   model: ModelChoice;
   prompts: PromptFiles;
+  prompt_baseline?: PromptFiles;
 }
 
 export interface ArmSnapshot {
@@ -65,9 +67,21 @@ export interface ResourceMetrics {
 export interface RunSnapshot {
   run_id: string;
   turn: number;
+  condition: {
+    provider: string;
+    model: string;
+    effort: string;
+    memory_strategy: string;
+    memory_policy: string;
+    research_transports: string[];
+    research_selection: "first_fetchable" | "model_selected";
+    carry_stage_notes: boolean;
+    stages: string[];
+  };
   raw: ArmSnapshot;
   staged: ArmSnapshot;
   evaluation: EvaluationSnapshot;
+  action_running: boolean;
   events: Array<Record<string, unknown>>;
 }
 

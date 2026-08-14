@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from hashlib import sha256
 from html.parser import HTMLParser
-from importlib.metadata import version
 import ipaddress
 from pathlib import PurePosixPath
 import socket
@@ -16,7 +15,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import httpx
 
-from .contracts import SearchHit, SourceInput, SourceRecord
+from .contracts import SourceInput, SourceRecord
 
 
 _TEXTUAL_MEDIA_TYPES = {
@@ -312,38 +311,3 @@ class DirectSourceLoader:
             or media_type.endswith("+json")
             or media_type.endswith("+xml")
         )
-
-
-class DuckDuckGoSearchTransport:
-    """Pinned base ``ddgs`` transport using only the explicit DuckDuckGo backend."""
-
-    backend = "duckduckgo"
-
-    def __init__(self, *, max_results: int = 10) -> None:
-        if max_results < 1:
-            raise ValueError("search result limit must be positive")
-        self.max_results = max_results
-        self.package_version = version("ddgs")
-
-    def search(self, query: str) -> list[SearchHit]:
-        if not query.strip():
-            raise ValueError("search query must be non-empty")
-        from ddgs import DDGS
-
-        results: list[SearchHit] = []
-        for item in DDGS().text(query, backend=self.backend, max_results=self.max_results):
-            if not isinstance(item, Mapping):
-                continue
-            url = item.get("href") or item.get("url")
-            if not isinstance(url, str) or not url.strip():
-                continue
-            title = item.get("title")
-            snippet = item.get("body") or item.get("snippet") or ""
-            results.append(
-                SearchHit(
-                    title=title.strip() if isinstance(title, str) and title.strip() else url,
-                    url=url,
-                    snippet=snippet.strip() if isinstance(snippet, str) else "",
-                )
-            )
-        return results

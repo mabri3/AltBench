@@ -21,8 +21,8 @@ from .contracts import ModelCallResult, ModelChoice
 
 
 # These are the only values AltBench imports from PlayMaker's external dotenv
-# file.  Existing process values always win.  The list is intentionally limited
-# to provider credentials, not the official-source credentials used elsewhere.
+# file. Existing process values always win. The list is intentionally limited
+# to selected model-provider credentials.
 ALLOWED_PROVIDER_ENV = frozenset({
     "ANTHROPIC_API_KEY",
     "OPENAI_API_KEY",
@@ -37,6 +37,7 @@ _ENV_LINE = re.compile(r"^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(.*)$")
 _ENV_REFERENCE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 PLAYMAKER_CONFIG_PATH = Path("/Users/bharris/Programs/PlayMaker/config.toml")
 _RAW_TEXT_KEY = "__altbench_raw_provider_text__"
+_RAW_METRICS_KEY = "__altbench_raw_provider_metrics__"
 
 
 def load_playmaker_provider_env(path: str | Path = "/Users/bharris/Programs/PlayMaker/.env") -> None:
@@ -232,13 +233,28 @@ def _structured_once(provider: Any, messages: Sequence[Mapping[str, str]], schem
         )
         response = provider._post(prepared, response_format)
         response.raise_for_status()
-        choice = response.json()["choices"][0]
+        body = response.json()
+        choice = body["choices"][0]
         content = choice.get("message", {}).get("content") or ""
         if isinstance(content, list):
             content = "".join(
                 part.get("text", "") for part in content if isinstance(part, Mapping)
             )
-        return {_RAW_TEXT_KEY: content}
+        metrics: dict[str, Any] = {}
+        finish_reason = choice.get("finish_reason")
+        if isinstance(finish_reason, str):
+            metrics["finish_reason"] = finish_reason
+        usage = body.get("usage", {})
+        if isinstance(usage, Mapping):
+            for source, target in (
+                ("prompt_tokens", "input_tokens"),
+                ("completion_tokens", "output_tokens"),
+                ("total_tokens", "total_tokens"),
+            ):
+                value = usage.get(source)
+                if isinstance(value, (int, float)) and not isinstance(value, bool):
+                    metrics[target] = value
+        return {_RAW_TEXT_KEY: content, _RAW_METRICS_KEY: metrics}
     return provider.structured(messages, schema)
 
 
@@ -264,6 +280,10 @@ class PlayMakerModelClient:
             # toward its Answer call; no provider-error fallback is introduced.
             raise RuntimeError(f"provider call failed: {type(exc).__name__}: {exc}") from exc
         metrics = dict(getattr(value, "metrics", {}) or {})
+        if isinstance(value, Mapping):
+            raw_metrics = value.get(_RAW_METRICS_KEY)
+            if isinstance(raw_metrics, Mapping):
+                metrics.update(raw_metrics)
         metrics.setdefault("latency_ms", round((time.monotonic() - started) * 1000, 3))
         text = _as_text(value)
         if not text.strip():

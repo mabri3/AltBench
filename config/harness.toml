@@ -1,9 +1,27 @@
-stages = ["analyze", "research", "answer"]
+stages = [
+  "builtin:analyze",
+  "builtin:research",
+  "builtin:answer",
+]
+carry_stage_notes = true
 
 [memory]
 strategy = "lexical_tools"
 slice_chars = 6000
+retrievers = ["builtin:lexical"]
+assembler = "builtin:bounded"
+max_context_chars = 18000
 
 [research]
-search_backend = "duckduckgo"
+transports = ["builtin:official_federal"]
+mode = "fallback"
+selection = "first_fetchable"
+max_queries_per_turn = 6
+max_results_per_transport = 5
+max_fetches_per_query = 3
+max_no_progress_iterations = 2
+max_iterations_per_stage = 3
 emergency_timeout_seconds = 600
+
+[sources]
+loaders = ["builtin:url", "builtin:text"]

@@ -632,7 +632,43 @@ Keep entries chronological and append-only. When a decision changes, add a new e
 - Consequences: This task stops after the baseline is pushed. The implementation task begins by verifying `main`, then performs the host wave and literal hot-discovery proof before launching component workers.
 - Evidence: User direction on 2026-08-13.
 
+### 2026-08-13 — URL-first evidence with optional free official discovery
+
+- Status: `approved; implementation in progress`
+- Context: Explicit DDGS and Benson's browser-driven DuckDuckGo path both failed on the current network. The operator can already supply and freeze URLs, and `official_federal` fetched usable material for four of five frozen queries without credentials or payment.
+- Decision: Make user-selected URLs the primary evidence path, make `official_federal` the only default automated discovery transport, and accept an empty `search_transports` list for strictly URL-only runs. Remove DDGS and Serper from active code, configuration, credential loading, dependencies, and tests while retaining the narrow `SearchTransport` contract and official-source implementation.
+- Rationale: This is the smallest reliable, free, provider-neutral research baseline. It avoids a broken scraper and finite or billing-enabled services without preventing a later measured broad-search experiment.
+- Consequences: Staged may discover only CFPB and Federal Register material by default. URL-only runs receive an explicit no-discovery capability instruction and make no external search call. Broader discovery returns only after preserved benchmark evidence shows operator URLs plus official sources are insufficient.
+- Supersedes: The DDGS-first/default choice in “First research transport is direct-first, with `ddgs` before Playwright,” and the disabled Serper candidate/promotion path in the search-reliability checkpoint. Historical failure and replay artifacts remain preserved.
+- Evidence: User direction and authorization on 2026-08-13; frozen replay `20260813T174010Z-3687b586`; live Benson Playwright timeout on the same DuckDuckGo endpoint.
+
 ## Milestones
+
+### 2026-08-13 — Milestone: Rapid plugin checkpoint implemented and verified
+
+- Outcome: Added the fixed-root, per-run repo-local plugin host and delivered five ready isolated candidates: browser search, semantic retrieval, cross-encoder reranking, draft/critique refinement, and PDF/DOCX ingestion. The host supports only versioned typed slots, prompt files, and bounded local JSONL child processes; it rejects undeclared settings, incompatible slots, non-ready manifests, escaping paths, changed in-run files, oversized output, timeout, and provenance escalation.
+- Verification: The repository suite reports 14 passing tests; isolated plugin suites report 5 browser-search, 3 semantic, 5 reranker, 9 document-ingestion, and 5 refinement tests; the frontend production build and whitespace checks pass. Running-app fixture activation/deactivation passes. Combined browser run `fd84f1b1262e4ecb977b49126e8db6af` freezes all five manifests and records successful semantic retrieval, reranking, refinement stages, model calls, sources, and both final answers. Final built-in-control browser run `7873aaaf046044e29e2c6ff17f4da2fa` also produces both answers after the last corrections. Frozen replay `20260813T201539Z-c0ddfcd5` produced fetchable authority for three of five preserved queries at zero reported cash cost.
+- Promotion implication: Construction success does not promote any candidate. The checked-in TOML uses only built-ins; each plugin requires explicit per-run activation and a human-reviewed comparison of quality and resource/maintenance deltas before supported or default status.
+- Corrections learned: Review found and tests now prevent whole-source truncation in no-plugin `full_context`, mutable plugin files within a run, blocked stdin escaping the timeout, reranker candidate/provenance escalation, loss of built-in lexical candidates, stale consecutive disk edits, and prompts that could suppress an enabled broader-search fallback.
+- Next implication: Run one-candidate-at-a-time replay and lawyer review, then explicitly promote, park, or remove each probe. Do not expand this host into remote installation or a generalized workflow engine.
+
+### 2026-08-13 — Milestone: Search reliability checkpoint implemented and verified
+
+- Outcome: Implemented explicit frozen transport configuration, direct `official_federal` and experimental `serper` transports, the preserved DDGS baseline, fetch-backed first-useful fallback, model-visible outcomes, duplicate caching, a six-distinct-query turn bound, complete attempt tracing, and a no-model replay command. Both new candidates remain disabled by default.
+- Verification: `uv run pytest -q` reports three passing tests; `npm --prefix web run build`, Python compilation, direct CFPB fetch, and whitespace checks pass. Corrected replay `20260813T174010Z-3687b586` fetched plausible Regulation B material for four of five frozen queries. Browser run `68f476b6bb00473dac4a1d247b259eef` completed the initial paired evaluation and an evaluated FCRA follow-up in which Staged made six official-federal attempts, loaded three sources, recorded one bound event, and answered while Raw and the pre-freeze judge remained isolated.
+- Correction learned: The first live replay accepted the CFPB home-page navigation link because it was non-empty. Restricting CFPB extraction to actual `.search-result` containers and filtering obvious lexical noise made the replay threshold meaningful; the failed artifact remains preserved.
+- Promotion implication: Construction passed, but lawyer review remains required. `official_federal` is not yet supported/default, Serper still needs an operator key and live quota/terms check, and DDGS needs changed-egress evidence rather than another identical retry.
+- Affected areas: `SEARCH_RELIABILITY_PLAN.md`, `config/harness.toml`, `src/altbench/search.py`, `src/altbench/search_replay.py`, `src/altbench/harness.py`, `src/altbench/api.py`, source/contracts/provider support, focused fixtures/tests, and the four context-control files.
+- Next implication: Review answer quality and replay usefulness before any promotion; otherwise leave candidates disabled or park them.
+
+### 2026-08-13 — Milestone: Free search alternatives researched and checkpoint proposed
+
+- Outcome: Three independent `gpt-5.6-sol / high` read-only web reviews and coordinator probes diagnosed the explicit-DDGS failure, compared current free search paths and terms, and produced `SEARCH_RELIABILITY_PLAN.md` without changing application code.
+- Verification: The preserved run contains 68 `search_error` events across 34 research iterations; current DuckDuckGo HTTPS probes time out from this network; direct known-source fetch still works; the harness config's `search_backend` value is not used; and search failures are traced but not made model-visible.
+- Decision implication: The smallest proposed correction uses the existing `SearchTransport` seam, adds disabled `official_federal` and `serper` candidates, makes transport order explicit and frozen, bounds repeated search after six unique queries, and replays five frozen queries before the literal browser proof. It does not require the plugin host or browser automation.
+- Status: Proposed only. Application edits require explicit user approval of the search checkpoint.
+- Affected areas: `SEARCH_RELIABILITY_PLAN.md`, `current.md`, `contextmap.md`, `decisions.md`.
+- Next implication: Obtain approval or revision, then record authorization before implementation.
 
 ### 2026-08-12 — Milestone: First-demo plan and fresh-context handoff completed
 
@@ -674,6 +710,108 @@ Keep entries chronological and append-only. When a decision changes, add a new e
 
 - Outcome: Completed the approved implementation, two independent Sol-high reviews, material correction wave, full automated checks, live source acquisition, and literal browser workflow with real candidate and judge models.
 - Verification: `uv run pytest -q` reports exactly two passing integration tests; `npm --prefix web run build` passes. Live CFPB § 1002.9 fetch returned 29,551 characters. The browser run used the visibly selected `chatgpt / gpt-5.6-terra / low` candidate after the default OpenCode credential honestly produced no-answer. Raw and Staged produced isolated answers, Answer-now stopped optional work at a safe point, paired blinded evaluation scored them 93.0 and 74.0, and an evaluated broadcast follow-up displayed score deltas of +3.0 and +0.2 plus incremental calls and latency.
+
 - Material evidence: The judge correctly identified Staged's wrong counteroffer timing while preserving both candidate answers. A live judge schema failure was corrected by requiring both neutral candidate labels, with regression coverage added inside the existing demo-flow test. `ddgs==9.14.4` still returned no explicit DuckDuckGo results, while direct fetch remained successful and the Staged arm degraded to Answer.
 - Affected areas: application source, web UI, prompts/config, two integration tests, README, lockfiles, and the four context-control files.
 - Next implication: Obtain human lawyer feedback on the preserved run before adding browser search fallback, changing the default provider credential, or introducing another harness mechanism.
+
+### 2026-08-13 — Milestone: URL-first and official-federal-only checkpoint verified
+
+- Outcome: Made operator-supplied URLs the primary evidence path, retained `official_federal` as the sole free default discovery transport, made an empty transport list a supported strict URL-only mode, and removed DDGS and Serper from active code, configuration, credentials, dependencies, and tests.
+- Verification: `uv run pytest -q` reports three passing tests; the frontend production build, Python compilation, live official-federal search/direct CFPB retrieval, browser console inspection, and whitespace checks pass. Browser run `beb51fcbe27840c38908bb21639c4db2` loaded CFPB Circular 2022-03 through `official_federal` and produced both answers. Browser run `28d3c402d2144286a3b7ed846beebea9` froze `search_transports = []`, produced both answers in the supplied-source-only path, and emitted no search or research-unavailable event.
+- Affected areas: `README.md`, `SEARCH_RELIABILITY_PLAN.md`, `config/harness.toml`, candidate prompts, search/replay/source/provider/harness modules, dependency locks, comprehensive tests and fixtures, and the context-control files.
+- Next implication: Use URL selection plus optional official discovery in ordinary runs; require observed, lawyer-relevant evidence gaps and a separately bounded experiment before adding broad general-web search again.
+
+### 2026-08-13 — Fetchability is mechanical; relevance selection is an explicit experiment
+
+- Status: `approved for separate-task implementation`
+- Context: Lexical run `56ee741c652145a3a4004af5f5133a3e` silently discarded every memory request, repeatedly fetched one collateral Federal Register source, and scored Staged 49.9. Full-context run `afa613900d1847dea6a6e05a6306a06c` restored grounding but first-fetchable archived/collateral research contributed new errors. The user challenged a proposed infrastructure relevance gate and agreed that relevance itself should be tested.
+- Decision: Infrastructure decides only whether a source can be mechanically retrieved with non-empty text and preserved provenance. Keep `first_fetchable` as the frozen control and add a switchable `model_selected` condition in which the selected candidate model sees bounded search-result metadata and explicitly chooses a run-frozen result ID to fetch. Judge and lawyer review determine post hoc whether the source was legally useful. Do not hardcode legal relevance, suppress sources through hidden policy, or use a stronger helper model.
+- Rationale: Conflating fetch success with relevance hides the mechanism AltBench is supposed to measure. Separating discovery, selection, fetch, use, and evaluation makes relevance observable without moving legal judgment into infrastructure.
+- Consequences: The same checkpoint must repair the exact structured memory-operation contract, expose malformed operations, deduplicate source acquisition, stop no-progress loops, replace repeated same-stage notes, preserve usable answers, and display frozen run identity. `model_selected` remains disabled by default until comparative lawyer-reviewed evidence justifies promotion.
+- Evidence: Persisted runs `56ee741c652145a3a4004af5f5133a3e` and `afa613900d1847dea6a6e05a6306a06c`; `src/altbench/stages.py`, `src/altbench/harness.py`, `src/altbench/search.py`, and frozen run artifacts inspected on 2026-08-13; user agreement and planning request on 2026-08-13.
+
+### 2026-08-13 — Experiment-reliability parallel handoff approved
+
+- Status: `approved`
+- Context: The user requested a build plan and paste-ready prompt optimized for speed, with parallel Sol Light implementers, one Sol High reviewer, and corrections returned to the original implementers.
+- Decision: Execute `experiment-reliability.handoff-prompt.md` in a separate task using three disjoint `gpt-5.6-sol / low` chunks in one shared tree, followed by one combined read-only `gpt-5.6-sol / high` review and a parallel correction wave routed by file ownership. The coordinator alone owns shared integration files and final repository/browser verification.
+- Rationale: The protocol, runtime, and provenance interface have disjoint write scopes once the contract in the plan is frozen. Parallel implementation reduces elapsed time while one high-effort combined review catches cross-component failures before integration.
+- Consequences: This planning task creates only the plan, progress file, prompt, and control-plane updates. No application implementation, commit, push, deployment, or plugin promotion is authorized here. The handoff prompt carries explicit authorization for its separate implementation task.
+- Evidence: `experiment-reliability.handoff-plan.md`, `experiment-reliability.handoff-progress.md`, and `experiment-reliability.handoff-prompt.md`; user direction on 2026-08-13.
+
+### 2026-08-13 — Experiment-reliability implementation and correction waves accepted
+
+- Status: `implemented and accepted`
+- Decision: Preserve `first_fetchable` as the checked-in mechanical control and expose `model_selected` only as an explicit TOML-selected experiment over bounded current-turn result IDs. Malformed structured work is visible, identical memory results and duplicate source acquisition do not create progress, model-selected fetches honor the configured per-query cap, and two consecutive no-progress iterations advance toward Answer while preserving the latest usable candidate answer.
+- Review corrections: The combined Sol High review identified timeout loss of a pending answer, repeated identical reads creating false progress, a fetch-cap bypass, an existing token-match result suppression rule that acted as hidden relevance policy, and silent malformed outer fields. The original protocol/runtime owners corrected all five within their frozen scopes; no cross-contract redesign was required.
+- Evidence: Coordinator-focused checks passed with 13 protocol tests, 12 runtime/search tests, and 1 provenance test; the integrated Python suite reports 39 passed, and Python compilation, frontend production build, and whitespace validation passed. Evaluated browser run `bd29b939a9fc49d6bf00318cc79b7ed9` proved frozen condition display and paired scoring. Research run `bfe14b5a30eb4cdaa060271f7831c84b` proved search before model-selected fetch, full loaded-source provenance, duplicate/rejection events, two no-progress bounds, Raw isolation, and two final answers while the checked-in starter remained `first_fetchable`.
+
+### 2026-08-13 — Search-policy collision and changing-work loop corrected
+
+- Status: `implemented and verified`
+- Context: Live `first_fetchable` run `0d98b97c163448209339e35f884d2da0` made 20 Staged calls over 156.7 seconds. A shared schema invited model-selected fetch IDs in every stage, the host rejected 12 requests under the mechanical control and mislabeled them stale, and Analyze consumed the search budget. The first correction run `3a2f432698b94e0a89b5aa3776dffa8b` removed search/fetch collisions but exposed 11 changing memory-work calls in Analyze before cancellation.
+- Decision: External discovery and result selection are Research-only capabilities. Stage schemas omit unavailable fields; `first_fetchable` performs only automatic mechanical fetches, while `model_selected` alone exposes bounded result-ID selection. A catalog is progress only when the active policy can use it. Freeze and trace `max_iterations_per_stage = 3` so changing tool requests cannot evade duplicate/no-progress detection.
+- Rationale: These are execution-mechanics guards, not legal relevance policy. They make the selected experimental condition operate as labeled while bounding weak-model churn without adding a hidden ranker, helper model, or generalized workflow engine.
+- Verification: The repository reports 42 passing Python tests, successful Python compilation and frontend production build, and clean whitespace validation. Final live run `c8c271eff8e54a65bf91bc9227a4c44e` answered in five Staged calls over 40.2 seconds with search confined to Research, zero fetch rejections or diagnostics, a traced three-call Research bound, both answers visible, and no browser console warnings or errors.
+- Next implication: Compare `first_fetchable` and `model_selected` through matched lawyer-reviewed repetitions. Do not infer relevance quality from this correctness proof or silently change the checked-in control.
+
+### 2026-08-13 — Full-context capability mismatch parked without experimental promotion
+
+- Status: `known bug; intentionally deferred`
+- Context: Full-context runs `5f20491f44164ac091178f3ee5d84ce7` and `f3ecd0bc5f754552b4b720639b0689cd` supplied complete source text and advertised no memory operations, but the shared model schema and request still required and encouraged list/search/read work. Both runs produced answers while recording five rejected operations and making four and six Staged calls.
+- Decision: Do not spend the current checkpoint correcting the full-context schema. Preserve the defect as known and parked so work may continue on other retrieval/plugin experiments.
+- Qualification: The defect does not prevent answer delivery, but it changes calls, latency, diagnostics, stage iterations, and potentially answer content. Therefore affected full-context runs must not be treated as clean comparative evidence or included in memory-strategy averages until the capability contract is corrected and verified.
+- Revisit trigger: Before relying on `full_context` as a benchmark condition, omit `memory_operations` from the schema and prompt whenever the prepared Memory view exposes none, retain the field for actual retrieval strategies, add regressions for both paths, and verify a zero-diagnostic strict local-file-only run.
+- Evidence: Frozen run traces for `5f20491f44164ac091178f3ee5d84ce7` and `f3ecd0bc5f754552b4b720639b0689cd`; user direction on 2026-08-13.
+
+### 2026-08-13 — Full-context capability correction handoff approved
+
+- Status: `approved for separate Sol Medium execution`
+- Context: After reviewing the verified impact of the parked bug, the user reversed the deferral and requested a build plan plus a paste-ready prompt for one Sol Medium agent.
+- Decision: Execute `full-context-capability-fix.handoff-prompt.md` as one narrow sequential correction. Reuse `MemoryView.available_operations`; change only stage schema/parsing/request behavior plus focused protocol and assembled regressions; preserve lexical operations and every unrelated experiment boundary.
+- Acceptance: Automated checks must pass, then one strict local-file-only `full_context` browser run with `research.transports = []` must produce both answers, empty Staged diagnostics, no memory operation events/errors/rejections, and model-call schemas without `memory_operations`.
+- Consequences: This planning task changes no application code. The handoff prompt carries implementation authorization for the separate task. Full-context scores remain excluded until acceptance passes.
+- Supersedes: The implementation deferral in “Full-context capability mismatch parked without experimental promotion”; that entry remains as historical evidence and still governs existing contaminated runs.
+- Evidence: `full-context-capability-fix.handoff-plan.md`, `full-context-capability-fix.handoff-progress.md`, `full-context-capability-fix.handoff-prompt.md`; user direction on 2026-08-13.
+
+### 2026-08-13 — Full-context capability boundary corrected
+
+- Status: `implemented; browser acceptance pending`
+- Decision: A stage exposes and parses `memory_operations` only when its prepared `MemoryView.available_operations` is non-empty. Raw and `full_context` calls omit the field and canonical operation example and ignore forbidden provider-returned memory work; lexical and plugin-backed capable calls retain the constrained operation protocol and visible malformed-work diagnostics.
+- Rationale: The prepared Memory view is the existing authoritative capability signal. Enforcing it at the stage schema/parser/request boundary removes impossible work without changing harness loops, memory strategies, contracts, or trace semantics.
+- Verification: The unavailable-capability regression failed first against the unconditional implementation, then 14 stage-protocol and 29 combined focused tests passed. Full automated verification reports 44 passing Python tests, successful Python compilation and frontend production build, and clean whitespace validation.
+- Supersedes: The implementation deferral in “Full-context capability mismatch parked without experimental promotion.” Historical affected runs remain contaminated evidence; promotion or comparative use still awaits the strict browser acceptance run.
+
+### 2026-08-13 — Milestone: Full-context capability correction accepted
+
+- Outcome: Completed the narrow capability-aware stage correction without changing contracts, harness loops, Memory implementations, research policy, prompts, configuration files, or UI code. Raw and `full_context` calls now omit impossible memory work while capable lexical/plugin paths retain it.
+- Verification: The repository reports 44 passing Python tests, successful Python compilation and frontend production build, and clean whitespace validation. Strict local-file-only browser run `263094fef1cf49f7935a8ab09be5d5d3` used `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`, `full_context`, and no research transports; both answers are non-empty, all sources are local text, all staged prepared views advertise no operations, all model schemas omit `memory_operations`, no memory operation/error/rejection event exists, and Staged diagnostics are empty.
+- Supersedes: The browser-acceptance-pending status in “Full-context capability boundary corrected.” Historical contaminated full-context runs remain excluded, but new runs under the corrected capability boundary may be used as comparative evidence.
+- Next implication: Resume matched Raw-versus-Staged full-context repetitions and lawyer review before drawing quality or promotion conclusions.
+
+### 2026-08-13 — Final Answer is single-channel; intermediate note handoff is an explicit ablation
+
+- Status: `approved for separate Sol Medium implementation`
+- Context: Three matched full-context runs produced Raw/Staged scores of `87.75/92.25`, `41.75/31.3`, and `91.9/46.1`. Both arms' final Answer schemas required hidden `notes` even though only `answer` was displayed and judged. Staged raw outputs show visible-answer/hidden-notes character pairs of `5544/770`, `562/3334`, and `620/2254`; the hidden notes in the low runs contain much of the omitted legal analysis. Raw exact output and OpenAI-compatible finish metadata were not preserved at the common `model_call` boundary.
+- Decision: Every Raw and Staged final Answer schema will expose only `answer`. Analyze, Research, and prompt-plugin notes remain a valid Staged mechanism. Add a default-preserving, run-frozen `carry_stage_notes` boolean that varies only whether intermediate notes enter later active context while preserving note generation and trace visibility in both conditions. Preserve exact successful call output for both arms plus OpenAI-compatible `finish_reason` and reported usage.
+- Rationale: Removing an unconsumed hidden final-output channel repairs measurement rather than choosing an experimental winner. Varying intermediate note handoff separately makes its causal contribution observable without changing prompts, note-generation work, sources, Memory, research policy, or model selection.
+- Acceptance: Fail-first protocol and lifecycle regressions, full repository checks, and two sequential strict local-file-only browser runs must prove carried and withheld conditions, answer-only final schemas, retained intermediate note schemas, exact `model_call.raw_output`, provider termination evidence, visible frozen condition labels, and nonempty Raw/Staged answers.
+- Consequences: Historical three-run averages are contaminated and cannot be treated as model-quality or notes-quality evidence. After implementation acceptance, run the preregistered three matched carried-versus-withheld pairs with alternating order, the same blinded judge, independent human review, resource deltas, and Raw variance as the control sentinel.
+- Evidence: `answer-output-integrity.handoff-plan.md`, `answer-output-integrity.handoff-progress.md`, `answer-output-integrity.handoff-prompt.md`; historical runs `0a1f11b725c24621b601771e4550c00d`, `b931ded9181b410a95a9b88268bb6f95`, and `1cd1399ced6c4d348c65712d74e3f5f9`; user direction on 2026-08-13.
+
+### 2026-08-14 — Milestone: Answer output integrity and stage-note ablation accepted
+
+- Outcome: Raw and Staged final Answer calls expose only `answer`. Intermediate Analyze, Research, and prompt-plugin notes remain generated and traced. `carry_stage_notes` now controls only whether those notes enter later active context and is frozen in the run condition and snapshot.
+- Evidence: The focused suite reports 35 passing tests and the full suite reports 48. Python compilation, the frontend production build, and whitespace validation pass. Browser runs `ddebedcac7504bd3be6c6b6ee78a44e1` and `f2612d8ddfb9487598e8c49aa1a1c030` produced both answers with carried and withheld labels, answer-only final schemas, retained intermediate note schemas, exact successful call output, finish reasons, local-only sources, disabled research, and no console errors.
+- Consequence: The historical contaminated score averages remain excluded. The preregistered matched-pair quality experiment is now unblocked, but this mechanics checkpoint does not establish whether carrying notes improves legal quality.
+
+### 2026-08-14 — Run History uses artifacts as the experimental source of truth
+
+- Status: `planned for separate Sol Medium implementation`
+- Context: Three matched replay runs required manual artifact lookup and average calculation. The operator wants durable configuration-to-score comparison, timestamps for later trend analysis, sortable and grouped views, commentary, CSV export, and a way to remove an observation from analysis without losing evidence.
+- Decision: Project existing immutable run artifacts into one observation per `(run_id, turn)`. Group identical operator-controlled configurations with a deterministic Setup ID. Add basic sorting, UTC timestamps displayed locally, per-run judge and operator commentary, application revision, derived CSV, and reversible exclude/restore. Keep mutable annotations in `.altbench/run-history.json` outside run traces.
+- Rationale: The artifacts already contain the necessary evidence. A derived page and export prevent a duplicate CSV ledger from drifting while giving the operator a usable experimental notebook. Reversible exclusion protects auditability better than deletion.
+- Boundaries: No database, cache, background indexer, arbitrary grouping, saved filters, charts, statistical claims, automatic winner selection, permanent deletion, prompt changes, or candidate/judge behavior changes. Setup ID excludes timestamps and application revision so the same configured condition can be tracked across time; revision remains visible as separate evidence.
+- Acceptance: Existing artifacts load after restart; the three known repeated trials group to Raw `91.42`, Staged `92.87`, and difference `+1.45`; sorting, exclude/restore, annotations, CSV, UTC/local timestamps, and artifact immutability pass automated and literal browser checks.
+- Evidence: `run-history.handoff-plan.md`, `run-history.handoff-progress.md`, `run-history.handoff-prompt.md`; user direction on 2026-08-14.

@@ -8,7 +8,7 @@ from typing import Any, Literal, Mapping, Protocol, Sequence
 
 
 ArmName = Literal["raw", "staged"]
-SourceKind = Literal["url", "local_text", "discovered_url"]
+SourceKind = Literal["url", "local_text", "local_document", "discovered_url"]
 StageName = Literal["analyze", "research", "answer"]
 
 
@@ -24,6 +24,7 @@ class SourceInput:
     kind: SourceKind
     value: str
     name: str | None = None
+    media_type: str | None = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class SearchHit:
     title: str
     url: str
     snippet: str = ""
+    source: str = ""
 
 
 @dataclass(frozen=True)
@@ -76,7 +78,8 @@ class RunState:
     question: str
     sources: dict[str, SourceRecord]
     history: list[dict[str, str]] = field(default_factory=list)
-    notes: list[str] = field(default_factory=list)
+    stage_notes: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    observations: list[str] = field(default_factory=list)
     discoveries: list[str] = field(default_factory=list)
     final_answer: str | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
@@ -88,6 +91,8 @@ class StageContext:
     prompt: str
     run_state: RunState
     memory: MemoryView
+    search_enabled: bool = True
+    fetch_selection_enabled: bool = True
 
 
 @dataclass(frozen=True)
@@ -95,6 +100,8 @@ class StageResult:
     notes: tuple[str, ...] = ()
     memory_operations: tuple[MemoryOperation, ...] = ()
     search_queries: tuple[str, ...] = ()
+    fetch_result_ids: tuple[str, ...] = ()
+    operation_errors: tuple[str, ...] = ()
     final_answer: str | None = None
     raw_output: str | None = None
 
@@ -144,4 +151,3 @@ class Trace(Protocol):
     run_dir: Path
 
     def append(self, event: Mapping[str, Any]) -> None: ...
-

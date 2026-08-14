@@ -44,6 +44,7 @@ export default function App() {
   const [sources, setSources] = useState<SourceInput[]>([]);
   const [model, setModel] = useState<ModelChoice>({ provider: "", model: "", effort: "default" });
   const [prompts, setPrompts] = useState<PromptFiles | null>(null);
+  const [promptBaseline, setPromptBaseline] = useState<PromptFiles | null>(null);
   const [tab, setTab] = useState<EditorTab>("core");
   const [run, setRun] = useState<RunSnapshot | null>(null);
   const [url, setUrl] = useState("");
@@ -52,11 +53,11 @@ export default function App() {
   const [busy, setBusy] = useState(false);
 
   const provider = useMemo(() => bootstrap?.providers.find((item) => item.name === model.provider), [bootstrap, model.provider]);
-  const inFlight = run?.raw.status === "running" || run?.staged.status === "running" || run?.evaluation.status === "running";
+  const inFlight = run?.action_running === true || run?.evaluation.status === "running";
 
   useEffect(() => {
     api.bootstrap().then((data) => {
-      setBootstrap(data); setQuestion(data.question); setSources(data.sources); setModel(data.model); setPrompts(data.prompts); setNotice("");
+      setBootstrap(data); setQuestion(data.question); setSources(data.sources); setModel(data.model); setPrompts(data.prompts); setPromptBaseline(data.prompts); setNotice("");
     }).catch((error: unknown) => setNotice(`Could not load the local API: ${error instanceof Error ? error.message : String(error)}`));
   }, []);
 
@@ -77,21 +78,37 @@ export default function App() {
   }
   async function addFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
-    const supported = files.filter((file) => /\.(txt|md)$/i.test(file.name));
-    const additions = await Promise.all(supported.map(async (file) => ({ kind: "local_text" as const, name: file.name, value: await file.text() })));
+    const supported = files.filter((file) => /\.(txt|md|pdf|docx)$/i.test(file.name));
+    const additions = await Promise.all(supported.map(async (file): Promise<SourceInput> => {
+      if (/\.(txt|md)$/i.test(file.name)) return { kind: "local_text", name: file.name, value: await file.text(), media_type: file.type || "text/plain" };
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return { kind: "local_document", name: file.name, value: window.btoa(binary), media_type: file.type || (file.name.toLowerCase().endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document") };
+    }));
     setSources((current) => [...current, ...additions]); event.target.value = "";
   }
   async function savePrompts() {
     if (!prompts) return;
     setBusy(true); setNotice("");
-    try { const data = await api.savePrompts(prompts); setBootstrap(data); setPrompts(data.prompts); setNotice("Saved. These settings apply to the next run."); }
+    try { const data = await api.savePrompts(prompts); setBootstrap(data); setPrompts(data.prompts); setPromptBaseline(data.prompts); setNotice("Saved. These settings apply to the next run."); }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not save settings."); }
     finally { setBusy(false); }
   }
   async function start() {
     if (!prompts || !question.trim()) { setNotice("Add a question before starting a run."); return; }
     setBusy(true); setNotice("");
-    try { setRun(await api.startRun({ question, sources, model, prompts })); }
+    try {
+      const fresh = await api.bootstrap();
+      const active = { ...prompts };
+      if (promptBaseline) {
+        for (const name of Object.keys(active) as Array<keyof PromptFiles>) {
+          if (prompts[name] === promptBaseline[name]) active[name] = fresh.prompts[name];
+        }
+      }
+      setBootstrap(fresh); setPrompts(active); setPromptBaseline(fresh.prompts);
+      setRun(await api.startRun({ question, sources, model, prompts: active, prompt_baseline: promptBaseline ?? undefined }));
+    }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not start the run."); }
     finally { setBusy(false); }
   }
@@ -121,11 +138,12 @@ export default function App() {
     {!bootstrap || !prompts ? <p className="loading">Preparing controls…</p> : <>
       <section className="setup card"><div className="section-heading"><div><p className="eyebrow">Starting snapshot</p><h2>Matter and configuration</h2></div><div className="actions"><button className="secondary" onClick={() => { setQuestion(""); setSources([]); }}>Clear matter</button><button onClick={start} disabled={busy || inFlight}>Run comparison</button></div></div>
         <label>Question<textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={4} placeholder="Describe the product question…" /></label>
-        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt or .md<input type="file" accept=".txt,.md,text/plain,text/markdown" multiple onChange={addFiles} /></label></div>
+        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt, .md, .pdf, or .docx<input type="file" accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple onChange={addFiles} /></label></div>
         <ul className="sources">{sources.map((source, index) => <li key={`${sourceKey(source)}-${index}`}><span><strong>{source.kind === "url" ? "Web" : source.name}</strong><small>{source.kind === "url" ? source.value : `${source.value.length.toLocaleString()} characters`}</small></span><button className="icon-button" aria-label={`Remove ${source.name ?? source.value}`} onClick={() => setSources((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></li>)}{!sources.length && <li className="empty">No starting sources selected.</li>}</ul>
         <div className="selectors"><label>Provider<select value={model.provider} onChange={(event) => selectProvider(event.target.value)}>{bootstrap.providers.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><label>Model<select value={model.model} onChange={(event) => setModel((current) => ({ ...current, model: event.target.value }))}>{(provider?.models ?? []).map((item) => <option key={item}>{item}</option>)}</select></label><label>Reasoning effort<select value={model.effort} onChange={(event) => setModel((current) => ({ ...current, effort: event.target.value }))}>{(provider?.efforts.length ? provider.efforts : ["default"]).map((item) => <option key={item}>{item}</option>)}</select></label><label>Staged memory<select value={prompts.harness.includes('strategy = "full_context"') ? "full_context" : "lexical_tools"} onChange={(event) => setPrompts((current) => current && ({ ...current, harness: current.harness.replace(/strategy\s*=\s*"[^"]+"/, `strategy = "${event.target.value}"`) }))}><option value="lexical_tools">lexical_tools</option><option value="full_context">full_context</option></select></label></div>
       </section>
       <section className="editor card"><div className="section-heading"><div><p className="eyebrow">Editable instructions</p><h2>Prompts and harness</h2></div><button onClick={savePrompts} disabled={busy}>Save {tabs.find(([key]) => key === tab)?.[2]}</button></div><div className="tabs">{tabs.map(([key, name]) => <button className={tab === key ? "active" : ""} onClick={() => setTab(key)} key={key}>{name}</button>)}</div><label className="editor-label">{tabs.find(([key]) => key === tab)?.[1]} {tabs.find(([key]) => key === tab)?.[2]}<textarea className="code-editor" value={prompts[tab]} onChange={(event) => setPrompts({ ...prompts, [tab]: event.target.value })} rows={12} spellCheck={false} /></label><p className="hint">TOML errors are shown plainly and leave the last valid saved configuration in place.</p></section>
+      {run && <aside className="run-strip" aria-label="Frozen run condition"><span><b>Run</b> <code>{run.run_id}</code></span><span><b>Turn</b> {run.turn}</span><span><b>Model</b> {run.condition.provider} / {run.condition.model} / {run.condition.effort}</span><span><b>Memory</b> {run.condition.memory_strategy}</span><span><b>Selection</b> {run.condition.research_selection}</span><span><b>Stage notes</b> {run.condition.carry_stage_notes ? "carried" : "withheld"}</span></aside>}
       <section className="comparison"><div className="section-heading"><div><p className="eyebrow">Current turn {run ? `· ${run.turn}` : ""}</p><h2>Parallel answers</h2></div>{run && <div className="actions">{(run.raw.status === "running" || run.staged.status === "running") && <button className="secondary cancel" onClick={cancel} disabled={busy}>Answer now</button>}<button onClick={evaluate} disabled={busy || inFlight || run.evaluation.status === "running" || (run.raw.status === "no_answer" && run.staged.status === "no_answer")}>Evaluate both</button></div>}</div><div className="arms">{(["raw", "staged"] as Arm[]).map((arm) => <ArmPanel key={arm} arm={arm} snapshot={run?.[arm] ?? { status: "idle", messages: [], calls: 0, latency_ms: 0, diagnostics: [] }} />)}</div>
         {run && <form className="follow-up" onSubmit={sendFollowUp}><label>Broadcast follow-up<input value={followUp} disabled={busy || inFlight} onChange={(event) => setFollowUp(event.target.value)} placeholder="e.g., Format this as a concise product checklist." /></label><button disabled={busy || inFlight || !followUp.trim()}>Send to both</button></form>}
       </section>
