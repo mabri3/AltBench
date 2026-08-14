@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import time
 from pathlib import Path
@@ -342,6 +344,16 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         assert evaluated["evaluation"]["status"] == "complete"
         assert set(evaluated["evaluation"]["profiles"]) == {"raw", "staged"}
         assert evaluated["evaluation"]["aggregates"]["staged"] > evaluated["evaluation"]["aggregates"]["raw"]
+        history = client.get("/api/history").json()
+        assert len(history["observations"]) == 1
+        initial_history = history["observations"][0]
+        assert initial_history["status"] == "evaluated"
+        assert initial_history["profiles"] == evaluated["evaluation"]["profiles"]
+        assert initial_history["aggregates"] == evaluated["evaluation"]["aggregates"]
+        assert initial_history["resources"] == evaluated["evaluation"]["incremental_resources"]
+        assert initial_history["turn_started_at"]
+        assert initial_history["evaluated_at"]
+        assert initial_history["comparison"] == evaluated["evaluation"]["comparison"]
 
         follow = "Format this as a concise product checklist."
         assert client.post(f"/api/runs/{run_id}/follow-ups", json={"message": follow}).status_code == 200
@@ -355,6 +367,30 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         reevaluated = _wait(client, run_id, evaluation=True)
         assert reevaluated["evaluation"]["profiles"]["raw"]["legal_accuracy"]["delta"] == 3
         assert reevaluated["evaluation"]["incremental_resources"]["raw"]["calls"] == 1
+        history = client.get("/api/history").json()
+        assert [item["turn"] for item in history["observations"]] == [0, 1]
+        excluded = client.patch(
+            f"/api/history/{run_id}/turns/0",
+            json={"excluded": True, "exclusion_reason": "Contaminated setup",
+                  "operator_note": "Preserve this note."},
+        )
+        assert excluded.status_code == 200
+        excluded_history = excluded.json()
+        assert excluded_history["observations"][0]["included"] is False
+        assert excluded_history["groups"][0]["included_trials"] == 1
+        assert excluded_history["groups"][0]["raw_average"] == 65
+        restored = client.patch(
+            f"/api/history/{run_id}/turns/0", json={"excluded": False}
+        ).json()
+        assert restored["observations"][0]["included"] is True
+        assert restored["observations"][0]["operator_note"] == "Preserve this note."
+        csv_response = client.get("/api/history.csv")
+        assert csv_response.status_code == 200
+        assert csv_response.headers["content-disposition"] == (
+            'attachment; filename="altbench-run-history.csv"'
+        )
+        csv_rows = list(csv.DictReader(io.StringIO(csv_response.text)))
+        assert [int(row["turn"]) for row in csv_rows] == [0, 1]
         after = (run_dir / "events.jsonl").read_text().splitlines()
         assert after[: len(before)] == before
         assert len(after) > len(before)

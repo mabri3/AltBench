@@ -4,7 +4,7 @@ Last updated: `2026-08-14`
 
 ## Active Goal
 
-Plan the smallest Run History and experimental-ledger checkpoint, then prepare a self-contained Sol Medium implementation prompt.
+Implement and verify the approved Run History and experimental-ledger checkpoint defined by `run-history.handoff-prompt.md`.
 
 ## Why This Goal Now
 
@@ -12,7 +12,7 @@ The first repeated matched runs showed that AltBench can produce useful comparat
 
 ## Current Phase
 
-Planning is complete. `run-history.handoff-plan.md`, `run-history.handoff-progress.md`, and `run-history.handoff-prompt.md` define one sequential `gpt-5.6-sol / medium` checkpoint. This planning task changed no application code. The dirty worktree remains intact. Implementation begins only in a separate task that explicitly uses the handoff prompt.
+The Run History and experimental-ledger checkpoint is implemented and accepted. All five steps, full automated verification, and literal existing-artifact browser acceptance pass. Historical run artifacts remain canonical and unchanged; the only mutable ledger state is `.altbench/run-history.json`.
 
 ## Immediate Backlog
 
@@ -96,6 +96,10 @@ Planning is complete. `run-history.handoff-plan.md`, `run-history.handoff-progre
 | A score vector with explicit error findings will be more informative than a single pass/fail gate for early harness experiments. | User direction; AltBench is trying to learn which harness mechanisms help. | high | The rubric obscures a dangerous error or becomes too complicated for consistent human and automated scoring. |
 
 ## Verified Evidence
+
+- The Run History fail-first test failed because `altbench.history` did not exist, then 9 projection regressions passed. The combined history, demo-flow, and provenance set reports 12 passing tests. The browser data contracts and full Run History page each pass the Vite production build. The API lifecycle test proves two observations for one run, grouped averages, reversible exclusion, retained notes, revision capture, and parsed UTF-8 CSV.
+
+- Full Run History verification reports 57 passing Python tests, successful Python compilation, a successful Vite production build, and clean whitespace validation. After a backend/frontend restart, existing artifacts reconstructed the known setup at Raw `91.42`, Staged `92.87`, difference `+1.45`; all seven sorts worked in both directions; expanded details contained configuration, UTC timestamps, profiles, rationales, resources, findings, comparison, diagnostics, and annotations; exclusion changed included-only values and default CSV; restore returned the original values and retained the note; CSV parsed as UTF-8; all five recorded run-artifact hashes remained unchanged; public history and CSV omitted full prompt, source, answer, raw-output, and judge-input content; and the browser console was clean.
 
 - The answer-output-integrity checkpoint passed fail-then-pass protocol proof, 35 focused tests, 48 full Python tests, Python compilation, the Vite production build, and `git diff --check`. Sequential browser runs `ddebedcac7504bd3be6c6b6ee78a44e1` (carried) and `f2612d8ddfb9487598e8c49aa1a1c030` (withheld) used the required local sources, full-context Memory, disabled research, and `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`; both arms answered, final schemas omitted notes, intermediate schemas retained notes, exact call output and finish reasons were present, the frozen labels differed, and the browser console was clean.
 
@@ -284,6 +288,8 @@ Planning is complete. `run-history.handoff-plan.md`, `run-history.handoff-progre
 
 ## Parked Experiments
 
+- Run History charts, statistical claims, arbitrary grouping, saved filters, a database, a background indexer, automatic winner selection, and permanent deletion remain parked. Add one only after observed ledger use shows that CSV analysis and reversible annotations are insufficient.
+
 - Disabling note generation entirely remains parked. The first notes ablation holds generation and trace visibility constant and varies only whether intermediate notes enter later context, which isolates the mechanism implicated by the current harness.
 - Temperature, seed, maximum-output-token, and other sampling controls remain a separate provider-variance experiment. Revisit them only after the answer-channel repair and note-handoff comparison are clean.
 - Critique/refinement, browser search, semantic retrieval, cross-encoder reranking, and PDF/Word ingestion now exist as ready experimental plugins. They remain disabled by default and unpromoted pending replay and lawyer review. OCR and image-only document understanding remain parked.
@@ -317,7 +323,8 @@ Planning is complete. `run-history.handoff-plan.md`, `run-history.handoff-progre
 - [x] The hidden final-notes defect and intermediate-note mechanism have a user-approved Sol Medium handoff with exact output-integrity repairs, a visible run-frozen ablation, fail-first tests, sequential browser proof, and a preregistered quality experiment.
 - [x] The answer-output-integrity and stage-note-handoff checkpoint is implemented and accepted in both sequential browser conditions.
 - [x] The Run History checkpoint has a minimal build plan, resumable progress file, and paste-ready Sol Medium prompt covering artifact-derived grouping, sorting, UTC timestamps, reversible exclusion, commentary, CSV export, and application revision.
+- [x] Run History passes full automated verification and literal browser acceptance against existing artifacts, including the known three-run group values and artifact hash preservation.
 
 ## Next Resume Action
 
-Start a separate `gpt-5.6-sol / medium` implementation task with `run-history.handoff-prompt.md`. Do not change application code in this planning task. After acceptance, use Run History for the preregistered matched note-handoff experiment.
+Use Run History for the preregistered matched note-handoff experiment. Keep charts, statistics, arbitrary grouping, saved filters, a database, and permanent deletion parked until observed operator use justifies a new checkpoint.

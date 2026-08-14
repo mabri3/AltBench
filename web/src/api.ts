@@ -1,4 +1,6 @@
-import type { BootstrapData, PromptFiles, RunSnapshot, StartRunRequest } from "./types";
+import type {
+  BootstrapData, HistoryAnnotationPatch, PromptFiles, RunHistory, RunSnapshot, StartRunRequest,
+} from "./types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -28,4 +30,12 @@ export const api = {
     }),
   evaluate: (runId: string) =>
     request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}/evaluate`, { method: "POST" }),
+  history: () => request<RunHistory>("/history"),
+  updateHistory: (runId: string, turn: number, patch: HistoryAnnotationPatch) =>
+    request<RunHistory>(`/history/${encodeURIComponent(runId)}/turns/${turn}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    }),
+  historyCsvUrl: (includeExcluded: boolean) =>
+    `/api/history.csv?include_excluded=${includeExcluded ? "true" : "false"}`,
 };

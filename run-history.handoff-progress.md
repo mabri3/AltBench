@@ -2,13 +2,13 @@
 
 Update this file after **each** step. Change only the line for the step being updated.
 
-- [ ] Step 1: Add history projection and regression tests — pending
-- [ ] Step 2: Wire history, annotations, CSV, and revision into the API — pending
-- [ ] Step 3: Add browser data contracts and requests — pending
-- [ ] Step 4: Build the minimal Run History page — pending
-- [ ] Step 5: Document the operator path and reconcile context — pending
-- [ ] Full automated verification — pending
-- [ ] Literal browser acceptance — pending
+- [x] Step 1: Add history projection and regression tests — done
+- [x] Step 2: Wire history, annotations, CSV, and revision into the API — done
+- [x] Step 3: Add browser data contracts and requests — done
+- [x] Step 4: Build the minimal Run History page — done
+- [x] Step 5: Document the operator path and reconcile context — done
+- [x] Full automated verification — done
+- [x] Literal browser acceptance — done
 
 Resume protocol:
 

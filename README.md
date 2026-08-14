@@ -38,6 +38,16 @@ AltBench observes rather than gates: source, search, memory, or intermediate-sta
 
 Run artifacts are stored locally under `.altbench/runs/<run-id>/`, including the append-only `events.jsonl` trace and frozen source, prompt, configuration, answer, and judgment artifacts. Do not place credentials in these files.
 
+## Run History
+
+Select **Run History** in the top navigation to inspect prior evaluated turns after a restart. Existing files under `.altbench/runs/` remain the source of truth. The page projects one observation per run and turn without copying prompt text, source text, or answers into a second ledger.
+
+**Grouped setups** combines observations with the same operator-controlled question, model, prompt hashes, harness hash, research and note settings, starting-source descriptors, and plugin records. The short Setup ID is the first 12 characters of the full SHA-256 hash for that exact configuration. Application revision is shown separately, so the same setup can be compared across code revisions.
+
+**Individual runs** supports basic sorting, operator notes, and reversible exclusion. Excluding an observation removes it from group averages and the default CSV. It does not edit or delete run artifacts. Mutable annotations are stored in `.altbench/run-history.json`.
+
+**Download CSV** derives a current UTF-8 export from the run artifacts and annotations. Timestamps remain UTC in the API and CSV. The page displays them in the browser's local timezone. Historical runs created before revision capture show the application revision as unknown.
+
 User-provided URLs are the primary evidence path. The checked-in Harness TOML also enables the free `builtin:official_federal` transport, which searches CFPB and Federal Register sources for the Staged arm only. Set `transports = []` for a strictly URL-only run. AltBench does not enable a general-web search service by default.
 
 `research.selection = "first_fetchable"` is the checked-in mechanical control: it loads the first retrievable bounded hit. `research.selection = "model_selected"` is an explicit, disabled-by-default experiment: search first returns a current-turn catalog, then the selected candidate model may request a listed result ID for fetching on its next call. Neither mode applies a hidden legal-relevance score. `research.max_no_progress_iterations = 2` bounds repeated, duplicate, rejected, or otherwise fruitless work, and `research.max_iterations_per_stage = 3` prevents changing tool requests from keeping any one stage alive indefinitely.
@@ -70,4 +80,4 @@ uv run pytest -q
 npm --prefix web run build
 ```
 
-For the full manual check, use the Regulation B starter to run Raw and Staged, send one follow-up, select **Evaluate**, and inspect the resulting trace.
+For the full manual check, use the Regulation B starter to run Raw and Staged, send one follow-up, select **Evaluate**, and inspect the resulting trace. Then open **Run History**, inspect both observations, exclude and restore one observation, and parse the downloaded CSV.

@@ -85,6 +85,67 @@ export interface RunSnapshot {
   events: Array<Record<string, unknown>>;
 }
 
+export type HistoryStatus = "evaluated" | "evaluation_error" | "not_evaluated" | "no_answer";
+
+export interface AppRevision {
+  git_commit?: string | null;
+  worktree_dirty?: boolean | null;
+}
+
+export interface HistoryObservation {
+  key: string;
+  run_id: string;
+  turn: number;
+  status: HistoryStatus;
+  included: boolean;
+  exclusion_reason: string;
+  operator_note: string;
+  setup_id: string;
+  setup_sha256: string;
+  run_started_at?: string | null;
+  turn_started_at?: string | null;
+  response_completed_at?: string | null;
+  evaluated_at?: string | null;
+  app_revision: AppRevision;
+  question: string;
+  model: ModelChoice;
+  configuration: Record<string, unknown>;
+  raw_status: string;
+  staged_status: string;
+  profiles: Partial<Record<Arm, Record<string, DimensionScore>>>;
+  aggregates: Partial<Record<Arm, number>>;
+  score_difference?: number | null;
+  findings: Partial<Record<Arm, string[]>>;
+  comparison: string;
+  resources: Partial<Record<Arm, ResourceMetrics>>;
+  diagnostics: string[];
+}
+
+export interface HistoryGroup {
+  setup_id: string;
+  setup_sha256: string;
+  included_trials: number;
+  first_run_at?: string | null;
+  latest_run_at?: string | null;
+  configuration: Record<string, unknown>;
+  raw_average?: number | null;
+  staged_average?: number | null;
+  score_difference?: number | null;
+  observation_keys: string[];
+}
+
+export interface RunHistory {
+  observations: HistoryObservation[];
+  groups: HistoryGroup[];
+  diagnostics: string[];
+}
+
+export interface HistoryAnnotationPatch {
+  excluded?: boolean;
+  exclusion_reason?: string;
+  operator_note?: string;
+}
+
 export interface BootstrapData {
   question: string;
   sources: SourceInput[];

@@ -5,6 +5,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import json
+import subprocess
 import threading
 import uuid
 from dataclasses import asdict, dataclass, field
@@ -13,10 +14,11 @@ from types import MappingProxyType
 from typing import Any, Callable, Mapping
 
 from fastapi import Body, FastAPI, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, Response
 
 from .contracts import ModelChoice, RunState, SourceInput
 from .harness import ArmResult, BenchmarkRun, ExperimentHarness, build_memory_strategy, parse_harness_toml
+from .history import RUN_ID, RunHistoryStore
 from .judge import BlindedJudge
 from .memory import PluginMemoryStrategy
 from .plugins import (
@@ -174,6 +176,22 @@ def _artifact_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _app_revision(project_root: Path) -> dict[str, str | bool | None]:
+    """Read Git revision evidence without making Git a run dependency."""
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=project_root, capture_output=True,
+            text=True, check=True, timeout=5,
+        ).stdout.strip()
+        dirty = bool(subprocess.run(
+            ["git", "status", "--porcelain"], cwd=project_root, capture_output=True,
+            text=True, check=True, timeout=5,
+        ).stdout)
+        return {"git_commit": commit or None, "worktree_dirty": dirty}
+    except (OSError, subprocess.SubprocessError):
+        return {"git_commit": None, "worktree_dirty": None}
+
+
 def _frozen_condition(choice: ModelChoice, config: Any) -> Mapping[str, Any]:
     """Capture the effective experiment condition once, before run setup begins."""
     memory_policy = (
@@ -255,6 +273,11 @@ def create_app(
 ) -> FastAPI:
     project_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
     runs_root = Path(trace_root) if trace_root is not None else project_root / ".altbench" / "runs"
+    annotations_path = (
+        project_root / ".altbench" / "run-history.json"
+        if trace_root is None else Path(trace_root).parent / "run-history.json"
+    )
+    history_store = RunHistoryStore(runs_root, annotations_path, project_root)
     prompts = PromptStore(project_root)
     plugin_catalog = PluginCatalog(project_root / "plugins")
     entries: dict[str, RunEntry] = {}
@@ -294,6 +317,44 @@ def create_app(
     @app.get("/api/bootstrap")
     def get_bootstrap() -> dict[str, Any]:
         return bootstrap()
+
+    @app.get("/api/history")
+    def get_history() -> dict[str, Any]:
+        return history_store.read()
+
+    @app.patch("/api/history/{run_id}/turns/{turn}")
+    def update_history(run_id: str, turn: int, body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        allowed = {"excluded", "exclusion_reason", "operator_note"}
+        unknown = sorted(set(body) - allowed)
+        if unknown:
+            raise _plain_error(400, f"Unknown history field: {unknown[0]}.")
+        if not RUN_ID.fullmatch(run_id):
+            raise _plain_error(400, "Run ID must be 32 lowercase hexadecimal characters.")
+        if turn < 0:
+            raise _plain_error(400, "Turn must be zero or greater.")
+        if "excluded" in body and not isinstance(body["excluded"], bool):
+            raise _plain_error(400, "excluded must be true or false.")
+        for name in ("exclusion_reason", "operator_note"):
+            if name in body and not isinstance(body[name], str):
+                raise _plain_error(400, f"{name} must be text.")
+            if isinstance(body.get(name), str) and len(body[name]) > 2_000:
+                raise _plain_error(400, f"{name} must be 2,000 characters or fewer.")
+        if body.get("excluded") is True and not (
+            isinstance(body.get("exclusion_reason"), str) and body["exclusion_reason"].strip()
+        ):
+            raise _plain_error(400, "Add an exclusion reason before excluding this observation.")
+        try:
+            return history_store.update(run_id, turn, body)
+        except KeyError as exc:
+            raise _plain_error(404, "History observation not found.") from exc
+
+    @app.get("/api/history.csv")
+    def get_history_csv(include_excluded: bool = False) -> Response:
+        return Response(
+            history_store.csv_text(include_excluded=include_excluded),
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="altbench-run-history.csv"'},
+        )
 
     @app.post("/api/prompts")
     def save_prompts(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
@@ -359,6 +420,7 @@ def create_app(
         except ValueError as exc:
             raise _plain_error(400, str(exc)) from exc
 
+        app_revision = _app_revision(project_root)
         run_id = uuid.uuid4().hex
         trace = JsonlTrace(runs_root / run_id)
         raw_state = RunState(run_id=run_id, arm="raw", question=question.strip(), sources={})
@@ -424,6 +486,7 @@ def create_app(
                                       "error": failure})
                 snapshot_value = {
                     "run_id": run_id, "question": question.strip(), "model": asdict(choice),
+                    "app_revision": app_revision,
                     "prompts": {name: {"sha256": _artifact_hash(supplied_prompts[name])}
                                 for name in PROMPT_NAMES},
                     "harness": {"text": active_harness, "sha256": _artifact_hash(active_harness)},

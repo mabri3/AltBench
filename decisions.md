@@ -815,3 +815,19 @@ Keep entries chronological and append-only. When a decision changes, add a new e
 - Boundaries: No database, cache, background indexer, arbitrary grouping, saved filters, charts, statistical claims, automatic winner selection, permanent deletion, prompt changes, or candidate/judge behavior changes. Setup ID excludes timestamps and application revision so the same configured condition can be tracked across time; revision remains visible as separate evidence.
 - Acceptance: Existing artifacts load after restart; the three known repeated trials group to Raw `91.42`, Staged `92.87`, and difference `+1.45`; sorting, exclude/restore, annotations, CSV, UTC/local timestamps, and artifact immutability pass automated and literal browser checks.
 - Evidence: `run-history.handoff-plan.md`, `run-history.handoff-progress.md`, `run-history.handoff-prompt.md`; user direction on 2026-08-14.
+
+### 2026-08-14 — Run History implementation complete pending literal acceptance
+
+- Status: `implemented; full verification and browser acceptance pending`
+- Outcome: Added an artifact-only history projection, one atomic annotation file, exact-configuration Setup IDs and included-only averages, application revision capture, validated history and CSV endpoints, and a two-view browser ledger with sorting, local timestamps, expanded evidence, notes, and reversible exclusion.
+- Evidence: The fail-first import check behaved as required; 9 history regressions and 12 combined history/API/provenance tests pass; both browser implementation checkpoints pass the production build.
+- Boundaries preserved: No historical artifact is edited, no private prompt/source/answer/judge-input text is exposed, and no database, chart, analytics engine, saved filter, permanent deletion, or candidate/judge behavior change was added.
+- Next implication: Full repository checks and the existing-artifact browser script must pass before this milestone is accepted.
+
+### 2026-08-14 — Milestone: Run History and experimental ledger accepted
+
+- Outcome: Existing immutable run artifacts now reconstruct into sortable per-turn observations and exact-configuration groups after restart. Reversible annotations affect included-only averages and derived CSV without changing any run artifact.
+- Verification: 57 Python tests, Python compilation, the Vite production build, and whitespace validation pass. Browser acceptance confirmed all seven two-way sorts, complete safe details, CSV download and UTF-8 parsing, exclusion-adjusted averages, restoration with retained note, unchanged hashes for `events.jsonl`, `starting-snapshot.json`, both answer files, and the judgment file, and no browser console warnings or errors.
+- Experimental evidence: Setup `46b7655fbdeb` contains the three named evaluated repetitions plus one matching unevaluated observation. Numeric-score means are Raw `91.42`, Staged `92.87`, difference `+1.45`; the unevaluated observation remains visible and does not become a zero score.
+- Safety: The public history API and CSV contain hashes, descriptors, scores, findings, and commentary but no full prompt text, source text, candidate answers, raw model output, judge input, or credentials.
+- Supersedes: “Run History implementation complete pending literal acceptance.”

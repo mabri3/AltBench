@@ -90,6 +90,8 @@ def test_run_snapshot_keeps_setup_condition_after_editor_changes(tmp_path: Path)
 
         snapshot = json.loads((tmp_path / "runs" / run_id / "starting-snapshot.json").read_text())
         assert snapshot["stage_notes"] == {"carry": True}
+        assert set(snapshot["app_revision"]) == {"git_commit", "worktree_dirty"}
+        assert snapshot["app_revision"] == {"git_commit": None, "worktree_dirty": None}
 
 
 def test_carry_stage_notes_requires_a_boolean() -> None:
