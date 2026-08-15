@@ -127,6 +127,8 @@ export interface HistoryGroup {
   included_trials: number;
   first_run_at?: string | null;
   latest_run_at?: string | null;
+  question: string;
+  model: ModelChoice;
   configuration: Record<string, unknown>;
   raw_average?: number | null;
   staged_average?: number | null;

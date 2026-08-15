@@ -76,17 +76,28 @@ def retrieve(payload: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any
     )
     max_chunks = _bounded_int(settings, "max_chunks", DEFAULT_MAX_CHUNKS, 1, MAX_CHUNKS_LIMIT)
 
-    chunks: list[tuple[int, int, str, int, str]] = []
+    source_chunks: list[list[tuple[int, int, str, int, str]]] = []
     for source_index, source in enumerate(sources):
         if not isinstance(source, dict) or not isinstance(source.get("id"), str) or not isinstance(source.get("text"), str):
             raise ValueError("each source needs text id and text fields")
         text = source["text"]
-        for start, end in _chunks(text, chunk_chars):
-            chunks.append((source_index, start, source["id"], end, text[start:end]))
-            if len(chunks) >= max_chunks:
-                break
-        if len(chunks) >= max_chunks:
+        source_chunks.append([
+            (source_index, start, source["id"], end, text[start:end])
+            for start, end in _chunks(text, chunk_chars)
+        ])
+    chunks: list[tuple[int, int, str, int, str]] = []
+    round_index = 0
+    while len(chunks) < max_chunks:
+        added = False
+        for chunks_for_source in source_chunks:
+            if round_index < len(chunks_for_source):
+                chunks.append(chunks_for_source[round_index])
+                added = True
+                if len(chunks) >= max_chunks:
+                    break
+        if not added:
             break
+        round_index += 1
     if not query.strip() or not chunks:
         return {"candidates": [], "model": MODEL_NAME, "chunks_scored": 0}
 

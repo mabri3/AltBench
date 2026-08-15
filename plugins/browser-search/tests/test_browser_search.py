@@ -9,7 +9,7 @@ from pathlib import Path
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PLUGIN_ROOT / "src"))
 
-from browser_search import handle_request, normalize_hits  # noqa: E402
+from browser_search import _parse_result_html, handle_request, normalize_hits  # noqa: E402
 
 
 def request(**settings: int) -> dict[str, object]:
@@ -50,6 +50,50 @@ def test_normalize_hits_preserves_fields_decodes_targets_and_enforces_bound() ->
             "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
             "snippet": "Adverse action notice requirements.",
         }
+    ]
+
+
+def test_normalize_hits_rejects_search_provider_navigation_links() -> None:
+    assert normalize_hits([
+        {"title": "Yahoo home", "url": "https://search.yahoo.com/", "snippet": "nav"},
+        {"title": "CFPB", "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/", "snippet": "notice"},
+    ], 5) == [{
+        "title": "CFPB",
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+        "snippet": "notice",
+    }]
+
+
+def test_normalize_hits_rejects_malformed_urls() -> None:
+    assert normalize_hits([{"title": "bad", "url": "http://[::1", "snippet": "x"}], 5) == []
+
+
+def test_yahoo_result_html_is_parsed_without_navigation_links() -> None:
+    html = """
+    <html><body>
+      <nav><a href="https://search.yahoo.com/">Yahoo home</a></nav>
+      <div class="algo">
+        <div class="compTitle"><a href="https://r.search.yahoo.com/x/RU=https%3A%2F%2Fwww.consumerfinance.gov%2Frules-policy%2Fregulations%2F1002%2F9%2F/RK=2"><h3>CFPB Regulation B</h3></a></div>
+        <div class="compText">Adverse action notices and specific reasons.</div>
+      </div>
+      <div class="algo">
+        <div class="compTitle"><a href="https://www.federalreserve.gov/example"><h3>Federal Reserve authority</h3></a></div>
+        <div class="compText">Related authority.</div>
+      </div>
+    </body></html>
+    """
+
+    assert _parse_result_html(html, 2) == [
+        {
+            "title": "CFPB Regulation B",
+            "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+            "snippet": "Adverse action notices and specific reasons.",
+        },
+        {
+            "title": "Federal Reserve authority",
+            "url": "https://www.federalreserve.gov/example",
+            "snippet": "Related authority.",
+        },
     ]
 
 

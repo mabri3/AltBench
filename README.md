@@ -44,6 +44,8 @@ Select **Run History** in the top navigation to inspect prior evaluated turns af
 
 **Grouped setups** combines observations with the same operator-controlled question, model, prompt hashes, harness hash, research and note settings, starting-source descriptors, and plugin records. The short Setup ID is the first 12 characters of the full SHA-256 hash for that exact configuration. Application revision is shown separately, so the same setup can be compared across code revisions.
 
+Grouped rows also show readable model, Memory, stage-note, research, and plugin selections. Select any two setup groups to see only their differing frozen fields. AltBench reports when exactly one variable changed and warns when a pair changes more than one. Missing historical fields display as **Unknown**. Comparison selection is read-only and is not saved; exact safe hashes remain available under **Exact configuration** for audit work.
+
 **Individual runs** supports basic sorting, operator notes, and reversible exclusion. Excluding an observation removes it from group averages and the default CSV. It does not edit or delete run artifacts. Mutable annotations are stored in `.altbench/run-history.json`.
 
 **Download CSV** derives a current UTF-8 export from the run artifacts and annotations. Timestamps remain UTC in the API and CSV. The page displays them in the browser's local timezone. Historical runs created before revision capture show the application revision as unknown.

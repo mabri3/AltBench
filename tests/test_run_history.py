@@ -128,6 +128,8 @@ def test_turns_grouping_averages_and_exact_timestamp_precedence(tmp_path: Path) 
     assert group["raw_average"] == 91.3
     assert group["staged_average"] == 92.94
     assert group["score_difference"] == 1.64
+    assert group["question"] == "Question"
+    assert group["model"] == {"provider": "fixture", "model": "weak", "effort": "minimal"}
     turn = next(item for item in history["observations"] if item["key"] == f"{ids[0]}:0")
     assert turn["run_started_at"] == "2026-08-14T10:00:00+00:00"
     assert turn["turn_started_at"] == "2026-08-14T10:00:02+00:00"
@@ -208,7 +210,55 @@ def test_malformed_historical_data_unknown_annotations_and_missing_git_are_nonfa
     history = _store(tmp_path).read()
     assert {item["run_id"] for item in history["observations"]} == {good, broken}
     assert next(item for item in history["observations"] if item["run_id"] == good)["operator_note"] == "safe"
+    broken_group = next(
+        item for item in history["groups"]
+        if any(key.startswith(f"{broken}:") for key in item["observation_keys"])
+    )
+    assert broken_group["question"] == "partial"
+    assert broken_group["model"] == {}
     assert history["diagnostics"]
     serialized = json.dumps(history)
     for forbidden in ("secret source text", "secret answer", "secret harness", "judge input"):
         assert forbidden not in serialized
+
+
+def test_trace_diagnostics_are_safe_turn_scoped_and_bounded(tmp_path: Path) -> None:
+    run_id = "d" * 32
+    run_dir = _write_run(tmp_path / "runs", run_id, turns=(0, 1))
+    events = [json.loads(line) for line in (run_dir / "events.jsonl").read_text().splitlines()]
+    additions = [
+        {"type": "plugin_error", "turn": 0, "arm": "staged", "plugin": "semantic", "error": "provider failed", "query": "secret query", "limit": 32},
+        {"type": "stage_error", "turn": 0, "arm": "staged", "stage": "research", "error": "stage failed"},
+        {"type": "stage_iteration_bound", "turn": 0, "arm": "staged", "stage": "research", "limit": 4},
+        {"type": "memory_operation_error", "turn": 0, "arm": "staged", "stage": "answer", "error": "memory failed"},
+        {"type": "memory_operation_rejected", "turn": 0, "arm": "staged", "stage": "answer", "reason": "bad operation"},
+        {"type": "search_error", "turn": 0, "arm": "staged", "error": "search failed"},
+        {"type": "source_fetch_rejected", "turn": 0, "arm": "staged", "reason": "private host"},
+        {"type": "research_no_progress", "turn": 0, "arm": "staged", "reason": "no new source"},
+        {"type": "search_bound_reached", "turn": 0, "arm": "staged", "limit": 2},
+        {"type": "plugin_operation", "turn": 0, "arm": "staged", "plugin": "browser-search",
+         "response": {"ok": True, "result": {"errors": ["browser search returned no usable results"], "query": "secret payload"}}},
+    ]
+    insert_at = next(index for index, event in enumerate(events) if event.get("type") == "turn_finished" and event.get("turn") == 0)
+    events[insert_at:insert_at] = additions
+    turn_one_start = next(index for index, event in enumerate(events) if event.get("type") == "turn_started" and event.get("turn") == 1)
+    events.insert(turn_one_start + 1, {"type": "stage_error", "turn": 1, "arm": "staged", "stage": "answer", "error": "turn one only"})
+    (run_dir / "events.jsonl").write_text("\n".join(json.dumps(event) for event in events) + "\n")
+
+    history = _store(tmp_path).read()
+    first = next(item for item in history["observations"] if item["key"] == f"{run_id}:0")
+    second = next(item for item in history["observations"] if item["key"] == f"{run_id}:1")
+    assert any(item.startswith("plugin_operation") for item in first["diagnostics"])
+    assert all(len(item) <= 500 for item in first["diagnostics"])
+    assert any(item.startswith("stage_error") for item in second["diagnostics"])
+    assert not any("turn one only" in item for item in first["diagnostics"])
+    serialized = json.dumps(history)
+    for forbidden in ("secret query", "secret payload"):
+        assert forbidden not in serialized
+
+    for index in range(60):
+        events.insert(insert_at, {"type": "search_error", "turn": 0, "arm": "staged", "error": f"error {index}"})
+    (run_dir / "events.jsonl").write_text("\n".join(json.dumps(event) for event in events) + "\n")
+    diagnostics = next(item for item in _store(tmp_path).read()["observations"] if item["key"] == f"{run_id}:0")["diagnostics"]
+    assert len(diagnostics) == 50
+    assert diagnostics[-1] == "Trace diagnostics truncated after 49 messages."

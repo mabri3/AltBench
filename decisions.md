@@ -831,3 +831,134 @@ Keep entries chronological and append-only. When a decision changes, add a new e
 - Experimental evidence: Setup `46b7655fbdeb` contains the three named evaluated repetitions plus one matching unevaluated observation. Numeric-score means are Raw `91.42`, Staged `92.87`, difference `+1.45`; the unevaluated observation remains visible and does not become a zero score.
 - Safety: The public history API and CSV contain hashes, descriptors, scores, findings, and commentary but no full prompt text, source text, candidate answers, raw model output, judge input, or credentials.
 - Supersedes: “Run History implementation complete pending literal acceptance.”
+
+### 2026-08-14 — Plan readable two-setup comparison instead of hash-led comparison
+
+- Status: `planned; implementation not started`
+- Context: Run History correctly groups exact configurations, but 61 observations now project into 41 Setup IDs. The hash proves equality but does not tell the operator which selected value changed. Initial experiments are intended to vary no more than one independent variable.
+- Decision: Add a read-only comparison for exactly two selected setup groups. Show compact readable condition summaries in grouped rows, list only differing frozen fields, treat missing historical fields as unknown, retain exact safe hashes in details, suppress the derived Harness hash when readable TOML selections explain it, and warn when more than one variable changed.
+- Rationale: Pair selection scales with history size because the operator sees one bounded difference list instead of an all-pairs matrix. It also catches accidental multi-variable experiments without adding saved views, labels, analytics, or persistence.
+- Acceptance: Existing setups `46b7655fbdeb` and `519cfb4e5552` report exactly one change, Carry stage notes Off versus On; a materially different pair reports all readable differences and a multi-variable warning; existing artifacts remain unchanged.
+- Boundaries: No all-pairs matrix, comparison persistence, experiment-label system, new endpoint, new dependency, Setup ID change, CSV change, run mutation, causation claim, or automatic winner.
+- Evidence: `run-history-comparison.handoff-plan.md`, `run-history-comparison.handoff-progress.md`, `run-history-comparison.handoff-prompt.md`; user direction on 2026-08-14; planning preflight with 10 focused Python tests and a successful Vite build.
+
+### 2026-08-14 — Readable two-setup comparison implemented pending acceptance
+
+- Status: `implemented; full verification and browser acceptance pending`
+- Outcome: Setup groups now expose their safe question and model identity, sort newest-first in the browser, show compact selected-value summaries, and let the operator compare at most two groups through a changed-field-only panel. The panel preserves unknown historical values, suppresses the derived Harness hash when a readable field explains it, and warns when multiple variables changed.
+- Evidence: The new group-identity assertions failed first with two expected `KeyError` results, then all 9 history tests passed. TypeScript and the Vite production build pass without a new dependency.
+- Boundaries preserved: No Setup ID, CSV, API route, annotation, prompt, run artifact, candidate/judge behavior, dependency, or user-owned Harness setting changed.
+- Next implication: Full repository verification and the existing-artifact browser script must pass before this milestone is accepted.
+
+### 2026-08-14 — Milestone: Readable two-setup comparison accepted
+
+- Outcome: Run History now explains exact setup groups through readable newest-first summaries and a bounded two-selection comparison. It lists only changed frozen fields, distinguishes missing historical values from known empty values, suppresses derived Harness-hash noise when a readable selection explains it, and warns when more than one variable changed.
+- Verification: The full repository reports 57 passing Python tests, successful Python compilation, a successful Vite production build, and clean whitespace validation. Browser acceptance showed setup `46b7655fbdeb` versus `519cfb4e5552` as exactly one change, Carry stage notes Off versus On; a materially different pair showed four named changes and the clean-experiment warning; third-selection, clear, historical Unknown, keyboard focus, narrow overflow, exact audit details, and clean-console checks passed.
+- Safety: The comparison stayed read-only. SHA-256 checks for all 78 files across the five run directories represented by the known pair were identical before and after acceptance. No annotation, CSV, Setup ID, API route, prompt, candidate/judge behavior, dependency, or Harness configuration changed.
+- Supersedes: “Readable two-setup comparison implemented pending acceptance.”
+### 2026-08-14 — Individual plugin trials complete; no plugin promoted
+
+- Status: `experimental evidence recorded; promotion pending lawyer review`
+- Context: The operator requested three isolated trials of every ready plugin except document ingestion. A fair comparison required three fresh built-in `lexical_tools` controls because no clean matching controls existed.
+- Outcome: All 15 runs produced Raw and Staged answers and completed blinded evaluation with no plugin diagnostics. Built-in Raw/Staged averaged `91.67/60.75`. Browser search averaged `88.40/58.77`; semantic retrieval `89.23/67.82`; cross-encoder reranking `92.70/68.87`; refinement `90.58/67.97`.
+- Resource evidence: Relative to the built-in Staged control, semantic retrieval added about `194.68` seconds mean latency; reranking added `18.46` seconds and `17,994` tokens; refinement added `1.67` calls, `5.00` seconds, and `22,717` tokens. Browser search reduced Staged quality by `1.98` points.
+- Consequence: Do not promote a plugin from automated scores alone. Park browser search on current evidence. Keep semantic retrieval, reranking, and refinement disabled pending lawyer review and diagnosis of the shared `lexical_tools` quality gap. The checked-in/user-active Harness is restored to built-ins, `full_context`, carried stage notes, and `first_fetchable`.
+
+### 2026-08-14 — Plugin score batch invalidated by shared retrieval and execution faults
+
+- Status: `audit complete; correction not yet authorized`
+- Context: A clean-eyes review inspected all 15 traces, exact answer artifacts, judge inputs, blinded mappings, findings, and the official CFPB regulation text after the plugin scores appeared implausibly low.
+- Finding: The built-in lexical search requires an exact contiguous phrase, while model-generated multi-term queries returned empty results. Most reads started at offset zero and exposed CFPB navigation instead of the relevant authority. The built-in plugin candidate generator selected the earliest common-term match and usually supplied only one `0:900` header chunk per source. Browser search returned no usable hit. Semantic retrieval timed out 11 times. The reranker usually received only the two bad header candidates. Stage bounds or other traced failures affected 14 of 15 runs, but the History-level diagnostics field did not show them.
+- Judge audit: Every judge input contains the exact saved Raw and Staged answers. Candidate order was Raw-first in nine runs and Staged-first in six. The official CFPB text confirms the main repeated judge findings about when prequalification becomes an application, the 30-day and 90-day notice rules, the right-to-request-reasons option, required notice content, and actual principal reasons.
+- Decision: Treat the 15-run batch as invalid for plugin promotion, rejection, or a conclusion about the staged architecture. Keep all plugins disabled. Do not rerun the full matrix until a bounded correction to source-body extraction, lexical passage search, and diagnostic projection is approved and verified.
+- Supersedes: The evidentiary conclusion in “Individual plugin trials complete; no plugin promoted.” Its run IDs, scores, and resource measurements remain historical facts, but they do not support parking or promoting a candidate.
+
+### 2026-08-14 — Retrieval-reliability repair and matched rerun approved
+
+- Status: `planned for separate parallel implementation`
+- Context: After reviewing the audit reasoning, the user approved removal of site navigation from fetched regulation text, token-based lexical search, repaired built-in candidates, trace diagnostics in Run History, a deterministic retrieval probe as the first block, and matched replacement trials. The user corrected the requested worker routing from Luna to Terra High implementers with Sol Light or Medium support.
+- Decision: Execute `retrieval-reliability-repair.handoff-prompt.md` with a Sol Medium coordinator, Terra High implementation workers, and one separate Sol Medium combined reviewer. The deterministic fail-first contract runs alone. Three disjoint root repairs then run in parallel, followed by two disjoint plugin repairs, live readiness gates, combined review, full checks, a literal browser smoke test, and three sequential evaluated trials for each of five non-document conditions.
+- Required plugin correction: Browser search must stop using the currently blocked DuckDuckGo HTML page and pass a live CFPB-result gate. Semantic retrieval must sample sources fairly under an explicit 32-chunk bound and complete two live calls inside 25 seconds. These corrections are required because source and lexical repairs alone would leave the replacement experiment contaminated.
+- Boundaries: No prompt, rubric, judge, provider, model, effort, legal policy, plugin protocol, source provenance schema, dependency, persistent plugin process, database, deployment, commit, push, or historical-artifact mutation. Restore the exact original Harness bytes after the experiment.
+- Evidence: `retrieval-reliability-repair.handoff-plan.md`, `retrieval-reliability-repair.handoff-progress.md`, and `retrieval-reliability-repair.handoff-prompt.md`; focused preflight with 10 passing root tests, 5 passing browser-plugin tests, 3 passing semantic-plugin tests, successful Vite build, live CFPB DOM inspection, semantic timing probes, and browser transport probes.
+
+### 2026-08-14 — Retrieval-reliability implementation review found live acceptance defects
+
+- Status: `implementation not accepted; no repair applied in this review`
+- Verification: The root suite reports 61 passing tests. The frontend build, Python compilation, whitespace check, and all four plugin suites pass. Live CFPB loading starts at the regulation text. Two semantic calls score 32 chunks, cover both sources, and finish in about 11 seconds. Historical browser and semantic failures appear in the visible Run History Diagnostics sections.
+- Defects: The live benchmark-shaped lexical query returns five overlapping § 1002.9 search slices, and all eight built-in candidates also come from that small area; § 1002.2 prequalification authority is absent. A synthetic HTML probe proves that `<br>` can corrupt target-depth tracking and include a later non-chrome element outside `content__main`. The browser-search live query returns Brave HTTP 429, while the automated suite does not exercise the Brave response transport/parser through a fixture or mocked response as the approved plan required.
+- External blocker: A literal browser run `7b6d4132278d4858aa96a682e7dc13b6` loaded both cleaned CFPB sources, but both arms returned no answer because `opencode-zen / deepseek-v4-flash-free` returned HTTP 401 `Invalid API key`.
+- Consequence: Do not treat the repair as accepted and do not start the 15 matched replacement trials. First correct and verify retrieval diversity and HTML target scoping, add the missing deterministic Brave path test, pass the live browser-search gate, and restore valid credentials for the frozen provider condition.
+
+### 2026-08-14 — Milestone: Supersede OpenCode Zen and accept retrieval repairs
+
+- Status: `accepted; matched replacement trials remain separate`
+- User direction: Do not use OpenCode Zen. Use DeepSeek V4 Flash through DeepSeek or NeuralWatt. The current default is `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`; selectors remain operator-controlled.
+- Retrieval correction: Main-content depth now treats HTML void elements correctly. Bounded lexical selection represents every matching source, suppresses heavily overlapping windows, and prefers passages that add uncovered query terms. The live CFPB query now includes both source IDs plus prequalification, specific-reasons, and counteroffer material with exact offsets.
+- Search correction: Brave's IP-wide HTTP 429 made it unsuitable on this machine. The browser-search plugin now performs one bounded Yahoo HTML request with no key, parses the response locally with JavaScript disabled, decodes Yahoo result redirects, and keeps the existing plugin protocol and honest error behavior. The required live query returned CFPB, eCFR, Cornell, and Federal Reserve results in under two seconds.
+- Verification: New regressions failed before production changes and now pass. The full root suite reports 63 passing tests. Python compilation, whitespace validation, the frontend production build, and all four plugin suites pass. Live Yahoo search returns CFPB, eCFR, Cornell, and Federal Reserve results in under three seconds. Literal run `7ad5b44b613f48598ef0e9ad025d99cd` used the NeuralWatt default, froze cleaned CFPB sources, produced both Raw and Staged answers, enabled Evaluate, and recorded no stage, plugin, memory, source, or search error.
+
+### 2026-08-14 — Repaired 15-run matched plugin rerun complete
+
+- Status: `experiment complete; no plugin promoted`
+- Scope: Three evaluated NeuralWatt DeepSeek V4 Flash trials each for built-in lexical control, browser search, semantic retrieval, cross-encoder reranking, and refinement. The question, cleaned Regulation B sources, prompt hashes, carried stage notes, `first_fetchable` research selection, provider, model, and effort were frozen across conditions.
+- Scores: Mean Raw/Staged scores were control `87.95/80.47`, browser `88.40/74.62`, semantic `92.65/72.90`, reranker `90.62/64.13`, and refinement `89.83/77.00`. Overall Raw/Staged was `89.89/73.82`; Staged won 2 of 15 trials.
+- Audit: All 15 included runs produced both answers, used cleaned starting sources, completed plugin calls without failure, preserved exact Raw and Staged answers in neutral-label judge inputs, and completed blinded judgments. Semantic requests used the 32-chunk cap and returned eight candidates. Reranker requests received and returned eight exact-offset candidates. Browser search was configured in all three browser trials but was invoked in only one.
+- Exclusions: Five initial parallel attempts had NeuralWatt HTTP 429 candidate-call failures: `994f44a33f84452fa4d5f7c00cca7f9e`, `fd0bf70e6ab44f3aac8fb688b71341a4`, `b7f5aff8b6e44468b4ccdc054bee0e8a`, `1e87404deed34888943d86180a50b7b5`, and `bb49219e232f46f09a38d7bfe51329a3`. Replacement `c7875e49040947829ee116f05bf4f09a` was excluded because the final stage returned malformed `memory_operations`. These attempts were not evaluated or included.
+- Parallelism finding: Five simultaneous AltBench runs were not safe for the provider because each run already executes Raw and Staged work concurrently. One candidate run at a time avoided further 429 failures; independent judge evaluations could run concurrently.
+- Interpretation: The repaired plugins did not improve mean Staged quality over the control in this sample. Recurring answer defects were missing or wrong counteroffer timing, omitted mandatory notice fields, confusion between the 60-day request period and 30-day response period, and treating four reasons as a hard cap. The reranker mean was dominated by one clean but only 87-word Staged answer scored `36.35`; this was model-output variance, not a wrapper or judge defect.
+- Limits: Fourteen included runs reached the configured three-call Analyze or Research iteration bound and still continued to a final Answer as designed. With only three trials per condition and high Staged variance, this evidence supports no promotion and a focused Answer-stage diagnosis, not a permanent rejection of any plugin.
+
+### 2026-08-14 — Plugin rerun loss has two distinct context failures
+
+- Status: `diagnostic evidence recorded; correction not yet planned`
+- Verified input difference: Raw's final Answer always received the two complete Regulation B sources in a `52,150`-character prompt. Staged received a variable bounded reconstruction averaging `35,780` characters, composed mainly of model-written stage notes, accumulated selected slices, and plugin context. The plugins usually rearranged the same two sources rather than adding new authority; browser search added Appendix C in only one trial.
+- Coverage loss: The 60-day request-for-reasons window reached only 5 of 15 Staged final Answer inputs, while it was present in all Raw inputs. Federal-agency content reached 11 Staged inputs and creditor-name/address content reached 9. The bounded slices sometimes ended in the middle of the controlling notice-content provision.
+- Handoff loss: The correct 90-day counteroffer rule was present in all 15 Staged final inputs but appeared in only 7 final answers. A reference to the right-to-request-reasons path was present in all 15 inputs but appeared in only 6 answers. Correct no-fixed-number guidance was present in 10 inputs but survived in only 3 answers. This is direct evidence of final-stage/interstage fidelity loss, not a retrieval-only failure.
+- Compression and variance: Raw answers averaged 917 words and Staged answers 617. The clean reranker outlier stopped normally after 87 words. Answer length and score were associated in this batch, but no length threshold or causation rule is adopted.
+- Contract mismatch: Every Staged final Answer call exposed `memory_operations` beside `answer`, contrary to the accepted answer-only schema decision. Only one trial used this field and its second answer was longer, so the mismatch requires repair but does not explain the broad score pattern by itself.
+- Consequence: Do not interpret this experiment as evidence that more relevant source material inherently harms quality. For this two-source benchmark, the full packet already fits in context. Selective retrieval adds little information upside and creates coverage, duplication, and compression risk. Separate a minimal final-answer fidelity repair from any later plugin rerun.
+
+### 2026-08-14 — Librarian identity, boundary, and multi-agent checkpoint approved
+
+- Status: `approved for one-shot execution in a fresh task`
+- Context: The operator wants an automated, reusable legal-document search
+  component that helps a model find the right authority quickly. The operator
+  accepted the Karpathy-inspired hybrid direction, named the component
+  **Librarian**, selected Regulation B and the FCRA as complementary first laws,
+  required best-effort answers despite search failure, and requested a
+  multi-agent plan plus one prompt that can run to completion.
+- Decision: Build Librarian as a standalone, repository-local command plugin in
+  the existing `research_transport` slot. It searches a small canonical local
+  catalog of authority metadata and unreviewed issue-routing cards, then returns
+  bounded official URLs. The existing host remains responsible for URL fetch,
+  full text, final URL, timestamp, hash, trace, and graceful degradation.
+- Search boundary: Librarian discovery happens before a document enters the
+  Staged source store. `full_context` and `lexical_tools` operate after loading.
+  The existing semantic-retrieval plugin is a separate downstream `retriever`
+  over frozen loaded source chunks; it does not search Librarian's catalog and
+  remains disabled in this checkpoint.
+- Bounded scope: Regulation B/ECOA application status, adverse action,
+  counteroffers, specific reasons, automated underwriting, notices, retention,
+  and protected-basis evaluation; FCRA consumer-report classification,
+  permissible purpose, adverse-action notice, and risk-based pricing through
+  the named U.S. Code, Regulation V, CFPB interpretation/model-form, and CFPB
+  guidance records in `librarian.handoff-plan.md`.
+- Runtime decision: Use a deterministic standard-library in-memory ranker with
+  citation, phrase, alias, and token overlap. No model, embeddings, SQLite, QMD,
+  vector database, graph, server, daemon, or query-time network call is part of
+  version `0.1.0`. Unsupported questions return honest empty results.
+- Safety and experiment status: Librarian never decides the legal answer,
+  routing notes are not authority, failures do not suppress Answer, the plugin
+  remains disabled by default, and technical readiness does not constitute
+  promotion.
+- Execution: `librarian.handoff-plan.md` assigns a Sol Medium coordinator, two
+  parallel Luna High implementers with disjoint legal-catalog and runtime write
+  ownership, one Luna High read-only source verifier, and one separate Sol
+  Medium combined reviewer. `librarian.handoff-progress.md` makes execution
+  resumable, and `librarian.handoff-prompt.md` carries the complete approved
+  one-shot instructions.
+- Evidence: Current plugin host, search adapter, source loader, Memory boundary,
+  semantic plugin, repaired retrieval results, and official CFPB/GovInfo URL
+  probes reviewed on 2026-08-14. No Librarian application code was changed in
+  this planning task.

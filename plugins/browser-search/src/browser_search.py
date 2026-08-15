@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import re
 from typing import Any, Callable, Mapping, Sequence
-from urllib.parse import parse_qs, quote_plus, urlsplit
+from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
+from urllib.request import Request, urlopen
 
 
 PROTOCOL_VERSION = 1
@@ -14,9 +16,10 @@ MAX_TITLE_CHARS = 300
 MAX_URL_CHARS = 2048
 MAX_SNIPPET_CHARS = 1000
 MAX_ERROR_CHARS = 500
+MAX_HTML_BYTES = 2_000_000
 DEFAULT_RESULTS = 5
 DEFAULT_TIMEOUT_SECONDS = 15
-SEARCH_URL = "https://html.duckduckgo.com/html/?q="
+SEARCH_URL = "https://search.yahoo.com/search?p="
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 BROWSER_PATH = PLUGIN_ROOT / ".venv" / "browsers"
 
@@ -42,15 +45,34 @@ def _target_url(value: Any) -> str:
     candidate = value.strip()
     if candidate.startswith("//"):
         candidate = "https:" + candidate
-    parsed = urlsplit(candidate)
+    try:
+        parsed = urlsplit(candidate)
+    except ValueError:
+        return ""
     if (
         (parsed.netloc == "duckduckgo.com" or parsed.netloc.endswith(".duckduckgo.com"))
         and parsed.path.startswith("/l/")
     ):
         redirected = parse_qs(parsed.query).get("uddg", [""])[0]
         candidate = redirected
-        parsed = urlsplit(candidate)
+        try:
+            parsed = urlsplit(candidate)
+        except ValueError:
+            return ""
+    host = parsed.hostname.casefold() if parsed.hostname else ""
+    if host == "r.search.yahoo.com" or host.endswith(".r.search.yahoo.com"):
+        match = re.search(r"/RU=([^/]+)", parsed.path)
+        if not match:
+            return ""
+        candidate = unquote(match.group(1))
+        try:
+            parsed = urlsplit(candidate)
+        except ValueError:
+            return ""
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        return ""
+    host = parsed.hostname.casefold() if parsed.hostname else ""
+    if host == "yahoo.com" or host.endswith(".yahoo.com"):
         return ""
     return candidate if len(candidate) <= MAX_URL_CHARS else ""
 
@@ -71,39 +93,76 @@ def normalize_hits(rows: Sequence[Mapping[str, Any]], max_results: int) -> list[
     return hits
 
 
+def _parse_with_browser(browser: Any, html: str, max_results: int) -> list[dict[str, str]]:
+    page = browser.new_page(java_script_enabled=False)
+    try:
+        page.set_content(html, wait_until="domcontentloaded")
+        rows = page.locator(".algo").evaluate_all(
+            """
+            (nodes, limit) => nodes.slice(0, limit * 3).map((node) => {
+              const link = node.querySelector('.compTitle > a, h3 a');
+              const heading = node.querySelector('h3');
+              const snippet = node.querySelector('.compText');
+              return {
+                title: heading ? heading.textContent : (link ? link.textContent : ''),
+                url: link ? link.getAttribute('href') : '',
+                snippet: snippet ? snippet.textContent : '',
+              };
+            })
+            """,
+            max_results,
+        )
+        return normalize_hits(rows if isinstance(rows, list) else [], max_results)
+    finally:
+        page.close()
+
+
+def _parse_result_html(html: str, max_results: int) -> list[dict[str, str]]:
+    os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(BROWSER_PATH))
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            return _parse_with_browser(browser, html, max_results)
+        finally:
+            browser.close()
+
+
+def _provider_query(query: str) -> str:
+    return re.sub(r"(?i)\bsite:([^\s]+)", r"\1", query)
+
+
+def _fetch_html(query: str, timeout_seconds: int) -> str:
+    request = Request(
+        SEARCH_URL + quote_plus(_provider_query(query)),
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    with urlopen(request, timeout=timeout_seconds) as response:
+        if response.status != 200:
+            raise RuntimeError(f"Yahoo Search returned HTTP {response.status}")
+        raw = response.read(MAX_HTML_BYTES + 1)
+    if len(raw) > MAX_HTML_BYTES:
+        raise RuntimeError("Yahoo Search response exceeded the size limit")
+    return raw.decode("utf-8", errors="replace")
+
+
 def browser_search(query: str, max_results: int, timeout_seconds: int) -> list[dict[str, str]]:
     os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(BROWSER_PATH))
     from playwright.sync_api import sync_playwright
 
-    timeout_ms = timeout_seconds * 1000
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True)
         try:
-            context = browser.new_context(
-                user_agent=(
-                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-                ),
-                java_script_enabled=True,
-            )
-            page = context.new_page()
-            page.set_default_timeout(timeout_ms)
-            page.goto(SEARCH_URL + quote_plus(query), wait_until="domcontentloaded", timeout=timeout_ms)
-            rows = page.locator(".result").evaluate_all(
-                """
-                (nodes, limit) => nodes.slice(0, limit * 3).map((node) => {
-                  const link = node.querySelector('.result__a');
-                  const snippet = node.querySelector('.result__snippet');
-                  return {
-                    title: link ? link.textContent : '',
-                    url: link ? link.getAttribute('href') : '',
-                    snippet: snippet ? snippet.textContent : '',
-                  };
-                })
-                """,
-                max_results,
-            )
-            return normalize_hits(rows if isinstance(rows, list) else [], max_results)
+            html = _fetch_html(query, timeout_seconds)
+            return _parse_with_browser(browser, html, max_results)
         finally:
             browser.close()
 

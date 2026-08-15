@@ -4,15 +4,66 @@ Last updated: `2026-08-14`
 
 ## Active Goal
 
-Implement and verify the approved Run History and experimental-ledger checkpoint defined by `run-history.handoff-prompt.md`.
+Execute the approved **Librarian** bounded checkpoint as a standalone,
+disabled-by-default legal-authority search plugin for Regulation B and the Fair
+Credit Reporting Act (FCRA).
 
 ## Why This Goal Now
 
-The first repeated matched runs showed that AltBench can produce useful comparative evidence, but the operator currently has to remember configurations, find artifacts by run ID, calculate averages manually, and keep exclusions outside the application. The user requested a minimal sortable and grouped history surface, timestamps for later trend analysis, reversible removal from comparisons, commentary, and CSV export.
+The operator accepted the Karpathy-inspired hybrid legal-library direction,
+named the component **Librarian**, replaced the proposed money-transmission slice
+with the complementary Regulation B and FCRA slice, and requested a multi-agent
+plan plus one paste-ready prompt that can run the checkpoint to completion.
 
 ## Current Phase
 
-The Run History and experimental-ledger checkpoint is implemented and accepted. All five steps, full automated verification, and literal existing-artifact browser acceptance pass. Historical run artifacts remain canonical and unchanged; the only mutable ledger state is `.altbench/run-history.json`.
+Planning and repository preflight are complete. The approved multi-agent plan,
+resumable progress file, and self-contained one-shot execution prompt are ready.
+No Librarian implementation file has been created in this planning task. The
+existing Harness and application behavior remain unchanged.
+
+## Execution Checkpoint
+
+- Authorization: the user's 2026-08-14 approval of Librarian, Regulation B plus
+  FCRA scope, and request for a one-shot multi-agent execution prompt. Starting
+  `librarian.handoff-prompt.md` in a fresh task carries implementation
+  authorization for this bounded checkpoint.
+- Approved plan: `librarian.handoff-plan.md`.
+- Resume state: `librarian.handoff-progress.md`.
+- Paste-ready execution prompt: `librarian.handoff-prompt.md`.
+- Component boundary: Librarian is an existing-slot `research_transport` that
+  searches a local authority/issue catalog and returns official URLs. The host
+  fetches selected sources. `full_context`, `lexical_tools`, and optional
+  semantic retrieval operate only after those documents enter the run's source
+  store.
+- Required behavior: local search is deterministic and fast; unsupported
+  questions return an honest empty result; search/plugin/fetch failure never
+  suppresses a best-effort Answer.
+- Planned scope: 17 official-source authority records and nine unreviewed
+  routing cards covering the Regulation B/FCRA consumer-credit-decision overlap.
+- Planned routing: Sol Medium coordinator; two parallel Luna High implementers
+  with disjoint catalog/runtime ownership; a Luna High source verifier and a
+  separate Sol Medium combined reviewer.
+- Default state: Librarian remains disabled in the checked-in Harness after
+  implementation. Readiness is not promotion.
+- Planning verification: `uv run pytest -q` reports 63 passing tests;
+  `npm --prefix web run build` succeeds; `git diff --check` is clean; and the
+  checked-in Harness SHA-256 remains
+  `c5129d5596bc98940745ce6007d175651dbbc557ccaa447e7d450bf3ec73115d`.
+- The prior repaired 15-run matched plugin experiment remains complete. Its
+  evidence below is historical context for Librarian, not the active goal.
+- Original Harness configuration SHA-256: `c5129d5596bc98940745ce6007d175651dbbc557ccaa447e7d450bf3ec73115d`.
+- Original working-tree changes: preserved after Block 0 preflight; see the progress file summary.
+- Completed: the reviewed HTML scoping, lexical diversity, browser-search parser/transport, and default-model defects have fail-then-pass regressions and direct live probes.
+- Accepted live proof: run `7ad5b44b613f48598ef0e9ad025d99cd` used `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`; Raw and Staged both returned answers, Evaluate became enabled, and the trace contains no stage, plugin, memory, source, or search error.
+- OpenCode Zen is superseded as the default by the user's 2026-08-14 direction. Do not use it.
+- Completed replacement matrix: 15 evaluated runs, three each for built-in control, browser search, semantic retrieval, cross-encoder reranking, and refinement. All included runs contain both answers, clean plugin results, exact blinded judge inputs, cleaned Regulation B starting sources, and complete judgments.
+- Included mean Raw/Staged scores: control `87.95/80.47`; browser `88.40/74.62`; semantic `92.65/72.90`; reranker `90.62/64.13`; refinement `89.83/77.00`. Overall Raw/Staged is `89.89/73.82`; Staged won 2 of 15 trials.
+- Excluded attempts: `994f44a3...`, `fd0bf70e...`, `b7f5aff8...`, `1e87404d...`, and `bb49219e...` had HTTP 429 candidate-call failures during unsafe five-way parallel execution. `c7875e49...` had a rejected malformed `memory_operations` value. None is part of the 15-run score set.
+- Interpretive limits: 14 of 15 included runs reached the configured three-call Analyze or Research iteration bound but still produced a final answer. Browser search was enabled in all three browser trials but the candidate called it in only one. These are treatment behaviors and diagnostics, not arm failures, but they limit claims about plugin value.
+- Post-run causal audit: Raw's final Answer input was a constant `52,150` characters containing both complete sources. Staged final Answer inputs averaged `35,780` characters and were mainly model-written stage notes, accumulated source-slice observations, and bounded active context. The correct 90-day rule appeared in all 15 Staged Answer inputs but only 7 final answers; a right-to-request-reasons reference appeared in all 15 inputs but only 6 answers. The 60-day request window appeared in only 5 Staged Answer inputs, compared with every Raw input. Federal-agency content appeared in 11 Staged inputs and 6 answers; creditor-name/address content appeared in 9 inputs and 5 answers. This proves both selective-context coverage loss and interstage/final-answer loss.
+- Final-answer completeness audit: Raw answers averaged `917` words; Staged answers averaged `617`, including one clean 87-word reranker output. Staged score and answer length were strongly associated in this small batch (`r=0.846`, or `0.634` after removing the 87-word outlier); this is descriptive, not causal proof. The repeated judge deductions match the concrete rules that were absent or dropped.
+- Contract mismatch found: all 16 Staged Answer calls across the 15 trials exposed both `answer` and `memory_operations`, although the accepted answer-output decision says the final Answer schema exposes only `answer`. Fourteen runs returned no Answer-stage memory work; one run requested memory and then produced a longer final answer. The mismatch is real, but this batch does not show that it caused the broad score loss.
 
 ## Immediate Backlog
 
@@ -22,8 +73,7 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 - [x] Select the provider strategy: reuse PlayMaker's existing provider adapters behind one shared AltBench workflow.
 - [x] Select the search boundary: official-source discovery and retrieval must be shared across providers rather than supplied by a provider-native search tool.
 - [x] Require provider, model, and supported effort selection in the first demo, with every PlayMaker provider available for testing.
-- [x] Select the first weak baseline: OpenCode Zen's `deepseek-v4-flash-free`, while retaining model selection for every run.
-- [x] Select the default weak-baseline effort: `minimal`, while retaining effort selection for every run.
+- [x] Replace the broken OpenCode Zen preset with `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`, while retaining model and effort selection for every run.
 - [x] Confirm the first harness ablation: run a raw single call and the staged AltBench harness concurrently from the same starting snapshot.
 - [x] Select the evaluators: ChatGPT `gpt-5.6-sol` at medium effort with live web research, plus the user's separate human legal evaluation.
 - [x] Blind the automated judge to arm identity using randomized neutral candidate labels.
@@ -96,6 +146,16 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 | A score vector with explicit error findings will be more informative than a single pass/fail gate for early harness experiments. | User direction; AltBench is trying to learn which harness mechanisms help. | high | The rubric obscures a dangerous error or becomes too complicated for consistent human and automated scoring. |
 
 ## Verified Evidence
+
+- Retrieval-reliability planning preflight confirms that `div#content__main` contains the CFPB regulation body after a large main-page sidebar; the current visible-text parser flattens both. The current semantic plugin takes about 30 seconds for 64–84 chunks but about 15 seconds for 32 chunks; its present global cap can starve later sources, so the plan requires round-robin source coverage. Playwright page navigation to Brave receives a CAPTCHA, while Playwright's bounded request context returned server-rendered search HTML; the plan uses request-context retrieval plus local no-JavaScript parsing. Focused root tests report 10 passing, browser-search 5 passing, semantic-retrieval 3 passing, and the Vite build succeeds. Two initially attempted plugin test commands used the wrong working directory and collected root tests without root dependencies; the corrected plugin-local commands pass.
+
+- Audit of the 15 individual plugin trials found that the score batch is not clean promotion or rejection evidence. Built-in `lexical_tools` performs exact contiguous-phrase search, while the model issued multi-term natural-language queries that returned no text; most direct reads began at offset `0` and returned CFPB navigation instead of authority located thousands of characters later. The plugin candidate generator also chose the earliest matching common term and supplied one `0:900` page-header chunk per source. Browser search returned zero usable hits in all seven plugin search operations across its three runs. Semantic retrieval timed out 11 times but returned useful regulation chunks on nine successful calls, explaining its unstable latency and one much stronger Staged result. The reranker received only two header candidates in 18 of 21 calls and therefore could not test reranking over useful evidence. Fourteen of 15 runs hit a stage bound or another traced failure; these trace events were omitted from the History-level diagnostics summary. All exact Raw and Staged answers were present in judge inputs, blinded order varied 9/6, and the official CFPB text supports the judge's main repeated findings. Existing same-model, same-URL `full_context` first-fetchable runs averaged `86.68` Staged, versus `60.75` for this broken lexical control. Do not use the 15-run batch to write off the plugins or staged architecture.
+
+- Research-selection comparison on 2026-08-14: new sequential `first_fetchable` runs `2397b293674c4ef68aeb56bda6ac89b4`, `e89763d4822e43e688d9cdcd14df83a4`, and `5f91b64efbe44011a6920022f1dc9a2d` held the model, prompt hashes, two starting URLs, full-context Memory, official-federal transport, and carried stage notes equal to recent `model_selected` runs `31ba4cc568d2453396ac7f70446a6b4b`, `0f2cab120cf74dcd916a840fd4dcf7f8`, and `b49428f246884a3cb881b8ab2d158e47`. `first_fetchable` averaged Raw/Staged `87.42/86.68` (delta `-0.73`); `model_selected` averaged `91.10/88.32` (delta `-2.78`). The 3.68-point Raw batch shift prevents a clean absolute-score conclusion. Two model-selected resource records contain zeros, and first-fetchable run `2397b293...` reports a 515,076-token Staged outlier, so resource evidence is incomplete.
+
+- The readable Run History comparison passed fail-then-pass and full verification: two expected group-identity `KeyError` failures preceded 9 passing history tests; the full repository reports 57 passing Python tests, successful Python compilation, a successful Vite production build, and clean whitespace validation. Browser acceptance showed newest-first readable summaries, `46b7655fbdeb` versus `519cfb4e5552` as exactly `Carry stage notes: Off → On`, a four-variable warning for a materially different pair, historical **Unknown** values, a disabled third selector, working clear/deselect controls, a visible 3px keyboard focus outline, narrow-table overflow of 1292px inside 561px with `overflow-x: auto`, and no console warnings or errors. All 78 files across the five run directories behind the known pair retained identical SHA-256 hashes.
+
+- Planning preflight for the readable Run History comparison reports 10 passing focused Python tests, a successful Vite production build, and clean whitespace validation. Existing history projects 61 observations into 41 setup groups. Setup `46b7655fbdeb` and setup `519cfb4e5552` share the question, model, local sources, full-context Memory, disabled research, prompts, stages, and plugins; their readable difference is `stage_notes.carry` false versus true, while their derived Harness hashes also differ.
 
 - The Run History fail-first test failed because `altbench.history` did not exist, then 9 projection regressions passed. The combined history, demo-flow, and provenance set reports 12 passing tests. The browser data contracts and full Run History page each pass the Vite production build. The API lifecycle test proves two observations for one run, grouped averages, reversible exclusion, retained notes, revision capture, and parsed UTF-8 CSV.
 
@@ -196,6 +256,8 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 
 ## Recent Changes
 
+- Implemented and accepted the readable Run History comparison checkpoint: setup groups now carry safe question/model identity, appear newest-first with compact selected-value summaries, and support a read-only two-setup changed-field comparison with historical unknowns, explained Harness-hash suppression, and a multi-variable warning. Full automated verification and existing-artifact browser acceptance pass.
+
 - Created the approved answer-output-integrity and stage-note-ablation handoff. It preserves Analyze/Research notes, removes only the hidden final Answer notes channel, adds a default-preserving run-frozen note-handoff switch, makes the condition visible, restores exact Raw/Staged output and finish metadata in the trace, and preregisters the later quality comparison. Application implementation remains reserved for the separate Sol Medium task.
 - Made `PromptStage` derive memory-operation exposure from `MemoryView.available_operations`: unavailable calls omit the schema field and canonical request example and ignore forbidden provider output, while lexical/plugin-capable calls retain constrained parsing and visible malformed-work diagnostics. Focused, full-suite, and strict local-file-only browser acceptance now pass.
 - Corrected the live search-policy collision: `StageContext` now gives each call only the schema fields its stage and frozen selection policy permit; Analyze and Answer cannot request external search, `first_fetchable` cannot select result IDs, and `model_selected` retains bounded current-turn selection only in Research.
@@ -283,10 +345,20 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 
 ## Open Questions
 
+- Whether the nine reviewed-in-structure but lawyer-unreviewed Librarian issue
+  cards recover the expected authority for ordinary paraphrases without a
+  semantic index. Add precomputed semantic search only after frozen paraphrase
+  probes show a miss.
+- Whether Librarian improves correct-authority recall or answer quality enough
+  to justify catalog maintenance. Technical readiness does not answer this;
+  frozen replay and lawyer review remain the promotion gate.
 - Whether carrying intermediate Analyze/Research notes into later Staged calls improves lawyer-reviewed quality enough to justify the added active-context tokens. The implementation smoke runs cannot answer this; use the preregistered three-pair comparison after acceptance.
-- Whether `model_selected` improves source usefulness and answer quality enough to justify its extra model turn relative to the preserved `first_fetchable` control. Construction and correctness proof do not answer that; repeated lawyer-reviewed runs do.
+- Whether `model_selected` improves source usefulness enough to justify its extra turn remains unresolved. The current three-versus-three automated comparison favors `first_fetchable` on Staged-minus-Raw delta but favors `model_selected` on absolute Staged mean; Raw batch movement, incomplete resource records, and one token outlier require lawyer review and diagnosis before promotion.
+- Which smallest repair should be tested first: clean CFPB body extraction, token-based lexical passage search, or both. The cause of the `60.75` Staged mean is now identified; the apparent absence of diagnostics was a History projection gap, not an absence of trace failures.
 
 ## Parked Experiments
+
+- An all-pairs setup matrix, saved comparisons, and named experiment labels remain parked. Add one only if repeated use shows that selecting two setup groups and retaining operator notes are insufficient.
 
 - Run History charts, statistical claims, arbitrary grouping, saved filters, a database, a background indexer, automatic winner selection, and permanent deletion remain parked. Add one only after observed ledger use shows that CSV analysis and reversible annotations are insufficient.
 
@@ -299,6 +371,12 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 - Broad general-web search remains parked. Revisit it only if URL selection plus `official_federal` misses material authority often enough to justify another free or already-credited candidate probe.
 
 ## Exit Conditions
+
+- [x] A minimal two-setup comparison plan names the readable fields, derived-hash rule, historical unknown behavior, exact files, fail-first check, full verification, and literal browser acceptance.
+- [x] A resumable Sol Medium implementation prompt and progress file are ready.
+- [x] The operator starts the implementation prompt and records explicit checkpoint authorization.
+- [x] Two selected setup groups show only independent changed variables, including the known carried-versus-withheld one-variable pair.
+- [x] A multi-variable selection warns that the comparison is not a clean one-variable experiment.
 
 - [x] One user, one legal task, and one observable payoff are named.
 - [x] A literal end-to-end demo script and small lawyer-scored rubric are proposed.
@@ -327,4 +405,7 @@ The Run History and experimental-ledger checkpoint is implemented and accepted. 
 
 ## Next Resume Action
 
-Use Run History for the preregistered matched note-handoff experiment. Keep charts, statistics, arbitrary grouping, saved filters, a database, and permanent deletion parked until observed operator use justifies a new checkpoint.
+Start a fresh Sol Medium Codex task in this repository and paste
+`librarian.handoff-prompt.md`. Let that coordinator execute the approved waves to
+completion. Do not implement Librarian from this planning task or enable it in
+the checked-in Harness.

@@ -44,7 +44,11 @@ STARTER_SOURCES = [
     {"kind": "url", "value": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/"},
     {"kind": "url", "value": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2/"},
 ]
-DEFAULT_MODEL = {"provider": "opencode-zen", "model": "deepseek-v4-flash-free", "effort": "minimal"}
+DEFAULT_MODEL = {
+    "provider": "neuralwatt",
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "effort": "default",
+}
 PROMPT_NAMES = ("core", "analyze", "research", "judge")
 
 

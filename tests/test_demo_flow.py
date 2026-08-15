@@ -295,6 +295,11 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
     )
     with TestClient(app) as client:
         bootstrap = client.get("/api/bootstrap").json()
+        assert bootstrap["model"] == {
+            "provider": "neuralwatt",
+            "model": "deepseek-ai/DeepSeek-V4-Flash",
+            "effort": "default",
+        }
         assert bootstrap["providers"][0]["models"] == ["weak"]
         saved = dict(bootstrap["prompts"])
         saved["core"] = "Core legal prompt, edited."

@@ -10,6 +10,101 @@ from .contracts import MemoryOperation, MemoryResult, MemoryView, RunState, Sour
 
 
 HISTORY_SOURCE_ID = "__history__"
+_LEXICAL_STOP_WORDS = frozenset({
+    "the", "and", "for", "that", "with", "from", "what", "when", "where",
+    "which", "this", "into", "uses", "provide",
+})
+
+
+def _meaningful_terms(query: str) -> list[str]:
+    return [
+        term.casefold()
+        for term in re.findall(r"[A-Za-z0-9]+", query)
+        if len(term) >= 3 and term.casefold() not in _LEXICAL_STOP_WORDS
+    ]
+
+
+def _lexical_passages(
+    query: str,
+    source_id: str,
+    text: str,
+    source_index: int,
+    *,
+    window_chars: int = 900,
+) -> list[tuple[int, int, int, int, int, str, str]]:
+    terms = list(dict.fromkeys(_meaningful_terms(query)))
+    if not terms or not text:
+        return []
+    lowered = text.casefold()
+    normalized_query = " ".join(terms)
+    bounds: set[tuple[int, int]] = set()
+    for term in terms:
+        for match in re.finditer(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", lowered):
+            start = max(0, match.start() - 225)
+            end = min(len(text), start + window_chars)
+            bounds.add((start, end))
+    passages: list[tuple[int, int, int, int, int, str, str]] = []
+    for start, end in bounds:
+        window = lowered[start:end]
+        coverage = sum(term in re.findall(r"[a-z0-9]+", window) for term in terms)
+        occurrences = sum(len(re.findall(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", window)) for term in terms)
+        normalized_window = " ".join(re.findall(r"[a-z0-9]+", window))
+        phrase = int(normalized_query in normalized_window)
+        passages.append((-coverage, -occurrences, -phrase, source_index, start, source_id, text[start:end]))
+    passages.sort(key=lambda item: item[:5])
+    return passages
+
+
+def _diverse_passages(
+    passages: list[tuple[int, int, int, int, int, str, str]],
+    maximum: int,
+    query_terms: set[str],
+) -> list[tuple[int, int, int, int, int, str, str]]:
+    """Represent each matching source and suppress heavily overlapping windows."""
+    ranked = sorted(passages, key=lambda item: item[:5])
+    by_source: dict[str, list[tuple[int, int, int, int, int, str, str]]] = {}
+    for passage in ranked:
+        by_source.setdefault(passage[5], []).append(passage)
+    selected: list[tuple[int, int, int, int, int, str, str]] = []
+
+    def add_if_distinct(passage: tuple[int, int, int, int, int, str, str]) -> bool:
+        start = passage[4]
+        end = start + len(passage[6])
+        for existing in selected:
+            if existing[5] != passage[5]:
+                continue
+            other_start = existing[4]
+            other_end = other_start + len(existing[6])
+            overlap = max(0, min(end, other_end) - max(start, other_start))
+            if overlap > min(end - start, other_end - other_start) // 2:
+                return False
+        selected.append(passage)
+        return True
+
+    for source_passages in by_source.values():
+        add_if_distinct(source_passages[0])
+        if len(selected) >= maximum:
+            return selected
+    while len(selected) < maximum:
+        covered = {
+            term for passage in selected for term in query_terms
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", passage[6], re.IGNORECASE)
+        }
+        remaining = [passage for passage in ranked if passage not in selected]
+        remaining.sort(key=lambda passage: (
+            -sum(
+                term not in covered and re.search(
+                    rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])",
+                    passage[6],
+                    re.IGNORECASE,
+                ) is not None
+                for term in query_terms
+            ),
+            *passage[:5],
+        ))
+        if not any(add_if_distinct(passage) for passage in remaining):
+            break
+    return selected
 
 
 def _source_catalog(records: tuple[SourceRecord, ...], history: str) -> str:
@@ -136,41 +231,40 @@ class LexicalToolsMemoryStrategy:
             raise ValueError("search requires a non-empty query")
         if operation.start < 0:
             raise ValueError("memory slice start cannot be negative")
-        query = operation.query.casefold()
+        if not _meaningful_terms(operation.query):
+            return MemoryResult(operation=operation, content="", source_ids=())
         candidates = [(record.id, record.text) for record in records]
         if history:
             candidates.append((HISTORY_SOURCE_ID, history))
+        passages: list[tuple[int, int, int, int, int, str, str]] = []
+        for source_index, (source_id, text) in enumerate(candidates):
+            passages.extend(_lexical_passages(operation.query, source_id, text, source_index))
+        passages = _diverse_passages(
+            passages, self.max_search_results, set(_meaningful_terms(operation.query))
+        )
         entries: list[str] = []
         source_ids: list[str] = []
         remaining = min(operation.length or self.slice_chars, self.slice_chars)
-        for source_id, text in candidates:
-            match = text.casefold().find(query, operation.start)
-            if match < 0:
+        for _coverage, _occurrences, _phrase, _source_index, start, source_id, passage in passages:
+            if start < operation.start:
                 continue
-            if len(entries) >= self.max_search_results or remaining < 1:
+            if remaining < 1:
                 break
-            # Center a bounded raw-text slice around the case-insensitive
-            # match. The label records offsets into that unchanged raw text.
-            rough_budget = max(1, remaining - len(source_id) - 16)
-            start = max(0, match - rough_budget // 3)
-            end = min(len(text), start + rough_budget)
-            for _ in range(2):
+            end = start + len(passage)
+            header = f"[{source_id} {start}:{end}]\n"
+            available = remaining - len(header)
+            if available < 1:
+                break
+            if available < len(passage):
+                end = start + available
                 header = f"[{source_id} {start}:{end}]\n"
                 available = remaining - len(header)
-                if available < 1:
-                    break
-                end = min(len(text), start + available)
-            else:
-                header = f"[{source_id} {start}:{end}]\n"
-                entry = header + text[start:end]
-                entries.append(entry)
-                source_ids.append(source_id)
-                remaining -= len(entry)
-                if remaining > 0:
-                    remaining -= 1
-                continue
-            # No complete labeled slice fits in the remaining operation budget.
-            break
+            entry = header + passage[:available]
+            entries.append(entry)
+            source_ids.append(source_id)
+            remaining -= len(entry)
+            if remaining > 0:
+                remaining -= 1
         return MemoryResult(operation=operation, content="\n".join(entries), source_ids=tuple(source_ids))
 
 
@@ -274,21 +368,21 @@ def _lexical_candidates(
 ) -> list[object]:
     from .plugin_contracts import RetrievalCandidate
 
-    terms = {item.casefold() for item in re.findall(r"[A-Za-z0-9]+", query) if len(item) >= 3}
-    ranked: list[tuple[float, int, int, RetrievalCandidate]] = []
+    passages: list[tuple[int, int, int, int, int, str, str]] = []
     for source_index, source in enumerate(records):
-        lowered = source.text.casefold()
-        positions = [lowered.find(term) for term in terms]
-        positions = [position for position in positions if position >= 0]
-        if not positions:
-            continue
-        center = min(positions)
-        start = max(0, center - slice_chars // 4)
-        end = min(len(source.text), start + slice_chars)
-        score = sum(1 for term in terms if term in lowered) / max(1, len(terms))
-        candidate = RetrievalCandidate(
-            source.id, start, end, source.text[start:end], score, "builtin:lexical"
+        passages.extend(_lexical_passages(
+            query, source.id, source.text, source_index, window_chars=slice_chars
+        ))
+    terms = set(_meaningful_terms(query))
+    return [
+        RetrievalCandidate(
+            source_id,
+            start,
+            start + len(text),
+            text,
+            (-coverage) / max(1, len(terms)),
+            "builtin:lexical",
         )
-        ranked.append((-score, source_index, start, candidate))
-    ranked.sort(key=lambda item: item[:3])
-    return [item[3] for item in ranked[:max_results]]
+        for coverage, _occurrences, _phrase, _index, start, source_id, text
+        in _diverse_passages(passages, max_results, terms)
+    ]

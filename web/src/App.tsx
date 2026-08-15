@@ -1,7 +1,7 @@
 import { ChangeEvent, FormEvent, Fragment, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
 import type {
-  Arm, ArmSnapshot, BootstrapData, HistoryObservation, ModelChoice, PromptFiles,
+  Arm, ArmSnapshot, BootstrapData, HistoryGroup, HistoryObservation, ModelChoice, PromptFiles,
   ResourceMetrics, RunHistory, RunSnapshot, SourceInput,
 } from "./types";
 
@@ -61,6 +61,186 @@ function formatScore(value?: number | null, difference = false) {
   return `${difference && value > 0 ? "+" : ""}${value.toFixed(2)}`;
 }
 
+const MISSING = Symbol("missing history value");
+type ConditionValue = unknown | typeof MISSING;
+type ConditionField = { key: string; label: string; value: ConditionValue; display: string };
+
+const memoryLabels: Record<string, string> = {
+  strategy: "Memory strategy", retrievers: "Memory retrievers", reranker: "Memory reranker",
+  assembler: "Memory assembler", slice_chars: "Memory slice characters",
+  max_context_chars: "Memory maximum context characters",
+};
+const researchLabels: Record<string, string> = {
+  mode: "Research mode", selection: "Research selection",
+  max_queries_per_turn: "Research maximum queries per turn",
+  max_results_per_transport: "Research maximum results per transport",
+  max_fetches_per_query: "Research maximum fetches per query",
+  max_iterations_per_stage: "Research maximum iterations per stage",
+  max_no_progress_iterations: "Research maximum no-progress iterations",
+};
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value != null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
+}
+
+function owns(value: Record<string, unknown>, key: string) {
+  return Object.prototype.hasOwnProperty.call(value, key);
+}
+
+function stableValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stableValue);
+  const record = asRecord(value);
+  if (!record) return value;
+  return Object.fromEntries(Object.keys(record).sort().map((key) => [key, stableValue(record[key])]));
+}
+
+function canonicalValue(value: ConditionValue) {
+  return value === MISSING ? "__ALT_BENCH_MISSING__" : JSON.stringify(stableValue(value));
+}
+
+function displayValue(value: ConditionValue): string {
+  if (value === MISSING || value == null) return "Unknown";
+  if (typeof value === "boolean") return value ? "On" : "Off";
+  if (Array.isArray(value)) return value.length ? value.map((item) => displayValue(item)).join(", ") : "None";
+  if (typeof value === "object") return JSON.stringify(stableValue(value));
+  if (typeof value === "string") return value || "None";
+  return String(value);
+}
+
+function titleKey(value: string) {
+  return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function shortHash(value: ConditionValue) {
+  return typeof value === "string" && value ? value.slice(0, 8) : displayValue(value);
+}
+
+function sourceDisplay(value: ConditionValue) {
+  if (value === MISSING) return "Unknown";
+  if (!Array.isArray(value)) return displayValue(value);
+  if (!value.length) return "None";
+  return value.map((source) => {
+    const item = asRecord(source) ?? {};
+    const name = [item.name, item.origin, item.final_url, item.kind].find((part) => typeof part === "string" && part) ?? "Unknown source";
+    const digest = typeof item.sha256 === "string" && item.sha256 ? ` (${item.sha256.slice(0, 8)})` : "";
+    return `${name}${digest}`;
+  }).join(", ");
+}
+
+function pluginIds(value: ConditionValue) {
+  if (value === MISSING) return "Unknown";
+  if (!Array.isArray(value)) return displayValue(value);
+  if (!value.length) return "None";
+  return value.map((plugin) => {
+    const id = asRecord(plugin)?.id;
+    return typeof id === "string" && id ? id : "Unknown plugin";
+  }).join(", ");
+}
+
+function configuration(group: HistoryGroup) {
+  return asRecord(group.configuration) ?? {};
+}
+
+function configurationValue(group: HistoryGroup, key: string): ConditionValue {
+  const value = configuration(group);
+  return owns(value, key) ? value[key] : MISSING;
+}
+
+function nestedValue(group: HistoryGroup, section: string, key: string): ConditionValue {
+  const parent = asRecord(configuration(group)[section]);
+  return parent && owns(parent, key) ? parent[key] : MISSING;
+}
+
+function conditionFields(group: HistoryGroup): Map<string, ConditionField> {
+  const fields = new Map<string, ConditionField>();
+  const add = (key: string, labelText: string, value: ConditionValue, display = displayValue(value)) => {
+    fields.set(key, { key, label: labelText, value, display });
+  };
+
+  add("question", "Question", group.question || MISSING);
+  const model = asRecord(group.model) ?? {};
+  const modelParts = ["provider", "model", "effort"].map((key) => typeof model[key] === "string" && model[key] ? model[key] : null);
+  add("model", "Model selection", modelParts, modelParts.map((part) => part ?? "Unknown").join(" / "));
+
+  const prompts = asRecord(configuration(group).prompt_hashes) ?? {};
+  Object.keys(prompts).sort().forEach((name) => {
+    const value = prompts[name];
+    add(`prompt.${name}`, `${titleKey(name)} prompt version`, value, shortHash(value));
+  });
+
+  add("stages", "Stage order", configurationValue(group, "stages"));
+  const memory = asRecord(configuration(group).memory) ?? {};
+  Object.keys(memory).sort().forEach((key) => add(`memory.${key}`, memoryLabels[key] ?? `Memory ${titleKey(key)}`, memory[key]));
+
+  const research = asRecord(configuration(group).research) ?? {};
+  const transports = owns(research, "search_transports") ? research.search_transports : owns(research, "transports") ? research.transports : MISSING;
+  add("research.transports", "Research transports", transports);
+  Object.keys(research).sort().filter((key) => key !== "search_transports" && key !== "transports").forEach((key) => {
+    add(`research.${key}`, researchLabels[key] ?? `Research ${titleKey(key)}`, research[key]);
+  });
+
+  add("stage_notes.carry", "Carry stage notes", nestedValue(group, "stage_notes", "carry"));
+  const sources = configurationValue(group, "sources");
+  add("sources", "Starting sources", sources, sourceDisplay(sources));
+  const plugins = configurationValue(group, "plugins");
+  add("plugins", "Plugins", plugins);
+
+  const knownTopLevel = new Set(["prompt_hashes", "harness_hash", "stages", "memory", "research", "stage_notes", "sources", "plugins"]);
+  Object.keys(configuration(group)).sort().filter((key) => !knownTopLevel.has(key)).forEach((key) => {
+    add(`configuration.${key}`, titleKey(key), configuration(group)[key]);
+  });
+  return fields;
+}
+
+function groupDifferences(left: HistoryGroup, right: HistoryGroup): ConditionField[][] {
+  const leftFields = conditionFields(left);
+  const rightFields = conditionFields(right);
+  const keys = [...new Set([...leftFields.keys(), ...rightFields.keys()])];
+  const differences = keys.flatMap((key) => {
+    const a = leftFields.get(key) ?? { key, label: rightFields.get(key)?.label ?? titleKey(key), value: MISSING, display: "Unknown" };
+    const b = rightFields.get(key) ?? { key, label: a.label, value: MISSING, display: "Unknown" };
+    return canonicalValue(a.value) === canonicalValue(b.value) ? [] : [[a, b]];
+  });
+  if (differences.length) return differences;
+  const leftHarness = configurationValue(left, "harness_hash");
+  const rightHarness = configurationValue(right, "harness_hash");
+  if (canonicalValue(leftHarness) !== canonicalValue(rightHarness)) {
+    return [[
+      { key: "harness_hash", label: "Harness file version", value: leftHarness, display: shortHash(leftHarness) },
+      { key: "harness_hash", label: "Harness file version", value: rightHarness, display: shortHash(rightHarness) },
+    ]];
+  }
+  return [];
+}
+
+function ConditionSummary({ group }: { group: HistoryGroup }) {
+  const model = asRecord(group.model) ?? {};
+  const modelText = ["provider", "model", "effort"].map((key) => typeof model[key] === "string" && model[key] ? model[key] : "Unknown").join(" / ");
+  return <div className="condition-summary">
+    <span><b>Model</b> {modelText}</span>
+    <span><b>Memory</b> {displayValue(nestedValue(group, "memory", "strategy"))}</span>
+    <span><b>Stage notes</b> {displayValue(nestedValue(group, "stage_notes", "carry"))}</span>
+    <span><b>Research selection</b> {displayValue(nestedValue(group, "research", "selection"))}</span>
+    <span><b>Research transports</b> {displayValue(nestedValue(group, "research", owns(asRecord(configuration(group).research) ?? {}, "search_transports") ? "search_transports" : "transports"))}</span>
+    <span><b>Plugins</b> {pluginIds(configurationValue(group, "plugins"))}</span>
+  </div>;
+}
+
+function SetupComparison({ groups, onClear }: { groups: HistoryGroup[]; onClear: () => void }) {
+  if (!groups.length) return null;
+  if (groups.length === 1) return <section className="setup-comparison pending-comparison" aria-live="polite"><div><h3>Compare setups</h3><p>Select one more setup to compare.</p></div><button className="secondary" onClick={onClear}>Clear comparison</button></section>;
+  const [left, right] = groups;
+  const differences = groupDifferences(left, right);
+  return <section className="setup-comparison" aria-live="polite">
+    <div className="section-heading"><div><p className="eyebrow">Selected setup comparison</p><h3>{differences.length ? `${differences.length} variable${differences.length === 1 ? "" : "s"} changed` : "No readable configuration difference was found."}</h3></div><button className="secondary" onClick={onClear}>Clear comparison</button></div>
+    {differences.length > 1 && <p className="comparison-warning">This is not a clean one-variable comparison.</p>}
+    <div className="setup-cards">
+      {[left, right].map((group, index) => <article key={group.setup_sha256}><b>Setup {index === 0 ? "A" : "B"}</b><code>{group.setup_id}</code><small>{group.included_trials} trial{group.included_trials === 1 ? "" : "s"} · Raw {formatScore(group.raw_average)} · Staged {formatScore(group.staged_average)}</small></article>)}
+    </div>
+    {differences.length ? <div className="table-scroll"><table className="difference-table"><thead><tr><th>Variable</th><th>Setup A</th><th>Setup B</th></tr></thead><tbody>{differences.map(([a, b]) => <tr key={a.key}><th scope="row">{a.label}</th><td>{a.display}</td><td>{b.display}</td></tr>)}</tbody></table></div> : <p className="hint">Historical records can be incomplete. Use Exact configuration for audit details.</p>}
+  </section>;
+}
+
 function HistoryDetails({ observation, edit, onEdit, onSave, onExclude, onRestore, saving }: {
   observation: HistoryObservation;
   edit: { exclusion_reason: string; operator_note: string };
@@ -92,6 +272,7 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
   const [sort, setSort] = useState<HistorySort>("started");
   const [direction, setDirection] = useState<SortDirection>("descending");
   const [edits, setEdits] = useState<HistoryEdits>({});
+  const [selectedSetupIds, setSelectedSetupIds] = useState<string[]>([]);
   const [notice, setNotice] = useState("Loading run history…");
   const [saving, setSaving] = useState<string | null>(null);
 
@@ -102,6 +283,8 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
   useEffect(() => {
     if (!history) return;
     setEdits((current) => Object.fromEntries(history.observations.map((item) => [item.key, current[item.key] ?? { exclusion_reason: item.exclusion_reason, operator_note: item.operator_note }])));
+    const available = new Set(history.groups.map((group) => group.setup_id));
+    setSelectedSetupIds((current) => current.filter((setupId) => available.has(setupId)).slice(0, 2));
   }, [history]);
 
   function selectSort(next: HistorySort) {
@@ -131,6 +314,24 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
     });
   }, [history, showExcluded, sort, direction]);
 
+  const groups = useMemo(() => [...(history?.groups ?? [])].sort((left, right) => {
+    if (left.latest_run_at == null && right.latest_run_at == null) return left.setup_id.localeCompare(right.setup_id);
+    if (left.latest_run_at == null) return 1;
+    if (right.latest_run_at == null) return -1;
+    return right.latest_run_at.localeCompare(left.latest_run_at) || left.setup_id.localeCompare(right.setup_id);
+  }), [history]);
+
+  const selectedGroups = selectedSetupIds.flatMap((setupId) => {
+    const group = groups.find((item) => item.setup_id === setupId);
+    return group ? [group] : [];
+  });
+
+  function toggleSetup(setupId: string) {
+    setSelectedSetupIds((current) => current.includes(setupId)
+      ? current.filter((item) => item !== setupId)
+      : current.length < 2 ? [...current, setupId] : current);
+  }
+
   async function update(item: HistoryObservation, patch: Record<string, string | boolean>) {
     setSaving(item.key); setNotice("");
     try { setHistory(await api.updateHistory(item.run_id, item.turn, patch)); }
@@ -148,7 +349,18 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
     <div className="tabs history-tabs"><button className={view === "groups" ? "active" : ""} onClick={() => setView("groups")}>Grouped setups</button><button className={view === "runs" ? "active" : ""} onClick={() => setView("runs")}>Individual runs</button></div>
     {notice && <p className="notice" role="status">{notice}</p>}
     {history?.diagnostics.length ? <details className="history-diagnostics"><summary>{history.diagnostics.length} history diagnostic{history.diagnostics.length === 1 ? "" : "s"}</summary><ul>{history.diagnostics.map((item, index) => <li key={index}>{item}</li>)}</ul></details> : null}
-    {view === "groups" ? <div className="table-scroll"><table><thead><tr><th>Setup ID</th><th>Trials</th><th>First run</th><th>Latest run</th><th>Configuration</th><th>Raw average</th><th>Staged average</th><th>Difference</th></tr></thead><tbody>{history?.groups.map((group) => <tr key={group.setup_sha256}><td><code>{group.setup_id}</code></td><td>{group.included_trials}</td><td>{formatTime(group.first_run_at)}</td><td>{formatTime(group.latest_run_at)}</td><td><details><summary>View</summary><pre>{JSON.stringify(group.configuration, null, 2)}</pre></details></td><td>{formatScore(group.raw_average)}</td><td>{formatScore(group.staged_average)}</td><td>{formatScore(group.score_difference, true)}</td></tr>)}{history && !history.groups.length && <tr><td colSpan={8}>No included observations.</td></tr>}</tbody></table></div> : <div className="table-scroll"><table><thead><tr><th>Included</th><SortHeader name="started" title="Started" /><SortHeader name="evaluated" title="Evaluated" /><th>Run ID/Turn</th><SortHeader name="setup" title="Setup ID" /><SortHeader name="provider" title="Provider/model" /><SortHeader name="raw" title="Raw" /><SortHeader name="staged" title="Staged" /><SortHeader name="difference" title="Difference" /><th>Commentary</th></tr></thead><tbody>{observations.map((item) => { const edit = edits[item.key] ?? { exclusion_reason: item.exclusion_reason, operator_note: item.operator_note }; return <Fragment key={item.key}><tr className={item.included ? "" : "excluded"}><td>{item.included ? "Yes" : "No"}</td><td>{formatTime(item.turn_started_at)}</td><td>{formatTime(item.evaluated_at)}</td><td><code>{item.run_id}</code><small>Turn {item.turn} · {label(item.status)}</small></td><td><code>{item.setup_id}</code></td><td>{item.model.provider}<small>{item.model.model}</small></td><td>{formatScore(item.aggregates.raw)}</td><td>{formatScore(item.aggregates.staged)}</td><td>{formatScore(item.score_difference, true)}</td><td>{item.operator_note || item.comparison || "—"}</td></tr><tr className={`detail-row ${item.included ? "" : "excluded"}`}><td colSpan={10}><HistoryDetails observation={item} edit={edit} onEdit={(value) => setEdits((current) => ({ ...current, [item.key]: value }))} onSave={() => update(item, edit)} onExclude={() => update(item, { ...edit, excluded: true })} onRestore={() => update(item, { excluded: false, operator_note: edit.operator_note })} saving={saving === item.key} /></td></tr></Fragment>; })}{history && !observations.length && <tr><td colSpan={10}>No observations match this view.</td></tr>}</tbody></table></div>}
+    {view === "groups" ? <>
+      <SetupComparison groups={selectedGroups} onClear={() => setSelectedSetupIds([])} />
+      <div className="table-scroll"><table><thead><tr><th>Compare</th><th>Setup ID</th><th>Trials</th><th>First run</th><th>Latest run</th><th>Condition</th><th>Raw average</th><th>Staged average</th><th>Difference</th></tr></thead><tbody>
+        {groups.map((group) => { const selected = selectedSetupIds.includes(group.setup_id); return <tr className={selected ? "selected-setup" : ""} key={group.setup_sha256}>
+          <td><input type="checkbox" checked={selected} disabled={!selected && selectedSetupIds.length === 2} aria-label={`Select setup ${group.setup_id} for comparison`} onChange={() => toggleSetup(group.setup_id)} /></td>
+          <td><code>{group.setup_id}</code></td><td>{group.included_trials}</td><td>{formatTime(group.first_run_at)}</td><td>{formatTime(group.latest_run_at)}</td>
+          <td><ConditionSummary group={group} /><details><summary>Exact configuration</summary><pre>{JSON.stringify(group.configuration, null, 2)}</pre></details></td>
+          <td>{formatScore(group.raw_average)}</td><td>{formatScore(group.staged_average)}</td><td>{formatScore(group.score_difference, true)}</td>
+        </tr>; })}
+        {history && !groups.length && <tr><td colSpan={9}>No included observations.</td></tr>}
+      </tbody></table></div>
+    </> : <div className="table-scroll"><table><thead><tr><th>Included</th><SortHeader name="started" title="Started" /><SortHeader name="evaluated" title="Evaluated" /><th>Run ID/Turn</th><SortHeader name="setup" title="Setup ID" /><SortHeader name="provider" title="Provider/model" /><SortHeader name="raw" title="Raw" /><SortHeader name="staged" title="Staged" /><SortHeader name="difference" title="Difference" /><th>Commentary</th></tr></thead><tbody>{observations.map((item) => { const edit = edits[item.key] ?? { exclusion_reason: item.exclusion_reason, operator_note: item.operator_note }; return <Fragment key={item.key}><tr className={item.included ? "" : "excluded"}><td>{item.included ? "Yes" : "No"}</td><td>{formatTime(item.turn_started_at)}</td><td>{formatTime(item.evaluated_at)}</td><td><code>{item.run_id}</code><small>Turn {item.turn} · {label(item.status)}</small></td><td><code>{item.setup_id}</code></td><td>{item.model.provider}<small>{item.model.model}</small></td><td>{formatScore(item.aggregates.raw)}</td><td>{formatScore(item.aggregates.staged)}</td><td>{formatScore(item.score_difference, true)}</td><td>{item.operator_note || item.comparison || "—"}</td></tr><tr className={`detail-row ${item.included ? "" : "excluded"}`}><td colSpan={10}><HistoryDetails observation={item} edit={edit} onEdit={(value) => setEdits((current) => ({ ...current, [item.key]: value }))} onSave={() => update(item, edit)} onExclude={() => update(item, { ...edit, excluded: true })} onRestore={() => update(item, { excluded: false, operator_note: edit.operator_note })} saving={saving === item.key} /></td></tr></Fragment>; })}{history && !observations.length && <tr><td colSpan={10}>No observations match this view.</td></tr>}</tbody></table></div>}
   </section>;
 }
 

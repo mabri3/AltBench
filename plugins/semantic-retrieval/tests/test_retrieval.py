@@ -79,3 +79,22 @@ def test_empty_material_returns_no_candidates_without_loading_model() -> None:
     assert response["ok"] is True
     assert response["result"]["candidates"] == []
     assert response["result"]["chunks_scored"] == 0
+
+
+def test_tight_global_cap_samples_both_sources_and_preserves_offsets() -> None:
+    first = "The creditor must send an adverse action notice. " * 8
+    second = "The counteroffer notice must explain specific reasons. " * 8
+    response = invoke(
+        "notice reasons",
+        [{"id": "first", "text": first}, {"id": "second", "text": second}],
+        max_results=2,
+        chunk_chars=200,
+        max_chunks=2,
+    )
+
+    assert response["ok"] is True
+    assert response["result"]["chunks_scored"] == 2
+    assert {candidate["source_id"] for candidate in response["result"]["candidates"]} == {"first", "second"}
+    for candidate in response["result"]["candidates"]:
+        source = {"first": first, "second": second}[candidate["source_id"]]
+        assert candidate["text"] == source[candidate["start"]:candidate["end"]]

@@ -108,6 +108,75 @@ def _prompt_hashes(snapshot: Mapping[str, Any]) -> dict[str, str]:
     return dict(sorted(result.items()))
 
 
+_TRACE_DIAGNOSTIC_TYPES = {
+    "plugin_error", "stage_error", "stage_iteration_bound", "memory_operation_error",
+    "memory_operation_rejected", "search_error", "source_fetch_rejected",
+    "research_no_progress", "search_bound_reached",
+}
+
+
+def _turn_trace_events(events: list[dict[str, Any]], turn: int) -> list[dict[str, Any]]:
+    starts = [index for index, event in enumerate(events)
+              if event.get("type") == "turn_started" and _turn(event) == turn]
+    if not starts:
+        return []
+    start = starts[-1]
+    finish = next((index for index in range(start + 1, len(events))
+                   if events[index].get("type") == "turn_finished" and _turn(events[index]) == turn), len(events))
+    result: list[dict[str, Any]] = []
+    for index in range(start + 1, finish):
+        event = events[index]
+        event_turn = _turn(event)
+        if event_turn is None or event_turn == turn:
+            result.append(event)
+    return result
+
+
+def _trace_diagnostics(events: list[dict[str, Any]], turn: int) -> list[str]:
+    messages: list[str] = []
+    for event in _turn_trace_events(events, turn):
+        event_type = _string(event.get("type"))
+        response = _mapping(event.get("response"))
+        if event_type == "plugin_operation" and response.get("ok") is True:
+            result = response.get("result")
+            errors = _mapping(result).get("errors")
+            if isinstance(errors, list):
+                for error in errors:
+                    if isinstance(error, str) and error.strip():
+                        messages.append(_format_trace_message(event, "plugin_operation", error))
+            continue
+        if event_type not in _TRACE_DIAGNOSTIC_TYPES:
+            continue
+        detail = event.get("error") or event.get("reason") or event.get("status")
+        if isinstance(detail, Mapping):
+            detail = detail.get("message") or detail.get("reason")
+        messages.append(_format_trace_message(event, event_type, detail))
+    if len(messages) > 50:
+        return messages[:49] + ["Trace diagnostics truncated after 49 messages."]
+    return messages
+
+
+def _format_trace_message(event: Mapping[str, Any], event_type: str, detail: Any) -> str:
+    fields = [event_type]
+    for name in ("arm", "stage", "plugin", "status"):
+        value = event.get(name)
+        if isinstance(value, str) and value:
+            fields.append(f"{name}={value}")
+    if isinstance(detail, str) and detail:
+        lowered = detail.casefold()
+        private_marker = re.search(
+            r"prompt|source|answer|query|payload|authorization|bearer|header|credential|token|https?://",
+            lowered,
+        )
+        safe_detail = "redacted detail" if private_marker else " ".join(detail.split())[:300]
+        fields.append(f"error={safe_detail}")
+    for name in ("limit", "max_iterations", "max_results", "timeout_seconds"):
+        value = event.get(name)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            fields.append(f"{name}={value}")
+    return " ".join(fields)[:500]
+
+
 class RunHistoryStore:
     """Project run directories and one annotation file into history rows and groups."""
 
@@ -371,6 +440,7 @@ class RunHistoryStore:
             if "raw" in aggregates and "staged" in aggregates else None
         )
         diagnostics.extend(row_diagnostics)
+        row_diagnostics.extend(_trace_diagnostics(events, turn))
         return {
             "key": f"{run_dir.name}:{turn}",
             "run_id": run_dir.name,
@@ -419,6 +489,8 @@ class RunHistoryStore:
                 "included_trials": len(items),
                 "first_run_at": min(times) if times else None,
                 "latest_run_at": max(times) if times else None,
+                "question": items[0]["question"],
+                "model": items[0]["model"],
                 "configuration": items[0]["configuration"],
                 "raw_average": round(raw_average, 2) if raw_average is not None else None,
                 "staged_average": round(staged_average, 2) if staged_average is not None else None,

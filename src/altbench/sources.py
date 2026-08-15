@@ -9,6 +9,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 import ipaddress
 from pathlib import PurePosixPath
+import re
 import socket
 from typing import Callable
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -30,40 +31,72 @@ class _VisibleTextParser(HTMLParser):
 
     _BREAK_TAGS = frozenset({"article", "br", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "p", "section", "tr"})
     _IGNORED_TAGS = frozenset({"noscript", "script", "style"})
+    _CHROME_TAGS = frozenset({"nav", "aside", "header", "footer"})
+    _VOID_TAGS = frozenset({
+        "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+        "meta", "param", "source", "track", "wbr",
+    })
 
-    def __init__(self) -> None:
+    def __init__(self, *, prefer_content_main: bool = False) -> None:
         super().__init__(convert_charrefs=True)
         self._parts: list[str] = []
+        self._target_parts: list[str] = []
         self._ignored_depth = 0
+        self._target_depth = 0
+        self._target_found = False
+        self._chrome_depth = 0
+        self._prefer_content_main = prefer_content_main
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         lowered = tag.casefold()
         if lowered in self._IGNORED_TAGS:
             self._ignored_depth += 1
+        attrs_by_name = {name.casefold(): (value or "") for name, value in attrs}
+        content_main = attrs_by_name.get("id", "").casefold() == "content__main"
+        if not self._target_found and (content_main or (lowered == "main" and not self._prefer_content_main)):
+            self._target_found = True
+            self._target_depth = 1
+        elif self._target_found and self._target_depth and lowered not in self._VOID_TAGS:
+            self._target_depth += 1
+        if self._target_found and lowered in self._CHROME_TAGS:
+            self._chrome_depth += 1
         if not self._ignored_depth and lowered in self._BREAK_TAGS:
             self._parts.append("\n")
+            if self._target_found and self._target_depth and not self._chrome_depth:
+                self._target_parts.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
         lowered = tag.casefold()
         if lowered in self._IGNORED_TAGS and self._ignored_depth:
             self._ignored_depth -= 1
+        if self._target_found and lowered in self._CHROME_TAGS and self._chrome_depth:
+            self._chrome_depth -= 1
         if not self._ignored_depth and lowered in self._BREAK_TAGS:
             self._parts.append("\n")
+            if self._target_found and self._target_depth and not self._chrome_depth:
+                self._target_parts.append("\n")
+        if self._target_found and self._target_depth:
+            self._target_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if not self._ignored_depth:
             self._parts.append(data)
+            if self._target_found and self._target_depth and not self._chrome_depth:
+                self._target_parts.append(data)
 
     def text(self) -> str:
+        parts = self._target_parts if self._target_found else self._parts
         return "\n".join(
-            " ".join(line.split()) for line in "".join(self._parts).splitlines() if line.split()
+            " ".join(line.split()) for line in "".join(parts).splitlines() if line.split()
         )
 
 
 def _visible_text(content: str, media_type: str) -> str:
     if "html" not in media_type.casefold() and not content.lstrip().casefold().startswith("<!doctype html"):
         return content
-    parser = _VisibleTextParser()
+    parser = _VisibleTextParser(
+        prefer_content_main=bool(re.search(r"id\s*=\s*['\"]content__main['\"]", content, re.IGNORECASE))
+    )
     parser.feed(content)
     parser.close()
     return parser.text()
