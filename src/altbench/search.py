@@ -26,7 +26,7 @@ class _CfpbLinkParser(HTMLParser):
         self._href: str | None = None
         self._text: list[str] = []
         self._div_depth = 0
-        self._result_depth: int | None = None
+        self._result_depths: list[int] = []
         self.links: list[tuple[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -36,9 +36,9 @@ class _CfpbLinkParser(HTMLParser):
             self._div_depth += 1
             classes = (values.get("class") or "").split()
             if "search-result" in classes:
-                self._result_depth = self._div_depth
+                self._result_depths.append(self._div_depth)
             return
-        if lowered != "a" or self._result_depth is None:
+        if lowered != "a" or not self._result_depths:
             return
         href = values.get("href")
         if isinstance(href, str):
@@ -52,8 +52,8 @@ class _CfpbLinkParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         lowered = tag.casefold()
         if lowered == "div":
-            if self._result_depth == self._div_depth:
-                self._result_depth = None
+            if self._result_depths and self._result_depths[-1] == self._div_depth:
+                self._result_depths.pop()
             self._div_depth = max(0, self._div_depth - 1)
             return
         if lowered != "a" or self._href is None:

@@ -54,6 +54,31 @@ User-provided URLs are the primary evidence path. The checked-in Harness TOML al
 
 `research.selection = "first_fetchable"` is the checked-in mechanical control: it loads the first retrievable bounded hit. `research.selection = "model_selected"` is an explicit, disabled-by-default experiment: search first returns a current-turn catalog, then the selected candidate model may request a listed result ID for fetching on its next call. Neither mode applies a hidden legal-relevance score. `research.max_no_progress_iterations = 2` bounds repeated, duplicate, rejected, or otherwise fruitless work, and `research.max_iterations_per_stage = 3` prevents changing tool requests from keeping any one stage alive indefinitely.
 
+## Workspace candidate
+
+`builtin:workspace` is experimental, disabled, and unpromoted. It is a lexical, bounded-only candidate. It does not use semantic retrieval, reranking, or a host legal-rule checker. Do not change the checked-in Harness file to enable it.
+
+To test it, paste this unsaved example into the Harness editor for a new run:
+
+```toml
+stages = ["builtin:workspace"]
+carry_stage_notes = true
+
+[workspace]
+max_iterations = 8
+min_iterations = 1
+max_pins = 24
+max_pin_chars = 24000
+max_pin_slice_chars = 6000
+review_on_finish = true
+first_pass_instruction = ""
+second_pass_instruction = ""
+```
+
+The Staged panel then shows `Workspace`. The frozen run strip shows its bounds and says stage notes are not used. The model can keep one draft and exact source or conversation slices. The host only applies the bounds and records the result.
+
+The two optional pass instructions apply only to the matching Staged Workspace call. They do not change Raw or the shared core prompt. Keep them empty for the original condition. Their exact text freezes with the run and changes its Run History setup identity.
+
 ## Experimental plugins
 
 AltBench discovers manifests only from `plugins/<plugin-id>/plugin.toml` at the start of each new run. Delivered plugins are experimental and disabled by default. Enable a ready plugin by adding its `plugin:` reference and settings to Harness TOML; disable it by removing that reference. The running host does not need a rebuild or restart.

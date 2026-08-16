@@ -43,6 +43,7 @@ class _VisibleTextParser(HTMLParser):
         self._target_parts: list[str] = []
         self._ignored_depth = 0
         self._target_depth = 0
+        self._target_tags: list[str] = []
         self._target_found = False
         self._chrome_depth = 0
         self._prefer_content_main = prefer_content_main
@@ -56,14 +57,23 @@ class _VisibleTextParser(HTMLParser):
         if not self._target_found and (content_main or (lowered == "main" and not self._prefer_content_main)):
             self._target_found = True
             self._target_depth = 1
+            self._target_tags = [lowered]
         elif self._target_found and self._target_depth and lowered not in self._VOID_TAGS:
             self._target_depth += 1
+            self._target_tags.append(lowered)
         if self._target_found and lowered in self._CHROME_TAGS:
             self._chrome_depth += 1
         if not self._ignored_depth and lowered in self._BREAK_TAGS:
             self._parts.append("\n")
             if self._target_found and self._target_depth and not self._chrome_depth:
                 self._target_parts.append("\n")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Keep self-closing void elements from closing the selected target."""
+        if tag.casefold() in self._VOID_TAGS:
+            self.handle_starttag(tag, attrs)
+            return
+        super().handle_startendtag(tag, attrs)
 
     def handle_endtag(self, tag: str) -> None:
         lowered = tag.casefold()
@@ -75,7 +85,8 @@ class _VisibleTextParser(HTMLParser):
             self._parts.append("\n")
             if self._target_found and self._target_depth and not self._chrome_depth:
                 self._target_parts.append("\n")
-        if self._target_found and self._target_depth:
+        if self._target_tags and lowered == self._target_tags[-1]:
+            self._target_tags.pop()
             self._target_depth -= 1
 
     def handle_data(self, data: str) -> None:
@@ -328,7 +339,12 @@ class DirectSourceLoader:
         connect_url = urlunsplit(
             (parsed.scheme, f"{address}{port}", parsed.path, parsed.query, parsed.fragment)
         )
-        host_header = host if parsed.port is None else f"{host}:{parsed.port}"
+        try:
+            requested_literal = ipaddress.ip_address(host.rstrip("."))
+        except ValueError:
+            requested_literal = None
+        header_host = f"[{host}]" if requested_literal is not None and requested_literal.version == 6 else host
+        host_header = header_host if parsed.port is None else f"{header_host}:{parsed.port}"
         extensions = {"sni_hostname": host.encode("idna")} if parsed.scheme == "https" else {}
         return connect_url, {"Host": host_header}, extensions
 

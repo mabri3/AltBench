@@ -9,7 +9,7 @@ import threading
 import time
 import tomllib
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from collections.abc import Callable
 from typing import Any, Mapping, Sequence
@@ -19,6 +19,10 @@ from .contracts import MemoryOperation, MemoryStrategy, MemoryView, RunState, So
 from .stages import AnswerStage, build_stages
 from .trace import JsonlTrace
 from .search import search_result_id
+from .workspace import (
+    WorkspaceState, apply_pin_operations, build_workspace_messages, parse_workspace_output,
+    parse_workspace_settings, start_workspace_turn, update_draft, workspace_schema, workspace_snapshot,
+)
 
 
 @dataclass(frozen=True)
@@ -30,6 +34,7 @@ class HarnessConfig:
     source_settings: Mapping[str, Any] = field(default_factory=dict)
     plugin_settings: Mapping[str, Any] = field(default_factory=dict)
     carry_stage_notes: bool = True
+    workspace_settings: Mapping[str, Any] = field(default_factory=dict)
 
     @property
     def source_loaders(self) -> tuple[str, ...]:
@@ -97,8 +102,9 @@ def parse_harness_toml(text: str) -> HarnessConfig:
     research = config.get("research", {})
     sources = config.get("sources", {})
     plugins = config.get("plugins", {})
-    if not all(isinstance(item, dict) for item in (memory, research, sources, plugins)):
-        raise ValueError("Harness TOML memory, research, sources, and plugins settings must be tables")
+    workspace = config.get("workspace", {})
+    if not all(isinstance(item, dict) for item in (memory, research, sources, plugins, workspace)):
+        raise ValueError("Harness TOML memory, research, sources, plugins, and workspace settings must be tables")
     strategy = memory.get("strategy", "lexical_tools")
     if not isinstance(strategy, str) or not strategy:
         raise ValueError("Harness TOML `memory.strategy` must be a non-empty name")
@@ -107,7 +113,7 @@ def parse_harness_toml(text: str) -> HarnessConfig:
         raise ValueError("Harness TOML `carry_stage_notes` must be true or false")
     parsed = HarnessConfig(
         tuple(names), strategy, dict(memory), dict(research), dict(sources), dict(plugins),
-        carry_stage_notes,
+        carry_stage_notes, dict(workspace),
     )
     validate_harness_config(parsed)
     return parsed
@@ -137,11 +143,30 @@ def validate_harness_config(config: HarnessConfig) -> None:
     """Validate that frozen stage and memory choices can actually be built."""
     from .stages import STAGE_REGISTRY
 
+    workspace_enabled = config.stages == ("builtin:workspace",)
+    if "workspace" in config.stages:
+        raise ValueError("workspace stage must be configured exactly as builtin:workspace")
+    if config.workspace_settings and not workspace_enabled:
+        raise ValueError("workspace settings require stages = [\"builtin:workspace\"]")
+    if "builtin:workspace" in config.stages and not workspace_enabled:
+        raise ValueError("builtin:workspace must be the sole configured stage")
+    if workspace_enabled:
+        parse_workspace_settings(config.workspace_settings)
+        if config.memory_strategy not in {"lexical_tools", "full_context"}:
+            raise ValueError(
+                "workspace requires memory.strategy to be \"lexical_tools\" or \"full_context\""
+            )
+        if config.retrievers != ("builtin:lexical",):
+            raise ValueError("workspace requires memory.retrievers = [\"builtin:lexical\"]")
+        if config.reranker:
+            raise ValueError("workspace requires no memory.reranker")
+        if config.assembler != "builtin:bounded":
+            raise ValueError("workspace requires memory.assembler = \"builtin:bounded\"")
     builtin_stages = {
         name.split(":", 1)[1] if name.startswith("builtin:") else name
         for name in config.stages if not name.startswith("plugin:")
     }
-    unknown = [name for name in builtin_stages if name not in STAGE_REGISTRY]
+    unknown = [name for name in builtin_stages if name not in STAGE_REGISTRY and name != "workspace"]
     if unknown:
         raise ValueError(f"unknown configured stage: {unknown[0]}")
     build_memory_strategy(config)
@@ -284,6 +309,8 @@ class ExperimentHarness:
         raw_model: Any | None = None,
         staged_model: Any | None = None,
         plugin_prompts: Mapping[str, str] | None = None,
+        on_arm_complete: Callable[[ArmResult], None] | None = None,
+        cancel_check: Callable[[], bool] | None = None,
     ):
         self.config = config or HarnessConfig(memory_strategy=getattr(memory, "name", "lexical_tools"))
         self.memory = memory or build_memory_strategy(self.config)
@@ -309,6 +336,8 @@ class ExperimentHarness:
             self._shared_model_serialized = True
         self.prompts = dict(prompts)
         self.plugin_prompts = dict(plugin_prompts or {})
+        self.on_arm_complete = on_arm_complete
+        self.cancel_check = cancel_check
         self.trace_root = Path(trace_root)
         if search_transports is not None and search_transport is not None:
             raise ValueError("provide search_transports or search_transport, not both")
@@ -335,6 +364,8 @@ class ExperimentHarness:
             "research": dict(self.config.research_settings),
             "stage_notes": {"carry": self.config.carry_stage_notes},
             "stages": list(self.config.stages), "source_ids": sorted(source_map),
+            "workspace": (asdict(parse_workspace_settings(self.config.workspace_settings))
+                          if self.config.stages == ("builtin:workspace",) else None),
         })
         if self._shared_model_serialized:
             trace.append({"type": "provider_concurrency_diagnostic", "message":
@@ -389,6 +420,8 @@ class ExperimentHarness:
                     arm.status = "no_answer" if not arm.answer else "answered"
                     run.trace.append({"type": "arm_error", "arm": arm.arm, "turn": run.turn,
                                       "error": arm.diagnostics[-1]})
+                if self.on_arm_complete is not None:
+                    self.on_arm_complete(arm)
         run.trace.append({"type": "turn_finished", "turn": run.turn, "broadcast_id": shared_id,
                           "raw_status": run.raw.status, "staged_status": run.staged.status})
 
@@ -446,6 +479,9 @@ class ExperimentHarness:
                           "iteration": "timeout_answer", "error": arm.diagnostics[-1]})
 
     def _run_staged(self, arm: ArmResult, trace: JsonlTrace, turn: int) -> None:
+        if self.config.stages == ("builtin:workspace",):
+            self._run_workspace(arm, trace, turn)
+            return
         started = time.monotonic()
         timeout_seconds = self._emergency_timeout_seconds()
         deadline = started + timeout_seconds
@@ -470,6 +506,7 @@ class ExperimentHarness:
             iteration = 0
             no_progress_iterations = 0
             pending_answer: str | None = None
+            latest_answer_raw_output: str | None = None
             while True:
                 if self._cancel_requested(arm.state) and stage.name != "answer":
                     cancelled = True
@@ -483,8 +520,8 @@ class ExperimentHarness:
                     trace.append({"type": "stage_iteration_bound", "arm": "staged",
                                   "turn": turn, "stage": stage.name,
                                   "max_iterations_per_stage": self.config.max_iterations_per_stage})
-                    if stage.name == "answer" and pending_answer:
-                        self._finish_stage(arm, pending_answer, None, trace, turn, stage.name)
+                    if stage.name == "answer" and (pending_answer or latest_answer_raw_output):
+                        self._finish_stage(arm, pending_answer, latest_answer_raw_output, trace, turn, stage.name)
                     break
                 if time.monotonic() >= deadline:
                     timed_out = True
@@ -575,6 +612,8 @@ class ExperimentHarness:
                     if stage.name == "answer" and stage_result.final_answer:
                         pending_answer = stage_result.final_answer
                         arm.state.metadata["pending_answer"] = pending_answer
+                    if stage.name == "answer" and isinstance(stage_result.raw_output, str) and stage_result.raw_output.strip():
+                        latest_answer_raw_output = stage_result.raw_output
                     if self._cancel_requested(arm.state):
                         cancelled = True
                         # If the in-flight Answer call already produced usable
@@ -599,8 +638,8 @@ class ExperimentHarness:
                         trace.append({"type": "research_no_progress", "arm": "staged", "turn": turn,
                                       "stage": stage.name, "iteration": iteration,
                                       "max_no_progress_iterations": self.config.max_no_progress_iterations})
-                        if stage.name == "answer" and pending_answer:
-                            self._finish_stage(arm, pending_answer, stage_result.raw_output,
+                        if stage.name == "answer" and (pending_answer or latest_answer_raw_output):
+                            self._finish_stage(arm, pending_answer, latest_answer_raw_output,
                                                trace, turn, stage.name)
                         break
                     if not requested_work:
@@ -626,6 +665,229 @@ class ExperimentHarness:
                 pending = arm.state.metadata.get("pending_answer")
                 if isinstance(pending, str) and pending.strip():
                     self._finish_stage(arm, pending, None, trace, turn, "answer")
+        arm.latency_ms += (time.monotonic() - started) * 1000
+        self._complete_arm(arm, trace, turn)
+
+    def _run_workspace(self, arm: ArmResult, trace: JsonlTrace, turn: int) -> None:
+        """Run the deliberately narrow persistent-draft candidate route."""
+        started = time.monotonic()
+        settings = parse_workspace_settings(self.config.workspace_settings)
+        state = arm.state.metadata.get("workspace_state")
+        if not isinstance(state, WorkspaceState):
+            state = WorkspaceState()
+            arm.state.metadata["workspace_state"] = state
+        start_workspace_turn(state)
+        arm.state.metadata["workspace_no_progress"] = 0
+        timeout_seconds = self._emergency_timeout_seconds()
+        deadline = started + timeout_seconds
+        publication_reason = "no_draft"
+        errors: list[str] = []
+        trace.append({"type": "workspace_started", "arm": "staged", "turn": turn,
+                      "settings": workspace_snapshot(state, settings, turn=turn)["settings"]})
+        for iteration in range(1, settings.max_iterations + 1):
+            if self._cancel_requested(arm.state):
+                publication_reason = "cancelled"
+                errors.append("workspace cancelled")
+                trace.append({"type": "workspace_cancelled", "arm": "staged", "turn": turn,
+                              "iteration": iteration})
+                break
+            if time.monotonic() >= deadline:
+                publication_reason = "timeout"
+                errors.append("workspace emergency timeout")
+                trace.append({"type": "emergency_timeout", "arm": "staged", "turn": turn,
+                              "stage": "workspace", "timeout_seconds": timeout_seconds})
+                break
+            try:
+                view = self.memory.prepare("workspace", arm.state)
+                trace.append({"type": "memory_prepared", "arm": "staged", "turn": turn,
+                              "stage": "workspace", "iteration": iteration, "content": view.content,
+                              "available_operations": list(view.available_operations),
+                              "included_source_ids": list(view.included_source_ids)})
+            except Exception as exc:
+                view = MemoryView(content="")
+                error = f"workspace memory failed: {type(exc).__name__}: {exc}"
+                errors.append(error); arm.diagnostics.append(error)
+                trace.append({"type": "memory_error", "arm": "staged", "turn": turn,
+                              "stage": "workspace", "iteration": iteration, "error": error})
+            memory_enabled = bool(view.available_operations)
+            search_enabled = bool(self.search_transports)
+            fetch_enabled = search_enabled and self.config.research_selection == "model_selected"
+            messages = build_workspace_messages(
+                core_prompt=self.prompts.get("core", ""), run_state=arm.state,
+                memory_view=view, state=state, iteration=iteration,
+                min_iterations=settings.min_iterations,
+                first_pass_instruction=settings.first_pass_instruction,
+                second_pass_instruction=settings.second_pass_instruction,
+            )
+            try:
+                result = self.staged_model.call(messages, workspace_schema(
+                    memory_enabled=memory_enabled, search_enabled=search_enabled,
+                    fetch_enabled=fetch_enabled,
+                ))
+                self._record_model_call(arm, trace, turn, "workspace", self.staged_model)
+                step = parse_workspace_output(result.text, memory_enabled=memory_enabled,
+                                              search_enabled=search_enabled,
+                                              fetch_enabled=fetch_enabled)
+            except Exception as exc:
+                self._record_model_call(arm, trace, turn, "workspace", self.staged_model)
+                error = f"workspace call failed: {type(exc).__name__}: {exc}"
+                errors.append(error); arm.diagnostics.append(error)
+                trace.append({"type": "workspace_step", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "status": "error", "error": error})
+                publication_reason = "call_failure"
+                break
+            trace.append({"type": "workspace_step", "arm": "staged", "turn": turn,
+                          "iteration": iteration, "raw_output": result.text,
+                          "parse_error": step.parse_error, "errors": list(step.errors),
+                          "finish": step.finish})
+            step_errors = ([step.parse_error] if step.parse_error else []) + list(step.errors)
+            errors.extend(step_errors)
+            for error in step_errors:
+                if error not in arm.diagnostics:
+                    arm.diagnostics.append(error)
+            draft_changed = update_draft(state, step.draft)
+            if draft_changed:
+                trace.append({"type": "workspace_draft_updated", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "revision": state.revision, "draft": state.draft})
+            prior_pins = dict(state.pins)
+            mutation = apply_pin_operations(state, step.pin_operations, arm.state, settings)
+            for pin_id in mutation.added:
+                trace.append({"type": "workspace_pin_added", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "pin": asdict(state.pins[pin_id])})
+            for pin_id in mutation.removed:
+                trace.append({"type": "workspace_pin_removed", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "pin": asdict(prior_pins[pin_id])})
+            errors.extend(mutation.errors)
+            for error in mutation.errors:
+                trace.append({"type": "workspace_pin_rejected", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "error": error})
+            observation_count, diagnostic_count = len(arm.state.observations), len(arm.diagnostics)
+            memory_progress = self._execute_memory_operations(
+                arm, step.memory_operations, trace, turn, "workspace", iteration
+            )
+            fetch_progress = self._execute_fetches(
+                arm, step.fetch_result_ids, trace, turn, "workspace", iteration
+            )
+            search_progress = self._execute_searches(
+                arm, step.search_queries, trace, turn, "workspace", iteration
+            )
+            state.latest_results = (
+                step_errors + list(mutation.errors) + arm.state.observations[observation_count:]
+                + arm.diagnostics[diagnostic_count:]
+            )
+            errors.extend(arm.diagnostics[diagnostic_count:])
+            requested_work = bool(
+                step.memory_operations or step.search_queries or step.fetch_result_ids
+            )
+            if step.finish and requested_work:
+                state.latest_results.append(
+                    "Finish was deferred because this call requested tool work. "
+                    "Inspect these results on the next workspace call before finishing."
+                )
+                trace.append({"type": "workspace_finish_deferred", "arm": "staged",
+                              "turn": turn, "iteration": iteration,
+                              "memory_operations": len(step.memory_operations),
+                              "search_queries": len(step.search_queries),
+                              "fetch_result_ids": len(step.fetch_result_ids)})
+            elif step.finish and iteration < settings.min_iterations:
+                state.latest_results.append(
+                    f"Finish was deferred because this condition requires at least "
+                    f"{settings.min_iterations} normal workspace calls. Use the next pass to "
+                    "re-read the complete evidence and user request, then revise the draft."
+                )
+                trace.append({"type": "workspace_finish_deferred_min_iterations", "arm": "staged",
+                              "turn": turn, "iteration": iteration,
+                              "min_iterations": settings.min_iterations})
+            elif step.finish:
+                state.finish_requested = True
+                trace.append({"type": "workspace_finish_requested", "arm": "staged", "turn": turn,
+                              "iteration": iteration, "has_draft": bool(state.draft.strip())})
+                if not state.draft.strip():
+                    errors.append("workspace finish requested without a draft")
+                    publication_reason = "finish_without_draft"
+                    break
+                else:
+                    publication_reason = "finished"
+                skip_review = False
+                if state.draft.strip() and settings.review_on_finish and self._cancel_requested(arm.state):
+                    publication_reason = "cancelled"
+                    errors.append("workspace cancelled before review")
+                    trace.append({"type": "workspace_cancelled", "arm": "staged", "turn": turn,
+                                  "iteration": iteration, "action": "publish_draft_before_review"})
+                    skip_review = True
+                elif state.draft.strip() and settings.review_on_finish and time.monotonic() >= deadline:
+                    publication_reason = "timeout"
+                    errors.append("workspace emergency timeout before review")
+                    trace.append({"type": "emergency_timeout", "arm": "staged", "turn": turn,
+                                  "stage": "workspace_review", "iteration": iteration,
+                                  "timeout_seconds": timeout_seconds,
+                                  "action": "publish_draft_before_review"})
+                    skip_review = True
+                if state.draft.strip() and settings.review_on_finish and not skip_review:
+                    try:
+                        trace.append({"type": "workspace_review_started", "arm": "staged", "turn": turn,
+                                      "iteration": iteration, "revision": state.revision})
+                        review_messages = build_workspace_messages(
+                            core_prompt=self.prompts.get("core", ""), run_state=arm.state,
+                            memory_view=MemoryView(content=""), state=state, review=True,
+                        )
+                        review_result = self.staged_model.call(review_messages, workspace_schema(
+                            memory_enabled=False, search_enabled=False, fetch_enabled=False, review=True,
+                        ))
+                        self._record_model_call(arm, trace, turn, "workspace_review", self.staged_model)
+                        review_step = parse_workspace_output(review_result.text, memory_enabled=False,
+                                                             search_enabled=False, fetch_enabled=False, review=True)
+                        review_errors = ([review_step.parse_error] if review_step.parse_error else []) + list(review_step.errors)
+                        errors.extend(review_errors)
+                        if update_draft(state, review_step.draft):
+                            trace.append({"type": "workspace_draft_updated", "arm": "staged", "turn": turn,
+                                          "iteration": iteration, "revision": state.revision, "draft": state.draft,
+                                          "review": True})
+                        state.review_completed = True
+                        trace.append({"type": "workspace_review_finished", "arm": "staged", "turn": turn,
+                                      "iteration": iteration, "parse_error": review_step.parse_error,
+                                      "errors": list(review_step.errors), "revision": state.revision})
+                        publication_reason = "reviewed_finish"
+                    except Exception as exc:
+                        self._record_model_call(arm, trace, turn, "workspace_review", self.staged_model)
+                        error = f"workspace review failed: {type(exc).__name__}: {exc}"
+                        errors.append(error); arm.diagnostics.append(error)
+                        trace.append({"type": "workspace_review_error", "arm": "staged", "turn": turn,
+                                      "iteration": iteration, "error": error})
+                        publication_reason = "review_failure"
+                if state.draft.strip():
+                    break
+            progress = (draft_changed or bool(mutation.added) or bool(mutation.removed)
+                        or memory_progress or fetch_progress or search_progress)
+            if not progress:
+                state.latest_results.append("No new work was requested or returned.")
+                no_progress = arm.state.metadata.get("workspace_no_progress", 0) + 1
+                arm.state.metadata["workspace_no_progress"] = no_progress
+                if no_progress >= self.config.max_no_progress_iterations:
+                    publication_reason = "no_progress"
+                    trace.append({"type": "workspace_no_progress", "arm": "staged", "turn": turn,
+                                  "iteration": iteration,
+                                  "max_no_progress_iterations": self.config.max_no_progress_iterations})
+                    break
+            else:
+                arm.state.metadata["workspace_no_progress"] = 0
+        else:
+            publication_reason = "iteration_bound"
+            trace.append({"type": "workspace_iteration_bound", "arm": "staged", "turn": turn,
+                          "max_iterations": settings.max_iterations})
+        if state.draft.strip():
+            self._finish_stage(arm, state.draft, None, trace, turn, "workspace")
+            trace.append({"type": "workspace_published", "arm": "staged", "turn": turn,
+                          "reason": publication_reason, "revision": state.revision, "draft": state.draft})
+        else:
+            trace.append({"type": "workspace_published", "arm": "staged", "turn": turn,
+                          "reason": publication_reason, "draft": None})
+            trace.append({"type": "workspace_fallback", "arm": "staged", "turn": turn,
+                          "reason": publication_reason})
+            self._best_effort_answer(arm, trace, turn)
+        state_value = workspace_snapshot(state, settings, turn=turn)
+        state_value.update({"errors": errors, "publication_reason": publication_reason})
+        trace.write_artifact(f"workspace-state-staged-turn-{turn}.json", json.dumps(state_value, indent=2))
         arm.latency_ms += (time.monotonic() - started) * 1000
         self._complete_arm(arm, trace, turn)
 
@@ -774,6 +1036,11 @@ class ExperimentHarness:
                 query_catalog.extend(catalog)
                 status = "results" if hits else "empty"
                 outcomes.append(f"{backend}: {status}")
+                for detail in getattr(transport, "last_errors", []):
+                    if isinstance(detail, str) and detail.strip():
+                        diagnostic = f"search {backend}: {detail}"
+                        if diagnostic not in arm.diagnostics:
+                            arm.diagnostics.append(diagnostic)
                 trace.append({
                     "type": "search_attempt", "arm": "staged", "turn": turn, "stage": stage,
                     "iteration": iteration, "query": normalized, "transport_id": backend,
@@ -866,15 +1133,15 @@ class ExperimentHarness:
                           "selector": selector, "query": query, "reason": "fetch_bound",
                           "max_fetches_per_query": self.config.max_fetches_per_query})
             return False
-        fetch_counts[query] = used + 1
-        trace.append({"type": "source_fetch_selected", "arm": "staged", "turn": turn,
-                      "stage": stage, "iteration": iteration, "result_id": result_id,
-                      "selector": selector, "transport_id": backend, "url": hit.url})
         existing = self._duplicate_source(arm.state.sources.values(), result_url=hit.url)
         if existing is not None:
             self._record_duplicate(trace, arm, turn, stage, iteration, result_id, hit.url,
                                    existing, "result_url")
             return False
+        fetch_counts[query] = used + 1
+        trace.append({"type": "source_fetch_selected", "arm": "staged", "turn": turn,
+                      "stage": stage, "iteration": iteration, "result_id": result_id,
+                      "selector": selector, "transport_id": backend, "url": hit.url})
         try:
             source = self.source_loader.load(SourceInput("discovered_url", hit.url, hit.title))
             if not source.text.strip():
@@ -948,9 +1215,8 @@ class ExperimentHarness:
             sections.append(f"Stored conversation:\n{history}")
         return MemoryView(content="\n\n".join(sections), included_source_ids=tuple(state.sources))
 
-    @staticmethod
-    def _cancel_requested(state: RunState) -> bool:
-        return state.metadata.get("cancel_requested") is True
+    def _cancel_requested(self, state: RunState) -> bool:
+        return bool(self.cancel_check and self.cancel_check()) or state.metadata.get("cancel_requested") is True
 
     def _record_model_call(self, arm: ArmResult, trace: JsonlTrace, turn: int, stage: str,
                            model: _ObservedModel) -> bool:

@@ -89,6 +89,11 @@ def _extract_pdf(raw: bytes) -> str:
 
 def _cell_text(cell: Any) -> str:
     parts = [paragraph.text.strip() for paragraph in cell.paragraphs if paragraph.text.strip()]
+    for table in cell.tables:
+        for row in table.rows:
+            cells = [_cell_text(nested_cell) for nested_cell in row.cells]
+            if any(cells):
+                parts.append("\t".join(cells).rstrip())
     return "\n".join(parts)
 
 

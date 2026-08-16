@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import copy
 import hashlib
 import json
 import subprocess
@@ -32,6 +33,7 @@ from .search import build_search_transports
 from .sources import DirectSourceLoader
 from .stages import build_stages
 from .trace import JsonlTrace
+from .workspace import parse_workspace_settings
 
 
 STARTER_QUESTION = (
@@ -55,8 +57,9 @@ PROMPT_NAMES = ("core", "analyze", "research", "judge")
 class PromptStore:
     def __init__(self, root: Path) -> None:
         self.root = root
-        self._lock = threading.Lock()
-        self._values = self._load()
+        self._lock = threading.RLock()
+        with self._lock:
+            self._values = self._load()
         # Startup must fail clearly if the checked-in starter is invalid.
         _validate_harness(self._values["harness"])
 
@@ -74,8 +77,8 @@ class PromptStore:
         values = _prompt_files(supplied)
         # Validate before changing any in-memory or on-disk value. This is what
         # keeps the last valid TOML active when the editor contains an error.
-        _validate_harness(values["harness"])
         with self._lock:
+            _validate_harness(values["harness"])
             for name in PROMPT_NAMES:
                 (self.root / "prompts" / f"{name}.md").write_text(values[name], encoding="utf-8")
             (self.root / "config" / "harness.toml").write_text(values["harness"], encoding="utf-8")
@@ -88,8 +91,8 @@ class PromptStore:
         """Pick up direct file edits while preserving unsaved browser edits."""
         values = _prompt_files(supplied)
         base = _prompt_files(baseline) if baseline is not None else None
-        disk = self._load()
         with self._lock:
+            disk = self._load()
             for name in (*PROMPT_NAMES, "harness"):
                 unchanged = values[name] == (base[name] if base is not None else self._values[name])
                 if unchanged:
@@ -108,7 +111,10 @@ class RunEntry:
     evaluations: list[dict[str, Any]] = field(default_factory=list)
     resource_at_evaluation: dict[str, dict[str, float | None]] = field(default_factory=dict)
     action_running: bool = True
-    lock: threading.Lock = field(default_factory=threading.Lock)
+    run_diagnostics: list[str] = field(default_factory=list)
+    cancel_signal: threading.Event = field(default_factory=threading.Event)
+    published_snapshot: Mapping[str, Any] = field(default_factory=dict)
+    lock: threading.RLock = field(default_factory=threading.RLock)
 
 
 def _prompt_files(value: Mapping[str, Any]) -> dict[str, str]:
@@ -126,11 +132,12 @@ def _validate_harness(text: str) -> Any:
     config = parse_harness_toml(text)
     try:
         build_memory_strategy(config)
-        build_stages(
-            config.stages,
-            object(),
-            {name: "" for name in config.stages if name.startswith("plugin:")},
-        )
+        if config.stages != ("builtin:workspace",):
+            build_stages(
+                config.stages,
+                object(),
+                {name: "" for name in config.stages if name.startswith("plugin:")},
+            )
     except (TypeError, ValueError) as exc:
         raise ValueError(f"Harness configuration needs fixing: {exc}") from exc
     return config
@@ -203,7 +210,7 @@ def _frozen_condition(choice: ModelChoice, config: Any) -> Mapping[str, Any]:
         if config.memory_strategy == "full_context"
         else "catalog plus list/search/read"
     )
-    return MappingProxyType({
+    condition = {
         "provider": choice.provider,
         "model": choice.model,
         "effort": choice.effort,
@@ -215,7 +222,10 @@ def _frozen_condition(choice: ModelChoice, config: Any) -> Mapping[str, Any]:
         ),
         "carry_stage_notes": config.carry_stage_notes,
         "stages": tuple(config.stages),
-    })
+    }
+    if config.stages == ("builtin:workspace",):
+        condition["workspace"] = asdict(parse_workspace_settings(config.workspace_settings))
+    return MappingProxyType(condition)
 
 
 def _persist_discoveries(run: BenchmarkRun, *, turn: int) -> None:
@@ -245,18 +255,47 @@ def _arm_snapshot(arm: ArmResult) -> dict[str, Any]:
     return result
 
 
+def _published_value(entry: RunEntry) -> dict[str, Any]:
+    trace_summary = entry.run.trace.summary()
+    return {
+        "run_id": entry.run.run_id,
+        "turn": entry.run.turn,
+        "condition": dict(entry.condition),
+        "raw": _arm_snapshot(entry.run.raw),
+        "staged": _arm_snapshot(entry.run.staged),
+        "evaluation": dict(entry.evaluation),
+        "action_running": entry.action_running,
+        "diagnostics": list(entry.run_diagnostics),
+        **trace_summary,
+    }
+
+
+def _publish(
+    entry: RunEntry,
+    completed_arm: ArmResult | None = None,
+    *,
+    preserve_arms: bool = False,
+) -> None:
+    """Freeze one complete API DTO after a lifecycle boundary."""
+    with entry.lock:
+        if (completed_arm is None and not preserve_arms) or not entry.published_snapshot:
+            value = _published_value(entry)
+        else:
+            value = copy.deepcopy(dict(entry.published_snapshot))
+            current = _published_value(entry)
+            for name in ("run_id", "turn", "condition", "evaluation", "action_running", "diagnostics",
+                         "event_count", "recent_events", "trace_errors"):
+                value[name] = current[name]
+            if completed_arm is not None:
+                value[completed_arm.arm] = _arm_snapshot(completed_arm)
+        entry.published_snapshot = MappingProxyType(copy.deepcopy(value))
+
+
 def _snapshot(entry: RunEntry) -> dict[str, Any]:
     with entry.lock:
-        return {
-            "run_id": entry.run.run_id,
-            "turn": entry.run.turn,
-            "condition": dict(entry.condition),
-            "raw": _arm_snapshot(entry.run.raw),
-            "staged": _arm_snapshot(entry.run.staged),
-            "evaluation": dict(entry.evaluation),
-            "action_running": entry.action_running,
-            "events": entry.run.trace.events(),
-        }
+        if not entry.published_snapshot:
+            _publish(entry)
+        return copy.deepcopy(dict(entry.published_snapshot))
 
 
 def _plain_error(status: int, message: str) -> HTTPException:
@@ -439,6 +478,7 @@ def create_app(
             judge_prompt=supplied_prompts["judge"],
             condition=_frozen_condition(choice, config),
         )
+        _publish(entry)
         with entries_lock:
             entries[run_id] = entry
 
@@ -470,7 +510,7 @@ def create_app(
                     trace.append({"type": "plugin_resolved", "plugin": plugin})
                 loader = ActiveSourceLoader(
                     source_loader_factory(), config.source_loaders, resolved_plugins.source_loaders,
-                    cancel_check=lambda: (
+                    cancel_check=lambda: entry.cancel_signal.is_set() or (
                         raw_state.metadata.get("cancel_requested") is True
                         or staged_state.metadata.get("cancel_requested") is True
                     ),
@@ -486,6 +526,7 @@ def create_app(
                     except Exception as exc:
                         failure = f"{type(exc).__name__}: {exc}"
                         failures.append({"input": asdict(source_input), "error": failure})
+                        entry.run_diagnostics.append(f"starting source failed: {failure}")
                         trace.append({"type": "starting_source_error", "input": asdict(source_input),
                                       "error": failure})
                 snapshot_value = {
@@ -504,6 +545,8 @@ def create_app(
                         "max_iterations_per_stage": config.max_iterations_per_stage,
                     },
                     "stage_notes": {"carry": config.carry_stage_notes},
+                    "workspace": (asdict(parse_workspace_settings(config.workspace_settings))
+                                  if config.stages == ("builtin:workspace",) else None),
                     "sources": [asdict(source) for source in loaded.values()],
                     "source_failures": failures,
                     "plugins": frozen_plugins,
@@ -558,6 +601,8 @@ def create_app(
                     search_transports=ordered_transports,
                     source_loader=loader,
                     plugin_prompts=resolved_plugins.prompt_stages,
+                    on_arm_complete=lambda arm: _publish(entry, arm),
+                    cancel_check=entry.cancel_signal.is_set,
                 )
                 entry.harness = harness
                 trace.append({"type": "run_started", "run_id": run_id, "question": question.strip(),
@@ -565,6 +610,7 @@ def create_app(
                               **dict(config.memory_settings)}, "stages": list(config.stages),
                               "research": snapshot_value["research"],
                               "stage_notes": snapshot_value["stage_notes"],
+                              "workspace": snapshot_value["workspace"],
                               "source_ids": sorted(loaded)})
                 harness._run_pair(run, message=question.strip(), initial=True)
                 _persist_discoveries(run, turn=0)
@@ -581,6 +627,7 @@ def create_app(
             finally:
                 with entry.lock:
                     entry.action_running = False
+                _publish(entry)
 
         threading.Thread(target=worker, name=f"altbench-run-{run_id[:8]}", daemon=True).start()
         return _snapshot(entry)
@@ -588,6 +635,12 @@ def create_app(
     @app.get("/api/runs/{run_id}")
     def get_run(run_id: str) -> dict[str, Any]:
         return _snapshot(entry_for(run_id))
+
+    @app.get("/api/runs/{run_id}/trace")
+    def get_run_trace(run_id: str) -> dict[str, Any]:
+        entry = entry_for(run_id)
+        return {"run_id": run_id, "events": entry.run.trace.events(),
+                "trace_errors": list(entry.run.trace.errors)}
 
     @app.post("/api/runs/{run_id}/cancel")
     def cancel_run(run_id: str) -> dict[str, Any]:
@@ -598,13 +651,16 @@ def create_app(
                 entry.run.raw.status == "running" or entry.run.staged.status == "running"
             ):
                 raise _plain_error(409, "There is no active candidate work to cancel.")
+            entry.cancel_signal.set()
             entry.run.raw.state.metadata["cancel_requested"] = True
             entry.run.staged.state.metadata["cancel_requested"] = True
-            entry.run.trace.append({
-                "type": "run_cancellation_requested",
-                "turn": entry.run.turn,
-                "message": "Stop optional work and make a best-effort answer.",
-            })
+            turn = entry.run.turn
+        entry.run.trace.append({
+            "type": "run_cancellation_requested",
+            "turn": turn,
+            "message": "Stop optional work and make a best-effort answer.",
+        })
+        _publish(entry, preserve_arms=True)
         return _snapshot(entry)
 
     @app.post("/api/runs/{run_id}/follow-ups")
@@ -617,13 +673,19 @@ def create_app(
             if entry.action_running or entry.harness is None:
                 raise _plain_error(409, "This run is still working. Try again when the current action finishes.")
             entry.action_running = True
+            entry.cancel_signal.clear()
             entry.run.turn += 1
             entry.run.raw.status = "running"
             entry.run.staged.status = "running"
+            entry.run.raw.answer = None
+            entry.run.staged.answer = None
+            entry.run.raw.state.final_answer = None
+            entry.run.staged.state.final_answer = None
             entry.run.raw.state.metadata.pop("cancel_requested", None)
             entry.run.staged.state.metadata.pop("cancel_requested", None)
             entry.evaluation = {"status": "idle"}
             turn = entry.run.turn
+        _publish(entry)
 
         def worker() -> None:
             try:
@@ -633,9 +695,17 @@ def create_app(
                 for arm in (entry.run.raw, entry.run.staged):
                     if arm.answer:
                         entry.run.trace.write_artifact(f"answer-{arm.arm}-turn-{turn}.md", arm.answer)
+            except Exception as exc:
+                error_message = f"Follow-up failed: {type(exc).__name__}: {exc}"
+                for arm in (entry.run.raw, entry.run.staged):
+                    if arm.status == "running":
+                        arm.status = "answered" if arm.answer else "no_answer"
+                        arm.diagnostics.append(error_message)
+                entry.run.trace.append({"type": "follow_up_error", "turn": turn, "error": error_message})
             finally:
                 with entry.lock:
                     entry.action_running = False
+                _publish(entry)
 
         threading.Thread(target=worker, name=f"altbench-followup-{run_id[:8]}", daemon=True).start()
         return _snapshot(entry)
@@ -656,6 +726,7 @@ def create_app(
                 for arm in (entry.run.raw, entry.run.staged)
             }
             prior = entry.evaluations[-1] if entry.evaluations else None
+        _publish(entry)
 
         def worker() -> None:
             try:
@@ -686,8 +757,9 @@ def create_app(
                                         "resources": incremental})
                 with entry.lock:
                     entry.evaluation = result
-                    entry.evaluations.append(result)
-                    entry.resource_at_evaluation = frozen_resources
+                    if result.get("status") == "complete":
+                        entry.evaluations.append(result)
+                        entry.resource_at_evaluation = frozen_resources
             except Exception as exc:
                 with entry.lock:
                     entry.evaluation = {"status": "error", "error":
@@ -695,6 +767,7 @@ def create_app(
             finally:
                 with entry.lock:
                     entry.action_running = False
+                _publish(entry)
 
         threading.Thread(target=worker, name=f"altbench-evaluate-{run_id[:8]}", daemon=True).start()
         return _snapshot(entry)

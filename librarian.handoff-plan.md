@@ -265,9 +265,12 @@ The tests, not prose, freeze the required ranking outcomes.
 Optimization: `speed`
 
 - Coordinator: Codex `gpt-5.6-sol`, medium effort.
-- Implementer pool: two Codex `gpt-5.6-luna`, high-effort workers.
-- Read-only source verifier: one Codex `gpt-5.6-luna`, high effort.
-- Combined reviewer: one Codex `gpt-5.6-sol`, medium effort.
+- Implementer pool: two Codex `gpt-5.6-terra`, high-effort workers.
+- Read-only source verifier: one Codex `gpt-5.6-terra`, high effort.
+- Combined reviewer: one Codex `gpt-5.6-sol`, high effort.
+- Allowed implementation-agent models are only `gpt-5.6-terra` and
+  `gpt-5.6-sol`, each at medium or high effort. Do not use Luna or any other
+  worker model. Stop and report if the required routing is unavailable.
 - Global active-agent limit: three, excluding the coordinator.
 - Review policy: one combined read-only review wave after integration.
 - Shared repository only. No worktrees, clones, commits, pushes, deployments, or
@@ -309,7 +312,7 @@ Optimization: `speed`
     - librarian.handoff-plan.md
     - plugins/librarian/tests/test_librarian.py
   risk: normal
-  implementer: luna-legal
+  implementer: terra-legal
   reviewer: combined-review
   check: root-Python JSONL schema/reference validation supplied by the coordinator
   provides: canonical routing data
@@ -326,7 +329,7 @@ Optimization: `speed`
     - src/altbench/plugins.py
     - plugins/browser-search/src/plugin.py
   risk: normal
-  implementer: luna-runtime
+  implementer: terra-runtime
   reviewer: combined-review
   check: uv run python -m compileall -q plugins/librarian/src
   provides: query implementation and protocol entrypoint
@@ -359,7 +362,7 @@ Optimization: `speed`
     - src/altbench/harness.py
     - src/altbench/sources.py
   risk: high
-  implementer: luna-source-verifier
+  implementer: terra-source-verifier
   reviewer: sol-combined-reviewer
   check: independent URL report plus concrete diff findings
   provides: accepted evidence or exact corrections
@@ -408,7 +411,7 @@ Optimization: `speed`
 5. Run the focused test and observe a real failure because runtime/data do not
    yet exist. Record that expected fail-first evidence.
 
-### Wave 1 — Two parallel Luna implementations
+### Wave 1 — Two parallel Terra implementations
 
 Dispatch `legal-catalog` and `local-search-runtime` together. Give each worker the
 exact scope above. Workers may not edit the other worker's files, shared host
@@ -439,7 +442,7 @@ before integration.
 
 ### Wave 3 — Parallel read-only verification
 
-Run the Luna source verifier and Sol combined reviewer at the same time.
+Run the Terra source verifier and Sol combined reviewer at the same time.
 
 The source verifier must load every catalog URL through AltBench's
 `DirectSourceLoader`, report requested URL, final URL, status, non-empty text,

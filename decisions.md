@@ -962,3 +962,1040 @@ Keep entries chronological and append-only. When a decision changes, add a new e
   semantic plugin, repaired retrieval results, and official CFPB/GovInfo URL
   probes reviewed on 2026-08-14. No Librarian application code was changed in
   this planning task.
+
+### 2026-08-14 — Librarian execution is restricted to Terra and Sol agents
+
+- Status: `approved routing update`
+- Context: The operator requested that Librarian implementation use only Terra
+  medium/high or Sol medium/high agents.
+- Decision: Use a Sol Medium coordinator, two parallel Terra High implementers,
+  a Terra High read-only source verifier, and a Sol High combined reviewer. Do
+  not use Luna or any other implementation-agent model. Stop instead of silently
+  substituting a model or effort when the required route is unavailable.
+- Scope: This restriction applies to agents that implement and review the
+  Librarian checkpoint. It does not change the provider or model selected inside
+  AltBench for the literal benchmark run.
+- Supersedes: The Luna worker assignments and Sol Medium reviewer assignment in
+  “Librarian identity, boundary, and multi-agent checkpoint approved.”
+
+### 2026-08-15 — Milestone: Librarian version 0.1.0 is ready and browser-accepted
+
+- Status: `experimental; ready; disabled by default; not promoted`
+- Hypothesis: A small deterministic local catalog can route ordinary Regulation
+  B and FCRA research questions to official authority fast enough to improve the
+  Staged arm's source discovery without replacing source loading or Memory.
+- Bounded implementation: Added the standalone `research_transport` command
+  plugin under `plugins/librarian/` with 17 official-source authority records,
+  nine unreviewed issue cards, a standard-library in-memory ranker, one-line
+  JSON protocol, locked plugin-local environment, and no query-time network,
+  model, embedding, database, service, or root dependency.
+- Fail-then-pass evidence: The first focused run failed only because the
+  `librarian` runtime did not exist. The implemented suite then passed 22 tests.
+  Independent review found a wrong-first permissible-purpose result and two
+  plain-language misses. Three new regressions failed, bounded catalog and
+  issue-activation corrections were applied, and the final suite reports 24
+  passing tests. Sol High re-review found no remaining material issue.
+- Source verification: Terra High loaded all 17 fixed URLs through the real
+  `DirectSourceLoader` without retry or mismatch and extracted 278,641
+  characters. Five GovInfo links resolved to official United States Code, 2024
+  Edition pages and are recorded as a published edition, not current. CFPB
+  regulation pages showed their current-regulation status.
+- Runtime evidence: The real `PluginCatalog` → `CommandPlugin` →
+  `PluginSearchTransport` path returned bounded official hits with
+  `external_calls = 0`. Final timing over 20 in-process and ten fresh-process
+  searches was 0.767 ms in-process median, 1.177 ms in-process p95, 42.573 ms
+  fresh-process median, and 44.374 ms fresh-process p95.
+- Full verification: Librarian reports 24 passing tests; the root suite reports
+  63; Python compilation, the Vite production build, and `git diff --check`
+  pass. The starting Harness SHA-256 remains
+  `c5129d5596bc98940745ce6007d175651dbbc557ccaa447e7d450bf3ec73115d`
+  and contains no Librarian reference.
+- Literal acceptance: Browser run `a12e6a97b23d40c7a3780180325a716e`
+  used `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`, full-context
+  Memory, no starting sources, and an unsaved Librarian-first fallback setting.
+  The initial Staged turn did not search. The allowed follow-up produced one
+  Librarian operation with five hits and zero external calls, loaded official
+  15 U.S.C. § 1681m from GovInfo with requested URL, final URL, and SHA-256,
+  carried it into later Research and Answer context, and returned non-empty Raw
+  and Staged answers. Raw did not search, no stage error occurred, and the
+  browser console was clean.
+- Limits and consequence: This run proves technical integration only. It does
+  not prove legal quality or complete Regulation B/FCRA coverage. Librarian
+  remains disabled and unpromoted. The next gate is a frozen-query comparison
+  plus lawyer review of correct-authority recall, answer quality, latency, and
+  catalog-maintenance cost.
+
+### 2026-08-15 — First evaluated Librarian run is promising but not causal
+
+- Status: `single evaluated run; no promotion decision`
+- Run: `16e004e31daa44d3abc839e46bfa5c1f` froze
+  `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`, full-context Memory,
+  no starting sources, and an unsaved Librarian-first fallback configuration.
+- Retrieval evidence: Research made three Librarian searches. Each returned
+  five official hits with zero external calls. The host loaded CFPB Regulation
+  B sections 1002.9 and 1002.2 and GovInfo 15 U.S.C. 1681m. The run has no
+  plugin, search, source, stage, setup, or evaluation error.
+- Quality evidence: The blinded Sol judge scored Raw `68.85` and Staged `91.0`,
+  a `+22.15` Staged difference. Staged scored `92/86/93/94/92` across legal
+  accuracy, coverage, actionability, source support, and communication. The
+  judge still found incomplete FCRA credit-score fields, overbroad treatment of
+  every smaller-loan offer as FCRA adverse action, and omitted risk-based-
+  pricing analysis.
+- Efficiency evidence: Raw used one call, 5.811 seconds, and 1,506 tokens.
+  Staged used four calls, 17.357 seconds, and 43,631 tokens. The provider did
+  not report monetary cost. The checked-in Harness SHA-256 remains
+  `c5129d5596bc98940745ce6007d175651dbbc557ccaa447e7d450bf3ec73115d`.
+- Interpretation: The result shows that this enabled whole Staged condition can
+  outperform Raw on one relevant matter. It does not isolate Librarian because
+  Raw and Staged also differ in stage calls, prompts, research, and context.
+  Promotion still requires a matched Librarian-off Staged control, repetition,
+  and lawyer review.
+
+### 2026-08-15 — Planning checkpoint: model-owned persistent workspace
+
+- Status: `plan ready; implementation not yet authorized`
+- Evidence: The repaired 15-run audit found both input coverage loss and
+  final-answer fidelity loss. The 60-day rule reached only 5 of 15 Staged final
+  inputs, while the 90-day rule reached all 15 final inputs but only 7 displayed
+  answers. The right-to-request-reasons reference reached all 15 inputs but only
+  6 answers. This makes another host-coded legal rule list the wrong first test.
+- Planned candidate: A sole `builtin:workspace` Staged condition will let the
+  selected model control Memory/search/fetch work, exact source or conversation
+  pins, one persistent full draft, and finish. The host will preserve exact
+  state, enforce mechanical bounds, run existing tools, trace every call and
+  mutation, and publish the latest draft. At most one tool-free review will use
+  the same selected model.
+- Boundary: No legal compiler, claim graph, rule IR, authority hierarchy,
+  automatic pinning/ranking, hidden helper model, generalized workflow engine,
+  workspace editor, plugin-protocol change, or default enablement is included.
+- Routing decision: Implementation and correction agents must use
+  `gpt-5.6-terra` at Medium effort. The combined reviewer must use
+  `gpt-5.6-sol` at High effort, remain read-only, and send findings to the
+  original Terra owners. OpenCode Zen, Luna, and silent model/effort
+  substitutions are excluded.
+- Handoff: `model-owned-workspace.handoff-plan.md`,
+  `model-owned-workspace.handoff-progress.md`, and
+  `model-owned-workspace.handoff-prompt.md` define the exact contract, ownership,
+  correction loop, verification, and preregistered follow-on study.
+- Authorization consequence: Planning files and control-plane realignment are
+  authorized. Application edits begin only when the user starts the one-shot
+  prompt. That launch does not authorize commit, push, deployment, or the
+  six-run judged study.
+
+### 2026-08-15 — External review lowers the first Librarian answer to 87
+
+- Status: `operator-supplied review recorded; frozen answer unchanged`
+- Evidence: The supplied review graded the Staged answer `B+ / 87`, below the
+  blinded judge's `91.0`, while agreeing that the Regulation B analysis is the
+  answer's strongest part.
+- Verified corrections: Regulation B requires notice `within` 90 days after an
+  unaccepted or unused counteroffer; FCRA adverse action for a smaller-loan
+  counteroffer requires the adverse-action definition and facts rather than a
+  categorical trigger; section 1681m score disclosures apply to a numerical
+  score used in taking the adverse action; and section 1681m(a) does not state
+  the exact `at the time` clock claimed by the answer. ECOA principal reasons
+  and FCRA score factors must remain distinct.
+- Provenance limit: The file does not identify its author. Treat the score as an
+  operator-supplied external review, not verified lawyer review.
+- Experiment consequence: Preserve the original answer and judgment artifacts.
+  Store the review in the Run History operator note. Do not rewrite prompts,
+  answers, or Librarian from this one review. Use the findings when designing a
+  later explicit answer-policy or follow-up experiment, after the matched
+  Librarian-off control.
+
+### 2026-08-15 — First matched control supports more Librarian trials
+
+- Status: `promising matched pair; Librarian remains disabled and unpromoted`
+- Control run: `e0393924d9624ed38bc0ce90812fdf9d` held the no-source
+  question, provider, model, effort, prompt hashes, full-context Memory, stages,
+  carried notes, first-fetchable selection, and research limits constant. The
+  only treatment change was removing Librarian from the transport list and
+  removing its settings.
+- Quality result: Control scored Raw `62.25` and Staged `58.05`; Librarian run
+  `16e004e31daa44d3abc839e46bfa5c1f` scored Raw `68.85` and Staged `91.0`.
+  Librarian's absolute Staged advantage was `32.95` points. The within-run
+  Staged-minus-Raw values were `+22.15` with Librarian and `-4.20` without it,
+  a `+26.35` difference-in-differences. Librarian's Staged dimension advantages
+  were `+36/+30/+29/+51/+12` for accuracy, coverage, actionability, source
+  support, and communication.
+- Retrieval result: Librarian routed three queries to exact governing text:
+  CFPB Regulation B sections 1002.9 and 1002.2 and GovInfo 15 U.S.C. 1681m. It
+  returned five hits per query with zero external calls. The built-in control
+  made six external calls, returned one empty query, and loaded a tangential
+  CFPB dispute circular plus a consumer prequalification explainer. This is a
+  plausible mechanism for the control answer's missing 90-day counteroffer rule,
+  missing notice elements, and weak authority support.
+- Efficiency result: Librarian Staged used four calls, 17.357 seconds, and
+  43,631 tokens. Control Staged used five calls, 30.994 seconds, and 26,382
+  tokens. Librarian was one call and 13.637 seconds lower but 17,249 tokens
+  higher. Provider monetary cost was unavailable.
+- Limit and decision: Raw moved `6.60` points between runs and the model created
+  different query wording, so one matched pair cannot establish a stable causal
+  effect size. The result is strong enough to justify two more sequential pairs
+  and matched lawyer review. It is not enough to promote Librarian.
+
+### 2026-08-15 — Diagnosis: source discovery succeeded, but the harness amplified unsupported notes
+
+- Status: `architecture finding recorded; no implementation authorized`
+- Note-handoff evidence: Analyze asserted that FCRA notice must be provided `at
+  the time` of adverse-action communication before any source was loaded.
+  Research repeated that assertion, categorical smaller-offer treatment, and an
+  unqualified score-disclosure rule after § 1681m entered context. With
+  `carry_stage_notes = true`, Answer received those model-written notes before
+  the full source text and repeated the defects. Intermediate notes are useful
+  planning context, but the current free-text handoff has no provenance or
+  correction boundary.
+- Source-selection evidence: Librarian returned § 1681a as the fourth result for
+  the FCRA query, but `first_fetchable` loaded only top-ranked § 1681m. The
+  catalog has no § 1681g authority record, although § 1681m incorporates its
+  score fields. This is a linked-authority completeness gap, not a failure to
+  find the principal statute.
+- Context evidence: Full-context Memory supplied 73,657 source characters and
+  produced a 90,051-character final Answer message with 19,543 input tokens.
+  Its contract intentionally sends all loaded text and ignores bounded-assembler
+  settings. That explains the resource cost and creates an attention-risk
+  hypothesis; it does not prove causation for the legal errors.
+- Evaluation evidence: The blinded judge found nearly the same defects as the
+  external review but still scored legal accuracy `92` and aggregate quality
+  `91.0`. The judge prompt defines dimensions and weights but lacks score-range
+  anchors for multiple implementation-significant legal errors.
+- Smallest next probes: First use the existing `carry_stage_notes = false`
+  ablation on the frozen Librarian condition. Separately test linked-authority
+  selection or explicit cross-reference research, and test judge severity
+  anchors against frozen outputs. Do not combine these mechanisms in one run,
+  add a deterministic legal compiler, or change Librarian ranking based on this
+  answer alone.
+
+### 2026-08-15 — Recent Raw scores are not comparable with the historical source-fed baseline
+
+- Status: `comparison-design defect found; execution and score integrity checks passed`
+- Finding: The repaired 15-run historical batch used the older Regulation
+  B-only starter question and supplied two complete CFPB sources to Raw. Its Raw
+  final Answer input was roughly 52,150 characters, and its scores averaged
+  `89.89` with a range of `80.55` to `94.50`. The two recent Librarian-condition
+  runs used a harder Regulation B plus FCRA question and deliberately supplied
+  no starting sources. Raw cannot research, so this removed the principal legal
+  authority from its input; the Librarian run's Raw call had only 776 input
+  characters and 403 input tokens.
+- Integrity audit: The recent runs used the same NeuralWatt DeepSeek V4 Flash
+  model, default effort, core-prompt hash, judge-prompt hash, and Raw answer
+  schema as the historical runs. Both model calls ended normally with non-empty
+  output. Each judge input contains the exact saved Raw and Staged answers in
+  the recorded blind order. The mappings reveal Candidate A as Raw in both
+  runs. Applying the configured 30/25/20/15/10 weights reproduces the stored
+  Raw aggregates exactly: `68.85` and `62.25`.
+- Decision: Do not interpret the low recent Raw scores as a Raw pipeline or
+  score-ledger regression. They are valid scores for a different, no-source
+  stress test. Do not compare their absolute level with the historical
+  source-fed Raw baseline or use that baseline as a sentinel. The Librarian-on
+  versus Librarian-off comparison remains a matched no-source pair, but one
+  pair and a `6.60`-point Raw sampling swing do not establish a stable treatment
+  effect. Any historical-comparability claim requires rerunning the same frozen
+  matter and source snapshot.
+
+### 2026-08-15 — The model-owned workspace is technically accepted but not promoted
+
+- Status: `implementation and technical acceptance complete; quality study not authorized`
+- Decision: Keep `builtin:workspace` as a sole-stage, disabled experimental
+  condition. The model owns the persistent draft, exact pin requests, tool
+  choices, and finish. The host owns immutable storage, exact offset resolution,
+  bounds, existing tool execution, same-model routing, tracing, degradation,
+  and publication. Code contains no legal checklist or automatic authority
+  selection.
+- Verification: Terra Medium owners implemented and corrected the pure core,
+  runtime, and observability slices. Read-only Sol High found two high, four
+  medium, and two low issues; the original owners corrected all eight, and Sol
+  High re-review resolved them with no new critical/high defect. The repository
+  reports 88 passing tests, successful Python compilation and Vite production
+  build, clean whitespace, and an unchanged checked-in Harness SHA-256.
+- Browser evidence: non-evaluated run
+  `d4573fc2e84d4cf3aaf9aa28003882c1` used only the selected weak model. Raw
+  remained a one-call arm per turn. Workspace persisted and published its draft,
+  added two exact host-resolved pins after one allowed follow-up, finished, and
+  used one tool-free review per turn. Saved state, answer artifact, and displayed
+  Staged text matched. No fallback, cancellation, timeout, or console error
+  occurred, and Evaluate was not clicked.
+- Limitation: both model-selected pin ranges were exact `0:100` page-header
+  slices rather than the substantive provisions discussed in the answer. This
+  proves the host mechanics but not useful source selection. Do not interpret
+  technical acceptance as a quality gain.
+- Next gate: a separately authorized study must run three alternating matched
+  control/workspace pairs and compare lawyer-reviewed quality, pin usefulness,
+  pre-review versus reviewed drafts, calls, tokens, latency, cost, trace volume,
+  and maintenance burden before any promotion or default change.
+
+### 2026-08-15 — A workspace operating guide increased tool use but worsened quality
+
+- Status: `prompt-only probe complete; do not repeat unchanged`
+- Change: added workspace-only instructions for iterative drafting, bounded
+  reads, targeted retrieval, transient results, exact pins, final-review
+  context, and deliberate finish. Raw, the shared core prompt, legal policy,
+  call bounds, and host mechanics were unchanged.
+- Evidence: matched run `70f2d0f7913d457b8e9cddf9119cc11a` scored Raw
+  `89.25` and Workspace `55.25`. Workspace was `34.00` points below its Raw
+  sentinel and `21.20` points below the prior corrected Workspace run.
+- Mechanism: the model requested three Memory operations, two searches, and two
+  pins, but set finish in that same first call. The executed results therefore
+  never entered another normal workspace call. Both guessed pin ranges were
+  page-header text, and the tool-free review preserved the unsupported draft.
+- Decision: do not treat additional prose alone as sufficient workspace
+  instruction, and do not repeat this prompt unchanged. The run is evidence
+  for a lifecycle ambiguity: the model can request new work and finish before
+  seeing it. Any next variant requires separate user direction and must isolate
+  that behavior without adding legal rules or hidden intelligence.
+
+### 2026-08-15 — Finish deferral is correct, but the live model skipped evidence work
+
+- Status: `lifecycle correction complete; candidate remains unpromoted`
+- Decision: enforce one generic host invariant. A workspace call that requests
+  valid Memory, search, or fetch work cannot finish in that same call. The host
+  executes the work, records `workspace_finish_deferred`, and gives the results
+  to a later normal workspace call. Accept finish only when no new tool work is
+  pending. Do not add a legal rule, helper model, general retry loop, or pin
+  validator as part of this correction.
+- Prompt: require `finish = false` whenever tool request fields are non-empty;
+  permit pins only from exact ranges shown in earlier results; prohibit guessed
+  offsets; and reserve finish for a later call after revising from results.
+- Verification: the lifecycle regression failed before the host change and
+  passed after it. All 18 workspace tests, all 89 root tests, Python compilation,
+  whitespace validation, and the Vite production build pass.
+- Live evidence: paired run `5288d53daeb9423fb02001246d0687a5`
+  scored Raw `86.15` and Workspace `45.45`, a `-40.70` difference. Workspace
+  used two calls, 3,991 tokens, and 11.879 seconds; Raw used one call, 11,256
+  tokens, and 9.691 seconds. There were no runtime or browser-console errors.
+- Interpretation: the live model avoided the corrected lifecycle by requesting
+  no Memory, search, fetch, or pin work and finishing on its first call. Review
+  did not change the draft. The host fix is causally proven by the regression,
+  but this live run shows that correct sequencing alone does not teach or compel
+  the weak model to inspect available evidence. Do not promote the workspace.
+
+### 2026-08-15 — Full-context Workspace produced the first positive matched result
+
+- Status: `one promising run; compatibility accepted; promotion not decided`
+- Boundary correction: Workspace previously rejected `full_context` at config
+  validation even though the existing Memory and runtime contracts could supply
+  it safely. Workspace now accepts the two built-in strategies,
+  `lexical_tools` and `full_context`. The normal prompt labels full source text
+  accurately and exposes no Memory operations in that condition. No new stage,
+  model call, legal rule, retriever, or review behavior was added.
+- Verification: the compatibility regression failed before the validator change
+  and passed afterward. All 19 Workspace tests, all 90 root tests, Python
+  compilation, whitespace validation, and the frontend production build pass.
+- Live evidence: matched run `f8160a0cae354da7abd07f5a7f72e9aa`
+  froze `full_context` and supplied both complete CFPB sources, 51,003
+  characters, on each of two normal Workspace calls. The blinded judge scored
+  Raw `91.50` and Workspace `95.10`, a `+3.60` difference. No run or browser
+  console error occurred.
+- Cost: Raw used one call, 11,718 tokens, and 10.754 seconds. Workspace used
+  three calls, 31,207 tokens, and 20.319 seconds. Workspace therefore used
+  `2.66x` the tokens and `1.89x` the latency; provider cost was not reported.
+- Interpretation: this single run supports the hypothesis that the weak model
+  benefits when source use does not depend on retrieval-tool skill. It does not
+  show that the iterative draft or final review earned their added calls: the
+  draft did not change on the second normal call or review. Keep the saved
+  Harness lexical and do not promote Workspace from one favorable sample.
+- Invalid evidence: setup run `d2b7df5c6c1b42469901525419d7bfc3`
+  accidentally froze `lexical_tools`, was not evaluated, and is excluded from
+  Run History with its reason preserved.
+
+### 2026-08-15 — Three full-context trials favor automatic evidence delivery, not extra loops
+
+- Status: `replication complete; promising mechanism; no promotion decision`
+- Matched evidence: valid runs `f8160a0cae354da7abd07f5a7f72e9aa`,
+  `bf1ca0877cc747c393d93bd4bd37443b`, and
+  `07587e3ba69742b489d62abebb0a9a4a` share the same model, effort, question,
+  prompt hashes, harness hash, Workspace settings, and two source hashes.
+- Quality: Raw scored `91.50 / 92.95 / 87.45`, mean `90.63`. Workspace scored
+  `95.10 / 91.05 / 93.85`, mean `93.33`. Differences were
+  `+3.60 / -1.90 / +6.40`, mean `+2.70`; Workspace won two of three. Workspace
+  score range was `4.05`.
+- Resources: Workspace averaged `2.67` calls, 25,189 tokens, and 20.291 seconds.
+  Raw averaged one call, 11,812 tokens, and 9.961 seconds. Workspace used
+  `2.13x` Raw tokens and `2.04x` Raw latency. Provider cost was not reported.
+- Workspace behavior: every normal call received both complete CFPB sources,
+  51,003 characters. Runs used `2 / 1 / 2` normal calls plus one review each.
+  In both two-call runs, the second normal call repeated the draft exactly. Two
+  reviews made no change; the third changed only `EC OA` to `ECOA`. No run used
+  Memory operations, search, fetch, discovered sources, pins, or finish
+  deferral. No tool, runtime, or browser-console error occurred.
+- Tool-use contrast: lexical run `b507795872ae457db66e02c6c1a6293f`
+  successfully read two 6,000-character starting slices and revised the draft
+  on the next call, but scored `76.45`. Run
+  `70f2d0f7913d457b8e9cddf9119cc11a` requested three Memory operations, two
+  searches, two fetches, and two guessed header pins, but its pre-fix lifecycle
+  finished before a normal call could consume those results and scored `55.25`.
+  Corrected lexical run `5288d53daeb9423fb02001246d0687a5` requested no tools,
+  saw only the catalog, and scored `45.45`.
+- Decision: the evidence favors removing retrieval-tool skill as a prerequisite
+  for this weak model. It does not show that repeated full-context calls or the
+  source-blind review earn their cost. Keep Workspace unpromoted and the saved
+  Harness lexical. If authorized, the smallest next ablation is one normal
+  full-context Workspace call with review disabled, not another prompt or tool
+  mechanism.
+
+### 2026-08-15 — One-call full context is much cheaper but not yet quality-stable
+
+- Status: `single efficiency ablation complete; no promotion decision`
+- Condition: run `f404adb3c0a9456db7e6f4ca7ed0caab` kept the matched matter,
+  sources, model, effort, prompts, and full-context Memory condition while
+  setting Workspace to one normal call and disabling final review.
+- Quality: Raw scored `91.05`; Workspace scored `87.30`, a `-3.75` difference.
+  Workspace omitted the specific 90-day deadline after an unaccepted or unused
+  counteroffer and treated four reasons too much like a fixed maximum.
+- Behavior: the sole Workspace call received both complete starting sources,
+  51,003 characters, requested finish, and published its first draft. There was
+  no review, Memory operation, search, fetch, pin, deferral, diagnostic, runtime
+  error, or browser-console error.
+- Efficiency: Workspace used one call, 12,127 tokens, and 5.364 seconds. Relative
+  to the prior three-run full-context Workspace average, it reduced calls by
+  62.5%, tokens by 51.9%, and latency by 73.6%. It was also 29.5% faster than
+  Raw in this pair while using 5.5% more tokens.
+- Interpretation: complete evidence delivery remains operationally successful,
+  but this run shows that evidence presence does not guarantee material-issue
+  coverage by the weak model. Do not infer that removing calls caused the score
+  drop: prior extra normal calls repeated drafts exactly, two reviews made no
+  change, and one review fixed only a spacing typo. One stochastic sample cannot
+  distinguish call-policy effects from model variation.
+- Decision: do not restore extra calls from this result alone, do not tighten the
+  prompt yet, and do not promote Workspace. If separately authorized, the next
+  clean comparison is two more one-call full-context repetitions so each call
+  policy has three trials; review prompt changes only after that comparison or a
+  repeated omission pattern.
+
+### 2026-08-15 — Three one-call trials do not justify full-context loops or source-blind review
+
+- Status: `three-trial efficiency comparison complete; human review pending`
+- Added evidence: runs `c4f48dbb7a634d62965d21d957c30b2e` and
+  `3ebf10d7365d415c96195b36355ad6b8` scored Raw/Workspace
+  `90.40/93.75` and `88.50/90.40`. Together with run
+  `f404adb3c0a9456db7e6f4ca7ed0caab`, one-call Workspace scored
+  `87.30 / 93.75 / 90.40`, mean `90.48`; Raw mean was `89.98`, and the mean
+  same-run difference was `+0.50`. Workspace won two of three pairs.
+- Cost comparison: one-call Workspace averaged one call, 12,116 tokens, and
+  7.747 seconds. Earlier full-context Workspace averaged 2.67 calls, 25,189
+  tokens, and 20.291 seconds. The one-call condition reduced calls by 62.5%,
+  tokens by 51.9%, and latency by 61.8%, while its automated-judge score was
+  2.85 points lower and its paired difference was 2.20 points lower.
+- Causal limit: the removed mechanisms cannot explain the earlier higher scores
+  from their observed behavior. Two extra normal calls repeated the first draft
+  exactly, two reviews made no change, and one review fixed only a spacing typo.
+  Raw also scored 0.65 points lower in the one-call batch. Treat the remaining
+  score gap as unresolved model and judge variation, not proven loop value.
+- Behavior: all three one-call trials received the same two complete sources,
+  51,003 characters, and used no tools or review. Two requested finish. The
+  highest-scoring trial did not request finish and was published at the
+  iteration bound, so finish was not a useful quality signal.
+- Quality pattern: one-call Workspace preserved strong source support but had
+  lower mean coverage and usefulness. The first trial omitted the 90-day
+  counteroffer deadline; later trials covered it. FCRA credit-score and
+  key-factor precision was a repeated weakness and also appeared in an earlier
+  multi-call answer, so it is not a one-call-only failure.
+- Decision: for the `full_context` experimental condition, prefer one normal
+  call and no source-blind review over the current extra-loop policy. Do not
+  generalize this setting to `lexical_tools`, where later calls must consume
+  tool results. Do not promote or change the saved Harness until a lawyer
+  reviews the six frozen answers. If prompt work is later authorized, test one
+  narrow, general coverage-and-adjacent-law self-check rather than adding legal
+  rules or restoring the ineffective review call.
+
+### 2026-08-15 — Guided two-pass work helps sometimes and exposes unbounded discovered context
+
+- Status: `three-trial experiment complete; implementation defect corrected;
+  context hazard found; no promotion decision`
+- Implementation finding: `workspace.max_iterations = 2` was only a ceiling.
+  A first-call `finish = true` could stop the loop, and the model was not told
+  what separate work to do on each pass. Add `workspace.min_iterations` with a
+  default of one, validate it against the maximum, defer early finish, and give
+  required passes explicit draft-versus-revision instructions. This remains a
+  general execution mechanism and adds no legal rule.
+- Verification: 23 focused Workspace/provenance tests and all 91 root tests
+  pass. Python compilation, whitespace validation, the frontend production
+  build, and literal Run History verification pass with no browser errors.
+- Matched evidence: runs `47b123d8c4a04ddc8e1ada7cd2afc4e7`,
+  `67d50390816d4b90b62cca960862088f`, and
+  `87b96a9769ee47538e50d53df9198022` each froze full context, minimum and
+  maximum iterations of two, and review disabled. Raw averaged `90.78`;
+  Workspace averaged `93.57`; the mean paired difference was `+2.78`.
+- Revision evidence: a direct blinded draft comparison found one useful second
+  pass (`+1.75`), one exact repeat (`0`), and one substantively unchanged pass
+  (`0`). Thus the correction makes revision possible but does not make extra
+  model time reliably productive.
+- Resource hazard: one first pass requested live searches. Full context then
+  inserted a 3.4 MB discovered Federal Register document into the second call,
+  expanding source context from 51,003 to 3,458,745 characters and total usage
+  to 721,957 tokens. The model repeated its draft and search requests exactly.
+  The three-run means of 259,451 tokens and 42.938 seconds are therefore
+  outlier-distorted; medians were 29,225 tokens and 20.865 seconds.
+- Decision: do not respond by adding more calls. The smallest next experiment,
+  if authorized, keeps the guided two-pass condition but disables live research
+  so only the two frozen starting sources are available. If full-context live
+  research is retained, discovered material needs a separately tested size or
+  slicing bound before further quality claims. Keep Workspace unpromoted and
+  do not save the temporary trial condition over the lexical Harness.
+
+### 2026-08-15 — Isolating research removes the context failure but not weak revision behavior
+
+- Status: `three-trial isolation complete; context cause separated from revision
+  behavior; no promotion decision`
+- Condition: runs `a9eab71e264c4fd189424eda2f828206`,
+  `be8a891839c647279fa4d2bfd39d2d41`, and
+  `2837e9171e8a466a9683b5cf0f51b1bc` used the same matter, model, prompts,
+  source hashes, full-context Memory, two required passes, and disabled review.
+  `research.transports = []` was the isolation treatment.
+- Quality: Raw scored `88.20 / 88.65 / 91.75`, mean `89.53`. Workspace scored
+  `92.30 / 93.75 / 94.85`, mean `93.63`. Paired differences were
+  `+4.10 / +5.10 / +3.10`, mean `+4.10`; Workspace won all three.
+- Revision behavior: Trial 1 made a substantive correction to the counteroffer
+  timing rule. A blinded first-versus-second-draft judge scored it
+  `80.80 / 89.10`, a `+8.30` gain. Trial 2 only corrected a malformed heading.
+  Trial 3 repeated the first draft byte-for-byte. Thus only one of three extra
+  calls materially improved its own answer.
+- Resources: Workspace averaged two calls, 26,293 tokens, and 15.667 seconds,
+  versus Raw's one call, 11,718 tokens, and 9.083 seconds. Workspace used
+  `2.24x` Raw tokens and `1.72x` Raw latency. Disabling research reduced mean
+  Workspace tokens by 89.9% relative to the research-enabled guided batch and
+  eliminated the large-source outlier.
+- Causal conclusion: automatic inclusion of discovered full documents caused
+  the prior context and resource failure. It did not cause the broader pattern
+  of ineffective revision because useful revision frequency stayed at one of
+  three. The pass-specific prompt can help, but more model time is not reliably
+  converted into better work by this weak model.
+- History caveat: Trial 1's temporary TOML contained harmless blank lines that
+  changed its literal Harness hash. Parsed settings and source hashes match all
+  three runs, but Run History displays Trial 1 under setup `e02a186ccee5` and
+  Trials 2-3 under `1d6ca6faa188`. Preserve this as an observability fact; do
+  not discard the valid trial or change grouping semantics in this checkpoint.
+- Decision: keep research disabled for any future unbounded full-context
+  revision probe, or first add a separately tested discovered-source size/slice
+  rule. Do not add more passes. Before promotion, ask whether one material
+  correction in three passes justifies the extra call and `2.24x` Raw token use,
+  and have a lawyer review the frozen work product.
+### 2026-08-15 — Comprehensive reliability repair handoff authorized
+
+- Status: `planning complete; implementation authorized through one-shot prompt`
+- Decision: Repair every reproduced defect that can lose usable output, hide a
+  material failure, misstate an experiment record, or waste bounded resources.
+  Do not change legal prompts, model routing, the saved Harness, historical run
+  artifacts, or the product hypothesis as part of this repair.
+- Agent route: use exactly three `gpt-5.6-terra` Medium implementation owners
+  with stable disjoint file ownership and one `gpt-5.6-sol` Medium reviewer.
+  Sol is read-only. It must send actionable findings to the original Terra
+  owner, and that owner must make the correction. No worker may spawn agents,
+  and no model or effort substitution is allowed.
+- Preservation gate: record the dirty worktree, saved-Harness hash, and affected
+  historical-artifact hashes before production edits. Never reset, overwrite,
+  commit, or broadly format user-owned work.
+- Scope: fail-first repairs cover usable-output degradation, one-arm judging,
+  successful-only evaluation baselines, source/plugin/search visibility,
+  exact lexical ranges, fetch accounting, follow-up terminal failures,
+  PromptStore consistency, bounded polling, stable snapshot publication,
+  plugin process/hash safety, truthful document availability, and accurate
+  Workspace/Run History condition display.
+- Rejected findings: do not implement uppercase-HTTPS handling, answer-only UI
+  rendering, Clear Matter run removal, global rejection of empty capability
+  lists, Setup-ID changes, multiple-main concatenation, or output-file polling
+  changes without a failing current-code reproduction.
+- Parked: Windows support, document-upload activation, default-Harness and inert
+  stage-note cleanup, Setup-ID hardening, multiple-main extraction, and a
+  discovered-source bound remain behind their stated evidence or approval
+  triggers.
+- Artifacts: `comprehensive-reliability-repair.handoff-plan.md`,
+  `comprehensive-reliability-repair.handoff-progress.md`, and
+  `comprehensive-reliability-repair.handoff-prompt.md` are the authoritative
+  build, resume, and fresh-task launch artifacts.
+- Planning verification: `91` root tests pass; Python compilation, the Vite
+  production build, and `git diff --check` succeed; the planning-time Harness
+  SHA-256 is
+  `110508bd50c80f325efc04780b4d6203d5ce29f46e1c04b5d883ba25331c5286`.
+### 2026-08-15 — Gated Workspace plus Librarian trial fails; prompt test exposes a missing experiment seam
+
+- Status: `experiment 1 completed; experiment 2 stopped by gate; experiment 3 blocked by its approved boundary`
+- Treatment: Three sequential paired runs used the frozen Regulation B starter,
+  two CFPB starting sources, NeuralWatt DeepSeek V4 Flash default effort,
+  full-context Memory, exactly two Workspace calls, no final review, and
+  Librarian as the only research transport with five results.
+- Quality result: Raw scores were `87.30`, `84.95`, and `90.85`; Workspace
+  scores were `85.05`, `78.50`, and `82.75`. The mean paired delta was `-5.60`,
+  compared with `+4.10` for the completed no-research Workspace control. The
+  resulting difference-in-differences was `-9.70`.
+- Behavior result: Workspace called Librarian in only one trial. It made three
+  relevant searches and loaded `60,434` characters from CFPB Circular 2022-03,
+  15 U.S.C. 1681a, and 15 U.S.C. 1681m. It did not correct central errors and
+  treated the withdrawn circular as current. The two other trials did no
+  research; one repeated the draft exactly and the other made mainly formatting
+  changes.
+- Efficiency result: Workspace averaged `31,609` tokens and `16.368` seconds,
+  about `20.2%` more tokens and `4.5%` more latency than the no-research
+  Workspace control. No run crossed the stop threshold.
+- Gate decision: Do not run the Librarian-versus-built-in-search comparison.
+  Experiment 1 did not show a plausible quality benefit. Do not promote either
+  candidate from this evidence.
+- Architecture finding: The approved source-use test requires a temporary
+  instruction that applies only to Workspace's second pass. Workspace settings
+  expose no instruction field. The editable core prompt is shared with Raw, so
+  using it would confound the paired experiment. Adding the missing narrow seam
+  is an application-code change and requires separate authorization.
+
+### 2026-08-15 — Workspace-only pass instructions unblock the source-use experiment
+
+- Status: `implemented and browser accepted; empty by default; experiment not yet run`
+- Authorization: The user's `fix it` request approved the smallest application
+  change needed to remove the blocked Experiment 3 boundary.
+- Decision: Add `workspace.first_pass_instruction` and
+  `workspace.second_pass_instruction` as validated strings. Default both to an
+  empty string. Send each only to its matching normal Staged Workspace call.
+  Do not send either to Raw or the tool-free review.
+- Experiment integrity: Effective values freeze through the existing Workspace
+  condition and starting snapshot. Because Run History setup identity already
+  includes the full Workspace condition, changing either instruction creates a
+  separate setup without a new history subsystem.
+- Fail-then-pass evidence: Four focused parsing, routing, isolation, and setup
+  tests failed before implementation and passed after it. The surrounding
+  Workspace, provenance, and history suites report `44 passed`.
+- Full verification: `95` Python tests pass; Python compilation, the Vite
+  production build, and `git diff --check` succeed.
+- Browser proof: Run `d4c10fcbe42c47df84ad0827cd7ae2f2` completed as setup
+  `cca13e0d5cf1`. Raw made one call and received neither instruction. Workspace
+  made two calls; the first trace message contains only the first instruction,
+  and the second contains only the second. Run History displays both exact
+  values, and the browser console has no warnings or errors.
+- Preservation: The browser treatment was not saved. The working-tree Harness
+  remains SHA-256
+  `110508bd50c80f325efc04780b4d6203d5ce29f46e1c04b5d883ba25331c5286`.
+  No historical artifact was rewritten, and neither Workspace nor Librarian is
+  promoted by this technical repair.
+
+### 2026-08-15 — Repaired Workspace instructions restore tool adoption and mean quality but expose stale Librarian metadata
+
+- Status: `three evaluated reruns complete; behavior improved; no promotion`
+- Treatment: Three sequential runs held the failed Workspace plus Librarian
+  setup fixed and added two Workspace-only instructions. Pass one required
+  Librarian research for material issues. Pass two required authority-to-draft
+  reconciliation, correction of conflicts, and stale-status checking.
+- Quality: Raw scored `88.20 / 92.20 / 76.75`, mean `85.72`. Workspace scored
+  `93.15 / 88.25 / 90.55`, mean `90.65`. The paired deltas were
+  `+4.95 / -3.95 / +13.80`, mean `+4.93`. Against the prior instruction-free
+  Librarian condition, Workspace improved `8.55` points and the paired delta
+  improved `10.53` points; Raw moved `-1.98`, so model variation remains.
+- Dimension change: Repaired Workspace means were `88.00 / 95.00 / 93.33 /
+  88.67 / 85.33` for accuracy, coverage, usefulness, source support, and
+  communication. Changes from the failed Workspace batch were `+14.00 / +7.00
+  / +9.00 / +5.34 / 0.00`.
+- Adoption: Librarian use rose from one of three trials to all three. The runs
+  made `4 / 4 / 3` searches and loaded `4 / 4 / 3` documents. Exact trace
+  inspection confirms pass-specific instruction routing and Raw isolation.
+- Revision: One second pass repeated its draft exactly. One added current-seeming
+  citations to withdrawn CFPB Circular 2022-03 and retained a counteroffer
+  timing overstatement. One made a small revision while retaining a strong
+  answer. Therefore the first-pass instruction reliably changed tool use, but
+  the second-pass instruction did not reliably improve evidence reconciliation.
+- Root evidence defect: Librarian's authority record labels Circular 2022-03 as
+  official agency guidance and has no withdrawn status. The host-extracted CFPB
+  page text also has no withdrawal marker. In the second trial, loading that
+  record directly caused the revised draft to add the withdrawn circular as
+  current confirmation. A prompt cannot infer absent status evidence reliably.
+- Resources: Workspace averaged two calls, `48,664` tokens, and `20.899`
+  seconds, `54.0%` more tokens and `27.7%` more latency than the failed
+  Librarian batch. No run crossed `100,000` tokens.
+- Decision: Do not add calls or broaden the Workspace prompt. Do not promote
+  Workspace or Librarian. If separately authorized, the smallest next fix is to
+  mark withdrawn Librarian authority explicitly and prevent it from appearing
+  as current guidance, then replay this exact setup.
+- Artifacts: runs `f79a3016bc4045cba8c4726c5cf8c45e`,
+  `d4b477aefe564bb1b1ca98e7f5a4d796`, and
+  `e054a87bcb5a4e2996109491e43ccddb`; setup `c5c17b9f7fb4`.
+
+### 2026-08-15 — Reliability handoff premise corrected and execution resumed
+
+- Status: `authorized; implementation in progress`
+- Context: Step 1 found that `web/src/types.ts` already contains
+  `WorkspaceCondition.min_iterations`, although the handoff required proving
+  it was absent from types, condition text, and CSV. The condition display and
+  CSV output still omit it.
+- Decision: Preserve the existing TypeScript field. Change only this fail-first
+  premise and implementation item to cover condition display and CSV output.
+  Resume the same three Terra Medium owners and follow the authorized repair
+  through the Sol Medium review, original-owner corrections, browser
+  acceptance, artifact audit, and closeout.
+- Evidence: current code at `web/src/types.ts:69`, existing fixtures in
+  `tests/test_run_provenance.py` and `tests/test_run_history.py`, and the user's
+  explicit instruction to the coordinator on 2026-08-15.
+
+### 2026-08-15 — Comprehensive reliability repair accepted
+
+- Status: `implemented, reviewed, browser accepted, and closed`
+- Decision: Accept the bounded repair baseline. Do not change prompts, save a
+  browser-only Harness treatment, promote a candidate, or resolve the saved
+  default-Harness policy as part of this repair.
+- Review: Three Terra Medium owners corrected only their assigned areas. The
+  read-only Sol Medium reviewer returned every finding to the original owner.
+  After seven first-review corrections and one cancellation-lock correction,
+  Sol found no remaining critical, high, or correctness-affecting medium defect.
+- Verification: `137` root tests and `10` document-ingestion tests pass. Python
+  compilation, the Vite production build, and whitespace validation pass.
+  Browser run `6c4b856fe17b4a31a7a3ee759ff0c35c` showed a failed starting
+  source as a diagnostic while both arms answered, loaded 33 trace events only
+  on demand, updated Run History, and produced no console warning or error.
+- Preservation: The saved Harness SHA-256 remains
+  `110508bd50c80f325efc04780b4d6203d5ce29f46e1c04b5d883ba25331c5286`.
+  All five protected historical run-directory manifest hashes equal their
+  launch values.
+- Ledger: Add reversible notes for the seven audited historical runs. Exclude
+  only discarded exploratory run `333d4a6d326e4bdf960e707c287c5bfb`.
+  Preserve `508294ff13e546adaad592950067d1e5` as `evaluation_error`; do not
+  infer a missing judgment or rewrite historical artifacts.
+
+### 2026-08-15 — Withdrawn Circular is historical-only in Librarian
+
+- Status: `implemented and coordinator verified; experiment not rerun`
+- Authorization and routing: The user assigned the bounded change to one
+  `gpt-5.6-luna` High worker. Its write scope was only `plugins/librarian/`,
+  with coordinator-only review and no commit, deployment, Harness, prompt,
+  application, or historical-artifact change.
+- Decision: Keep CFPB Circular 2022-03 as a historical catalog record with
+  `source_status = "withdrawn_guidance"` and effective date `2025-05-12`.
+  Exclude it from ordinary topical and issue-card discovery. Return it only
+  when the query identifies the Circular, and include a clear withdrawal
+  warning. This preserves provenance without offering stale guidance as
+  current authority.
+- Source evidence: CFPB's Withdrawn Guidance page lists Circular 2022-03 as
+  withdrawn on May 12, 2025. The plugin source ledger also cites Federal
+  Register notice 90 FR 20084. The original Circular page remains online but
+  does not itself expose the withdrawal status in the fetched text.
+- Fail-then-pass evidence: The new regression failed against the former
+  `official_agency_guidance` record, then passed after the metadata and routing
+  correction. Direct coordinator probes confirmed omission from a normal
+  machine-learning adverse-action query and a dated `WITHDRAWN` warning for an
+  exact `Circular 2022-03` query.
+- Verification: `25` Librarian tests and `34` surrounding plugin-host and
+  research-selection tests pass. Python compilation and whitespace validation
+  pass. The saved Harness hash remains unchanged.
+- Remaining boundary: A user-supplied Circular URL or another search transport
+  can still load the historical page. This decision corrects Librarian
+  discovery only. A repeat benchmark requires separate user direction.
+
+### 2026-08-15 — Corrected Librarian rerun removes stale authority but exposes inert Workspace revision
+
+- Status: `three evaluated reruns complete; no promotion`
+- Fixed comparison: The post-correction setup kept the prior repaired model,
+  effort, question, two starting sources, prompt hashes, Harness hash,
+  `full_context`, two Workspace calls, pass instructions, Librarian transport,
+  and judge. Run History identifies one grouped changed variable, `Plugins`,
+  because Librarian's implementation and catalog file hashes changed.
+- Quality: Raw scored `84.50 / 92.45 / 85.25`, mean `87.40`. Workspace scored
+  `82.80 / 83.55 / 91.05`, mean `85.80`. Paired differences were `-1.70 /
+  -8.90 / +5.80`, mean `-1.60`. Relative to pre-correction repaired setup
+  `c5c17b9f7fb4`, Workspace moved `-4.85`, Raw moved `+1.68`, and the paired
+  difference moved `-6.53`; do not attribute that batch movement solely to the
+  catalog with only three stochastic trials.
+- Source result: All trials made five Librarian searches and loaded `3 / 4 / 3`
+  current authorities. Circular 2022-03 appeared in no search result, loaded
+  source, or Workspace answer. The catalog correction therefore fixed the
+  specific stale-authority failure.
+- Revision result: In every run, pass two returned exactly the same draft bytes
+  as pass one. The model saw newly loaded authority but made no revision and
+  supplied no reason for making no change. The added second call therefore did
+  not perform its stated reconciliation role in this batch.
+- Answer variation: Workspace outputs still differed materially between runs,
+  at `6,800 / 3,257 / 6,046` characters and `82.80 / 83.55 / 91.05` quality.
+  Recurring weaknesses were an incorrect four-reason cap, incomplete FCRA
+  notice content, omitted notice alternatives, and an overbroad
+  incomplete-application instruction.
+- Resources: Workspace averaged two calls, `41,654` tokens, and `17.424`
+  seconds, with no diagnostics or token-stop breach.
+- Decision: Keep the Circular correction. Do not treat it as a quality
+  improvement or promote Workspace/Librarian. The next useful probe is not more
+  calls; it is a bounded revision contract that exposes whether pass two
+  changed the draft and, if not, requires a concise no-change reason.
+- Artifacts: runs `b43869043ea84be48ed97d8bbf7bfa13`,
+  `66422d40184b4b6094c3dcc22ab88b33`, and
+  `9a6019c009cb40daa533309db8907f94`; setup `8fa721d43521`.
+
+### 2026-08-15 — First casebook probe holds back the existing Regulation B starter question
+
+- Status: `candidate authored; lawyer review and run authorization pending`
+- Context: The user wants to test whether a weak model can reason by analogy
+  from partner-style worked examples before testing a general decision
+  playbook. Keeping the familiar starter question preserves close comparison
+  with prior evaluations.
+- Decision: Use six different but related worked examples as the candidate
+  casebook. Keep the exact automated-prequalification starter question and its
+  answer outside that file. Test the question first as a fresh baseline and then
+  with only the casebook added as a local Markdown source.
+- Rationale: This is the smallest no-code probe of case-based reasoning. The
+  examples jointly expose the legal distinctions needed by the starter matter
+  without reproducing its complete fact pattern or answer.
+- Consequences: `experiments/reg-b-casebook/casebook-v1.md` is candidate-facing;
+  `experiments/reg-b-casebook/default-question-test.md` is evaluator-only and
+  must never enter candidate context. Use fresh matched repetitions because
+  prior runs show material model variance. Do not claim analogy success from
+  one answer or expand to 20 examples before lawyer review and the bounded test.
+- Authority checked: current CFPB Regulation B §§ 1002.2 and 1002.9, their
+  official interpretations, Appendix C, and GovInfo 15 U.S.C. §§ 1681m and
+  1681g, on 2026-08-15.
+
+### 2026-08-15 — Regulation B casebook improves both 2×2 arms; staging remains unearned
+
+- Status: `six evaluated runs complete; casebook retained; no default promotion`
+- Design: Three alternating baseline/casebook repetitions used the exact starter
+  question, fixed CFPB sources, NeuralWatt DeepSeek V4 Flash at default effort,
+  `full_context`, standard Analyze → Research → Answer, no Workspace, no
+  external research, no plugins, and unchanged prompts. Each run produced Raw
+  and Staged, yielding four three-observation cells.
+- Isolation: Run History setup `16b759955059` is baseline and `adb8118cb1aa` is
+  casebook. The visible comparison reports one changed variable, Starting
+  sources. All prompt, Harness, model, Memory, research, stage-note, plugin, and
+  application-revision values match.
+- Quality: Raw moved from `91.93` to `93.92` (`+1.98`). Staged moved from
+  `91.27` to `94.68` (`+3.42`). Every matched repetition improved in both arms.
+  The descriptive interaction is `+1.43`. Accuracy improved `3.67` in Raw and
+  `6.67` in Staged, so the gain was not limited to style.
+- Manual answer scan: The casebook improved accepted-counteroffer distinctions,
+  combined-notice handling, and conditional FCRA analysis. No answer copied a
+  casebook dollar amount, product, or other foreign fact. One treatment answer
+  named examples by number, which proves example use but not analogical
+  reasoning. This scan is not an independent lawyer review.
+- Resources: The casebook added about `26%` tokens to Raw and `28%` to Staged.
+  Calls stayed at one and three. With the casebook, Staged beat Raw by only
+  `0.77` while using three calls and about three times the tokens.
+- Decision: Keep the casebook as a successful bounded candidate and advance it
+  to a larger held-back-question test after lawyer review. Do not promote
+  standard Staged. Raw plus casebook is the simpler current candidate.
+- Limit: The treatment mixes worked examples with a compact rule explanation.
+  It proves that the package helped, not that analogy caused the help. Before
+  making that claim, compare official sources, a matched no-example rule
+  summary, and the casebook over several held-back questions.
+- Artifacts: `experiments/reg-b-casebook/results-2x2.md`; runs
+  `159bf0e20ecc48f799b1cb805887e633`,
+  `143f6c45f9fb43aba08b0f975b7abd34`,
+  `d2f8adf7893e40bd96c0af33095e2c2e`,
+  `480dddea0d9d416096f326a06c7b3377`,
+  `354324b15b6047c69a5cbe6e3d096cb3`, and
+  `099a6f723cdc47f2bf3f30564b502124`.
+
+### 2026-08-15 — Matched control does not support a casebook analogy benefit
+
+- Status: `36 evaluated Raw observations complete; analogy hypothesis not supported; casebook parked`
+- Design: Six frozen held-back questions, split across near-transfer, boundary,
+  and combined-rule matters, each received two Raw repetitions under authority,
+  matched no-example rules, and worked-example casebook treatments. The model,
+  authority snapshots, full-context one-call Harness, candidate prompts, app
+  revision, no-Workspace/no-research/no-plugin settings, question checklists,
+  and preregistered order were frozen.
+- Quality: authority averaged `77.80`, matched rules `91.67`, and casebook
+  `86.90`. Rules beat authority by `13.87`; casebook beat authority by `9.09`;
+  casebook trailed rules by `4.78`. Casebook legal accuracy trailed rules by
+  `6.08`.
+- Blocks: casebook won two of six blocks, Q3 and Q4. Rules won Q1, Q2, Q5, and
+  Q6. The preregistered threshold required at least four casebook wins.
+- Error review: no answer copied a foreign case fact. Both Q2 casebook answers
+  mishandled acceptance by use, once through a contradictory opening and once
+  through a wrong conclusion and wrong application of the 90-day rule. This
+  also fails the no-repeated-error guard.
+- Resources: each treatment used 12 analyzed one-call Raw answers. Raw tokens
+  were `133,592 / 158,986 / 173,242` for authority, rules, and casebook. Cost
+  was unavailable. The casebook was also longer than the control, so the test
+  does not show that examples are inherently harmful; it shows that this larger
+  package did not earn its cost.
+- Decision: supersede the earlier inference that the 2×2 gain justified a
+  larger casebook. The prior package gain remains valid, but compact legal
+  content is the better explanation. Park the current casebook. Keep the
+  matched rule summary as the stronger candidate for lawyer review and a wider
+  question set. Do not build automatic casebook routing or a
+  casebook-plus-playbook condition from this evidence.
+- Limits: only two repetitions and six questions; large observed model
+  variance; no independent lawyer review; the stored judge schema has
+  checklist-based dimension findings but no separate numeric item scores.
+- Artifact: `experiments/reg-b-casebook/analogy-results-v1.md`; all run IDs and
+  hashes are recorded there. Run History shows 18 frozen setup groups with two
+  trials each. The saved Harness remained unchanged.
+
+### 2026-08-16 — Cross-model replication finds a model-specific casebook effect and an imperfect source match
+
+- Status: `72 evaluated Raw observations complete; no casebook promotion`
+- Design: The frozen 36-observation analogy protocol ran once with
+  `chatgpt / gpt-5.6-luna / medium` and once with
+  `antigravity / gemini-3.7-flash-medium / medium`. The provider lanes ran at
+  the same time. Both used the same `chatgpt / gpt-5.6-sol / medium` judge,
+  authority snapshots, treatments, order, prompts, one-Answer Harness,
+  `full_context`, no Workspace, no research, and no plugins.
+- Luna: authority `87.98`, rules `92.49`, casebook `90.66`; casebook minus
+  rules `-1.83`; casebook legal-accuracy delta `-0.92`; casebook blocks `1/6`.
+- Gemini: authority `90.23`, rules `93.37`, casebook `93.73`; casebook minus
+  rules `+0.36`; casebook legal-accuracy delta `-0.58`; casebook blocks `4/6`.
+  Gemini passed the block and aggregate tests but failed the required
+  legal-accuracy test.
+- Equal-weight result: authority `89.10`, rules `92.93`, casebook `92.19`;
+  casebook minus rules `-0.74`; legal-accuracy delta `-0.75`; casebook blocks
+  `1/6`.
+- Model behavior: Luna was concise and coverage-limited. Gemini was longer and
+  more stable; its casebook gain came from coverage and usefulness, not legal
+  accuracy. DeepSeek was the most variable and most sensitive to supplemental
+  context. No casebook answer copied foreign facts.
+- Source review: Q1 through Q3 casebook losses mainly failed to use rules that
+  were present. Q4 has an exact timing-clarity gap in both supplemental
+  sources. Q5 has a real casebook gap because the automatic-denial and
+  bank-cash-flow rules are not stated directly and needed rules are split
+  across examples. Both sources omit the Q6 non-CRA `15 U.S.C. § 1681m(b)`
+  branch that the judge raised in some findings, but that branch was outside
+  the frozen checklist. Thus this version does not isolate examples alone.
+- Decision: Keep the rule summary as the stronger general source candidate.
+  Do not promote automatic casebook loading or routing. A new format test must
+  first repair the source match and requires separate authorization.
+- Verification: all `72/72` observations answered and evaluated with no source
+  failure. Run History shows 18 two-trial groups per model with frozen
+  settings. The saved Harness stayed unchanged.
+- Artifact:
+  `experiments/reg-b-casebook/analogy-model-replication-results-v1.md`.
+
+### 2026-08-16 — Repaired-source replication still favors rules except on Q5
+
+- Status: `54 evaluated Raw observations complete; repaired analogy hypothesis not supported`
+- Design: Q4 through Q6 ran under fresh authority, repaired matched rules, and
+  repaired casebook treatments. Luna, Gemini, and DeepSeek ran as concurrent
+  provider lanes with two sequential repetitions per cell and the same frozen
+  Sol Medium judge. The one-Answer `full_context` Harness had no Workspace,
+  research transport, plugins, or stage-note carry.
+- Verification: all `54/54` Raw answers and evaluations completed with no
+  source failure, retry, or exclusion. Run History has `27` exact groups with
+  two trials each. The saved Harness remained unchanged.
+- Luna: authority `87.46`, rules `94.67`, casebook `91.52`; casebook minus
+  rules `-3.15`; legal accuracy `-2.33`; casebook wins `0/3`.
+- Gemini: authority `86.88`, rules `90.17`, casebook `91.02`; casebook minus
+  rules `+0.85`; legal accuracy `+0.83`; casebook wins `1/3`.
+- DeepSeek: authority `80.38`, rules `92.04`, casebook `88.59`; casebook minus
+  rules `-3.45`; legal accuracy `-5.67`; casebook wins `1/3`.
+- Equal-weight result: authority `84.91`, rules `92.29`, casebook `90.38`;
+  casebook minus rules `-1.92`; legal accuracy `-2.39`. The casebook won Q5
+  only.
+- Source-use review: both v2 sources contain the repaired legal propositions.
+  Yet Q4 alternative paths remained materially incomplete in five of six
+  answers for each format; Q4 diligence was omitted in five casebook and three
+  rules answers; Q5 timing was omitted in four casebook and all six rules
+  answers; and the Q6 non-CRA reasonable-time duty was omitted in four
+  casebook and three rules answers. These are mainly attention and source-use
+  failures, not new material source gaps.
+- Model behavior: Q5 supports a narrow analogous-example benefit for Gemini
+  and DeepSeek. Q4 shows that a full example package does not ensure checklist
+  coverage. DeepSeek remained unstable and made one large Q6 casebook error;
+  it also repeated a hard four-reason overgeneralization across both formats.
+- Decision: do not promote automatic casebook loading or add more prose to
+  cure rules that are already present. Keep repaired rules as the stronger
+  broad source. If separately authorized, test one question-specific example
+  against one size-matched question-specific rule excerpt for Q4, Q5, and Q6.
+- Artifact: `experiments/reg-b-casebook/analogy-repair-results-v2.md`.
+
+### 2026-08-16 — Full authority-plus-rules-plus-casebook packet does not earn advancement
+
+- Status: `18 evaluated Raw observations complete; combined packet screen failed`
+- Design: Q1 through Q6 ran once for Luna, Gemini, and DeepSeek. Every run
+  received fresh CFPB §§ 1002.9 and 1002.2, the v2 matched rule summary, and the
+  v2 synthetic casebook. The provider lanes ran concurrently and stayed
+  sequential within each lane. Raw used one call with `full_context`; Workspace,
+  research transports, plugins, and stage-note carry were off. The same Sol
+  Medium judge evaluated every paired response.
+- Verification: all `18/18` Raw answers and evaluations completed. No run
+  failed, retried, or was excluded. There was no source-load or diagnostic
+  error. Run History has 18 exact single-trial groups, and the saved Harness
+  remained unchanged.
+- Quality: Luna scored `94.08` aggregate and `95.67` accuracy; Gemini scored
+  `94.39` and `95.17`; DeepSeek scored `83.48` and `77.17`. The equal-weight
+  result was `90.65` and `89.33`.
+- Frozen screen: Luna met or beat the better prior single-source question mean
+  on `3/6`; Gemini on `2/6`; DeepSeek on `2/6`. The rule required `4/6` for at
+  least two models. DeepSeek's material Q2 and Q6 errors also fail the accuracy
+  guard.
+- Source-use review: DeepSeek ignored the explicit Q2 acceptance-by-use rule
+  and wrongly treated the known credit-report notice and uncertain vendor branch
+  as alternatives in Q6. Gemini again omitted Q4 incompleteness alternatives
+  and diligence. Luna omitted several Q5 and Q6 timing and branch details. All
+  controlling propositions were present in both v2 supplemental sources. No
+  new material source gap was found.
+- Decision: do not make the full combined packet the default and do not advance
+  it to a replicated matched comparison. Preserve Gemini's strong Q5 and Q6
+  result as a model-specific positive signal. Keep the v2 rule summary as the
+  safer broad source. If separately authorized, use a smaller question-matched
+  rule-plus-example packet as the next probe.
+- Artifact:
+  `experiments/reg-b-casebook/combined-packet-results-v1.md`.
+
+### 2026-08-16 — Preserve content-format experiment theory separately from results
+
+- Decision: use `experiments/reg-b-casebook/experiment_thoughts.md` as the
+  canonical outcome-independent guide to the authority, rules, casebook,
+  playbook, Workspace, routing, and RLM-lite experiment sequence.
+- Reason: the “Playbooks vs Examples” reasoning was distributed across chat
+  turns and result-specific artifacts. A future lawyer or model needs the
+  definitions, hypotheses, test progression, claim boundaries, and future test
+  order without first reading model identities, scores, or run data.
+- Boundary: the note is orientation material only. It is not candidate context,
+  evaluator context, legal authority, a new experiment protocol, or a change to
+  any prior result or promotion decision.
+- Consequence: future work on this experiment line must read the theory note
+  first, then use the relevant versioned protocol and result artifacts for exact
+  historical mechanics and evidence.
+
+### 2026-08-16 — Keep the first playbook modular and limited to the tested issue family
+
+- Status: `review drafts complete; no experiment authorized or run`
+- Decision: use one candidate-facing Markdown playbook with nine ordered
+  modules for the existing U.S. consumer-lending application, completeness,
+  counteroffer, adverse-action-notice, reason, and selected companion FCRA
+  issues. Keep substantive law in the matched rule summary and worked
+  analogies in the casebook. The playbook contains procedure, no worked
+  examples, and no benchmark fact pattern.
+- Coverage decision: the loaded authority packet, matched rule summary,
+  casebook, and playbook do not cover all of Regulation B. They cover the
+  existing six-question scenario family. Full Regulation B also includes the
+  rest of Subpart A, Subpart B, appendices, and official interpretations.
+- Review boundary: use `experiments/reg-b-casebook/source-coverage-v1.md` only
+  for reviewer or evaluator inspection. Do not load it into candidate context.
+  The playbook remains unapproved until user and lawyer review.
+- Preservation: `matched-rule-summary-v2.md` and `casebook-v2.md` remain byte
+  unchanged with their prior hashes. No application code, prompt, Harness,
+  source, Workspace, routing, or run setting changed.
+- Artifacts: `experiments/reg-b-casebook/adverse-action-playbook-v1.md` and
+  `experiments/reg-b-casebook/source-coverage-v1.md`.
+
+### 2026-08-16 — Accept the playbook for experimentation and propose a four-cell smoke test
+
+- Status: `playbook accepted for experiment use; smoke test not yet authorized`
+- Acceptance: the user accepted `adverse-action-playbook-v1.md` for use in a
+  bounded experiment. This does not approve production use, establish legal
+  completeness, or establish effectiveness.
+- Proposed minimum: run one new, in-scope, combined-issue held-out question once
+  under each existing A/B/C/D content condition with one candidate model and
+  the same blinded Sol judge. Use fresh controls because the question is new.
+- Reason: one condition alone cannot show a playbook effect. Four answers permit
+  the two necessary early contrasts, B minus A and D minus C, while also
+  checking that every packet assembles and evaluates correctly.
+- Boundary: treat the result as a directional signal and protocol check only.
+  One observation per cell cannot establish causation, generalization, model
+  robustness, or promotion. Keep Raw, `full_context`, Workspace off, Staged
+  reasoning off, research off, routing off, and candidate histories isolated.
+- Next decision: obtain explicit authorization before freezing or running the
+  smoke test.
+
+### 2026-08-16 — Authorize one-question Luna A/B/C/D playbook smoke test
+
+- Status: `authorized; protocol freeze and execution in progress`
+- Authorization: run one fresh observation under each A/B/C/D content
+  condition with `chatgpt / gpt-5.6-luna / medium`, then evaluate each paired
+  run with `chatgpt / gpt-5.6-sol / medium`.
+- Question boundary: use one new, in-scope, combined-issue consumer-lending
+  question that was not used to construct the playbook. Freeze its private
+  checklist before candidate calls.
+- Conditions: A is authority plus rules; B adds the playbook; C adds the
+  casebook; D includes rules, casebook, and playbook. Use fresh controls and the
+  deterministic randomized order B, A, D, C.
+- Fixed workflow: analyze Raw only under one Answer call, `full_context`, no
+  Workspace, no research transport, no plugins, no stage-note carry, and no
+  retry or exclusion of a completed answer. Paired Staged output is unpooled
+  application overhead.
+- Claim boundary: this is a directional signal and protocol check. It can show
+  whether B minus A or D minus C changes this answer. It cannot establish
+  causation, generalization, model robustness, or promotion.
+- Scope boundary: authorization includes versioned protocol, runner, analyzer,
+  result artifacts, Run History records, and control-plane updates. It excludes
+  application code, saved prompt or Harness edits, a full suite, commits,
+  pushes, deployment, Workspace, routing, and content promotion.

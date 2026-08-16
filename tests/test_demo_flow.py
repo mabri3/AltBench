@@ -4,16 +4,17 @@ import csv
 import hashlib
 import io
 import json
+import threading
 import time
 from pathlib import Path
 
 import httpx
 from fastapi.testclient import TestClient
 
-from altbench.api import create_app
+from altbench.api import PromptStore, _arm_snapshot, create_app
 from altbench.contracts import ModelCallResult, ModelChoice, SearchHit, SourceInput, SourceRecord
 from altbench.judge import BlindedJudge, _output_schema
-from altbench.providers import PlayMakerModelClient, _preserve_raw_provider_text
+from altbench.providers import PlayMakerModelClient, _preserve_raw_provider_text, _resolve_selected_provider
 from altbench.trace import redact
 from playmaker.providers.opencode_api import OpenCodeAPIProvider
 from playmaker.providers.openai_compatible import OpenAICompatibleProvider
@@ -226,6 +227,501 @@ def _wait(client: TestClient, run_id: str, *, evaluation: bool = False) -> dict:
             return snapshot
         time.sleep(0.01)
     raise AssertionError("background API action did not finish")
+
+
+def test_one_answer_judge_schema_does_not_require_a_missing_candidate() -> None:
+    # A one-answer run must not require a made-up peer profile in the judge schema.
+    assert _output_schema(("candidate_a",))["properties"]["candidates"]["required"] == ["candidate_a"]
+
+
+def test_openai_compatible_plain_text_call_omits_json_response_format() -> None:
+    captured: dict[str, object] = {}
+    def response(request):
+        captured.update(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "plain text"}}]}, request=request)
+    plain = OpenAICompatibleProvider("https://example.test", "small", "fixture-key",
+                                     transport=httpx.MockTransport(response))
+    assert PlayMakerModelClient(plain, ModelChoice("fixture", "small")).call(
+        [{"role": "user", "content": "Answer."}], schema=None).text == "plain text"
+    assert "response_format" not in captured
+
+
+def test_literal_provider_credential_is_rejected_without_echoing_its_value() -> None:
+    with __import__("pytest").raises(ValueError, match="environment credential") as exc_info:
+        _resolve_selected_provider({"api_key": "private-fixture-value"})
+    assert "private-fixture-value" not in str(exc_info.value)
+
+
+def test_provider_environment_name_indirection_is_allowed_only_for_allowlisted_credentials(monkeypatch) -> None:
+    monkeypatch.setenv("OPENCODE_GO_API_KEY", "fixture")
+    assert _resolve_selected_provider({"style": "opencode-go", "api_key_env": "OPENCODE_GO_API_KEY"})
+
+
+def test_prompt_store_refresh_cannot_observe_a_mixed_save(tmp_path: Path, monkeypatch) -> None:
+    _project(tmp_path / "prompts")
+    store = PromptStore(tmp_path / "prompts")
+    old = store.values()
+    new = {name: f"new {name}" for name in old}
+    new["harness"] = old["harness"]
+    original_load = store._load
+    def interleaved_load():
+        loaded = original_load()
+        store.save(new)
+        return loaded
+    monkeypatch.setattr(store, "_load", interleaved_load)
+    refreshed = store.refresh_unchanged(old, old)
+    assert refreshed == old
+
+
+def test_starting_source_failure_is_visible_in_normal_run_snapshot(tmp_path: Path) -> None:
+    _project(tmp_path)
+    app = create_app(
+        root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+        source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+        judge_factory=_judge_factory,
+        providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}],
+    )
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        response = client.post("/api/runs", json={
+            "question": "Question", "sources": [{"kind": "url", "value": "https://example.test/unavailable"}],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts,
+        })
+        snapshot = _wait(client, response.json()["run_id"])
+
+    assert any("fixture source unavailable" in item for item in snapshot["diagnostics"])
+
+
+def test_follow_up_exception_sets_both_arms_to_terminal_status(tmp_path: Path, monkeypatch) -> None:
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        _wait(client, run_id)
+        entry = app.state.altbench_runs[run_id]
+        monkeypatch.setattr(entry.harness, "_run_pair", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("boom")))
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Follow up"})
+        snapshot = _wait(client, run_id)
+
+    assert snapshot["raw"]["status"] != "running"
+    assert snapshot["staged"]["status"] != "running"
+
+
+def test_returned_judge_error_does_not_become_next_score_or_resource_baseline(tmp_path: Path) -> None:
+    class Judge:
+        calls = 0
+
+        def evaluate(self, *, run, judge_prompt, prior):
+            del run, judge_prompt
+            self.calls += 1
+            if self.calls == 1:
+                return {"status": "error", "error": "fixture judge error"}
+            assert prior is None
+            return {"status": "complete", "profiles": {}, "aggregates": {}, "findings": {},
+                    "comparison": "", "mapping": {}}
+
+    judge = Judge()
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=lambda: judge,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        _wait(client, run_id)
+        client.post(f"/api/runs/{run_id}/evaluate")
+        assert _wait(client, run_id, evaluation=True)["evaluation"]["status"] == "error"
+        client.post(f"/api/runs/{run_id}/evaluate")
+        second = _wait(client, run_id, evaluation=True)
+
+    assert second["evaluation"]["status"] == "complete"
+
+
+def test_disputed_answer_snapshot_keeps_assistant_history_message() -> None:
+    from altbench.harness import ArmResult
+    from altbench.contracts import RunState
+
+    state = RunState("run", "raw", "Question", {}, history=[{"role": "assistant", "content": "Answer"}])
+    snapshot = _arm_snapshot(ArmResult("raw", state, answer="Answer"))
+
+    assert snapshot["messages"][-1] == {"role": "assistant", "content": snapshot["answer"]}
+
+
+def test_disputed_per_run_transport_cancellation_callbacks_do_not_leak(tmp_path: Path) -> None:
+    class CallbackSearch(FakeSearch):
+        def __init__(self):
+            self.cancel_check = None
+
+        def set_cancel_check(self, callback):
+            self.cancel_check = callback
+
+    transports: list[CallbackSearch] = []
+    def transport_factory():
+        transport = CallbackSearch()
+        transports.append(transport)
+        return transport
+
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=transport_factory,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        payload = {"question": "Question", "sources": [],
+                   "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}
+        first = client.post("/api/runs", json=payload).json()["run_id"]
+        second = client.post("/api/runs", json=payload).json()["run_id"]
+        _wait(client, first); _wait(client, second)
+    app.state.altbench_runs[first].run.staged.state.metadata["cancel_requested"] = True
+
+    assert len(transports) == 2
+    assert transports[0].cancel_check() is True
+    assert transports[1].cancel_check() is False
+
+
+def test_disputed_barrier_arm_completion_snapshot_has_no_answer_history_mismatch() -> None:
+    from altbench.api import RunEntry, _snapshot
+    from altbench.harness import ArmResult, BenchmarkRun
+    from altbench.trace import JsonlTrace
+    from altbench.contracts import RunState
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+
+    with TemporaryDirectory() as directory:
+        trace = JsonlTrace(Path(directory))
+        raw = ArmResult("raw", RunState("run", "raw", "Question", {}), status="running")
+        staged_state = RunState("run", "staged", "Question", {}, history=[{"role": "assistant", "content": "Done"}])
+        staged = ArmResult("staged", staged_state, status="answered", answer="Done")
+        entry = RunEntry(BenchmarkRun("run", trace, raw, staged), "judge", {})
+        barrier = threading.Barrier(2)
+        result: dict[str, object] = {}
+        thread = threading.Thread(target=lambda: (barrier.wait(), result.update(_snapshot(entry))))
+        thread.start(); barrier.wait(); thread.join()
+
+    snapshot = result
+    assert snapshot["raw"]["status"] == "running"
+    assert snapshot["staged"]["messages"][-1] == {"role": "assistant", "content": "Done"}
+
+
+def test_published_snapshot_is_bounded_and_full_trace_is_on_demand(tmp_path: Path) -> None:
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        _wait(client, run_id)
+        entry = app.state.altbench_runs[run_id]
+        for index in range(100):
+            entry.run.trace.append({"type": "large_trace_fixture", "index": index})
+        from altbench.api import _publish
+        _publish(entry)
+        normal = client.get(f"/api/runs/{run_id}").json()
+        full = client.get(f"/api/runs/{run_id}/trace").json()
+
+    assert "events" not in normal
+    assert normal["event_count"] >= 100
+    assert len(normal["recent_events"]) == 20
+    assert full["run_id"] == run_id
+    assert len(full["events"]) == normal["event_count"]
+
+
+def test_published_snapshot_changes_only_at_arm_completion_boundaries(tmp_path: Path) -> None:
+    from altbench.api import RunEntry, _publish, _snapshot
+    from altbench.harness import ArmResult, BenchmarkRun
+    from altbench.trace import JsonlTrace
+    from altbench.contracts import RunState
+
+    trace = JsonlTrace(tmp_path / "trace")
+    raw = ArmResult("raw", RunState("run", "raw", "Question", {}), status="running")
+    staged = ArmResult("staged", RunState("run", "staged", "Question", {}), status="running")
+    entry = RunEntry(BenchmarkRun("run", trace, raw, staged), "judge", {})
+    _publish(entry)
+    initial = _snapshot(entry)
+    barrier = threading.Barrier(2)
+
+    def complete_raw() -> None:
+        barrier.wait()
+        raw.answer = "Raw answer"
+        raw.status = "answered"
+        raw.state.history.append({"role": "assistant", "content": "Raw answer"})
+        _publish(entry)
+
+    thread = threading.Thread(target=complete_raw)
+    thread.start(); barrier.wait(); thread.join()
+    after_raw = _snapshot(entry)
+
+    assert initial["raw"]["status"] == initial["staged"]["status"] == "running"
+    assert after_raw["raw"]["answer"] == "Raw answer"
+    assert after_raw["staged"]["status"] == "running"
+
+
+def test_cancel_remains_responsive_while_a_follow_up_worker_is_blocked(tmp_path: Path, monkeypatch) -> None:
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    entered = threading.Event()
+    release = threading.Event()
+    worker_observed_cancel: list[bool] = []
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        _wait(client, run_id)
+        entry = app.state.altbench_runs[run_id]
+
+        def blocked_pair(*_args, **_kwargs) -> None:
+            entered.set()
+            assert release.wait(timeout=2)
+            worker_observed_cancel.append(entry.cancel_signal.is_set())
+            for arm in (entry.run.raw, entry.run.staged):
+                arm.status = "answered"
+
+        monkeypatch.setattr(entry.harness, "_run_pair", blocked_pair)
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Blocked follow-up"})
+        assert entered.wait(timeout=1)
+        started = time.monotonic()
+        response = client.post(f"/api/runs/{run_id}/cancel")
+        elapsed = time.monotonic() - started
+        snapshot = response.json()
+        assert elapsed < 0.25
+        assert snapshot["action_running"] is True
+        assert snapshot["raw"]["status"] == snapshot["staged"]["status"] == "running"
+        assert entry.cancel_signal.is_set()
+        assert entry.run.raw.state.metadata["cancel_requested"] is True
+        assert entry.run.staged.state.metadata["cancel_requested"] is True
+        release.set()
+        _wait(client, run_id)
+
+    assert worker_observed_cancel == [True]
+
+
+def test_cancel_trace_io_does_not_hold_the_run_entry_lock(tmp_path: Path, monkeypatch) -> None:
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    work_entered = threading.Event()
+    work_release = threading.Event()
+    append_entered = threading.Event()
+    append_release = threading.Event()
+    cancel_done = threading.Event()
+    get_done = threading.Event()
+    cancel_response: list[object] = []
+    get_response: list[object] = []
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        _wait(client, run_id)
+        entry = app.state.altbench_runs[run_id]
+
+        def blocked_pair(*_args, **_kwargs) -> None:
+            work_entered.set()
+            assert work_release.wait(timeout=3)
+            for arm in (entry.run.raw, entry.run.staged):
+                arm.status = "answered"
+
+        original_append = entry.run.trace.append
+        def blocked_append(event) -> None:
+            if event.get("type") == "run_cancellation_requested":
+                append_entered.set()
+                assert append_release.wait(timeout=3)
+            original_append(event)
+
+        monkeypatch.setattr(entry.harness, "_run_pair", blocked_pair)
+        monkeypatch.setattr(entry.run.trace, "append", blocked_append)
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Blocked follow-up"})
+        assert work_entered.wait(timeout=1)
+
+        def cancel_request() -> None:
+            cancel_response.append(client.post(f"/api/runs/{run_id}/cancel"))
+            cancel_done.set()
+
+        def get_request() -> None:
+            get_response.append(client.get(f"/api/runs/{run_id}"))
+            get_done.set()
+
+        cancel_thread = threading.Thread(target=cancel_request)
+        cancel_thread.start()
+        assert append_entered.wait(timeout=1)
+        get_thread = threading.Thread(target=get_request)
+        get_thread.start()
+        get_was_responsive = get_done.wait(timeout=0.2)
+        append_release.set()
+        cancel_thread.join(timeout=2); get_thread.join(timeout=2)
+        work_release.set()
+        _wait(client, run_id)
+
+    assert get_was_responsive
+    assert cancel_done.is_set() and cancel_response[0].status_code == 200
+    assert get_response[0].status_code == 200
+    assert entry.cancel_signal.is_set()
+    assert entry.run.raw.state.metadata["cancel_requested"] is True
+    assert entry.run.staged.state.metadata["cancel_requested"] is True
+
+
+def test_runtime_assembled_degraded_workspace_lifecycle(tmp_path: Path, monkeypatch) -> None:
+    class LifecycleModel:
+        def __init__(self, choice: ModelChoice, arm: int) -> None:
+            self.choice = choice
+            self.arm = arm
+            self.calls = 0
+
+        def call(self, messages, schema=None):
+            del messages, schema
+            self.calls += 1
+            if self.arm == 0:
+                if self.calls == 2:
+                    return ModelCallResult("")
+                answer = "Raw initial answer" if self.calls == 1 else "Raw reused answer"
+                return ModelCallResult(json.dumps({"answer": answer, "notes": [], "memory_operations": [],
+                                                    "search_queries": [], "fetch_result_ids": []}))
+            return ModelCallResult(json.dumps({"answer": f"Workspace alternate prose {self.calls}", "finish": True,
+                                                "memory_operations": [], "search_queries": [], "fetch_result_ids": [],
+                                                "pin_operations": []}))
+
+    model_index = 0
+    def builder(choice: ModelChoice):
+        def factory():
+            nonlocal model_index
+            model = LifecycleModel(choice, model_index)
+            model_index += 1
+            return model
+        return factory
+
+    class LifecycleJudge:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def evaluate(self, *, run, judge_prompt, prior):
+            del run, judge_prompt
+            self.calls += 1
+            if self.calls == 1:
+                return {"status": "complete", "profiles": {"raw": {}, "staged": {}},
+                        "aggregates": {"raw": 70, "staged": 80}, "findings": {}, "comparison": "", "mapping": {}}
+            if self.calls == 2:
+                return {"status": "error", "error": "fixture judge error"}
+            assert prior is not None and prior["status"] == "complete"
+            return {"status": "complete", "profiles": {"staged": {}}, "aggregates": {"staged": 82},
+                    "findings": {}, "comparison": "", "mapping": {}}
+
+    _project(tmp_path)
+    (tmp_path / "config" / "harness.toml").write_text(
+        'stages = ["builtin:workspace"]\n[workspace]\nmax_iterations = 2\nmin_iterations = 1\n'
+        'max_pins = 2\nmax_pin_chars = 200\nmax_pin_slice_chars = 100\nreview_on_finish = false\n'
+        '[memory]\nstrategy = "full_context"\nretrievers = ["builtin:lexical"]\nassembler = "builtin:bounded"\n'
+        '[research]\ntransports = []\nselection = "first_fetchable"\n', encoding="utf-8")
+    judge = LifecycleJudge()
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=builder,
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=lambda: judge,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [
+            {"kind": "url", "value": "https://example.test/reg-b"},
+            {"kind": "url", "value": "https://example.test/unavailable"}],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        initial = _wait(client, run_id)
+        assert initial["raw"]["answer"] == "Raw initial answer"
+        assert initial["staged"]["answer"] == "Workspace alternate prose 1"
+        assert any("fixture source unavailable" in item for item in initial["diagnostics"])
+        assert any("alternate prose field: answer" in item for item in initial["staged"]["diagnostics"])
+
+        client.post(f"/api/runs/{run_id}/evaluate")
+        assert _wait(client, run_id, evaluation=True)["evaluation"]["status"] == "complete"
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "One-answer turn"})
+        one_answer = _wait(client, run_id)
+        assert one_answer["raw"]["status"] == "no_answer"
+        assert one_answer["staged"]["answer"] == "Workspace alternate prose 2"
+        client.post(f"/api/runs/{run_id}/evaluate")
+        assert _wait(client, run_id, evaluation=True)["evaluation"]["status"] == "error"
+        client.post(f"/api/runs/{run_id}/evaluate")
+        recovered = _wait(client, run_id, evaluation=True)
+        assert set(recovered["evaluation"]["profiles"]) == {"staged"}
+
+        entry = app.state.altbench_runs[run_id]
+        original_pair = entry.harness._run_pair
+        monkeypatch.setattr(entry.harness, "_run_pair", lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("fixture follow-up failure")))
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Fail visibly"})
+        failed = _wait(client, run_id)
+        assert failed["raw"]["status"] != "running" and failed["staged"]["status"] != "running"
+        assert any("Follow-up failed" in item for item in failed["raw"]["diagnostics"])
+        monkeypatch.setattr(entry.harness, "_run_pair", original_pair)
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Reuse after failure"})
+        reused = _wait(client, run_id)
+        assert reused["raw"]["answer"] == "Raw reused answer"
+        assert "events" not in reused and reused["event_count"] > 0
+        trace = client.get(f"/api/runs/{run_id}/trace").json()
+        assert len(trace["events"]) == reused["event_count"]
+
+
+def test_follow_up_failure_does_not_publish_the_prior_turn_answer(tmp_path: Path, monkeypatch) -> None:
+    _project(tmp_path)
+    app = create_app(root=tmp_path, trace_root=tmp_path / "runs", model_factory_builder=_model_builder(),
+                     source_loader_factory=FakeLoader, search_transport_factory=FakeSearch,
+                     judge_factory=_judge_factory,
+                     providers_factory=lambda: [{"name": "fixture", "models": ["weak"], "efforts": ["minimal"]}])
+    with TestClient(app) as client:
+        prompts = client.get("/api/bootstrap").json()["prompts"]
+        run_id = client.post("/api/runs", json={"question": "Question", "sources": [],
+            "model": {"provider": "fixture", "model": "weak", "effort": "minimal"}, "prompts": prompts}).json()["run_id"]
+        initial = _wait(client, run_id)
+        assert initial["staged"]["answer"]
+        entry = app.state.altbench_runs[run_id]
+        monkeypatch.setattr(entry.harness, "_run_pair", lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("boom")))
+        client.post(f"/api/runs/{run_id}/follow-ups", json={"message": "Failed turn"})
+        failed = _wait(client, run_id)
+
+    assert failed["staged"]["status"] == "no_answer"
+    assert "answer" not in failed["staged"]
+
+
+def test_raw_completion_does_not_publish_a_peer_mid_answer_history_update(tmp_path: Path) -> None:
+    from altbench.api import RunEntry, _publish, _snapshot
+    from altbench.harness import ArmResult, BenchmarkRun
+    from altbench.trace import JsonlTrace
+    from altbench.contracts import RunState
+
+    trace = JsonlTrace(tmp_path / "trace")
+    raw = ArmResult("raw", RunState("run", "raw", "Question", {}), status="answered", answer="Raw")
+    staged = ArmResult("staged", RunState("run", "staged", "Question", {}), status="running")
+    entry = RunEntry(BenchmarkRun("run", trace, raw, staged), "judge", {})
+    _publish(entry)
+    entered = threading.Event()
+    release = threading.Event()
+
+    def update_staged() -> None:
+        staged.answer = "Staged"
+        entered.set()
+        assert release.wait(timeout=2)
+        staged.state.history.append({"role": "assistant", "content": "Staged"})
+
+    worker = threading.Thread(target=update_staged)
+    worker.start()
+    assert entered.wait(timeout=1)
+    _publish(entry, raw)
+    snapshot = _snapshot(entry)
+    release.set(); worker.join()
+
+    assert "answer" not in snapshot["staged"] or snapshot["staged"]["messages"][-1] == {
+        "role": "assistant", "content": snapshot["staged"]["answer"]
+    }
 
 
 def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> None:
@@ -467,7 +963,7 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         assert failing_search.queries == ["query 1", "query 2"]
         assert any("Search produced no new results" in request for request in requests)
         assert not failure_app.state.altbench_runs[run_id].run.raw.state.observations
-        events = completed["events"]
+        events = client.get(f"/api/runs/{run_id}/trace").json()["events"]
         assert len([event for event in events if event["type"] == "search_attempt"]) == 2
         assert len([event for event in events if event["type"] == "search_duplicate"]) == 1
         assert len([event for event in events if event["type"] == "research_no_progress"]) == 1
@@ -511,8 +1007,9 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
         assert completed["staged"]["answer"] == "Staged URL-only answer."
         assert any("Automated discovery is disabled for this run" in prompt
                    for prompt in url_only_prompts)
+        trace_events = client.get(f"/api/runs/{run_id}/trace").json()["events"]
         assert not any(event["type"] in {"search_attempt", "research_unavailable"}
-                       for event in completed["events"])
+                       for event in trace_events)
         snapshot = json.loads(
             (url_only_root / "runs" / run_id / "starting-snapshot.json").read_text()
         )

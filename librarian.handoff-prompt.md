@@ -505,28 +505,30 @@ coordinator:
 
 implementers:
   provider: codex
-  model: gpt-5.6-luna
+  model: gpt-5.6-terra
   effort: high
   max_concurrent: 2
 
 source_verifier:
   provider: codex
-  model: gpt-5.6-luna
+  model: gpt-5.6-terra
   effort: high
   max_concurrent: 1
 
 combined_reviewer:
   provider: codex
   model: gpt-5.6-sol
-  effort: medium
+  effort: high
   max_concurrent: 1
 
 review_policy: one combined read-only review wave
 optimize_for: speed
 ```
 
-Do not silently substitute a model or effort. If a required assignment is not
-available, stop and report.
+The only allowed implementation-agent models are `gpt-5.6-terra` and
+`gpt-5.6-sol`, each at medium or high effort. Do not use Luna or any other
+worker model. Do not silently substitute a model or effort. If a required
+assignment is not available, stop and report.
 
 Before dispatch, report the chunks, dependency waves, exact write ownership,
 routing, global cap, review policy, and focused checks.
@@ -572,7 +574,7 @@ After fail-first evidence exists, dispatch these two workers at the same time.
 Use `fork_context = false`. Give each a self-contained prompt with this goal,
 contract, read paths, exact write scope, checks, and required report fields.
 
-### Worker A — `luna-legal`
+### Worker A — `terra-legal`
 
 Outcome: canonical Regulation B/FCRA catalog and nine issue cards.
 
@@ -614,7 +616,7 @@ Return:
 - authority URLs not live-verified;
 - uncertainty and risks.
 
-### Worker B — `luna-runtime`
+### Worker B — `terra-runtime`
 
 Outcome: deterministic zero-network search and JSONL protocol.
 
@@ -753,7 +755,7 @@ Update Step 4.
 Dispatch these read-only agents at the same time. They must not edit files or
 spawn agents.
 
-### Luna source verifier
+### Terra source verifier
 
 Read every authority record. Load every URL through the real
 `DirectSourceLoader`. Report for each:
@@ -796,9 +798,9 @@ Update Step 5.
 
 ## Step 6 — Corrections
 
-If there is a material catalog finding, return it to `luna-legal` with the same
+If there is a material catalog finding, return it to `terra-legal` with the same
 data-only write scope. If there is a material runtime finding, return it to
-`luna-runtime` with the same source-only write scope. The coordinator owns tests,
+`terra-runtime` with the same source-only write scope. The coordinator owns tests,
 manifest, README, lock, and control files.
 
 Re-run the focused tests after each correction. Re-review only a high-risk

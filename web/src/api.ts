@@ -1,5 +1,5 @@
 import type {
-  BootstrapData, HistoryAnnotationPatch, PromptFiles, RunHistory, RunSnapshot, StartRunRequest,
+  BootstrapData, HistoryAnnotationPatch, PromptFiles, RunHistory, RunSnapshot, RunTrace, StartRunRequest,
 } from "./types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -21,6 +21,7 @@ export const api = {
   startRun: (run: StartRunRequest) =>
     request<RunSnapshot>("/runs", { method: "POST", body: JSON.stringify(run) }),
   run: (runId: string) => request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}`),
+  trace: (runId: string) => request<RunTrace>(`/runs/${encodeURIComponent(runId)}/trace`),
   cancel: (runId: string) =>
     request<RunSnapshot>(`/runs/${encodeURIComponent(runId)}/cancel`, { method: "POST" }),
   followUp: (runId: string, message: string) =>

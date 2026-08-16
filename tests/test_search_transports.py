@@ -62,3 +62,38 @@ def test_official_federal_normalizes_saved_contract_fixtures_and_search_can_be_d
             "[memory]\nstrategy = 'lexical_tools'\n"
             "[research]\nsearch_transports = ['ddgs_duckduckgo']\n"
         )
+
+
+def test_replay_uses_only_external_search_events(tmp_path: Path) -> None:
+    events = tmp_path / "events.jsonl"
+    events.write_text(
+        '\n'.join((
+            '{"type":"memory_operation","query":"memory-only query"}',
+            '{"type":"search_attempt","query":"external search query"}',
+        )),
+        encoding="utf-8",
+    )
+
+    assert extract_queries(events, 2) == ["external search query"]
+
+
+def test_cfpb_search_parser_keeps_a_result_after_nested_result_markup() -> None:
+    cfpb_html = (
+        '<div class="search-result"><div class="search-result">'
+        '<a href="/inner">Inner result</a></div>'
+        '<a href="/outer">Outer result</a></div>'
+    )
+
+    def responses(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "www.consumerfinance.gov":
+            return httpx.Response(200, text=cfpb_html, request=request)
+        return httpx.Response(200, json={"results": []}, request=request)
+
+    hits = OfficialFederalSearchTransport(
+        max_results=5, transport=httpx.MockTransport(responses)
+    ).search("nested")
+
+    assert [hit.url for hit in hits] == [
+        "https://www.consumerfinance.gov/inner",
+        "https://www.consumerfinance.gov/outer",
+    ]

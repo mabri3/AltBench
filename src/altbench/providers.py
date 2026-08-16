@@ -99,6 +99,12 @@ def _resolve_selected_provider(settings: Mapping[str, Any]) -> dict[str, Any]:
     if forbidden:
         names = ", ".join(sorted(forbidden))
         raise ValueError(f"provider configuration references non-allowlisted environment variable(s): {names}")
+    for name, configured in settings.items():
+        is_env_name = str(name).endswith("_env") and isinstance(configured, str) and configured in ALLOWED_PROVIDER_ENV
+        if (re.search(r"(?:api[_-]?key|token|secret|password)", str(name), re.IGNORECASE)
+                and isinstance(configured, str) and configured.strip()
+                and not _ENV_REFERENCE.fullmatch(configured.strip()) and not is_env_name):
+            raise ValueError("provider configuration must reference an allowlisted environment credential")
     try:
         value = interpolate_environment(dict(settings))
     except ValueError as exc:
@@ -226,12 +232,19 @@ def _structured_once(provider: Any, messages: Sequence[Mapping[str, str]], schem
 
         if schema is not None:
             prepared.insert(0, {"role": "system", "content": schema_instruction(schema)})
-        response_format = (
-            {"type": "json_schema", "json_schema": {"name": "proposal", "schema": schema}}
-            if is_strict_json_schema(schema)
-            else {"type": "json_object"}
-        )
-        response = provider._post(prepared, response_format)
+        if schema is None:
+            response = provider._client.post(
+                f"{provider.endpoint}/chat/completions",
+                headers={"Authorization": f"Bearer {provider.api_key}"},
+                json={"model": provider.model_name, "messages": prepared},
+            )
+        else:
+            response_format = (
+                {"type": "json_schema", "json_schema": {"name": "proposal", "schema": schema}}
+                if is_strict_json_schema(schema)
+                else {"type": "json_object"}
+            )
+            response = provider._post(prepared, response_format)
         response.raise_for_status()
         body = response.json()
         choice = body["choices"][0]

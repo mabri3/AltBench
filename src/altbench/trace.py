@@ -10,6 +10,7 @@ import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Mapping
+from collections import deque
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 
@@ -85,6 +86,8 @@ class JsonlTrace:
         self.path = self.run_dir / "events.jsonl"
         self._lock = threading.Lock()
         self.errors: list[str] = []
+        self._event_count = 0
+        self._recent_events: deque[dict[str, Any]] = deque(maxlen=20)
         try:
             self.run_dir.mkdir(parents=True, exist_ok=True)
         except OSError as exc:
@@ -102,6 +105,8 @@ class JsonlTrace:
                     handle.write(encoded + "\n")
                     handle.flush()
                     os.fsync(handle.fileno())
+                self._event_count += 1
+                self._recent_events.append(record)
         except Exception as exc:
             # Diagnostics observe execution; a broken disk/path must never turn
             # an otherwise usable candidate response into no-answer.
@@ -140,3 +145,13 @@ class JsonlTrace:
             if isinstance(value, dict):
                 records.append(value)
         return records
+
+    def summary(self, limit: int = 20) -> dict[str, Any]:
+        """Return bounded in-memory trace evidence for ordinary polling."""
+        with self._lock:
+            safe_limit = max(0, min(limit, self._recent_events.maxlen or 20))
+            return {
+                "event_count": self._event_count,
+                "recent_events": [dict(event) for event in list(self._recent_events)[-safe_limit:]],
+                "trace_errors": list(self.errors),
+            }

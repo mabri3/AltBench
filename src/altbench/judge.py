@@ -22,7 +22,7 @@ DIMENSION_WEIGHTS = {
 }
 
 
-def _output_schema() -> dict[str, Any]:
+def _output_schema(labels: tuple[str, ...] = ("candidate_a", "candidate_b")) -> dict[str, Any]:
     score = {
         "type": "object",
         "properties": {
@@ -52,8 +52,8 @@ def _output_schema() -> dict[str, Any]:
         "properties": {
             "candidates": {
                 "type": "object",
-                "properties": {"candidate_a": profile, "candidate_b": profile},
-                "required": ["candidate_a", "candidate_b"],
+                "properties": {label: profile for label in labels},
+                "required": list(labels),
                 "additionalProperties": False,
             },
             "comparison": {"type": "string"},
@@ -98,12 +98,13 @@ class CodexJudgeRunner:
 
     command: str = "codex"
     timeout_seconds: float = 600.0
+    schema_labels: tuple[str, ...] = ("candidate_a", "candidate_b")
 
     def __call__(self, prompt: str, artifact_dir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         artifact_dir.mkdir(parents=True, exist_ok=True)
         schema_path = artifact_dir / "judge-output-schema.json"
         output_path = artifact_dir / "judge-output.json"
-        schema_path.write_text(json.dumps(_output_schema(), indent=2) + "\n", encoding="utf-8")
+        schema_path.write_text(json.dumps(_output_schema(self.schema_labels), indent=2) + "\n", encoding="utf-8")
         command = [
             self.command, "--search", "exec", "--model", "gpt-5.6-sol",
             "-c", 'model_reasoning_effort="medium"', "--ephemeral",
@@ -179,6 +180,8 @@ class BlindedJudge:
         arms = list(answers)
         self.shuffle(arms)
         labels = {f"candidate_{chr(97 + index)}": arm for index, arm in enumerate(arms)}
+        if isinstance(self.runner, CodexJudgeRunner):
+            self.runner.schema_labels = tuple(labels)
         source_lines = []
         seen: set[tuple[str, str]] = set()
         for result in (run.raw, run.staged):

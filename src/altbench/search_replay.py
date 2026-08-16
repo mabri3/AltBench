@@ -28,7 +28,9 @@ def extract_queries(events_path: Path, limit: int) -> list[str]:
             event = json.loads(line)
         except json.JSONDecodeError:
             continue
-        query = event.get("query") if isinstance(event, dict) else None
+        if not isinstance(event, dict) or event.get("type") not in {"search_attempt", "search_error"}:
+            continue
+        query = event.get("query")
         if not isinstance(query, str) or not query.strip() or query in seen:
             continue
         seen.add(query)

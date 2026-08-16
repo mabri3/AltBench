@@ -64,6 +64,17 @@ export interface ResourceMetrics {
   cost?: number | null;
 }
 
+export interface WorkspaceCondition {
+  max_iterations: number;
+  min_iterations: number;
+  max_pins: number;
+  max_pin_chars: number;
+  max_pin_slice_chars: number;
+  review_on_finish: boolean;
+  first_pass_instruction: string;
+  second_pass_instruction: string;
+}
+
 export interface RunSnapshot {
   run_id: string;
   turn: number;
@@ -77,15 +88,25 @@ export interface RunSnapshot {
     research_selection: "first_fetchable" | "model_selected";
     carry_stage_notes: boolean;
     stages: string[];
+    workspace?: WorkspaceCondition;
   };
   raw: ArmSnapshot;
   staged: ArmSnapshot;
   evaluation: EvaluationSnapshot;
   action_running: boolean;
-  events: Array<Record<string, unknown>>;
+  diagnostics: string[];
+  event_count: number;
+  recent_events: Array<Record<string, unknown>>;
+  trace_errors: string[];
 }
 
-export type HistoryStatus = "evaluated" | "evaluation_error" | "not_evaluated" | "no_answer";
+export interface RunTrace {
+  run_id: string;
+  events: Array<Record<string, unknown>>;
+  trace_errors: string[];
+}
+
+export type HistoryStatus = "evaluated" | "evaluation_error" | "setup_error" | "not_evaluated" | "no_answer";
 
 export interface AppRevision {
   git_commit?: string | null;

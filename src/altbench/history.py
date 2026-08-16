@@ -29,6 +29,8 @@ CSV_COLUMNS = (
     "response_completed_at_utc", "evaluated_at_utc", "app_git_commit",
     "app_worktree_dirty", "question", "provider", "model", "effort", "stages",
     "memory_strategy", "carry_stage_notes", "research_transports", "research_selection",
+    "workspace_max_iterations", "workspace_min_iterations", "workspace_max_pins", "workspace_max_pin_chars",
+    "workspace_max_pin_slice_chars", "workspace_review_on_finish",
     "plugin_ids", "prompt_hashes", "harness_hash", "source_names", "source_hashes",
     "raw_aggregate", "staged_aggregate", "score_difference",
     "raw_legal_accuracy", "staged_legal_accuracy", "raw_material_issue_coverage",
@@ -137,13 +139,17 @@ def _trace_diagnostics(events: list[dict[str, Any]], turn: int) -> list[str]:
     for event in _turn_trace_events(events, turn):
         event_type = _string(event.get("type"))
         response = _mapping(event.get("response"))
-        if event_type == "plugin_operation" and response.get("ok") is True:
-            result = response.get("result")
-            errors = _mapping(result).get("errors")
-            if isinstance(errors, list):
-                for error in errors:
-                    if isinstance(error, str) and error.strip():
-                        messages.append(_format_trace_message(event, "plugin_operation", error))
+        if event_type == "plugin_operation":
+            if response.get("ok") is False:
+                detail = response.get("error") or response.get("message") or response.get("status")
+                messages.append(_format_trace_message(event, "plugin_operation", detail))
+            elif response.get("ok") is True:
+                result = response.get("result")
+                errors = _mapping(result).get("errors")
+                if isinstance(errors, list):
+                    for error in errors:
+                        if isinstance(error, str) and error.strip():
+                            messages.append(_format_trace_message(event, "plugin_operation", error))
             continue
         if event_type not in _TRACE_DIAGNOSTIC_TYPES:
             continue
@@ -327,6 +333,16 @@ class RunHistoryStore:
             "sources": _source_descriptors(snapshot),
             "plugins": list(snapshot.get("plugins", [])) if isinstance(snapshot.get("plugins"), list) else [],
         }
+        snapshot_workspace = dict(_mapping(snapshot.get("workspace")))
+        event_workspace = dict(_mapping(started.get("workspace") if started else None))
+        if snapshot_workspace and event_workspace and snapshot_workspace != event_workspace:
+            diagnostics.append(
+                f"Run {run_dir.name} workspace settings differ between the starting snapshot and run_started; "
+                "the starting snapshot was used."
+            )
+        workspace = snapshot_workspace or event_workspace
+        if workspace:
+            configuration["workspace"] = workspace
         if not started:
             diagnostics.append(f"Run {run_dir.name} has no run_started event; stages and memory are unknown.")
         setup_value = {
@@ -339,6 +355,8 @@ class RunHistoryStore:
             "sources": configuration["sources"],
             "plugins": configuration["plugins"],
         }
+        if "workspace" in configuration:
+            setup_value["workspace"] = configuration["workspace"]
         setup_sha256 = hashlib.sha256(_compact(setup_value).encode("utf-8")).hexdigest()
         return [
             self._observation(
@@ -367,7 +385,25 @@ class RunHistoryStore:
         latest_answer = _event_for(events, "answer", turn=turn, latest=True)
         evaluation_finished = _event_for(events, "evaluation_finished", turn=turn, latest=True)
         evaluation_error = _event_for(events, "evaluation_error", turn=turn, latest=True)
-        resource_event = _event_for(events, "evaluation_resource_delta", turn=turn, latest=True)
+        run_setup_error = _event_for(events, "run_setup_error")
+        evaluation_finished_index = next((
+            index for index in range(len(events) - 1, -1, -1)
+            if events[index] is evaluation_finished
+        ), None)
+        evaluation_error_index = next((
+            index for index in range(len(events) - 1, -1, -1)
+            if events[index] is evaluation_error
+        ), None)
+        resource_event = None
+        if evaluation_finished_index is not None:
+            for event in events[evaluation_finished_index + 1:]:
+                if _turn(event) != turn:
+                    continue
+                if event.get("type") in {"evaluation_finished", "evaluation_error"}:
+                    break
+                if event.get("type") == "evaluation_resource_delta":
+                    resource_event = event
+                    break
         judgment_path = run_dir / f"judgment-turn-{turn}.json"
         judgment = self._read_json(
             judgment_path, row_diagnostics, f"Run {run_dir.name} turn {turn} judgment"
@@ -382,6 +418,13 @@ class RunHistoryStore:
             row_diagnostics.append(
                 f"Run {run_dir.name} turn {turn} has no judgment artifact; compatible trace values were used."
             )
+        if (
+            evaluation_error_index is not None
+            and evaluation_finished_index is not None
+            and evaluation_error_index > evaluation_finished_index
+        ):
+            detail = evaluation_error.get("error") or evaluation_error.get("reason") or evaluation_error.get("status")
+            row_diagnostics.append(_format_trace_message(evaluation_error, "evaluation_error", detail))
         fallback = _mapping(evaluation_finished)
         profiles_value = revealed.get("profiles") if complete_judgment else fallback.get("profiles")
         aggregates_value = revealed.get("aggregates") if complete_judgment else fallback.get("aggregates")
@@ -417,7 +460,9 @@ class RunHistoryStore:
                 turn_finished.get(f"{arm}_status") if turn_finished else None
             )
             statuses[arm] = _string(status) or "unknown"
-        if complete_judgment or evaluation_finished:
+        if run_setup_error:
+            status = "setup_error"
+        elif complete_judgment or evaluation_finished:
             status = "evaluated"
         elif evaluation_error:
             status = "evaluation_error"
@@ -518,6 +563,7 @@ class RunHistoryStore:
         memory = _mapping(configuration.get("memory"))
         research = _mapping(configuration.get("research"))
         stage_notes = _mapping(configuration.get("stage_notes"))
+        workspace = _mapping(configuration.get("workspace"))
         model = _mapping(item.get("model"))
         revision = _mapping(item.get("app_revision"))
         profiles = _mapping(item.get("profiles"))
@@ -549,6 +595,12 @@ class RunHistoryStore:
             "carry_stage_notes": stage_notes.get("carry"),
             "research_transports": _compact(research.get("search_transports", [])),
             "research_selection": research.get("selection"),
+            "workspace_max_iterations": workspace.get("max_iterations"),
+            "workspace_min_iterations": workspace.get("min_iterations"),
+            "workspace_max_pins": workspace.get("max_pins"),
+            "workspace_max_pin_chars": workspace.get("max_pin_chars"),
+            "workspace_max_pin_slice_chars": workspace.get("max_pin_slice_chars"),
+            "workspace_review_on_finish": workspace.get("review_on_finish"),
             "plugin_ids": _compact([_mapping(plugin).get("id") for plugin in plugins]),
             "prompt_hashes": _compact(configuration.get("prompt_hashes", {})),
             "harness_hash": configuration.get("harness_hash"),

@@ -4,7 +4,8 @@ import json
 
 import pytest
 
-from altbench.contracts import MemoryView, ModelCallResult, RunState, StageContext
+from altbench.contracts import MemoryResult, MemoryView, ModelCallResult, ModelChoice, RunState, StageContext
+from altbench.harness import ExperimentHarness, parse_harness_toml
 from altbench.stages import AnswerStage, PromptStage, _stage_schema
 
 
@@ -250,3 +251,36 @@ def test_unstructured_intermediate_output_stays_out_of_active_notes() -> None:
 
     assert result.notes == ()
     assert result.raw_output == "unstructured provider text"
+
+
+def test_answer_stage_keeps_latest_raw_output_when_iteration_bound_has_no_structured_answer(tmp_path) -> None:
+    class RepeatingMemory:
+        name = "fixture"
+
+        def prepare(self, stage, state):
+            return MemoryView("", available_operations=("list",))
+
+        def execute(self, operation, state):
+            return MemoryResult(operation, "new observation")
+
+    class Script:
+        choice = ModelChoice("fixture", "small", "default")
+
+        def __init__(self, values):
+            self.values = list(values)
+
+        def call(self, messages, schema=None):
+            return ModelCallResult(self.values.pop(0))
+
+    raw = Script([json.dumps({"answer": "Raw", "notes": [], "memory_operations": [],
+                              "search_queries": [], "fetch_result_ids": []})])
+    raw_output = json.dumps({"answer": "", "memory_operations": [{"action": "list"}]})
+    staged = Script([raw_output, raw_output, raw_output])
+    config = parse_harness_toml(
+        'stages = ["answer"]\n[memory]\nstrategy = "lexical_tools"\n'
+        '[research]\nselection = "first_fetchable"\nmax_iterations_per_stage = 3\n'
+    )
+    run = ExperimentHarness(prompts={"core": "core"}, config=config, memory=RepeatingMemory(),
+                            raw_model=raw, staged_model=staged, trace_root=tmp_path).start("Question", [])
+
+    assert run.staged.answer == raw_output

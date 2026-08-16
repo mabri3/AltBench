@@ -87,6 +87,20 @@ def test_generated_text_documents_preserve_text_and_provenance(
     assert result["loaded_at"].endswith("Z")
 
 
+def test_nested_docx_table_text_is_preserved() -> None:
+    stream = BytesIO()
+    document = Document()
+    outer = document.add_table(rows=1, cols=1)
+    nested = outer.cell(0, 0).add_table(rows=1, cols=1)
+    nested.cell(0, 0).text = "Nested notice reason"
+    document.save(stream)
+
+    response = handle_request(_request(stream.getvalue(), "nested.docx", DOCX_MEDIA_TYPE))
+
+    assert response["ok"] is True
+    assert "Nested notice reason" in response["result"]["text"]
+
+
 def test_encrypted_pdf_is_rejected_honestly() -> None:
     reader = PdfReader(BytesIO(_pdf_bytes("private")))
     writer = PdfWriter()

@@ -1,8 +1,8 @@
-import { ChangeEvent, FormEvent, Fragment, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, FormEvent, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import type {
   Arm, ArmSnapshot, BootstrapData, HistoryGroup, HistoryObservation, ModelChoice, PromptFiles,
-  ResourceMetrics, RunHistory, RunSnapshot, SourceInput,
+  ResourceMetrics, RunHistory, RunSnapshot, RunTrace, SourceInput,
 } from "./types";
 
 type EditorTab = keyof PromptFiles;
@@ -30,9 +30,18 @@ function incrementalResourceText(metrics: ResourceMetrics | undefined) {
   return bits.join(" · ");
 }
 
-function ArmPanel({ arm, snapshot }: { arm: Arm; snapshot: ArmSnapshot }) {
+function isWorkspaceCondition(condition?: RunSnapshot["condition"]) {
+  return condition?.stages.length === 1 && condition.stages[0] === "builtin:workspace";
+}
+
+function workspaceSettingsText(workspace: RunSnapshot["condition"]["workspace"]) {
+  if (!workspace) return "Unknown";
+  return `${workspace.min_iterations}-${workspace.max_iterations} iterations · ${workspace.max_pins} pins · ${workspace.max_pin_chars.toLocaleString()} pin characters · ${workspace.max_pin_slice_chars.toLocaleString()} per pin · review ${workspace.review_on_finish ? "on" : "off"}`;
+}
+
+function ArmPanel({ arm, snapshot, condition }: { arm: Arm; snapshot: ArmSnapshot; condition?: RunSnapshot["condition"] }) {
   return <section className={`arm-panel ${arm}`}>
-    <header><div><h2>{arm === "raw" ? "Raw" : "Staged"}</h2><p>{arm === "raw" ? "One answer call" : "Analyze · Research · Answer"}</p></div><span className={`status ${snapshot.status}`}>{label(snapshot.status)}</span></header>
+    <header><div><h2>{arm === "raw" ? "Raw" : "Staged"}</h2><p>{arm === "raw" ? "One answer call" : isWorkspaceCondition(condition) ? "Workspace" : "Analyze · Research · Answer"}</p></div><span className={`status ${snapshot.status}`}>{label(snapshot.status)}</span></header>
     <div className="messages">
       {snapshot.messages.map((message, index) => <article className={`message ${message.role}`} key={index}><small>{message.role === "assistant" ? "Assistant" : "You"}</small><p>{message.content}</p></article>)}
       {!snapshot.messages.length && <p className="empty">Waiting for this arm to begin.</p>}
@@ -44,6 +53,14 @@ function ArmPanel({ arm, snapshot }: { arm: Arm; snapshot: ArmSnapshot }) {
 type HistorySort = "started" | "evaluated" | "provider" | "setup" | "raw" | "staged" | "difference";
 type SortDirection = "ascending" | "descending";
 type HistoryEdits = Record<string, { exclusion_reason: string; operator_note: string }>;
+
+function SortHeader({ name, title, sort, direction, onSelect }: {
+  name: HistorySort; title: string; sort: HistorySort; direction: SortDirection;
+  onSelect: (name: HistorySort) => void;
+}) {
+  const active = sort === name;
+  return <th aria-sort={active ? direction : "none"}><button className="sort-button" onClick={() => onSelect(name)}>{title} <span aria-hidden="true">{active ? direction === "ascending" ? "↑" : "↓" : "↕"}</span></button></th>;
+}
 
 const localTime = new Intl.DateTimeFormat(undefined, {
   year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
@@ -151,6 +168,17 @@ function nestedValue(group: HistoryGroup, section: string, key: string): Conditi
   return parent && owns(parent, key) ? parent[key] : MISSING;
 }
 
+function isWorkspaceStages(stages: ConditionValue) {
+  return Array.isArray(stages) && stages.length === 1 && stages[0] === "builtin:workspace";
+}
+
+function stageNotesDisplay(group: HistoryGroup) {
+  const value = nestedValue(group, "stage_notes", "carry");
+  return isWorkspaceStages(configurationValue(group, "stages"))
+    ? `Not used (configured ${displayValue(value)})`
+    : displayValue(value);
+}
+
 function conditionFields(group: HistoryGroup): Map<string, ConditionField> {
   const fields = new Map<string, ConditionField>();
   const add = (key: string, labelText: string, value: ConditionValue, display = displayValue(value)) => {
@@ -179,13 +207,22 @@ function conditionFields(group: HistoryGroup): Map<string, ConditionField> {
     add(`research.${key}`, researchLabels[key] ?? `Research ${titleKey(key)}`, research[key]);
   });
 
-  add("stage_notes.carry", "Carry stage notes", nestedValue(group, "stage_notes", "carry"));
+  const stageNotes = nestedValue(group, "stage_notes", "carry");
+  add(
+    "stage_notes.carry",
+    isWorkspaceStages(configurationValue(group, "stages")) ? "Stage notes" : "Carry stage notes",
+    stageNotes,
+    stageNotesDisplay(group),
+  );
   const sources = configurationValue(group, "sources");
   add("sources", "Starting sources", sources, sourceDisplay(sources));
   const plugins = configurationValue(group, "plugins");
   add("plugins", "Plugins", plugins);
 
-  const knownTopLevel = new Set(["prompt_hashes", "harness_hash", "stages", "memory", "research", "stage_notes", "sources", "plugins"]);
+  const workspace = asRecord(configuration(group).workspace) ?? {};
+  Object.keys(workspace).sort().forEach((key) => add(`workspace.${key}`, `Workspace ${titleKey(key)}`, workspace[key]));
+
+  const knownTopLevel = new Set(["prompt_hashes", "harness_hash", "stages", "memory", "research", "stage_notes", "workspace", "sources", "plugins"]);
   Object.keys(configuration(group)).sort().filter((key) => !knownTopLevel.has(key)).forEach((key) => {
     add(`configuration.${key}`, titleKey(key), configuration(group)[key]);
   });
@@ -219,7 +256,7 @@ function ConditionSummary({ group }: { group: HistoryGroup }) {
   return <div className="condition-summary">
     <span><b>Model</b> {modelText}</span>
     <span><b>Memory</b> {displayValue(nestedValue(group, "memory", "strategy"))}</span>
-    <span><b>Stage notes</b> {displayValue(nestedValue(group, "stage_notes", "carry"))}</span>
+    <span><b>Stage notes</b> {stageNotesDisplay(group)}</span>
     <span><b>Research selection</b> {displayValue(nestedValue(group, "research", "selection"))}</span>
     <span><b>Research transports</b> {displayValue(nestedValue(group, "research", owns(asRecord(configuration(group).research) ?? {}, "search_transports") ? "search_transports" : "transports"))}</span>
     <span><b>Plugins</b> {pluginIds(configurationValue(group, "plugins"))}</span>
@@ -339,11 +376,6 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
     finally { setSaving(null); }
   }
 
-  function SortHeader({ name, title }: { name: HistorySort; title: string }) {
-    const active = sort === name;
-    return <th aria-sort={active ? direction : "none"}><button className="sort-button" onClick={() => selectSort(name)}>{title} <span aria-hidden="true">{active ? direction === "ascending" ? "↑" : "↓" : "↕"}</span></button></th>;
-  }
-
   return <section className="history-page">
     <div className="section-heading"><div><p className="eyebrow">Artifact-derived ledger</p><h2>Run History</h2></div><div className="actions"><label className="check-label"><input type="checkbox" checked={showExcluded} onChange={(event) => setShowExcluded(event.target.checked)} />Show excluded</label><a className="button-link" href={api.historyCsvUrl(showExcluded)} download>Download CSV</a></div></div>
     <div className="tabs history-tabs"><button className={view === "groups" ? "active" : ""} onClick={() => setView("groups")}>Grouped setups</button><button className={view === "runs" ? "active" : ""} onClick={() => setView("runs")}>Individual runs</button></div>
@@ -360,7 +392,7 @@ function RunHistoryPage({ refreshKey }: { refreshKey: string }) {
         </tr>; })}
         {history && !groups.length && <tr><td colSpan={9}>No included observations.</td></tr>}
       </tbody></table></div>
-    </> : <div className="table-scroll"><table><thead><tr><th>Included</th><SortHeader name="started" title="Started" /><SortHeader name="evaluated" title="Evaluated" /><th>Run ID/Turn</th><SortHeader name="setup" title="Setup ID" /><SortHeader name="provider" title="Provider/model" /><SortHeader name="raw" title="Raw" /><SortHeader name="staged" title="Staged" /><SortHeader name="difference" title="Difference" /><th>Commentary</th></tr></thead><tbody>{observations.map((item) => { const edit = edits[item.key] ?? { exclusion_reason: item.exclusion_reason, operator_note: item.operator_note }; return <Fragment key={item.key}><tr className={item.included ? "" : "excluded"}><td>{item.included ? "Yes" : "No"}</td><td>{formatTime(item.turn_started_at)}</td><td>{formatTime(item.evaluated_at)}</td><td><code>{item.run_id}</code><small>Turn {item.turn} · {label(item.status)}</small></td><td><code>{item.setup_id}</code></td><td>{item.model.provider}<small>{item.model.model}</small></td><td>{formatScore(item.aggregates.raw)}</td><td>{formatScore(item.aggregates.staged)}</td><td>{formatScore(item.score_difference, true)}</td><td>{item.operator_note || item.comparison || "—"}</td></tr><tr className={`detail-row ${item.included ? "" : "excluded"}`}><td colSpan={10}><HistoryDetails observation={item} edit={edit} onEdit={(value) => setEdits((current) => ({ ...current, [item.key]: value }))} onSave={() => update(item, edit)} onExclude={() => update(item, { ...edit, excluded: true })} onRestore={() => update(item, { excluded: false, operator_note: edit.operator_note })} saving={saving === item.key} /></td></tr></Fragment>; })}{history && !observations.length && <tr><td colSpan={10}>No observations match this view.</td></tr>}</tbody></table></div>}
+    </> : <div className="table-scroll"><table><thead><tr><th>Included</th><SortHeader name="started" title="Started" sort={sort} direction={direction} onSelect={selectSort} /><SortHeader name="evaluated" title="Evaluated" sort={sort} direction={direction} onSelect={selectSort} /><th>Run ID/Turn</th><SortHeader name="setup" title="Setup ID" sort={sort} direction={direction} onSelect={selectSort} /><SortHeader name="provider" title="Provider/model" sort={sort} direction={direction} onSelect={selectSort} /><SortHeader name="raw" title="Raw" sort={sort} direction={direction} onSelect={selectSort} /><SortHeader name="staged" title="Staged" sort={sort} direction={direction} onSelect={selectSort} /><SortHeader name="difference" title="Difference" sort={sort} direction={direction} onSelect={selectSort} /><th>Commentary</th></tr></thead><tbody>{observations.map((item) => { const edit = edits[item.key] ?? { exclusion_reason: item.exclusion_reason, operator_note: item.operator_note }; return <Fragment key={item.key}><tr className={item.included ? "" : "excluded"}><td>{item.included ? "Yes" : "No"}</td><td>{formatTime(item.turn_started_at)}</td><td>{formatTime(item.evaluated_at)}</td><td><code>{item.run_id}</code><small>Turn {item.turn} · {label(item.status)}</small></td><td><code>{item.setup_id}</code></td><td>{item.model.provider}<small>{item.model.model}</small></td><td>{formatScore(item.aggregates.raw)}</td><td>{formatScore(item.aggregates.staged)}</td><td>{formatScore(item.score_difference, true)}</td><td>{item.operator_note || item.comparison || "—"}</td></tr><tr className={`detail-row ${item.included ? "" : "excluded"}`}><td colSpan={10}><HistoryDetails observation={item} edit={edit} onEdit={(value) => setEdits((current) => ({ ...current, [item.key]: value }))} onSave={() => update(item, edit)} onExclude={() => update(item, { ...edit, excluded: true })} onRestore={() => update(item, { excluded: false, operator_note: edit.operator_note })} saving={saving === item.key} /></td></tr></Fragment>; })}{history && !observations.length && <tr><td colSpan={10}>No observations match this view.</td></tr>}</tbody></table></div>}
   </section>;
 }
 
@@ -378,6 +410,13 @@ export default function App() {
   const [followUp, setFollowUp] = useState("");
   const [notice, setNotice] = useState("Loading AltBench…");
   const [busy, setBusy] = useState(false);
+  const [trace, setTrace] = useState<RunTrace | null>(null);
+  const [traceLoading, setTraceLoading] = useState(false);
+  const [traceError, setTraceError] = useState("");
+  const runGeneration = useRef(0);
+  const pollRequestSequence = useRef(0);
+  const traceRequestSequence = useRef(0);
+  const activeRunId = useRef<string | null>(null);
 
   const provider = useMemo(() => bootstrap?.providers.find((item) => item.name === model.provider), [bootstrap, model.provider]);
   const inFlight = run?.action_running === true || run?.evaluation.status === "running";
@@ -391,9 +430,47 @@ export default function App() {
 
   useEffect(() => {
     if (!run || !inFlight) return;
-    const timer = window.setInterval(() => api.run(run.run_id).then(setRun).catch(() => undefined), 1000);
+    const runId = run.run_id;
+    const timer = window.setInterval(() => {
+      const generation = runGeneration.current;
+      const requestSequence = ++pollRequestSequence.current;
+      api.run(runId).then((snapshot) => {
+        if (
+          runGeneration.current === generation
+          && pollRequestSequence.current === requestSequence
+          && activeRunId.current === snapshot.run_id
+        ) setRun(snapshot);
+      }).catch(() => undefined);
+    }, 1000);
     return () => window.clearInterval(timer);
   }, [run?.run_id, inFlight]);
+
+  useEffect(() => {
+    setTrace(null); setTraceError("");
+  }, [run?.run_id]);
+
+  function acceptActionSnapshot(snapshot: RunSnapshot) {
+    runGeneration.current += 1; activeRunId.current = snapshot.run_id;
+    traceRequestSequence.current += 1;
+    setTrace(null); setTraceLoading(false); setTraceError(""); setRun(snapshot);
+  }
+
+  async function loadTrace() {
+    const runId = activeRunId.current;
+    if (!runId) return;
+    const requestSequence = ++traceRequestSequence.current;
+    setTraceLoading(true); setTraceError("");
+    try {
+      const value = await api.trace(runId);
+      if (activeRunId.current === runId && traceRequestSequence.current === requestSequence) setTrace(value);
+    } catch (error) {
+      if (activeRunId.current === runId && traceRequestSequence.current === requestSequence) {
+        setTraceError(error instanceof Error ? error.message : "Could not load trace.");
+      }
+    } finally {
+      if (activeRunId.current === runId && traceRequestSequence.current === requestSequence) setTraceLoading(false);
+    }
+  }
 
   function selectProvider(name: string) {
     const next = bootstrap?.providers.find((item) => item.name === name);
@@ -406,13 +483,9 @@ export default function App() {
   }
   async function addFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
-    const supported = files.filter((file) => /\.(txt|md|pdf|docx)$/i.test(file.name));
+    const supported = files.filter((file) => /\.(txt|md)$/i.test(file.name));
     const additions = await Promise.all(supported.map(async (file): Promise<SourceInput> => {
-      if (/\.(txt|md)$/i.test(file.name)) return { kind: "local_text", name: file.name, value: await file.text(), media_type: file.type || "text/plain" };
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      let binary = "";
-      for (const byte of bytes) binary += String.fromCharCode(byte);
-      return { kind: "local_document", name: file.name, value: window.btoa(binary), media_type: file.type || (file.name.toLowerCase().endsWith(".pdf") ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document") };
+      return { kind: "local_text", name: file.name, value: await file.text(), media_type: file.type || "text/plain" };
     }));
     setSources((current) => [...current, ...additions]); event.target.value = "";
   }
@@ -435,7 +508,8 @@ export default function App() {
         }
       }
       setBootstrap(fresh); setPrompts(active); setPromptBaseline(fresh.prompts);
-      setRun(await api.startRun({ question, sources, model, prompts: active, prompt_baseline: promptBaseline ?? undefined }));
+      const snapshot = await api.startRun({ question, sources, model, prompts: active, prompt_baseline: promptBaseline ?? undefined });
+      acceptActionSnapshot(snapshot);
     }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not start the run."); }
     finally { setBusy(false); }
@@ -443,19 +517,19 @@ export default function App() {
   async function sendFollowUp(event: FormEvent) {
     event.preventDefault(); if (!run || !followUp.trim()) return;
     setBusy(true); setNotice("");
-    try { setRun(await api.followUp(run.run_id, followUp.trim())); setFollowUp(""); }
+    try { const snapshot = await api.followUp(run.run_id, followUp.trim()); acceptActionSnapshot(snapshot); setFollowUp(""); }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not send the follow-up."); }
     finally { setBusy(false); }
   }
   async function evaluate() {
     if (!run) return; setBusy(true); setNotice("");
-    try { setRun(await api.evaluate(run.run_id)); }
+    try { const snapshot = await api.evaluate(run.run_id); acceptActionSnapshot(snapshot); }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not begin evaluation."); }
     finally { setBusy(false); }
   }
   async function cancel() {
     if (!run) return; setBusy(true); setNotice("");
-    try { setRun(await api.cancel(run.run_id)); setNotice("Answer-now requested. Each arm will stop optional work at the next safe point."); }
+    try { const snapshot = await api.cancel(run.run_id); acceptActionSnapshot(snapshot); setNotice("Answer-now requested. Each arm will stop optional work at the next safe point."); }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not request an answer now."); }
     finally { setBusy(false); }
   }
@@ -468,17 +542,20 @@ export default function App() {
     {!bootstrap || !prompts ? <p className="loading">Preparing controls…</p> : <>
       <section className="setup card"><div className="section-heading"><div><p className="eyebrow">Starting snapshot</p><h2>Matter and configuration</h2></div><div className="actions"><button className="secondary" onClick={() => { setQuestion(""); setSources([]); }}>Clear matter</button><button onClick={start} disabled={busy || inFlight}>Run comparison</button></div></div>
         <label>Question<textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={4} placeholder="Describe the product question…" /></label>
-        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt, .md, .pdf, or .docx<input type="file" accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple onChange={addFiles} /></label></div>
+        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt or .md<input type="file" accept=".txt,.md,text/plain,text/markdown" multiple onChange={addFiles} /></label></div>
         <ul className="sources">{sources.map((source, index) => <li key={`${sourceKey(source)}-${index}`}><span><strong>{source.kind === "url" ? "Web" : source.name}</strong><small>{source.kind === "url" ? source.value : `${source.value.length.toLocaleString()} characters`}</small></span><button className="icon-button" aria-label={`Remove ${source.name ?? source.value}`} onClick={() => setSources((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></li>)}{!sources.length && <li className="empty">No starting sources selected.</li>}</ul>
-        <div className="selectors"><label>Provider<select value={model.provider} onChange={(event) => selectProvider(event.target.value)}>{bootstrap.providers.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><label>Model<select value={model.model} onChange={(event) => setModel((current) => ({ ...current, model: event.target.value }))}>{(provider?.models ?? []).map((item) => <option key={item}>{item}</option>)}</select></label><label>Reasoning effort<select value={model.effort} onChange={(event) => setModel((current) => ({ ...current, effort: event.target.value }))}>{(provider?.efforts.length ? provider.efforts : ["default"]).map((item) => <option key={item}>{item}</option>)}</select></label><label>Staged memory<select value={prompts.harness.includes('strategy = "full_context"') ? "full_context" : "lexical_tools"} onChange={(event) => setPrompts((current) => current && ({ ...current, harness: current.harness.replace(/strategy\s*=\s*"[^"]+"/, `strategy = "${event.target.value}"`) }))}><option value="lexical_tools">lexical_tools</option><option value="full_context">full_context</option></select></label></div>
+        <div className="selectors"><label>Provider<select value={model.provider} onChange={(event) => selectProvider(event.target.value)}>{bootstrap.providers.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><label>Model<select value={model.model} onChange={(event) => setModel((current) => ({ ...current, model: event.target.value }))}>{(provider?.models ?? []).map((item) => <option key={item}>{item}</option>)}</select></label><label>Reasoning effort<select value={model.effort} onChange={(event) => setModel((current) => ({ ...current, effort: event.target.value }))}>{(provider?.efforts.length ? provider.efforts : ["default"]).map((item) => <option key={item}>{item}</option>)}</select></label></div>
       </section>
       <section className="editor card"><div className="section-heading"><div><p className="eyebrow">Editable instructions</p><h2>Prompts and harness</h2></div><button onClick={savePrompts} disabled={busy}>Save {tabs.find(([key]) => key === tab)?.[2]}</button></div><div className="tabs">{tabs.map(([key, name]) => <button className={tab === key ? "active" : ""} onClick={() => setTab(key)} key={key}>{name}</button>)}</div><label className="editor-label">{tabs.find(([key]) => key === tab)?.[1]} {tabs.find(([key]) => key === tab)?.[2]}<textarea className="code-editor" value={prompts[tab]} onChange={(event) => setPrompts({ ...prompts, [tab]: event.target.value })} rows={12} spellCheck={false} /></label><p className="hint">TOML errors are shown plainly and leave the last valid saved configuration in place.</p></section>
-      {run && <aside className="run-strip" aria-label="Frozen run condition"><span><b>Run</b> <code>{run.run_id}</code></span><span><b>Turn</b> {run.turn}</span><span><b>Model</b> {run.condition.provider} / {run.condition.model} / {run.condition.effort}</span><span><b>Memory</b> {run.condition.memory_strategy}</span><span><b>Selection</b> {run.condition.research_selection}</span><span><b>Stage notes</b> {run.condition.carry_stage_notes ? "carried" : "withheld"}</span></aside>}
-      <section className="comparison"><div className="section-heading"><div><p className="eyebrow">Current turn {run ? `· ${run.turn}` : ""}</p><h2>Parallel answers</h2></div>{run && <div className="actions">{(run.raw.status === "running" || run.staged.status === "running") && <button className="secondary cancel" onClick={cancel} disabled={busy}>Answer now</button>}<button onClick={evaluate} disabled={busy || inFlight || run.evaluation.status === "running" || (run.raw.status === "no_answer" && run.staged.status === "no_answer")}>Evaluate both</button></div>}</div><div className="arms">{(["raw", "staged"] as Arm[]).map((arm) => <ArmPanel key={arm} arm={arm} snapshot={run?.[arm] ?? { status: "idle", messages: [], calls: 0, latency_ms: 0, diagnostics: [] }} />)}</div>
+      {run && <aside className="run-strip" aria-label="Frozen run condition"><span><b>Run</b> <code>{run.run_id}</code></span><span><b>Turn</b> {run.turn}</span><span><b>Model</b> {run.condition.provider} / {run.condition.model} / {run.condition.effort}</span><span><b>Memory</b> {run.condition.memory_strategy}</span><span><b>Selection</b> {run.condition.research_selection}</span>{isWorkspaceCondition(run.condition) && <span><b>Workspace</b> {workspaceSettingsText(run.condition.workspace)}</span>}<span><b>Stage notes</b> {isWorkspaceCondition(run.condition) ? "not used" : run.condition.carry_stage_notes ? "carried" : "withheld"}</span></aside>}
+      {run?.diagnostics.length ? <section className="notice"><b>Run diagnostics</b><ul>{run.diagnostics.map((diagnostic, index) => <li key={index}>{diagnostic}</li>)}</ul></section> : null}
+      <section className="comparison"><div className="section-heading"><div><p className="eyebrow">Current turn {run ? `· ${run.turn}` : ""}</p><h2>Parallel answers</h2></div>{run && <div className="actions">{(run.raw.status === "running" || run.staged.status === "running") && <button className="secondary cancel" onClick={cancel} disabled={busy}>Answer now</button>}<button onClick={evaluate} disabled={busy || inFlight || run.evaluation.status === "running" || (run.raw.status === "no_answer" && run.staged.status === "no_answer")}>Evaluate both</button></div>}</div><div className="arms">{(["raw", "staged"] as Arm[]).map((arm) => <ArmPanel key={arm} arm={arm} condition={run?.condition} snapshot={run?.[arm] ?? { status: "idle", messages: [], calls: 0, latency_ms: 0, diagnostics: [] }} />)}</div>
         {run && <form className="follow-up" onSubmit={sendFollowUp}><label>Broadcast follow-up<input value={followUp} disabled={busy || inFlight} onChange={(event) => setFollowUp(event.target.value)} placeholder="e.g., Format this as a concise product checklist." /></label><button disabled={busy || inFlight || !followUp.trim()}>Send to both</button></form>}
       </section>
       {run?.evaluation.status && run.evaluation.status !== "idle" && <section className="evaluation card"><div className="section-heading"><div><p className="eyebrow">Paired evaluation</p><h2>{run.evaluation.status === "complete" ? "Quality profile" : label(run.evaluation.status)}</h2></div></div>{run.evaluation.error && <p className="notice">{run.evaluation.error}</p>}<div className="profiles">{(["raw", "staged"] as Arm[]).map((arm) => { const aggregateDelta = run.evaluation.aggregate_deltas?.[arm]; const incremental = incrementalResourceText(run.evaluation.incremental_resources?.[arm]); return <article className="profile" key={arm}><h3>{arm === "raw" ? "Raw" : "Staged"}</h3><strong className="aggregate">{run.evaluation.aggregates?.[arm] != null ? `${run.evaluation.aggregates[arm]?.toFixed(1)} / 100${aggregateDelta != null ? ` (${aggregateDelta >= 0 ? "+" : ""}${aggregateDelta.toFixed(1)})` : ""}` : "Not scored"}</strong>{incremental && <p className="incremental"><span>{run.turn > 0 ? "Since prior evaluation" : "This evaluated response"}</span>{incremental}</p>}{dimensions.map((dimension) => { const score = run.evaluation.profiles?.[arm]?.[dimension]; return <div className="score" key={dimension}><span>{label(dimension)}</span><b>{score ? `${score.score}${score.delta != null ? ` (${score.delta >= 0 ? "+" : ""}${score.delta})` : ""}` : "—"}</b>{score?.rationale && <small>{score.rationale}</small>}</div>; })}{run.evaluation.findings?.[arm]?.length ? <ul>{run.evaluation.findings[arm]?.map((finding, index) => <li key={index}>{finding}</li>)}</ul> : null}</article>; })}</div>{run.evaluation.comparison && <p className="comparison-note">{run.evaluation.comparison}</p>}</section>}
-      {run && <section className="trace card"><details><summary>Trace · {run.events.length} event{run.events.length === 1 ? "" : "s"}</summary><ol>{run.events.map((event, index) => <li key={index}><code>{JSON.stringify(event)}</code></li>)}</ol></details></section>}
+      {run && <section className="trace card"><details onToggle={(event) => {
+        if (event.currentTarget.open && trace?.run_id !== run.run_id && !traceLoading) void loadTrace();
+      }}><summary>Trace · {run.event_count} event{run.event_count === 1 ? "" : "s"}</summary><div className="actions"><button className="secondary" onClick={() => void loadTrace()} disabled={traceLoading}>{traceLoading ? "Loading trace…" : "Refresh trace"}</button></div>{traceError && <p className="notice">Could not load trace: {traceError}</p>}{(trace?.trace_errors ?? run.trace_errors).length ? <ul>{(trace?.trace_errors ?? run.trace_errors).map((error, index) => <li key={index}>{error}</li>)}</ul> : null}{trace?.run_id === run.run_id ? <ol>{trace.events.map((event, index) => <li key={index}><code>{JSON.stringify(event)}</code></li>)}</ol> : !traceLoading && <p className="empty">Open or refresh this section to load the full trace.</p>}</details></section>}
     </>}
     </>}
   </main>;

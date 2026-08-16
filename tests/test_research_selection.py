@@ -66,6 +66,10 @@ class DistinctSearch(Search):
         return [SearchHit("Authority", f"https://example.test/authority-{self.calls}")]
 
 
+class PartialSearch(Search):
+    last_errors = ["one upstream page was unavailable"]
+
+
 class Loader:
     def __init__(self, loaded: SourceRecord | None = None) -> None:
         self.calls: list[SourceInput] = []
@@ -429,7 +433,7 @@ def test_first_fetchable_uses_common_selection_path_and_duplicate_is_not_loaded(
 
     assert loader.calls == []
     selected = [event for event in events if event["type"] == "source_fetch_selected"]
-    assert selected and all(event["selector"] == "first_fetchable" for event in selected)
+    assert selected == []
     assert any(event["type"] == "discovered_source_duplicate" for event in events)
     assert len(run.staged.state.sources) == 1
 
@@ -519,3 +523,26 @@ def test_selection_and_no_progress_configuration_validation() -> None:
             "stages=['answer']\n[memory]\nstrategy='full_context'\n"
             "[research]\nselection='first_fetchable'\nmax_iterations_per_stage=0\n"
         )
+
+
+def test_known_duplicate_result_does_not_consume_fetch_quota_before_loading(tmp_path: Path) -> None:
+    initial = record()
+    raw = ScriptModel([payload(answer="Raw")])
+    staged = ScriptModel([payload(searches=["authority"]), payload(), payload(answer="Staged")])
+    run = harness(
+        tmp_path, selection="first_fetchable", raw=raw, staged=staged,
+        sources=[initial], loader=Loader(), max_fetches=1,
+    )
+
+    selected = [event for event in run.trace.events() if event["type"] == "source_fetch_selected"]
+    assert selected == []
+
+
+def test_partial_search_errors_are_visible_without_losing_a_best_effort_answer(tmp_path: Path) -> None:
+    raw = ScriptModel([payload(answer="Raw")])
+    staged = ScriptModel([payload(searches=["authority"]), payload(), payload(answer="Staged")])
+    run = harness(tmp_path, selection="first_fetchable", raw=raw, staged=staged,
+                  search=PartialSearch(), loader=Loader())
+
+    assert run.staged.answer == "Staged"
+    assert "search fixture-search: one upstream page was unavailable" in run.staged.diagnostics

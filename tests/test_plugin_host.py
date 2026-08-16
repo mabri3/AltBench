@@ -261,6 +261,101 @@ def test_plugin_assembler_enforces_global_context_bound(monkeypatch) -> None:
     assert len(FullContextMemoryStrategy().prepare("answer", state).content) > 20
 
 
+def test_plugin_memory_never_cuts_a_catalog_line_or_retrieval_instruction(monkeypatch) -> None:
+    text = "authority text"
+    source = SourceRecord(
+        id="source", kind="local_text", name="source.txt", origin="local:source.txt",
+        final_url=None, text=text, sha256=hashlib.sha256(text.encode()).hexdigest(),
+        loaded_at="2026-08-13T00:00:00Z",
+    )
+    state = __import__("altbench.contracts", fromlist=["RunState"]).RunState(
+        "run", "staged", "query", {source.id: source},
+        history=[{"role": "user", "content": "query"}],
+    )
+
+    class Retriever:
+        manifest = type("Manifest", (), {"id": "retriever"})()
+        def _event(self, event):
+            del event
+
+    monkeypatch.setattr(
+        "altbench.plugins.retrieval_candidates",
+        lambda *args, **kwargs: [RetrievalCandidate("source", 0, len(text), text, 1.0, "retriever")],
+    )
+    view = PluginMemoryStrategy(
+        base=LexicalToolsMemoryStrategy(), retrievers=(Retriever(),), max_context_chars=60
+    ).prepare("answer", state)
+
+    assert all(not line.startswith("-") or line.endswith(")") for line in view.content.splitlines())
+    assert all(not line.startswith("[Retrieved ") or line.endswith("]") for line in view.content.splitlines())
+
+
+def test_plugin_memory_budgets_separator_before_accepting_a_complete_section(monkeypatch) -> None:
+    text = "x" * 120
+    source = SourceRecord(
+        id="s", kind="local_text", name="s.txt", origin="local:s.txt",
+        final_url=None, text=text, sha256=hashlib.sha256(text.encode()).hexdigest(),
+        loaded_at="2026-08-13T00:00:00Z",
+    )
+    state = __import__("altbench.contracts", fromlist=["RunState"]).RunState(
+        "run", "staged", "query", {source.id: source},
+        history=[{"role": "user", "content": "query"}],
+    )
+
+    class Base:
+        name = "fixture"
+
+        def prepare(self, stage, run_state):
+            del stage, run_state
+            return __import__("altbench.contracts", fromlist=["MemoryView"]).MemoryView("b" * 44)
+
+    class Retriever:
+        manifest = type("Manifest", (), {"id": "r"})()
+
+        def _event(self, event):
+            del event
+
+    monkeypatch.setattr(
+        "altbench.plugins.retrieval_candidates",
+        lambda *args, **kwargs: [RetrievalCandidate("s", 0, 120, text, 1.0, "r")],
+    )
+    tight_view = PluginMemoryStrategy(
+        base=Base(), retrievers=(Retriever(),), max_context_chars=204
+    ).prepare("answer", state)
+    fitting_view = PluginMemoryStrategy(
+        base=Base(), retrievers=(Retriever(),), max_context_chars=206
+    ).prepare("answer", state)
+    label = "[Retrieved s 0:120 via r; score=1.0000]\n"
+
+    assert tight_view.content == "b" * 44
+    assert fitting_view.content == ("b" * 44) + "\n\n" + label + text
+    assert len(tight_view.content) <= 204
+    assert len(fitting_view.content) <= 206
+
+
+def test_plugin_search_preserves_partial_errors_and_normalizes_null_snippets() -> None:
+    class Command:
+        manifest = type("Manifest", (), {"id": "fixture", "version": "1"})()
+
+        def call(self, operation, payload):
+            assert operation == "search"
+            assert payload == {"query": "Regulation B"}
+            return {
+                "external_calls": 1,
+                "errors": ["secondary transport failed"],
+                "hits": [{"title": "Authority", "url": "https://example.test", "snippet": None}],
+            }
+
+        def set_cancel_check(self, callback):
+            del callback
+
+    transport = PluginSearchTransport(Command())
+    hits = transport.search("Regulation B")
+
+    assert transport.last_errors == ["secondary transport failed"]
+    assert hits[0].snippet == ""
+
+
 def test_builtin_lexical_and_semantic_candidates_compose_before_reranking(monkeypatch) -> None:
     text = "The creditor denied the credit application for delinquent obligations."
     source = SourceRecord(
@@ -332,6 +427,42 @@ def test_timeout_covers_large_request_delivery_and_plugin_files_are_immutable(tm
     target.write_text(target.read_text() + "\nchanged", encoding="utf-8")
     with pytest.raises(RuntimeError, match="changed after this run was frozen"):
         command.call("search", {"query": "x"})
+
+
+def test_plugin_timeout_terminates_a_descendant_process(tmp_path: Path) -> None:
+    plugins = tmp_path / "plugins"
+    root = plugins / "fixture-command"
+    shutil.copytree(REPOSITORY / "plugins" / "fixture-command", root)
+    (root / "src" / "spawn.py").write_text(
+        "import subprocess, time\n"
+        "subprocess.Popen(['/bin/sh', '-c', 'sleep 1.2; touch child-marker'])\n"
+        "time.sleep(60)\n",
+        encoding="utf-8",
+    )
+    manifest_path = root / "plugin.toml"
+    manifest_path.write_text(
+        manifest_path.read_text(encoding="utf-8").replace("src/plugin.py", "src/spawn.py"),
+        encoding="utf-8",
+    )
+    manifest = PluginCatalog(plugins).discover()["fixture-command"]
+
+    with pytest.raises(TimeoutError):
+        CommandPlugin(manifest, {}, timeout_seconds=1).call("search", {"query": "x"})
+    time.sleep(.5)
+
+    assert not (root / "child-marker").exists()
+
+
+def test_plugin_hashing_does_not_require_reading_an_entire_file(monkeypatch, tmp_path: Path) -> None:
+    plugins = tmp_path / "plugins"
+    shutil.copytree(REPOSITORY / "plugins" / "fixture-command", plugins / "fixture-command")
+
+    def no_whole_file_read(_path):
+        raise AssertionError("Path.read_bytes must not be used for manifest hashing")
+
+    monkeypatch.setattr(Path, "read_bytes", no_whole_file_read)
+
+    assert PluginCatalog(plugins).discover()["fixture-command"].file_hashes
 
 
 def test_plugin_references_and_bounds_fail_plainly() -> None:

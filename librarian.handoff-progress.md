@@ -3,16 +3,16 @@
 Update this file after **each** step. Change only the line for the step being
 updated. Do not batch progress updates at the end.
 
-- [ ] Step 1: Preflight, authorization, and baseline capture — pending
-- [ ] Step 2: Fail-first Librarian contract tests — pending
-- [ ] Step 3: Parallel legal-catalog and local-search implementation — pending
-- [ ] Step 4: Coordinator integration and prepared plugin environment — pending
-- [ ] Step 5: Parallel source verification and combined review — pending
-- [ ] Step 6: Material corrections and focused rechecks — pending
-- [ ] Step 7: Full automated verification and latency measurement — pending
-- [ ] Step 8: Literal browser acceptance — pending
-- [ ] Step 9: Control-plane synchronization and final scope audit — pending
-- [ ] Acceptance check — pending
+- [x] Step 1: Preflight, authorization, and baseline capture — done
+- [x] Step 2: Fail-first Librarian contract tests — done
+- [x] Step 3: Parallel legal-catalog and local-search implementation — done
+- [x] Step 4: Coordinator integration and prepared plugin environment — done
+- [x] Step 5: Parallel source verification and combined review — done
+- [x] Step 6: Material corrections and focused rechecks — done
+- [x] Step 7: Full automated verification and latency measurement — done
+- [x] Step 8: Literal browser acceptance — done
+- [x] Step 9: Control-plane synchronization and final scope audit — done
+- [x] Acceptance check — done
 
 ## Resume Protocol
 
@@ -24,4 +24,3 @@ updated. Do not batch progress updates at the end.
   blocker policy in `librarian.handoff-prompt.md`.
 - If a step says `done` but its verification now fails, stop and report. Do not
   reapply the edit automatically.
-

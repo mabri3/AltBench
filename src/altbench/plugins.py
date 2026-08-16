@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import subprocess
 import tempfile
 import threading
@@ -67,7 +68,11 @@ def _hash_files(root: Path) -> dict[str, str]:
         relative = path.relative_to(root)
         if not path.is_file() or any(part in {".venv", "__pycache__", ".pytest_cache"} for part in relative.parts):
             continue
-        hashes[str(relative)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            while chunk := handle.read(64 * 1024):
+                digest.update(chunk)
+        hashes[str(relative)] = digest.hexdigest()
     return hashes
 
 
@@ -222,6 +227,7 @@ class CommandPlugin:
                 stderr=stderr_file,
                 text=False,
                 env=env,
+                start_new_session=os.name == "posix",
             )
             request_bytes = (json.dumps(request, ensure_ascii=False) + "\n").encode("utf-8")
             writer_error: list[Exception] = []
@@ -240,15 +246,15 @@ class CommandPlugin:
             while process.poll() is None:
                 if self.cancel_check is not None and self.cancel_check():
                     status = "cancelled"
-                    process.kill()
+                    self._terminate_process(process)
                     break
                 if time.monotonic() - started >= self.timeout_seconds:
                     status = "timeout"
-                    process.kill()
+                    self._terminate_process(process)
                     break
                 if stdout_file.tell() > self.output_limit or stderr_file.tell() > self.output_limit:
                     status = "oversized"
-                    process.kill()
+                    self._terminate_process(process)
                     break
                 time.sleep(0.01)
             process.wait()
@@ -312,6 +318,16 @@ class CommandPlugin:
         if response.get("ok") is not True or not isinstance(response.get("result"), dict):
             raise RuntimeError(str(response.get("error") or f"plugin {self.manifest.id} failed"))
         return response["result"]
+
+    @staticmethod
+    def _terminate_process(process: subprocess.Popen[bytes]) -> None:
+        if os.name == "posix":
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+                return
+            except (ProcessLookupError, PermissionError, OSError):
+                pass
+        process.kill()
 
     def _event(self, event: Mapping[str, Any]) -> None:
         if self.trace is not None:
@@ -427,6 +443,13 @@ class PluginSearchTransport:
         result = self.command.call("search", {"query": query})
         calls = result.get("external_calls", 0)
         self.last_external_calls = calls if isinstance(calls, int) and calls >= 0 else 0
+        errors = result.get("errors", [])
+        if (
+            not isinstance(errors, list)
+            or any(not isinstance(error, str) or not error.strip() for error in errors)
+        ):
+            raise ValueError(f"plugin {self.command.manifest.id} search result has invalid errors")
+        self.last_errors = list(errors)
         hits = result.get("hits")
         if not isinstance(hits, list):
             raise ValueError(f"plugin {self.command.manifest.id} search result needs hits")
@@ -434,7 +457,10 @@ class PluginSearchTransport:
         for hit in hits:
             if not isinstance(hit, dict) or not isinstance(hit.get("title"), str) or not isinstance(hit.get("url"), str):
                 raise ValueError(f"plugin {self.command.manifest.id} returned an invalid search hit")
-            parsed.append(SearchHit(hit["title"], hit["url"], str(hit.get("snippet", "")), self.backend))
+            snippet = hit.get("snippet")
+            parsed.append(SearchHit(
+                hit["title"], hit["url"], snippet if isinstance(snippet, str) else "", self.backend
+            ))
         return parsed
 
     def set_cancel_check(self, callback: Callable[[], bool] | None) -> None:
