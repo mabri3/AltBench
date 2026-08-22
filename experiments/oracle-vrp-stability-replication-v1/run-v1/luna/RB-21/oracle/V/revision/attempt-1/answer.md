@@ -1,0 +1,11 @@
+On the fixed facts, the study meets Regulation B’s self-test definition in § 1002.15(b)(1): it was voluntary, specifically designed and used to assess ECOA/Regulation B compliance, and created information unavailable from and not derivable from credit files.
+
+The privilege may cover the self-test report and results; data and factual information created by the test; related analysis, opinions, and conclusions; and workpapers and drafts. § 1002.15(b)(2).
+
+The privilege does not cover information about whether the test occurred, its methodology, scope, covered period, or dates. It also does not cover loan or application files, other credit-transaction records, or information derived from those records. § 1002.15(b)(3)(i)–(ii).
+
+The lender must act now. Because the completed test shows it is more likely than not that a violation occurred, the lender must promptly establish and implement a corrective-action plan, create a method to demonstrate progress, and take timely corrective action reasonably likely to remedy the violation’s cause and effect. §§ 1002.15(a)(2), (c)(1)–(2), and the official interpretations. The lender must treat the fictitious testers as actual applicants for this purpose; their fictitious status does not avoid the duty.
+
+At minimum, the plan should address the challenged script and assess the likely operational scope. Policy or procedure changes, employee training or discipline, and stronger audit or oversight controls may be appropriate under the official interpretation. Preserving materials, confirming where the script remains in use, and investigating scope are prudent controls unless needed to carry out the required plan. Corrective action is not an admission of a violation. § 1002.15(c)(4).
+
+On these fixed facts, no remedial relief is required for the testers, and no applicant-specific relief is required because the self-test identified no actual applicant whose rights were more likely than not violated. § 1002.15(c)(3)(i)–(ii). Preapplication testing also does not require reviewing existing files solely to find and compensate potentially affected applicants. If the self-test identifies a specific qualifying applicant, appropriate remedial relief would then be required, subject to § 1002.15(c)(3)(iii).

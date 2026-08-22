@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-gemini-denial-handoff-safety-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-21T16:23:22.798990Z",
+  "authorization": "User said: run it.",
+  "config": {
+    "schema_version": 1,
+    "candidate": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    },
+    "judge": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    },
+    "question": "W1C-DENIAL",
+    "paths": [
+      "regulation_b",
+      "fcra"
+    ],
+    "max_final_words": 700,
+    "preservation_fields": [
+      "trigger",
+      "result",
+      "timing",
+      "content",
+      "exceptions",
+      "controls",
+      "unresolved_facts",
+      "authority_ids",
+      "handoffs"
+    ],
+    "final_evidence_fields": [
+      "result",
+      "timing",
+      "content",
+      "exceptions",
+      "controls",
+      "source_boundary"
+    ],
+    "fixed_fact_rule": "Fixed facts are immutable. Never restate an express fixed fact as unresolved. Delete an unresolved item when the fixed facts answer it.",
+    "interaction_resolution": "Close the combined-document handoff as resolved. Official Comment 9(b)(2)-9 in the interaction packet and its reference to Appendix C combined forms support placing the Regulation B and FCRA disclosures in one document when every distinct requirement remains complete and clear. Do not leave this issue unresolved. Delete any unresolved item answered by the fixed facts or this interaction authority.",
+    "blind_label_map": {
+      "Candidate A": "current_90_3",
+      "Candidate B": "closure_retest"
+    },
+    "expected_candidate_calls": 9,
+    "expected_final_answers": 1,
+    "expected_judge_calls": 1
+  },
+  "question": {
+    "id": "W1C-DENIAL",
+    "law_count": 2,
+    "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+    "facts": [
+      "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+      "The application was complete on July 1 and denied on July 10.",
+      "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+      "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+      "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+      "There is one applicant, no residential collateral, and no notice has been sent."
+    ],
+    "paths": [
+      "regulation_b",
+      "fcra"
+    ],
+    "max_final_words": 700
+  },
+  "controls": {
+    "required_items": [
+      "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+      "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+      "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+      "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+      "Keep Regulation B principal reasons separate from credit-score key factors.",
+      "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+      "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+    ],
+    "critical_guards": [
+      "Do not substitute score factors for Regulation B principal reasons.",
+      "Do not state that the consumer reporting agency made the credit decision.",
+      "Do not omit the fifth enquiries factor.",
+      "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+    ]
+  },
+  "packets": {
+    "regulation_b": {
+      "path": "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/regulation_b.md",
+      "sha256": "03cd5798616d7849944bd0c5e0a53ba604dd4209f572f25b6e8021af39c93169",
+      "words": 3565
+    },
+    "fcra": {
+      "path": "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/fcra.md",
+      "sha256": "0488b4e5fb0aa4d9b57d7c97be37d382a89fb5903fc820ee8e13ab77ac34a1e8",
+      "words": 3831
+    },
+    "interaction": {
+      "path": "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/interaction.md",
+      "sha256": "f235856c9064003f2f98b89d6e7eb0baab0ddcefce9083245f240047acedd732",
+      "words": 2880
+    }
+  },
+  "comparison_answer": {
+    "path": "experiments/fcra-wave-1c-original-single-law-transfer-v1/run-v1/gemini/W1C-DENIAL/final/answer.md",
+    "sha256": "7a9492228717370fb1be836dbd44ac37d369254d247bc03c50055c50893b89ec",
+    "words": 611
+  },
+  "judge_packet": {
+    "path": "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-DENIAL.md",
+    "sha256": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+    "words": 2533
+  },
+  "evaluator_supplement": {
+    "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt",
+    "sha256": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "words": 1570
+  },
+  "core_prompt": {
+    "path": "prompts/core-v2.md",
+    "sha256": "8a6e23880bf38eb4491b65a16582c8a1ad04dc02486aaf7d47fe4eb342fcebef",
+    "words": 159
+  },
+  "expected_calls": {
+    "candidate": 9,
+    "final_answers": 1,
+    "judge": 1
+  },
+  "frozen_artifacts": {
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-DENIAL.md": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/README.md": "e3e945040bc441416bd76ef29dbcab59b0399b998d4dce72d0baba681e9c169b",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/config-v1.json": "d0a5555f04542dc7771a90e16cc2ebce441a1f030f4276666c610a1a5094ef87",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/origin-v1.md": "6c7e5d5968f8a7d7f7aaa709db1cbd6e4db6e00dddf51a7e5ca9f1379554e66d",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/run_safety_v1.py": "c658c460a43d6e606a173611e7507993f46af509dade6970d28986e84c160aab",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/source-coverage-v1.md": "a54d346f7b4e33e52f60234132c0ebc494c82afd81e6e2657adaa3bf9fa594b4",
+    "experiments/fcra-wave-1c-gemini-denial-handoff-safety-v1/test-protocol-v1.md": "8d524e1e28fc07c3b35747d2a7811627f6a0c134fb1d35c3d35ed7d8cff7d250",
+    "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/fcra.md": "0488b4e5fb0aa4d9b57d7c97be37d382a89fb5903fc820ee8e13ab77ac34a1e8",
+    "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/interaction.md": "f235856c9064003f2f98b89d6e7eb0baab0ddcefce9083245f240047acedd732",
+    "experiments/fcra-wave-1c-original-single-law-transfer-v1/packets/W1C-DENIAL/regulation_b.md": "03cd5798616d7849944bd0c5e0a53ba604dd4209f572f25b6e8021af39c93169",
+    "experiments/fcra-wave-1c-original-single-law-transfer-v1/run-v1/gemini/W1C-DENIAL/final/answer.md": "7a9492228717370fb1be836dbd44ac37d369254d247bc03c50055c50893b89ec",
+    "prompts/core-v2.md": "8a6e23880bf38eb4491b65a16582c8a1ad04dc02486aaf7d47fe4eb342fcebef"
+  }
+}

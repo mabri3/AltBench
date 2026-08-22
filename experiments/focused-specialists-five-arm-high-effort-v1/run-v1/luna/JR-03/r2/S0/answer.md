@@ -1,0 +1,9 @@
+No—assuming the creditor’s actual procedures accept authenticated oral requests. Regulation B § 1002.2(f) covers oral or written applications made under the creditor’s procedures. Section 1002.7(d)(1), Official Interpretation 2, defines a joint applicant as someone applying contemporaneously. Interpretation 3 requires evidence of joint intent at the time of application, but does not require an e-signature. On these facts, B’s authenticated, recorded statement can provide that evidence. This is an application of the rule, not an express holding that every recorded call is sufficient.
+
+Product action:
+- Record B as a joint applicant. Retain the call record, identity verification, time, and application link.
+- Confirm that the creditor’s written and actual procedures permit this oral application method. If they do not, obtain the procedure-required applicant act before treating B as an applicant.
+- Before pulling B’s consumer report, identify B as the report subject and use the credit-transaction purpose in 15 U.S.C. § 1681b(a)(3)(A), if applicable. Certify the purpose and no other use under §§ 1681b(f) and 1681e(a). Do not rely on B’s relationship to A alone.
+- Obtain B’s later signature only if needed for contractual liability or another applicable law. Regulation B does not make that signature a precondition to joint-applicant status, and a later note signature cannot establish intent under § 1002.7(d)(1), Interpretation 3.
+
+Counsel should review the creditor’s procedures, contract and e-signature rules, state law, and separate credit-report or application notices. The supplied sources do not establish those additional requirements.

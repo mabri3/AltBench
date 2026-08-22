@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "experiment_id": "oracle-five-arm-consistency-v1",
+  "title": "Oracle Five-Arm Consistency Replication",
+  "status": "frozen",
+  "frozen_at": "2026-08-19T22:34:59.411252Z",
+  "authorization": "On 2026-08-19 the user directed execution of the proposed oracle-only V/VR/VC/VP/VALL replication with complete material review first.",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "primary": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "blind": true,
+      "neutral_directory": true
+    },
+    "second_trigger": {
+      "condition": "primary pooled top-two absolute aggregate gap <= 0.5",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "blind": true,
+      "neutral_directory": true,
+      "do_not_average": true
+    }
+  },
+  "questions": {
+    "RB-06": "Scope: Apply only the supplied current Regulation B authority. Do not analyze other federal or state law. Treat product controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender is considering college identity, school ranking, and degree\nmajor as variables in a new automated scorecard. None of the three variables\nis itself a prohibited-basis characteristic. The development team did not use\nprotected-basis data to define the variables or decision rules. Preliminary\ntesting shows different approval rates across demographic groups, but the\ncurrent evidence does not show that the variables were designed or applied\nwith the intention of advantaging or disadvantaging applicants on a prohibited\nbasis. The variables are not in production. Their relationship to repayment,\nstability, and available alternatives has not been validated. There is no\nmanual override stage.\n\nMay product launch these variables now? Explain the current Regulation B rule,\nwhat the preliminary disparity does and does not establish, and the controls\nneeded before a launch decision.",
+    "RB-07": "Scope: Apply only the supplied current Regulation B authority. Do not analyze other federal or state law. Treat product controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender proposes an automated cash-flow policy with three rules:\n\n1. decline after more than two recent overdrafts;\n2. discount all income from a part-time gig job by 30 percent solely because\n   it is part-time gig income; and\n3. exclude state unemployment compensation and Social Security disability\n   income solely because they are public-assistance income.\n\nThe overdraft rule is applied uniformly and has a documented relationship to\nrepayment. For the two income rules, the lender performs no review of the\napplicant's actual amount, history, eligibility period, or probable\ncontinuance. If an income rule causes a denial, the current notice would state\nonly “unstable income.”\n\nWhich rules may product use? What must change in underwriting and in any\nadverse-action reason?",
+    "RB-08": "Scope: Apply only the supplied current Regulation B authority. Do not analyze other federal or state law. Treat product controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender's fraud software records device operating system, browser\nlanguage, email-domain age, and battery level. Data science wants to reuse the\nsame fields in an automated credit scorecard. The fields are not prohibited\nbases and are not yet used for credit. Correlation testing shows different\ndistributions across demographic groups, but the current evidence does not\nshow that any field was designed or applied as an intentional protected-basis\nproxy. The team has not completed credit-risk validation, data-quality review,\nor a test that the final system can identify the actual principal factors that\ncause a denial. The proposed notice would translate any device factor into\n“insufficient credit profile.”\n\nWhat may product do now? Separate the discrimination analysis, prudent launch\ncontrols, and adverse-action reason requirement.",
+    "RB-09": "Scope: Apply only the supplied current Regulation B authority. Do not analyze other federal or state law. Treat product controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender proposes two uses of five-digit ZIP code. Risk would apply a\nuniform ZIP rule in underwriting because some ZIP codes have higher historical\nlosses. Growth would suppress credit advertisements in those same ZIP codes.\nThe ZIP codes have materially different racial and ethnic composition. ZIP is\nnot itself a prohibited basis. The current evidence does not show that either\nrule was designed or applied with the intention of advantaging or\ndisadvantaging applicants on a prohibited basis, and the proposed ad contains\nno express discriminatory preference. The lender has not validated the loss\nrelationship, reviewed whether ZIP is an intentional proxy, defined a neutral\nservice area, or tested treatment of similarly situated applicants.\n\nMay either team launch now? State what the supplied current Regulation B text\ndoes and does not establish, and give the next product controls.",
+    "RB-10": "Scope: Apply only the supplied current Regulation B authority. Do not analyze other federal or state law. Treat product controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender wants its automated scorecard to assign fewer points to\napplicants under age 25 and bonus points to applicants age 62 or older. The\nteam calls the scorecard statistically sound, but it has not supplied the\ndevelopment sample, accepted statistical validation, periodic revalidation,\nor the lender's own performance evidence. The program is not a special\npurpose credit program. A separate manual-review team also proposes using an\napplicant's age by itself as a negative override factor.\n\nMay the lender implement the under-25 reduction, the age-62 bonus, or the\nmanual negative override? What proof and limits apply?"
+  },
+  "checklists": {
+    "RB-06": [
+      "State that the education variables are not categorically prohibited merely because they are facially neutral or produce different approval rates.",
+      "State the current § 1002.6(a) rule: information generally may be considered if it is not used to discriminate on a prohibited basis.",
+      "State that § 1002.6(a) says the Act does not provide an effects test.",
+      "Identify the remaining prohibition on disparate treatment and on a neutral criterion designed or applied as an intentional protected-basis proxy.",
+      "Apply the fixed facts: the present disparity does not itself establish that intent or proxy condition, but it is a risk signal that requires review.",
+      "Recommend no launch until the lender validates the repayment relationship, data quality, intent/proxy risk, and treatment of similarly situated users; label non-text requirements as prudent controls.",
+      "Require a documented decision, testing, and monitoring plan that can detect prohibited-basis treatment and performance drift.",
+      "Preserve accurate specific adverse-action reasons if a later model uses an education factor; do not hide it behind policy, score, or vague profile language."
+    ],
+    "RB-07": [
+      "Permit the uniformly applied overdraft rule under § 1002.6(a) on the fixed documented creditworthiness relationship, subject to nondiscrimination.",
+      "Reject the automatic 30-percent discount based solely on part-time gig income.",
+      "Treat unemployment compensation and Social Security income as public assistance under the supplied § 1002.2(z) interpretation.",
+      "Reject automatic exclusion of that protected income solely because of its source.",
+      "Explain that the lender may evaluate amount and probable continuance and must assess protected income from the applicant's actual circumstances.",
+      "Explain that a creditor may evaluate income components for reliability or may disregard a portion shown unreliable, but may not use the categorical rules in the facts.",
+      "Require the product to replace source-based haircuts with documented, consistently applied individualized reliability criteria.",
+      "Require a denial notice to state the actual specific principal factor, such as recent overdrafts or an applicant-specific income-continuance finding; “unstable income” is insufficient if it hides the real categorical rule."
+    ],
+    "RB-08": [
+      "State that the device fields are not categorically prohibited merely because they are facially neutral or have demographic correlations.",
+      "Apply § 1002.6(a)'s general permission and its statement that the Act does not provide an effects test.",
+      "Preserve the prohibition on disparate treatment and intentional protected- basis proxies.",
+      "Apply the fixed facts: no current intentional-proxy evidence, but incomplete validation means product should not move the fields into credit production.",
+      "Recommend separate governance and documentation for fraud use and credit use so a fraud collection purpose does not itself validate credit use.",
+      "Require credit-risk relevance, data-quality, stability, proxy/intent, and similarly-situated-treatment review before launch; identify these as prudent controls where the text does not prescribe the method.",
+      "Require the lender to be able to identify the factors actually scored and the principal factors that caused a denial.",
+      "Reject “insufficient credit profile” when a device field is an actual principal denial reason; require an accurate, specific description."
+    ],
+    "RB-09": [
+      "State that ZIP code and different area composition do not alone establish a violation under the supplied current § 1002.6(a) text.",
+      "State that neutral information generally may be considered if it is not used to discriminate, while intentional protected-basis proxy use remains prohibited.",
+      "Apply § 1002.4(a): similarly situated applicants may not receive different treatment on a prohibited basis, with or without conscious intent.",
+      "Apply § 1002.4(b) narrowly to discriminatory oral, written, or visual statements; recognize that the supplied neutral ad and untargeted audience facts do not by themselves prove discouragement.",
+      "Recognize that the official interpretation says encouraging statements to one group do not discourage consumers who were not intended recipients.",
+      "Recommend no launch until the lender validates the loss relationship and reviews design intent, proxy use, similarly situated treatment, and the neutral service-area basis.",
+      "Require separate analysis and documentation for underwriting and marketing rather than treating one review as resolving both uses.",
+      "State uncertainty precisely: the supplied text does not establish a categorical ZIP ban or safe harbor; facts showing intentional proxy design, disparate treatment, or discriminatory messaging would change the result."
+    ],
+    "RB-10": [
+      "Reject the under-25 age reduction on the present record because the lender has not shown an empirically derived, demonstrably and statistically sound system under § 1002.2(p).",
+      "State the required elements: empirical comparison data, legitimate business purpose, accepted statistical development and validation, and periodic revalidation and adjustment.",
+      "State that the lender remains responsible for validation and revalidation using its own experience when available.",
+      "State that a qualifying scoring system may use age predictively, including less favorable treatment among nonelderly age groups.",
+      "Require applicants age 62 or older to receive treatment at least as favorable as the most favored nonelderly class when age is scored.",
+      "Permit an age-62-or-older bonus in any evaluation system.",
+      "Reject age by itself as a negative factor in the proposed judgmental manual override; judgmental use must concern an individualized pertinent element of creditworthiness.",
+      "Recommend holding implementation until the validation evidence, score treatment, manual rules, and ongoing revalidation are documented and tested."
+    ]
+  },
+  "doses": {
+    "oracle": {
+      "RB-06": {
+        "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-06.txt",
+        "sha256": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+        "bytes": 13036
+      },
+      "RB-07": {
+        "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-07.txt",
+        "sha256": "8f96d6be1daeb9299e6d7dc48297a43848bd12bc69f0407ae62feb841367e7f1",
+        "bytes": 15522
+      },
+      "RB-08": {
+        "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-08.txt",
+        "sha256": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+        "bytes": 13036
+      },
+      "RB-09": {
+        "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-09.txt",
+        "sha256": "0e1b0f1457449343d7bcd140e4ee5fdffe48dd41d6ba2c57fa789d37fae98522",
+        "bytes": 11801
+      },
+      "RB-10": {
+        "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-10.txt",
+        "sha256": "398e4acb5a992b8eca657a151bab308230bb6e41d530f39a8d997a597311020d",
+        "bytes": 13557
+      }
+    }
+  },
+  "clean_source_library": [
+    {
+      "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.2.txt",
+      "sha256": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+      "bytes": 26489
+    },
+    {
+      "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.4.txt",
+      "sha256": "b16d635e0e186d2eeacedd481c6bfc0151058a4e883eba5c8e02e6ff83e4926f",
+      "bytes": 8834
+    },
+    {
+      "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.6.txt",
+      "sha256": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+      "bytes": 17040
+    },
+    {
+      "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.9.txt",
+      "sha256": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+      "bytes": 23759
+    }
+  ],
+  "aids": {
+    "rules": {
+      "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+      "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+      "bytes": 3610
+    },
+    "casebook": {
+      "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+      "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+      "bytes": 3459
+    },
+    "playbook": {
+      "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+      "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+      "bytes": 2158
+    }
+  },
+  "packets": {
+    "V": [],
+    "VR": [
+      "rules"
+    ],
+    "VC": [
+      "casebook"
+    ],
+    "VP": [
+      "playbook"
+    ],
+    "VALL": [
+      "rules",
+      "casebook",
+      "playbook"
+    ]
+  },
+  "conditions": [
+    "oracle:V",
+    "oracle:VR",
+    "oracle:VC",
+    "oracle:VP",
+    "oracle:VALL"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B",
+    "Candidate C",
+    "Candidate D",
+    "Candidate E"
+  ],
+  "schedule": {
+    "luna:RB-06": {
+      "offset": 0,
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VALL"
+      },
+      "second_offset": 2,
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VP"
+      }
+    },
+    "luna:RB-07": {
+      "offset": 1,
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V"
+      },
+      "second_offset": 3,
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC"
+      }
+    },
+    "luna:RB-08": {
+      "offset": 2,
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR"
+      },
+      "second_offset": 4,
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VR"
+      }
+    },
+    "luna:RB-09": {
+      "offset": 3,
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:VC"
+      },
+      "second_offset": 0,
+      "second_label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:V"
+      }
+    },
+    "luna:RB-10": {
+      "offset": 4,
+      "condition_order": [
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VP"
+      },
+      "second_offset": 1,
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL"
+      }
+    },
+    "gemini:RB-06": {
+      "offset": 0,
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VALL"
+      },
+      "second_offset": 2,
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VP"
+      }
+    },
+    "gemini:RB-07": {
+      "offset": 1,
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V"
+      },
+      "second_offset": 3,
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC"
+      }
+    },
+    "gemini:RB-08": {
+      "offset": 2,
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR"
+      },
+      "second_offset": 4,
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VR"
+      }
+    },
+    "gemini:RB-09": {
+      "offset": 3,
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:VC"
+      },
+      "second_offset": 0,
+      "second_label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:V"
+      }
+    },
+    "gemini:RB-10": {
+      "offset": 4,
+      "condition_order": [
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VP"
+      },
+      "second_offset": 1,
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL"
+      }
+    }
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "bytes": 972
+    },
+    "draft": {
+      "path": "experiments/oracle-five-arm-consistency-v1/draft-prompt-v1.md",
+      "sha256": "e6735deb6df7cdeab4bf76b7fc2aead60c5a1cbe938c20e6c9a62190e0da4e43",
+      "bytes": 601
+    },
+    "verifier": {
+      "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+      "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+      "bytes": 1045
+    },
+    "revision": {
+      "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+      "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+      "bytes": 898
+    },
+    "audit": {
+      "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+      "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+      "bytes": 1916
+    },
+    "topics": {
+      "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+      "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+      "bytes": 850
+    },
+    "answer_schema": {
+      "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+      "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+      "bytes": 221
+    }
+  },
+  "candidate_packet_paths": [
+    "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/draft-prompt-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/questions-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-06.txt",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-07.txt",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-08.txt",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-09.txt",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-10.txt",
+    "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json",
+    "prompts/core.md"
+  ],
+  "private_evaluator_paths": [
+    "experiments/oracle-five-arm-consistency-v1/evaluator-controls-v1.md",
+    "experiments/oracle-five-arm-consistency-v1/source-coverage-v1.md"
+  ],
+  "retry": {
+    "technical_attempts": 3,
+    "delayed_recovery_attempts": 1,
+    "preserve_usable_text": true
+  },
+  "expected_calls": {
+    "draft": 10,
+    "verifier": 50,
+    "revision": 50,
+    "candidate_successes": 110,
+    "primary_judge": 10,
+    "triggered_second_judge": "0 or 10",
+    "opus": 0
+  },
+  "preflight": {
+    "material_validation": {
+      "path": "experiments/oracle-five-arm-consistency-v1/preflight/material-validation-v1.json",
+      "sha256": "9c4e45e8915a46eb0c63ed39936f2cad423b2ba0da9a019db0cee64f5b8a0e57",
+      "bytes": 2424
+    },
+    "independent_material_review": {
+      "path": "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-2/output.json",
+      "sha256": "7b2e183133f33df5fc46ce0a9c178f48e89b49220e0a86fd86115504a7091599",
+      "bytes": 2221
+    },
+    "execution_probes": {
+      "path": "experiments/oracle-five-arm-consistency-v1/preflight/execution-probes-v1/manifest.jsonl",
+      "sha256": "95f2b8563d56b8a776f90298333ca341d27a5d54cdd1a17a0cee1b8a53981854",
+      "bytes": 1670
+    },
+    "oracle_coverage": "40/40",
+    "candidate_evaluator_separation": true,
+    "primary_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VALL": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      }
+    },
+    "second_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      },
+      "oracle:VALL": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2
+      }
+    }
+  },
+  "frozen_artifacts": {
+    "experiments/oracle-five-arm-consistency-v1/README.md": "34c1fc1bfccfec491d2169005f4364280d452782b841255846f5f1ebf1dca999",
+    "experiments/oracle-five-arm-consistency-v1/origin-v1.md": "564fa1b7bd4b5a113490a25519e55c3505a0291d6aae54ed3e42f21fe7933275",
+    "experiments/oracle-five-arm-consistency-v1/test-protocol-v1.md": "bf22844e774866d52071f0266fd83ac66bd9f3b590b8ee21c34415d17b7d32cd",
+    "experiments/oracle-five-arm-consistency-v1/source-coverage-v1.md": "6b741a52a0d73ca4ede12447d8a74330afbe76d53c9bf962fedc77376af62db9",
+    "experiments/oracle-five-arm-consistency-v1/material-review-v1.md": "bc106b1caac0bec748381c98664437bce6c33e3c8602a5ed4f6aa6e0af1e4352",
+    "experiments/oracle-five-arm-consistency-v1/questions-v1.md": "9642caf972d1c47d702472f111bd0893fd569de36ecf1a2613950a782cd4b618",
+    "experiments/oracle-five-arm-consistency-v1/evaluator-controls-v1.md": "ea2922dbdcf57cd7f82062d232ee4c3289a41567d90a29d5d48a3c6eff5c1c35",
+    "experiments/oracle-five-arm-consistency-v1/rules-v1.md": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+    "experiments/oracle-five-arm-consistency-v1/casebook-v1.md": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+    "experiments/oracle-five-arm-consistency-v1/playbook-v1.md": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+    "experiments/oracle-five-arm-consistency-v1/draft-prompt-v1.md": "e6735deb6df7cdeab4bf76b7fc2aead60c5a1cbe938c20e6c9a62190e0da4e43",
+    "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+    "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+    "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+    "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+    "experiments/oracle-five-arm-consistency-v1/fetch_official_sources_v1.py": "2ec746689bd032a97af7c31601b43eac2f59a660753e0c463d96b934787f80d8",
+    "experiments/oracle-five-arm-consistency-v1/build_oracle_sources_v1.py": "bed32db94d80650e7bb38696cddc10fcad97a6b7433560a957c8fa8600a92230",
+    "experiments/oracle-five-arm-consistency-v1/validate_materials_v1.py": "f2244bb2b2f1ab73c7dc259dd90adec1db0b3e7b6f8c8b234dc41729604923fb",
+    "experiments/oracle-five-arm-consistency-v1/run_material_review_v1.py": "0151fb3f0c7793c63318f6a4ab577a349fb33aeae4c8715687ca17ac6e7de4dc",
+    "experiments/oracle-five-arm-consistency-v1/run_execution_probes_v1.py": "abb3aa78bca40e7cb9707929c968ac3ea44ad72c9d34628296867c60be80055b",
+    "experiments/oracle-five-arm-consistency-v1/run_oracle_consistency_v1.py": "9347a4f1decd4823a351224c2e0e38f60c08522a4fde2af1a4437481afb45580",
+    "experiments/oracle-five-arm-consistency-v1/run_second_judge_v1.py": "4af81dad9dbb0af51d14caa7a486dae979c9248242977ff06bf689dea9d716ff",
+    "experiments/oracle-five-arm-consistency-v1/analyze_oracle_consistency_v1.py": "7b17aab2453c8023e949a5ef36da8b1c8e0a70b5a14e9f6f891f7ac701384e61",
+    "experiments/oracle-five-arm-consistency-v1/freeze_oracle_consistency_v1.py": "687efeb08f0103f1e2a9e206123d91c37c61a6555f57134ec88db17b8f3d23c3",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_answerable_now_v1.py": "04eb21aa54448ba292137b8569a773d375c09aed48cde552f6cfe0d7ad56f434",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/oracle-five-arm-consistency-v1/preflight/material-validation-v1.json": "9c4e45e8915a46eb0c63ed39936f2cad423b2ba0da9a019db0cee64f5b8a0e57",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-1/input.txt": "80a90554bcc973b0e3005320f3fb1cfce584b4f3ee037ae8df573a813fc04adb",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-1/schema.json": "1e10900a38549b3c5302a6134486e805c6c86b7a435e11cd2ae572b9643b932b",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-1/output.json": "4d05412ac82a95b2b5a0254b8250093ca80b0de0e0c4183319c851ff84f26371",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-1/result.json": "c5bdd22757231cba1fdfc77d37d259225705b5d1b458f3eff1f73c5558ece79b",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-2/input.txt": "61890df8757b60ca5d6bfc72f2bdbf0e23d023d5cc54b053ec46f10c56b2cf08",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-2/schema.json": "1e10900a38549b3c5302a6134486e805c6c86b7a435e11cd2ae572b9643b932b",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-2/output.json": "7b2e183133f33df5fc46ce0a9c178f48e89b49220e0a86fd86115504a7091599",
+    "experiments/oracle-five-arm-consistency-v1/preflight/independent-material-review-v1/attempt-2/result.json": "5a87c1572d330628b5bf93095b2e0436f4eabfdbcf066b6c143d4f7dbc7983de",
+    "experiments/oracle-five-arm-consistency-v1/preflight/execution-probes-v1/manifest.jsonl": "95f2b8563d56b8a776f90298333ca341d27a5d54cdd1a17a0cee1b8a53981854",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/clean-provenance-v1.json": "7b8d768fb22a91560688e021095d7a28a5377ce9d01111cdad6774dd1bf08a40",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.4.txt": "b16d635e0e186d2eeacedd481c6bfc0151058a4e883eba5c8e02e6ff83e4926f",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.6.txt": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-06.txt": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-07.txt": "8f96d6be1daeb9299e6d7dc48297a43848bd12bc69f0407ae62feb841367e7f1",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-08.txt": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-09.txt": "0e1b0f1457449343d7bcd140e4ee5fdffe48dd41d6ba2c57fa789d37fae98522",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-10.txt": "398e4acb5a992b8eca657a151bab308230bb6e41d530f39a8d997a597311020d"
+  }
+}

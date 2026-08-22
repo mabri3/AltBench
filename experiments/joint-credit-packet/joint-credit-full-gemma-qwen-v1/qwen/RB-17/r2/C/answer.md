@@ -1,0 +1,15 @@
+Direct Answer: No. Applicant A’s data entry and single e-signature do not establish Applicant B’s intent to apply for joint credit, nor does B’s subsequent authentication to upload income documents.
+
+Legal Basis:
+- Regulation B joint-intent rule: Under 12 C.F.R. § 1002.7(d)(1) and Official Interpretation 3, joint-credit intent must be evidenced at the time of application by a signature or distinct affirmative act that explicitly affirms the intent to apply for joint credit. This act must be separate from any act used merely to verify information accuracy. B’s later authentication to upload documents lacks this contemporaneous, distinct affirmation and cannot retroactively establish joint-application status.
+- FCRA permissible-purpose certification: Under 15 U.S.C. § 1681b(f) and § 1681e, a creditor may not obtain or use a consumer report without first identifying and certifying a statutory permissible purpose for that specific consumer. Without B’s contemporaneous application intent, a hard consumer report pull on B lacks a supported statutory branch (credit transaction, written instructions, or business transaction).
+- E-SIGN compliance: Under 15 U.S.C. § 7001(c), an electronic acknowledgment can satisfy a writing requirement only if it meets strict consumer-consent, disclosure, hardware/software, and retention standards. The current flow does not capture these for B’s joint intent.
+
+Actionable Next Steps:
+1. Product/Engineering: Insert a mandatory, pre-decision screen for Applicant B that explicitly requests a separate affirmative affirmation of joint credit intent. Configure this step as a distinct e-signature/acknowledgment that is functionally separate from the income-upload flow and compliant with 15 U.S.C. § 7001(c) consent/retention conditions.
+2. Compliance/Underwriting: Suspend any hard consumer report pull on Applicant B until the system logs B’s distinct joint-intent step. Ensure the CR vendor’s permissible-purpose certification explicitly names Applicant B and the transaction.
+3. Lawyer Review: Submit the revised flow architecture to counsel to confirm compliance with Reg B § 1002.7(d)(1) and to verify that the electronic signature method meets applicable state contract standards in the originating states.
+4. Notice & Privacy Design: Pre-build separate notice paths for Reg B (§ 1002.9(f)) and FCRA/Regulation V (§ 12 C.F.R. § 1022.75(c)). If both consumers receive decisions (including risk-based pricing or credit-score disclosures), provide each consumer with a separate notice containing only that consumer’s data; do not cross-share reports or scores in the joint notice.
+
+Assumption / Gap:
+Assuming standard consumer closed-end credit rules apply. The loaded authority does not supply specific state property law. If state law requires a non-applicant to sign a note, guarantee, or property-access instrument that the current flow does not capture, counsel will need to design an additional targeted signature workflow before consummation.

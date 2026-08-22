@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1a-extraction-fidelity-v1",
+  "title": "Wave 1A: Regulation B + FCRA source extraction fidelity",
+  "frozen_at": "2026-08-20T19:03:00Z",
+  "status": "failed_setup",
+  "failure": "The frozen replay stopped before any extraction result because replay mode referenced an undefined live-response variable. No raw input, extractor option, or result was replaced.",
+  "protocol_sha256": "b269ccb9d407d4e1f37b592859f71518a7786d8e0732ad9a5197e5a570c2cd32",
+  "origin_sha256": "33a53e0e2bd988acf96c97bad0716add6948225d1a25d979e13c30e90b0928af",
+  "source_coverage_sha256": "a3777d496c36d2a3f3a67f3ffc465d065dd18305e87566502db7551d0df73f72",
+  "runner": {
+    "path": "run_extraction_fidelity_v1.py",
+    "sha256": "4e11343ba196f4dc0e4e6f32657985c30bb5085a83b118b8e33e1adf7d81c0f0"
+  },
+  "extractors": {
+    "control": "altbench.sources._visible_text",
+    "treatment": "trafilatura==2.0.0",
+    "trafilatura_options": {
+      "include_comments": true,
+      "include_tables": true,
+      "deduplicate": false,
+      "favor_precision": false,
+      "favor_recall": true,
+      "output_format": "txt"
+    }
+  },
+  "dependency_hashes": {
+    "pyproject.toml": "93b0496349d98a645634d1ece83c652292736013becc86011e93780bfac02edb",
+    "uv.lock": "86bcb94e013d0a2a56b03c04e796b56b3de08e0063bf8ab678d030d35aebc258"
+  },
+  "inputs": {
+    "preflight_comparison": {
+      "path": "outputs-v1/preflight-comparison-v1.json",
+      "sha256": "f43f506dc4a475d1726fdbc34a96bf8e264ff551b0138a65ed5ea064a3c793a0"
+    },
+    "raw_pages": {
+      "usc-15-1681b.source": "7eb56aa7eeb8128423a29f40042a03cad909b53733b00cbae53cafc12fc4c335",
+      "usc-15-1681m.source": "b4cd6207286198a4613ec80cf5954e7de4aac23b606bcbacfcf10ade391b67f7",
+      "ecfr-12-1002-6.source": "cc949ccf60b9dac45728d26d2e02b15a00bb3a86433c7424793d525442a63854",
+      "ecfr-12-1002-7.source": "d57b4281b2bd0e1911c4b7886c773ea84ce539e85cb3235411c067eb49503d30",
+      "ecfr-12-1002-9.source": "e4e5ff3cd0eef493f9cec008f9bf2c3a92e2f91ddf5f26287e1d71890a73a68b",
+      "ecfr-12-1002-appendix-c.source": "e05a7a592ffaf9b5519222a2aeba5f3ea34908db52edba8d8ce8adf7485e8891",
+      "cfpb-reg-b-navigation.source": "ca2e317e91f54292fb6e7897ef2ae9db4a7ec958d2ad4247345b04c897920135"
+    }
+  },
+  "expected_calls": {
+    "live_source_fetches_after_freeze": 0,
+    "frozen_replay_extractions": 14,
+    "candidate_model_calls": 0,
+    "judge_model_calls": 0
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": "not applicable: no model calls",
+    "schemas_verified": "not applicable: no model calls",
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

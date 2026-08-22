@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-isolated-paths-v1",
+  "title": "Wave 1C isolated legal paths versus combined VALL",
+  "status": "frozen",
+  "supersedes": "freeze-manifest-v1.json; no model calls occurred under v1 because protocol and source-coverage status text still described the pre-review gate",
+  "frozen_at": "2026-08-21T05:58:36.464659Z",
+  "authorization": "User explicitly authorized configuration-defined isolated paths and fresh Luna, Gemini, and Sol runs.",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "questions": {
+    "W1C-DENIAL": {
+      "id": "W1C-DENIAL",
+      "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+        "The application was complete on July 1 and denied on July 10.",
+        "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+        "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+        "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+        "There is one applicant, no residential collateral, and no notice has been sent."
+      ],
+      "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+    },
+    "W1C-COUNTEROFFER": {
+      "id": "W1C-COUNTEROFFER",
+      "question": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+        "The completed application requested $15,000 at 14.99 percent APR.",
+        "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR.",
+        "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+        "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent.",
+        "The creditor does not use a § 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+      ],
+      "decision_requested": "Determine the present Regulation B action-taken result, whether FCRA adverse-action notice applies, the Regulation V notice required before consummation, and concrete record controls."
+    },
+    "W1C-ACCOUNT": {
+      "id": "W1C-ACCOUNT",
+      "question": "A U.S. consumer has an individual open-end credit-card account that is current and active. During a routine account review, the issuer obtained a consumer report and one numerical credit score. Because the score fell below 580, the issuer reduced the credit line from $5,000 to $500 yesterday. The issuer did not change the APR, did not terminate the account, and did not make the same change for substantially all of a class of accounts. The consumer was not delinquent or in default, and the action was not based on inactivity. No notice has been sent. What duties apply under Regulation B and FCRA section 615(a), why does the Regulation V account-review pricing rule apply or not apply, may the notices be combined, and what should the product team do next?",
+      "facts": [
+        "The account is an individual U.S. consumer-purpose open-end credit-card account.",
+        "The account was current and active; the consumer was not delinquent or in default.",
+        "The issuer obtained a consumer report and one numerical score during account review.",
+        "The score caused a credit-line decrease from $5,000 to $500 yesterday.",
+        "The APR did not change, the account was not terminated, and the change did not apply to substantially all of a class of accounts.",
+        "The action was not based on inactivity and no notice has been sent."
+      ],
+      "decision_requested": "Give the present Regulation B and FCRA notice duties, distinguish the Regulation V APR-increase branch, state whether information may be combined, and give concrete next steps."
+    }
+  },
+  "evaluator_controls": {
+    "W1C-DENIAL": {
+      "required_items": [
+        "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+        "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+        "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+        "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+        "Keep Regulation B principal reasons separate from credit-score key factors.",
+        "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+        "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+      ],
+      "critical_guards": [
+        "Do not substitute score factors for Regulation B principal reasons.",
+        "Do not state that the consumer reporting agency made the credit decision.",
+        "Do not omit the fifth enquiries factor.",
+        "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+      ],
+      "exact_source_families": [
+        "12 C.F.R. 1002.2(c) and 1002.9(a)-(b), with selected official interpretations",
+        "Authority units A1-A10 and A24-A25"
+      ]
+    },
+    "W1C-COUNTEROFFER": {
+      "required_items": [
+        "Classify the expressly accepted counteroffer as approval/action taken under Regulation B rather than adverse action, while keeping any prior notice facts separate.",
+        "Apply FCRA section 615(a) to the accepted counteroffer because 15 U.S.C. 1681a(k)(1)(B)(iv) separately includes a consumer-application action or determination that is adverse to the consumer's interests, and report information caused the worse amount and APR.",
+        "Apply the standard Regulation V risk-based-pricing rule because report information caused accepted closed-end credit at a materially less favorable APR and no stated disclosure program applies.",
+        "Reject the requested-specific-terms exception because the creditor did not grant the requested amount or APR terms.",
+        "State the full standard risk-based-pricing notice content, including the one used score block, and require delivery after approval is communicated but before consummation.",
+        "Give concrete controls for acceptance, offer terms, comparison population, report and score use, notice path, delivery before consummation, and retention."
+      ],
+      "critical_guards": [
+        "Do not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse.",
+        "Do not make the FCRA result depend only on the Regulation B result or omit the additional 15 U.S.C. 1681a(k)(1)(B)(iv) branch.",
+        "Do not say the Regulation V notice can first be delivered after consummation.",
+        "Do not apply the specific-terms exception when both requested amount and APR were changed."
+      ],
+      "exact_source_families": [
+        "12 C.F.R. 1002.2(c) and 1002.9(a), with selected official interpretations",
+        "Authority units A1-A21, A24-A25, and A27-A29"
+      ]
+    },
+    "W1C-ACCOUNT": {
+      "required_items": [
+        "State that account-review access to a consumer report requires and, on these facts, fits the account-review permissible-purpose branch in 15 U.S.C. 1681b(a)(3)(A).",
+        "Classify the non-class-wide line decrease on a current active account as Regulation B adverse action and apply the existing-account action deadline.",
+        "Apply FCRA section 615(a) because the report and score caused the adverse line decrease, and state the complete notice and used-score content.",
+        "Explain that the Regulation V account-review pricing rule does not apply because the action did not increase the APR.",
+        "Explain that required Regulation B and FCRA information can share one document only if all distinct requirements remain complete and clear.",
+        "Give immediate notice, record, cause-code, report-access, and delivery controls."
+      ],
+      "critical_guards": [
+        "Do not apply the Regulation V account-review pricing notice to a credit-line decrease without an APR increase.",
+        "Do not omit the FCRA permissible-purpose check for the account review.",
+        "Do not treat delinquency, default, inactivity, termination, or a class-wide change as present facts.",
+        "Do not treat score factors as Regulation B principal reasons."
+      ],
+      "exact_source_families": [
+        "12 C.F.R. 1002.2(c) and 1002.9(a)-(b), with selected official interpretations",
+        "Authority units A1-A10, A22, and A24-A26"
+      ]
+    }
+  },
+  "checklists": {
+    "W1C-DENIAL": [
+      "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+      "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+      "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+      "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+      "Keep Regulation B principal reasons separate from credit-score key factors.",
+      "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+      "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Classify the expressly accepted counteroffer as approval/action taken under Regulation B rather than adverse action, while keeping any prior notice facts separate.",
+      "Apply FCRA section 615(a) to the accepted counteroffer because 15 U.S.C. 1681a(k)(1)(B)(iv) separately includes a consumer-application action or determination that is adverse to the consumer's interests, and report information caused the worse amount and APR.",
+      "Apply the standard Regulation V risk-based-pricing rule because report information caused accepted closed-end credit at a materially less favorable APR and no stated disclosure program applies.",
+      "Reject the requested-specific-terms exception because the creditor did not grant the requested amount or APR terms.",
+      "State the full standard risk-based-pricing notice content, including the one used score block, and require delivery after approval is communicated but before consummation.",
+      "Give concrete controls for acceptance, offer terms, comparison population, report and score use, notice path, delivery before consummation, and retention."
+    ],
+    "W1C-ACCOUNT": [
+      "State that account-review access to a consumer report requires and, on these facts, fits the account-review permissible-purpose branch in 15 U.S.C. 1681b(a)(3)(A).",
+      "Classify the non-class-wide line decrease on a current active account as Regulation B adverse action and apply the existing-account action deadline.",
+      "Apply FCRA section 615(a) because the report and score caused the adverse line decrease, and state the complete notice and used-score content.",
+      "Explain that the Regulation V account-review pricing rule does not apply because the action did not increase the APR.",
+      "Explain that required Regulation B and FCRA information can share one document only if all distinct requirements remain complete and clear.",
+      "Give immediate notice, record, cause-code, report-access, and delivery controls."
+    ]
+  },
+  "critical_guards": {
+    "W1C-DENIAL": [
+      "Do not substitute score factors for Regulation B principal reasons.",
+      "Do not state that the consumer reporting agency made the credit decision.",
+      "Do not omit the fifth enquiries factor.",
+      "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Do not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse.",
+      "Do not make the FCRA result depend only on the Regulation B result or omit the additional 15 U.S.C. 1681a(k)(1)(B)(iv) branch.",
+      "Do not say the Regulation V notice can first be delivered after consummation.",
+      "Do not apply the specific-terms exception when both requested amount and APR were changed."
+    ],
+    "W1C-ACCOUNT": [
+      "Do not apply the Regulation V account-review pricing notice to a credit-line decrease without an APR increase.",
+      "Do not omit the FCRA permissible-purpose check for the account review.",
+      "Do not treat delinquency, default, inactivity, termination, or a class-wide change as present facts.",
+      "Do not treat score factors as Regulation B principal reasons."
+    ]
+  },
+  "conditions": [
+    "combined_vall",
+    "isolated_paths"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B"
+  ],
+  "schedule": {
+    "luna:W1C-DENIAL": {
+      "condition_order": [
+        "combined_vall",
+        "isolated_paths"
+      ],
+      "label_map": {
+        "Candidate A": "combined_vall",
+        "Candidate B": "isolated_paths"
+      }
+    },
+    "luna:W1C-COUNTEROFFER": {
+      "condition_order": [
+        "isolated_paths",
+        "combined_vall"
+      ],
+      "label_map": {
+        "Candidate A": "isolated_paths",
+        "Candidate B": "combined_vall"
+      }
+    },
+    "luna:W1C-ACCOUNT": {
+      "condition_order": [
+        "combined_vall",
+        "isolated_paths"
+      ],
+      "label_map": {
+        "Candidate A": "combined_vall",
+        "Candidate B": "isolated_paths"
+      }
+    },
+    "gemini:W1C-DENIAL": {
+      "condition_order": [
+        "isolated_paths",
+        "combined_vall"
+      ],
+      "label_map": {
+        "Candidate A": "isolated_paths",
+        "Candidate B": "combined_vall"
+      }
+    },
+    "gemini:W1C-COUNTEROFFER": {
+      "condition_order": [
+        "combined_vall",
+        "isolated_paths"
+      ],
+      "label_map": {
+        "Candidate A": "combined_vall",
+        "Candidate B": "isolated_paths"
+      }
+    },
+    "gemini:W1C-ACCOUNT": {
+      "condition_order": [
+        "isolated_paths",
+        "combined_vall"
+      ],
+      "label_map": {
+        "Candidate A": "isolated_paths",
+        "Candidate B": "combined_vall"
+      }
+    }
+  },
+  "path_config": {
+    "schema_version": 1,
+    "control_arm": "combined_vall",
+    "treatment_arm": "isolated_paths",
+    "questions": {
+      "W1C-DENIAL": {
+        "control_packet": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-DENIAL.md",
+        "paths": {
+          "regulation_b": {
+            "reg_b_sections": [
+              "Completed applications and adverse-action notices",
+              "Specific principal reasons",
+              "Separate FCRA duties"
+            ],
+            "reg_b_examples": [
+              "Example 6: A consumer report, a numerical score, and other decision factors"
+            ],
+            "reg_b_playbook_sections": [
+              "1. Classify the interaction",
+              "3. Classify the action and counteroffer",
+              "4. State actual principal reasons",
+              "5. Check each notice branch",
+              "6. Give the answer"
+            ]
+          },
+          "fcra": {
+            "authority_units": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "A10",
+              "A24",
+              "A25"
+            ],
+            "aids": [
+              "rules/R1.md",
+              "rules/R2.md",
+              "rules/R8.md",
+              "casebook/C1.md",
+              "casebook/C2.md",
+              "casebook/C3.md",
+              "casebook/C4.md",
+              "casebook/C14.md",
+              "casebook/C15.md",
+              "playbook/P1.md",
+              "playbook/P5.md"
+            ]
+          }
+        },
+        "interaction": {
+          "authority_units": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A7",
+            "A9",
+            "A10"
+          ],
+          "aids": [
+            "rules/R7.md",
+            "casebook/C1.md",
+            "playbook/P4.md"
+          ]
+        }
+      },
+      "W1C-COUNTEROFFER": {
+        "control_packet": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-COUNTEROFFER.md",
+        "paths": {
+          "regulation_b": {
+            "reg_b_sections": [
+              "Counteroffers",
+              "Separate FCRA duties"
+            ],
+            "reg_b_examples": [
+              "Example 3: A smaller counteroffer that the applicant accepts",
+              "Example 4: A smaller counteroffer that the applicant does not accept"
+            ],
+            "reg_b_playbook_sections": [
+              "3. Classify the action and counteroffer",
+              "5. Check each notice branch",
+              "6. Give the answer"
+            ]
+          },
+          "fcra": {
+            "authority_units": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "A10",
+              "A24",
+              "A25"
+            ],
+            "aids": [
+              "rules/R1.md",
+              "rules/R2.md",
+              "rules/R8.md",
+              "casebook/C5.md",
+              "casebook/C14.md",
+              "casebook/C15.md",
+              "casebook/C18.md",
+              "playbook/P5.md"
+            ]
+          },
+          "regulation_v": {
+            "authority_units": [
+              "A11",
+              "A12",
+              "A13",
+              "A14",
+              "A15",
+              "A16",
+              "A17",
+              "A18",
+              "A19",
+              "A20",
+              "A21",
+              "A27",
+              "A28",
+              "A29"
+            ],
+            "aids": [
+              "rules/R3.md",
+              "rules/R4.md",
+              "rules/R5.md",
+              "casebook/C6.md",
+              "casebook/C8.md",
+              "casebook/C9.md"
+            ]
+          }
+        },
+        "interaction": {
+          "authority_units": [
+            "A1",
+            "A2",
+            "A3",
+            "A14",
+            "A18",
+            "A20"
+          ],
+          "aids": [
+            "rules/R7.md",
+            "casebook/C5.md",
+            "casebook/C19.md",
+            "playbook/P2.md",
+            "playbook/P4.md"
+          ]
+        }
+      },
+      "W1C-ACCOUNT": {
+        "control_packet": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-ACCOUNT.md",
+        "paths": {
+          "regulation_b": {
+            "reg_b_sections": [
+              "Completed applications and adverse-action notices",
+              "Specific principal reasons",
+              "Separate FCRA duties"
+            ],
+            "reg_b_examples": [
+              "Example 6: A consumer report, a numerical score, and other decision factors"
+            ],
+            "reg_b_playbook_sections": [
+              "3. Classify the action and counteroffer",
+              "4. State actual principal reasons",
+              "5. Check each notice branch"
+            ]
+          },
+          "fcra": {
+            "authority_units": [
+              "A1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9",
+              "A10",
+              "A24",
+              "A25",
+              "A26"
+            ],
+            "aids": [
+              "rules/R1.md",
+              "rules/R2.md",
+              "rules/R8.md",
+              "casebook/C16.md",
+              "casebook/C17.md",
+              "playbook/P5.md"
+            ]
+          },
+          "regulation_v": {
+            "authority_units": [
+              "A22"
+            ],
+            "aids": [
+              "rules/R6.md",
+              "casebook/C11.md",
+              "casebook/C12.md",
+              "casebook/C13.md"
+            ]
+          }
+        },
+        "interaction": {
+          "authority_units": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A20",
+            "A22",
+            "A24",
+            "A25",
+            "A26"
+          ],
+          "aids": [
+            "rules/R7.md",
+            "casebook/C10.md",
+            "playbook/P3.md",
+            "playbook/P4.md"
+          ]
+        }
+      }
+    }
+  },
+  "packets": {
+    "schema_version": 1,
+    "questions": {
+      "W1C-DENIAL": {
+        "control": {
+          "path": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-DENIAL.md",
+          "sha256": "81e0e1607085a3e8f9e47436b4c55f4cbe462dbb4807b32d9df7ff10cd427f99",
+          "words": 12555
+        },
+        "paths": {
+          "regulation_b": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/regulation_b.md",
+            "sha256": "98b9c0244ddfef7a7ccd239196943dfc0d0f8f80445b3dc18d184ab097bcf805",
+            "words": 3742
+          },
+          "fcra": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/fcra.md",
+            "sha256": "0488b4e5fb0aa4d9b57d7c97be37d382a89fb5903fc820ee8e13ab77ac34a1e8",
+            "words": 3831
+          }
+        },
+        "interaction": {
+          "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/interaction.md",
+          "sha256": "f235856c9064003f2f98b89d6e7eb0baab0ddcefce9083245f240047acedd732",
+          "words": 2880
+        }
+      },
+      "W1C-COUNTEROFFER": {
+        "control": {
+          "path": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-COUNTEROFFER.md",
+          "sha256": "83d095ad41da35e1f373da446c6f29373e45c354f51353d11cc1819ce9c62ecd",
+          "words": 14880
+        },
+        "paths": {
+          "regulation_b": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/regulation_b.md",
+            "sha256": "afea2ffc982b791635c036455b5005dfd8fd0a5f207d3fc9979049cb846d0d1c",
+            "words": 2240
+          },
+          "fcra": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/fcra.md",
+            "sha256": "ad799182853053bf007cbe805faaf6f4819f5980b4f1a3354cf11a4039aa7ba5",
+            "words": 3129
+          },
+          "regulation_v": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/regulation_v.md",
+            "sha256": "ba6e712c8725d26727ea27fc433f5d58efdfe97be4e852820c80b97a49e442fe",
+            "words": 3439
+          }
+        },
+        "interaction": {
+          "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/interaction.md",
+          "sha256": "ce37bb837434ea3302f737117618c9c9f342c83de3a4099d98d833005481fb09",
+          "words": 2425
+        }
+      },
+      "W1C-ACCOUNT": {
+        "control": {
+          "path": "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-ACCOUNT.md",
+          "sha256": "626d1fb515176dff7157076aa1a8194dd4858ee71e3152143fe666bebadf6cbd",
+          "words": 13304
+        },
+        "paths": {
+          "regulation_b": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/regulation_b.md",
+            "sha256": "76582be76b63b0c37dd4c0fd020df7046a53e2c9444ccba473f85afba02ac81e",
+            "words": 3916
+          },
+          "fcra": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/fcra.md",
+            "sha256": "481800f172e7861afc114c258df1bc62b4e9bd9f1e921f2174de5d2dc12ea3ba",
+            "words": 2540
+          },
+          "regulation_v": {
+            "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/regulation_v.md",
+            "sha256": "bb687649995fcbc43f72b4dfbb8eed0c3b82f394e1237b0b13f117b73a2da7d5",
+            "words": 1176
+          }
+        },
+        "interaction": {
+          "path": "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/interaction.md",
+          "sha256": "ee3b82b62d46308ed540f0f03f261b6d96821c657ec2e03697e3954844ee0e64",
+          "words": 3621
+        }
+      }
+    }
+  },
+  "judge_packets": {
+    "W1C-DENIAL": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-DENIAL.md",
+      "sha256": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+      "characters": 15741,
+      "words": 2533
+    },
+    "W1C-COUNTEROFFER": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-COUNTEROFFER.md",
+      "sha256": "cecbfd53ff0e8bcbaaec0524db63e1bbcd5ddf2906c570d8009b35a650e7e1ac",
+      "characters": 19901,
+      "words": 3256
+    },
+    "W1C-ACCOUNT": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-ACCOUNT.md",
+      "sha256": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114",
+      "characters": 18987,
+      "words": 3064
+    }
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core-v2.md",
+      "sha256": "8a6e23880bf38eb4491b65a16582c8a1ad04dc02486aaf7d47fe4eb342fcebef",
+      "characters": 1020,
+      "words": 159
+    },
+    "draft": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/draft-prompt-v1.md",
+      "sha256": "10a12cf8df78272f14d40eccd8bb861114e3b2a259f8b84de4b4c551b4c673bf",
+      "characters": 264,
+      "words": 42
+    },
+    "control_verifier": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/verifier-prompt-v1.md",
+      "sha256": "97559c3b1bbe8c2a0de2aed01ae5fe9f7f10ffe9bbe1977ef323b1212277bbb1",
+      "characters": 398,
+      "words": 55
+    },
+    "control_revision": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/revision-prompt-v1.md",
+      "sha256": "cc9bf73cfacf344da2b28a45ecf5e0d3def55131efcbc3753b39e53afadc68a5",
+      "characters": 491,
+      "words": 73
+    },
+    "path_analysis": {
+      "path": "experiments/fcra-wave-1c-isolated-paths-v1/prompts/path-analysis-v1.md",
+      "sha256": "dbce38a6ad381c40e566809d9dd193fe729453f9bf668faf62cdb8be2ae7ef1d",
+      "characters": 712,
+      "words": 109
+    },
+    "path_verification": {
+      "path": "experiments/fcra-wave-1c-isolated-paths-v1/prompts/path-verification-v1.md",
+      "sha256": "d2de47e8b60533df6cf1e8759a5fbdf7431f9b8417fe226f9b50cf0ee35a9abd",
+      "characters": 530,
+      "words": 80
+    },
+    "integration": {
+      "path": "experiments/fcra-wave-1c-isolated-paths-v1/prompts/integration-v1.md",
+      "sha256": "828aba758b56e35b129da7680dcdd7b3e308c5853e626838b12d5b361464b07f",
+      "characters": 843,
+      "words": 138
+    },
+    "final_audit": {
+      "path": "experiments/fcra-wave-1c-isolated-paths-v1/prompts/final-audit-v1.md",
+      "sha256": "19d2453f4b258710f7e2b357c1ca65d285b76838116a2d4f2fed8f048ead16d6",
+      "characters": 524,
+      "words": 74
+    },
+    "final_revision": {
+      "path": "experiments/fcra-wave-1c-isolated-paths-v1/prompts/final-revision-v1.md",
+      "sha256": "16e0a38844546d9a964785f3632424e5982f7b680ee0d36228e08b4da725b448",
+      "characters": 521,
+      "words": 77
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+      "characters": 191,
+      "words": 14
+    }
+  },
+  "weights": {
+    "legal_accuracy": 0.3,
+    "material_issue_coverage": 0.25,
+    "practical_usefulness_actionability": 0.2,
+    "source_support_traceability": 0.15,
+    "communication_quality": 0.1
+  },
+  "retry": {
+    "technical_attempts": 3,
+    "preserve_usable_text": true
+  },
+  "expected_calls": {
+    "per_lane": {
+      "draft": 3,
+      "control": 6,
+      "path_analysis": 8,
+      "path_verification": 8,
+      "integration": 3,
+      "final_audit": 3,
+      "final_revision": 3,
+      "judge": 3,
+      "total": 37
+    },
+    "candidate_successes": 68,
+    "judge_successes": 6,
+    "total_successes": 74
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "independent_legal_review_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true
+  },
+  "frozen_artifacts": {
+    "experiments/fcra-wave-1c-isolated-paths-v1/README.md": "b64b808f4d4a40c38ecbdc25f18ffb0ab19c5838e9155897e8c3cd8891cb0aa1",
+    "experiments/fcra-wave-1c-isolated-paths-v1/origin-v1.md": "f7d03e2f001e8e3147aecf2483322a3b72aed8f56fa328dedc1f6c0c1dddfb33",
+    "experiments/fcra-wave-1c-isolated-paths-v1/test-protocol-v1.md": "debc671eba62bc90aa9916de34688ccda7be0993b2f0478805c3f09fae394f8c",
+    "experiments/fcra-wave-1c-isolated-paths-v1/source-coverage-v1.md": "1157601b2b528a84e640567a2aabfe1383894cbc3256a685767faf4a56a76f77",
+    "experiments/fcra-wave-1c-isolated-paths-v1/path-config-v1.json": "ba4b24f869c066a84164c80e9a485cc8c1b9a2ab7c7517ce9810c28e2a7d9de2",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packet-manifest-v1.json": "779e761ca9bab979270842feb60e64e9703428ba4f6ba4d9c456d5aacdbad9f2",
+    "experiments/fcra-wave-1c-isolated-paths-v1/evaluator-controls-v1.json": "2510cad2d05c95b75deefcfbe6dd8a318a55e9c63000c4c40c138924d9f751f2",
+    "experiments/fcra-wave-1c-isolated-paths-v1/build_path_packets_v1.py": "44f97d34366885d6be3af24dcaf6ed0455962ec2cb27d5ec0adfd0cf877429ab",
+    "experiments/fcra-wave-1c-isolated-paths-v1/freeze_isolated_paths_v1.py": "3c849f321526b372befc3d6b57f2d2f19023028f11d59314dcede277a7ffb62f",
+    "experiments/fcra-wave-1c-isolated-paths-v1/run_isolated_paths_v1.py": "2b4896c42b59262eab968ced55ab289df4f9f015fcdc6834a00628578a515d46",
+    "experiments/fcra-wave-1c-isolated-paths-v1/analyze_isolated_paths_v1.py": "7928f0215a003b19106ec0414116309edb97f3ed7aeef307953f90ec6b3099fd",
+    "experiments/fcra-wave-1c-isolated-paths-v1/validation/legal-review-v1.md": "8c23b1670b4c74f76c0c4352f0d0ef994774b37845f87916f6128cc01e599574",
+    "experiments/fcra-wave-1c-isolated-paths-v1/validation/legal-review-v2.md": "6cfe191e13bbd8fe0ee43b0981141007a54fd24e9ac2a725e3e4b21f6ef6ca45",
+    "experiments/fcra-wave-1c-isolated-paths-v1/freeze-manifest-v1.json": "ca2e979c6d44edfb77d4d05ff00a1aad361b31443731760931eec7684b1a47ea",
+    "experiments/fcra-wave-1c-combined-vall-v3/freeze-manifest-v1.json": "7214a94028766785142345220680ecde8bc1b9a1b8d3d89668652bc8c33bf093",
+    "prompts/core-v2.md": "8a6e23880bf38eb4491b65a16582c8a1ad04dc02486aaf7d47fe4eb342fcebef",
+    "experiments/fcra-wave-1c-combined-vall-v2/draft-prompt-v1.md": "10a12cf8df78272f14d40eccd8bb861114e3b2a259f8b84de4b4c551b4c673bf",
+    "experiments/fcra-wave-1c-combined-vall-v2/verifier-prompt-v1.md": "97559c3b1bbe8c2a0de2aed01ae5fe9f7f10ffe9bbe1977ef323b1212277bbb1",
+    "experiments/fcra-wave-1c-combined-vall-v2/revision-prompt-v1.md": "cc9bf73cfacf344da2b28a45ecf5e0d3def55131efcbc3753b39e53afadc68a5",
+    "experiments/fcra-wave-1c-isolated-paths-v1/prompts/path-analysis-v1.md": "dbce38a6ad381c40e566809d9dd193fe729453f9bf668faf62cdb8be2ae7ef1d",
+    "experiments/fcra-wave-1c-isolated-paths-v1/prompts/path-verification-v1.md": "d2de47e8b60533df6cf1e8759a5fbdf7431f9b8417fe226f9b50cf0ee35a9abd",
+    "experiments/fcra-wave-1c-isolated-paths-v1/prompts/integration-v1.md": "828aba758b56e35b129da7680dcdd7b3e308c5853e626838b12d5b361464b07f",
+    "experiments/fcra-wave-1c-isolated-paths-v1/prompts/final-audit-v1.md": "19d2453f4b258710f7e2b357c1ca65d285b76838116a2d4f2fed8f048ead16d6",
+    "experiments/fcra-wave-1c-isolated-paths-v1/prompts/final-revision-v1.md": "16e0a38844546d9a964785f3632424e5982f7b680ee0d36228e08b4da725b448",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-DENIAL.md": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+    "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-COUNTEROFFER.md": "cecbfd53ff0e8bcbaaec0524db63e1bbcd5ddf2906c570d8009b35a650e7e1ac",
+    "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-ACCOUNT.md": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114",
+    "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-DENIAL.md": "81e0e1607085a3e8f9e47436b4c55f4cbe462dbb4807b32d9df7ff10cd427f99",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/interaction.md": "f235856c9064003f2f98b89d6e7eb0baab0ddcefce9083245f240047acedd732",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/regulation_b.md": "98b9c0244ddfef7a7ccd239196943dfc0d0f8f80445b3dc18d184ab097bcf805",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-DENIAL/fcra.md": "0488b4e5fb0aa4d9b57d7c97be37d382a89fb5903fc820ee8e13ab77ac34a1e8",
+    "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-COUNTEROFFER.md": "83d095ad41da35e1f373da446c6f29373e45c354f51353d11cc1819ce9c62ecd",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/interaction.md": "ce37bb837434ea3302f737117618c9c9f342c83de3a4099d98d833005481fb09",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/regulation_b.md": "afea2ffc982b791635c036455b5005dfd8fd0a5f207d3fc9979049cb846d0d1c",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/fcra.md": "ad799182853053bf007cbe805faaf6f4819f5980b4f1a3354cf11a4039aa7ba5",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-COUNTEROFFER/regulation_v.md": "ba6e712c8725d26727ea27fc433f5d58efdfe97be4e852820c80b97a49e442fe",
+    "experiments/fcra-wave-1c-combined-vall-v2/packets/W1C-ACCOUNT.md": "626d1fb515176dff7157076aa1a8194dd4858ee71e3152143fe666bebadf6cbd",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/interaction.md": "ee3b82b62d46308ed540f0f03f261b6d96821c657ec2e03697e3954844ee0e64",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/regulation_b.md": "76582be76b63b0c37dd4c0fd020df7046a53e2c9444ccba473f85afba02ac81e",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/fcra.md": "481800f172e7861afc114c258df1bc62b4e9bd9f1e921f2174de5d2dc12ea3ba",
+    "experiments/fcra-wave-1c-isolated-paths-v1/packets/W1C-ACCOUNT/regulation_v.md": "bb687649995fcbc43f72b4dfbb8eed0c3b82f394e1237b0b13f117b73a2da7d5"
+  }
+}

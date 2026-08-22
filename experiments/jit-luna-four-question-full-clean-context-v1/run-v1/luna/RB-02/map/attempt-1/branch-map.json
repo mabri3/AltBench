@@ -1,0 +1,86 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the planned bureau stage after the completed application was denied at the cash-flow stage?",
+      "branches": [
+        {
+          "test": "Whether the application is complete under the creditor's actual information requirements.",
+          "rule": "A completed application contains all information the creditor regularly obtains and considers for the requested credit. The creditor has latitude to establish its process and information requirements, but must use reasonable diligence to obtain information needed to complete the application.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 expressly classifies the application as complete. The unused bureau stage therefore is not needed to make the application complete under the supplied facts.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether Regulation B requires completion of every planned evaluation stage after a complete application has already produced a denial.",
+          "rule": "The supplied Regulation B text requires reasonable diligence to obtain information needed to complete an application. It does not require a creditor to run an unused planned stage after a complete application has been denied on other principal factors.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The process stopped before the bureau stage, and the denial was caused by the cash-flow stage. On these fixed facts, Regulation B does not require running the unused bureau stage.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification controls the Regulation B notice deadline and removes the need to treat the matter as an incomplete application.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The reasons must come from the failed automated component and the factors actually considered there; the unused bureau stage cannot supply a denial reason.",
+      "source_ids": [
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not identify whether the cash-flow system satisfies every element of an empirically derived, demonstrably and statistically sound credit scoring system.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied facts do not state the date on which the adverse-action notice will be sent. The 25-month retention period therefore cannot be converted to a calendar end date.",
+      "source_ids": [
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that the unused bureau stage must be run under the supplied Regulation B authorities.",
+    "Do not list a bureau report, credit score, bureau factor, or bureau stage as a denial reason.",
+    "Treat recurring negative month-end balances and two recent nonsufficient-funds events as the principal reasons because the facts identify them as the causes of denial.",
+    "Do not use an incomplete-application notice path because the application is fixed as complete.",
+    "Preserve the Regulation B notice requirements: action taken, creditor identity and address, ECOA notice, and either specific reasons or the right to request specific reasons within 60 days.",
+    "Record the application, information actually used in evaluation, the action-taken notice, and the specific reasons or reasons memorandum. Retain them for 25 months after notice under the supplied Regulation B source."
+  ]
+}

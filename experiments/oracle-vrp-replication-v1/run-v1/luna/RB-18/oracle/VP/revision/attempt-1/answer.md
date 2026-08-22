@@ -1,0 +1,7 @@
+No. The program does not qualify under the supplied current § 1002.8.
+
+The controlling limit is § 1002.8(b)(3): a for-profit special purpose credit program under § 1002.8(a)(3) may not use sex as a common characteristic or eligibility factor. The fixed facts show that this program is neither expressly authorized by Federal or State law under § 1002.8(a)(1) nor offered by a qualifying nonprofit under § 1002.8(a)(2). Those are separate program branches, not exceptions within the proposed for-profit branch.
+
+The plan satisfies the stated § 1002.8(a)(3)(i)(A)–(E) plan elements on the fixed facts. The one-year reevaluation date also addresses the official interpretation of § 1002.8(a), item 6. However, these features do not cure the separate prohibition on using sex. Section 1002.8(b)(4) also requires participant-level evidence when otherwise prohibited characteristics are used, but that condition cannot overcome the direct sex prohibition in § 1002.8(b)(3).
+
+Product decision: do not launch as designed. Remove sex from eligibility and redesign the program under the for-profit branch, or pause development until counsel confirms that a different qualifying program branch applies. Treat redesign validation, access controls, monitoring, documentation, and testing as prudent controls. Counsel should review the eligibility rule, marketing, application flow, underwriting, and plan. Confirm that applicants rejected for program eligibility receive the required § 1002.9 action notice under § 1002.8(b)(1).

@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_text": {
+            "type": "string"
+          },
+          "source_status": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "unsupported",
+              "missing_authority",
+              "uncertain"
+            ]
+          },
+          "source_or_gap": {
+            "type": "string"
+          },
+          "required_action": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "revise",
+              "remove"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_text",
+          "source_status",
+          "source_or_gap",
+          "required_action",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "coverage_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revision_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_boundary_check": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "claims",
+    "coverage_gaps",
+    "revision_requirements",
+    "source_boundary_check"
+  ],
+  "additionalProperties": false
+}

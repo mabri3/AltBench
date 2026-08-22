@@ -1,0 +1,25 @@
+Issue ledger
+
+1. Confirmed conclusion: The $4,500 line reduction is adverse action under Regulation B. It is an unfavorable change in account terms that did not affect all or substantially all of a class. The delinquency, default, inactivity, and agreed-change exceptions do not apply. Authority: 12 C.F.R. § 1002.2(c)(1)(ii), (c)(2)(ii). The draft should also state that the fixed class-wide fact supports this conclusion.
+
+2. Omission—permissible purpose: The draft does not analyze both required FCRA branches. The account review is supported by § 1681b(a)(3)(A), which covers review of an account in a credit transaction, and independently by § 1681b(a)(3)(F)(ii), which covers review to determine whether the consumer continues to meet the account terms. Section 1681a(k)(1)(B)(iv) expressly includes account-review actions under § 1681b(a)(3)(F)(ii). Neither branch should be treated as categorically unavailable.
+
+3. Timing: The Regulation B timing conclusion is supported. Written notice is due within 30 days after adverse action on an existing account. Authority: 12 C.F.R. § 1002.9(a)(1)(iii). The draft's reference to the “stricter applicable timing” is unnecessary because the supplied authorities establish the 30-day Regulation B deadline.
+
+4. Regulation B notice omissions: The draft omits the required creditor name and address, the ECOA § 701(a) statement, and the name and address of the responsible federal agency. Authority: 12 C.F.R. § 1002.9(a)(2), (b)(1).
+
+5. Regulation B notice-content error: Specific reasons and the right to request reasons are alternatives, not cumulative requirements. If the creditor gives specific reasons, the notice need not also give the request-right disclosure. If it uses the request-right option, it must include the 60-day request period and the name, address, and telephone number for obtaining reasons; oral reasons require written-confirmation rights. Authority: 12 C.F.R. § 1002.9(a)(2).
+
+6. Regulation B reason error: “Credit score below 580” or “failed to achieve a qualifying score” may be insufficient as a standalone reason. The notice must identify the principal factors actually considered or scored. FCRA score key factors do not replace Regulation B specific reasons. Authority: Official Interpretation of 12 C.F.R. § 1002.9(b)(2), including paragraphs 2, 4, and 9.
+
+7. FCRA score-disclosure omission: The draft is too vague and incorrectly leaves the requirements for later confirmation. Because the report and score caused the reduction, § 615(a) requires written or electronic disclosure of the numerical score used and the § 1681g(f)(1)(B)-(E) information: score range, all key factors subject to the inquiry exception, score date, and score or file provider. Authority: 15 U.S.C. §§ 1681m(a)(2), 1681g(f)(1)(B)-(E), (f)(2)(B), (f)(9).
+
+8. FCRA notice-content gap: The draft correctly lists the reporting-agency identity, contact, non-decision statement, free-report right, and dispute right, but it omits the required indication of the 60-day period for obtaining the free report. Authority: 15 U.S.C. § 1681m(a)(3)-(4).
+
+9. Regulation V conclusion: The conclusion is supported, but incomplete. Section 1022.72(d)(1) applies only when account review based in whole or part on a consumer report increases the APR. The APR did not change, so the account-review pricing rule does not apply. Also note § 1022.74(b): an adverse-action notice under FCRA § 615(a) independently avoids a risk-based-pricing notice obligation. Authority: 12 C.F.R. §§ 1022.72(d)(1), 1022.74(b).
+
+10. Combining notices: The conclusion is generally supported by the Regulation B official interpretation recognizing combined ECOA-FCRA disclosures. The draft must expressly require a written notice because Regulation B requires writing; FCRA's oral, written, or electronic options do not satisfy that Regulation B requirement. The “stricter timing” statement is not needed. Authority: Official Interpretation of 12 C.F.R. § 1002.9(b)(2), paragraph 9; 12 C.F.R. § 1002.9(a)(2); 15 U.S.C. § 1681m(a)(1), (3)-(4).
+
+11. Changed or unsupported fact: The draft adds an assumption that the score was a material reason. The fixed facts already state that the score caused the reduction. The assumption should be removed. The separate assumption that no other notice was provided is consistent with the fixed facts.
+
+12. Product-control gaps: The next steps do not expressly require controls for permissible-purpose documentation under both § 1681b(a)(3)(A) and (F)(ii); a written-notice deadline and delivery record; complete ECOA and FCRA field validation; accurate mapping from actual decision factors to stated reasons; score-provider and score-date capture; and review of the account-review exception logic. Counsel review should also address fair-lending and model-governance risk from reducing a current account to $500 based on the score.

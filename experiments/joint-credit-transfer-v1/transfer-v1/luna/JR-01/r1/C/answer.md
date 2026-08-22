@@ -1,0 +1,10 @@
+Yes, on the stated facts. The spouse may be evaluated as a proposed additional guarantor, and the lender may obtain the spouse’s consumer report.
+
+- The company is the borrower. The 40% owner is a required guarantor under a neutral policy. Because the lender determined that the owner does not qualify alone, the additional-party sequence in Regulation B § 1002.7(d)(5) is satisfied.
+- The spouse is not a joint applicant merely because the spouse is married to the owner. The stated facts support the spouse’s role as a proposed additional guarantor because the spouse affirmatively agreed to that evaluation. The spouse has not yet become an approved guarantor or necessarily a contractually liable guarantor.
+- Section 1002.7(d)(5) permits a spouse to serve as an additional party but prohibits requiring the spouse as such. The fixed neutral-selection facts support the lender’s process. The lender must apply the same lawful guarantor standards used for other selected persons.
+- Under FCRA § 1681b(a)(2), the spouse’s written instructions authorize furnishing the spouse’s report. The lender must also obtain the report for that stated purpose, certify the purpose and the no-other-use limit, and follow the user-identification and certification requirements in §§ 1681b(f) and 1681e(a). A marriage relationship alone would not establish a permissible purpose, but it is not the basis here.
+
+Product action: permit the report only after recording the owner’s failed qualification determination, the neutral additional-guarantor rule, the spouse’s affirmative guarantor-evaluation choice, the spouse’s written instructions, and the lender’s purpose certification. Restrict the report to the guarantor evaluation and do not treat the spouse as a joint applicant without separate evidence of joint-credit intent.
+
+Counsel should review the authorization and certification language, the process for any notice if the spouse is not approved, and applicable state law governing the guarantee. No property or collateral facts are provided, so no property-related signature conclusion is warranted.

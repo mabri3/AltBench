@@ -1,0 +1,232 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "jit_branch_map.v1"
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "legal_question": {
+            "type": "string"
+          },
+          "law_families": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "test": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "authority_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "support_quotes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "fact_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "applies",
+                    "does_not_apply",
+                    "uncertain",
+                    "not_reached"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "missing_facts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "test",
+                "rule",
+                "authority_ids",
+                "support_quotes",
+                "fact_ids",
+                "status",
+                "reason",
+                "missing_facts"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "legal_question",
+          "law_families",
+          "branches"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "branch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "independent",
+              "cumulative",
+              "alternative",
+              "exception",
+              "cross_reference"
+            ]
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "authority_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "branch_ids",
+          "relationship",
+          "instruction",
+          "authority_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "authority"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "needs_user_question": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "effect",
+          "needs_user_question"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "answer_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "legal_conclusion",
+              "timing",
+              "notice",
+              "content",
+              "product_control",
+              "uncertainty"
+            ]
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "branch_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "instruction",
+          "branch_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "issues",
+    "interactions",
+    "gaps",
+    "answer_checks"
+  ],
+  "additionalProperties": false
+}

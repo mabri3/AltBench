@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-combined-vall-v1",
+  "title": "Wave 1C: Combined Regulation B and FCRA VALL readiness smoke",
+  "created_on": "2026-08-20",
+  "status": "failed_setup",
+  "protocol_sha256": "769fa9120b432630d25296ff144ce0b311982d75150d40272c691513caa43b3c",
+  "origin_sha256": "afbc8d8434cf9750fa3dbbc593bd3f333ad4e6bf5ddbf0c5f7b53afda450cda3",
+  "source_coverage_sha256": "72d863e4c640c31b705a97f8c8bcab346b2d1723b4f2184a4379db83c267a6d0",
+  "models": [
+    {
+      "role": "judge_if_gate_passed",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "verified": false,
+      "reason": "source gate failed before model preflight"
+    }
+  ],
+  "prompts": [],
+  "inputs": [
+    {"path":"experiments/fcra-rapid-experiment-waves-v1.md","sha256":"11b8f9fc4e32ff897c46b521fbb38c41e61bace1566182e8dfa0eda3db4f8850"},
+    {"path":"experiments/fcra-wave-1b-question-first-v4/questions-v1.json","sha256":"337c0f91dafbbf2c892c902f46709fea6204b220e0e6a7136c09155ecf79639e"},
+    {"path":"experiments/fcra-wave-1b-question-first-v4/forward-run-v1/validation/authored-aids-validation.json","sha256":"81a0423fde9ee2e8511f99aecf671aee21ca91688e0aa3db488468daa54a3ecf"},
+    {"path":"experiments/fcra-wave-1b-question-first-v4/forward-run-v1/validation/authored-aids-review.md","sha256":"7920e8d7f88a2638ea6ba1d921a87345b61e621c8b2fb4d4083c1e3a438f94b1"},
+    {"path":"experiments/fcra-wave-1b-question-first-v4/results-v1.md","sha256":"7bde1c6b3b02a46e31da4e947eb540259bb460b4673ef72881dd48a62463aba2"},
+    {"path":"experiments/fcra-wave-1b-legal-aids-v2/workspace-v2/validation/authored-aids-validation.json","sha256":"f61c11de5ebfdfd192770f9b6243656be7068af4c96bc9f1744458e5b8f5511f"},
+    {"path":"experiments/fcra-wave-1b-legal-aids-v2/workspace-v2/validation/legal-content-review.md","sha256":"acbcf658082b52a901571bd496c1881c6e8c9d8036e275d529ced81e3d8e16e9"},
+    {"path":"experiments/fcra-wave-1b-legal-aids-v2/private/matters-v2.md","sha256":"23a8e9fc66a6dd3a4c5f4c94a0d7de314533b8efec311297d1c217d59d6f61e6"},
+    {"path":"experiments/fcra-wave-1b-legal-aids-v2/workspace-v2/private/source-coverage.md","sha256":"a7aed2b732dc4fa56b2eb3899e250f83536c4904396360112732db512af67347"}
+  ],
+  "schedules": [],
+  "expected_calls": {
+    "candidate": 0,
+    "judge": 0,
+    "reason": "failed source and authored-aid gate"
+  },
+  "blind_label_balance": {
+    "status": "not_applicable",
+    "reason": "single-condition answers were not generated"
+  },
+  "preflight": {
+    "source_coverage_passed": false,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": false,
+    "schemas_verified": false,
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

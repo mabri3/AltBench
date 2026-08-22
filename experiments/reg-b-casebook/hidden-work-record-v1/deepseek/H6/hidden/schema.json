@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "worksheet": {
+      "type": "object",
+      "description": "A compact internal legal work record completed before the user-facing answer.",
+      "properties": {
+        "current_conclusion": {
+          "type": "string"
+        },
+        "material_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "issue": {
+                "type": "string"
+              },
+              "source_status": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "missing",
+                  "uncertain"
+                ]
+              },
+              "controlling_source": {
+                "type": "string"
+              },
+              "finding": {
+                "type": "string"
+              },
+              "must_carry_forward": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "issue",
+              "source_status",
+              "controlling_source",
+              "finding",
+              "must_carry_forward"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing_facts_or_authority": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "final_answer_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consistency_check": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "current_conclusion",
+        "material_issues",
+        "missing_facts_or_authority",
+        "final_answer_requirements",
+        "consistency_check"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "string",
+      "description": "The complete user-facing answer. It carries every material worksheet point and never mentions the worksheet."
+    }
+  },
+  "required": [
+    "worksheet",
+    "answer"
+  ],
+  "additionalProperties": false
+}

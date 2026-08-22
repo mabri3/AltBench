@@ -1,0 +1,11 @@
+No, you do not need to send a separate adverse-action notice on the original $28,000 request if the applicant accepted or used the $17,500 counteroffer. Under Regulation B, a refusal to grant credit in the amount requested is not adverse action when the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit (12 CFR § 1002.2(c)(1)(i)). Electronically signing the loan documents and drawing $500 from the new account constitutes use of the counteroffer, even without clicking an “Accept” button. The internal “declined” label does not change that legal outcome.
+
+Timing: Because the application was complete, you were required to notify the applicant of the counteroffer within 30 days (12 CFR § 1002.9(a)(1)(i)). You did so. Because the applicant accepted/used the counteroffer, the 90-day adverse-action deadline for unaccepted counteroffers does not apply (12 CFR § 1002.9(a)(1)(iv)). No later adverse-action notice on the original request is required.
+
+However, you should:
+- Confirm the $500 draw came from the new $17,500 credit and not another account. If it came from a different account, the signature alone may still be express acceptance, but that is less certain and counsel should review the agreement language.
+- Update your internal system to classify the original request as “counteroffer accepted” or “approved with changed terms,” not “declined,” to avoid inadvertently triggering an automated adverse-action notice or creating records that could misstate the transaction under Regulation B’s recordkeeping rules.
+- Retain evidence of the signature and draw to document acceptance.
+- If the applicant later defaults or you take an adverse action on the $17,500 account, the usual adverse-action rules would apply to that separate account; do not send a notice for the original request.
+
+Unresolved fact: Whether the draw was from the new account. If not, legal review is needed before relying solely on the signature as acceptance. Otherwise, no adverse-action notice is required on the original request.

@@ -1,0 +1,23 @@
+ISSUE LEDGER
+
+1. Bureau-stage conclusion — UNSUPPORTED BY SUPPLIED AUTHORITY. The draft says Regulation B does not require running the unused bureau stage. The excerpts address notice timing and content, not whether an unused decision stage must run. The conclusion may be reasonable from the fixed facts, but it is not established by the supplied authority. State it as an assumption or unresolved product/legal question.
+
+2. Notice timing — SUPPORTED. For a completed application, notice is due within 30 days after receiving the completed application. Authority: 12 C.F.R. § 1002.9(a)(1)(i) and Official Interpretation 9(a)(1)-1. The draft should identify the receipt/completion trigger precisely, not only the notice date.
+
+3. Adverse-action reasons — SUPPORTED, but wording needs correction. The notice must state the principal reasons, and the reasons must accurately describe factors actually considered or scored. Authority: § 1002.9(a)(2), § 1002.9(b)(2), and Official Interpretations 9(b)(2)-1 and -2. “Such as” is too tentative. The notice should use the approved, specific labels that match the recurring negative month-end balances and two recent nonsufficient-funds events.
+
+4. Bureau and score reasons — GENERALLY SUPPORTED BY FACTS, NOT A DIRECT RULE FROM THE EXCERPT. Because no bureau report or score was ordered or used, the draft correctly identifies bureau- or score-based reasons as inconsistent with the stated decision facts. The controlling rule is that reasons must reflect factors actually considered or scored; do not state a broader rule that Regulation B independently prohibits listing them.
+
+5. Fraud reason — SUPPORTED. The draft correctly excludes fraud as a denial reason because the application passed fraud review and fraud was not a principal denial factor. The reason must come from the component that caused the denial. Authority: Official Interpretation 9(b)(2)-7.
+
+6. Generic policy or score language — SUPPORTED. “Failed internal policy” and failure to achieve a qualifying score are insufficient without specific reasons. Authority: § 1002.9(b)(2). The draft should also avoid any generic cash-flow score label unless it separately states the actual principal factors.
+
+7. Required notice content — INCOMPLETE. The draft says to include the action, creditor identity, ECOA notice, and discrimination statement, but it does not state all required details. The written notice must include: action taken; creditor name and address; the § 701(a) statement; the name and address of the federal compliance agency; and either specific reasons or the required right-to-request-reasons disclosure. Authority: § 1002.9(a)(2). The ECOA notice must be substantially similar to § 1002.9(b)(1), including the protected-basis language and agency name and address. “Counsel should confirm” does not cure the missing content.
+
+8. Changed or unsupported facts — FLAG. The draft adds that cash-flow data were “lawfully obtained.” That fact is not supplied and is outside the cited excerpts. It should be labeled as an unresolved assumption or removed. The draft also says the cash-flow factors were the “actual principal reasons”; this is supplied as a fixed fact, but the record should prove the mapping.
+
+9. Retention period — UNSUPPORTED BY SUPPLIED PACKET. The statement that the applicable period is “generally 25 months” is not supported by the provided excerpts, which omit retention rules. It may be correct under other authority, but it cannot be verified in this audit. Cite the applicable retention authority or mark it for separate counsel confirmation.
+
+10. Product-record controls — MATERIAL GAP. The proposed record is strong and should retain the completion/receipt timestamp, decision and stage, model/rules version, relevant inputs, thresholds, outputs, fraud pass, bureau-stage non-execution, absence of manual review, and exact notice text and reason codes. Add the ordered-versus-not-ordered status for every planned stage, the event timestamps, the decision trace showing why the cash-flow stage stopped processing, and a durable mapping from each notice reason to the factor actually used or scored. Preserve the notice delivery record and the creditor and agency details used in the notice.
+
+11. Manual/judgmental review — SUPPORTED. The draft correctly records that none occurred. This matters because judgmental-system reasons must relate to factors actually reviewed by the decision-maker. Authority: Official Interpretation 9(b)(2)-6. On the fixed facts, the relevant reasons come from the automated cash-flow component under Interpretation 9(b)(2)-7.

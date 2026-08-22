@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1a-extraction-fidelity-v1",
+  "status": "complete_advances",
+  "frozen_result": "outputs-v1/comparison-v2.json",
+  "integrity": {
+    "valid": true,
+    "source_hashes_verified": 7,
+    "candidate_calls": 0,
+    "judge_calls": 0,
+    "failed_setup_versions": ["freeze-manifest-v1.json"],
+    "successful_frozen_version": "freeze-manifest-v2.json"
+  },
+  "primary_result": {
+    "selected_extractor": "altbench.sources._visible_text",
+    "selection_rule": "simplest passing extractor",
+    "current_loader_pages_passing": 7,
+    "trafilatura_pages_passing": 0
+  },
+  "per_arm": {
+    "current_loader": {"required_units_present": "35/35", "ordered_pages": "7/7", "repeatable_pages": "7/7", "noise_markers": 11},
+    "trafilatura_2_0_0": {"required_units_present": "27/35", "ordered_pages": "0/7", "repeatable_pages": "7/7", "noise_markers": 1}
+  },
+  "hypothesis_disposition": [
+    {"hypothesis": "Current loader is adequate for Wave 1B source preparation.", "status": "supported", "evidence": "It passed every frozen completeness, order, provenance, and repeatability gate."},
+    {"hypothesis": "Trafilatura is a usable replacement because it removes noise.", "status": "contradicted", "evidence": "It removed noise but failed every page's legal-heading or current-navigation unit gate."}
+  ],
+  "next_action": "Wave 1B may begin only after separate user authorization. Use the current loader and preserve raw-source provenance."
+}

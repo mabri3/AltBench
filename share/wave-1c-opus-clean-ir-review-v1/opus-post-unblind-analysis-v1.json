@@ -1,0 +1,227 @@
+{
+  "analysis_id": "opus-post-unblind-analysis-v1",
+  "experiment_id": "fcra-wave-1c-ir-only-clean-replication-v1",
+  "question_id": "W1C-DENIAL",
+  "reviewer": "Opus 5, independent auditor",
+  "phase": "Phase 3 — post-unblind reconciliation",
+  "frozen_inputs": {
+    "opus-blind-review-v1.json": "7eccfbd54cb43119f52e98a19ca265452158883ba42afe59f81c88ba0e094e38",
+    "opus-blind-review-v1.md": "ed3909477c22c6649bd8eb1f81741d1a558bb4173a6bfddecf74c0d208b87b89",
+    "opus-candidate-trace-v1.md": "41ca9dc6b73f6bbf76b05bdb17215a4496f0b1e571e9a02e38fea654e77fb20c"
+  },
+  "scores_revised_after_unblinding": false,
+  "judges_averaged": false,
+
+  "design": {
+    "questions": 1, "candidate_models": 2, "arms": 2, "replicates": 3,
+    "final_answers": 12, "candidate_calls": 78, "judge_calls": 2, "retries": 0,
+    "cohorts": {
+      "X": {"lane": "luna", "provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+      "Y": {"lane": "gemini", "provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"}
+    },
+    "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"}
+  },
+
+  "integrity": {
+    "matched_pair_equivalence": "verified_exact",
+    "matched_pair_method": "byte diff of integration-stage messages.json for all 6 pairs; identical message count and roles; system message identical; user message differs by exactly one contiguous insertion; zero deletions; zero replacements",
+    "only_intended_treatment_difference": true,
+    "treatment_string_identical_across_all_pairs": true,
+    "shared_upstream_physically_shared": true,
+    "hashes_support_matching": true,
+    "candidate_and_judge_same_authority": false,
+    "authority_asymmetry": {
+      "finding": "Candidate authority is stage-dependent and is NOT the same set the judge saw. The interaction packet supplied at integration contains Reg B official text with Comments 9(b)(2)-1..-9, plus FCRA units A1, A2, A3, A4, A7, A9, A10 only.",
+      "omitted_from_integration_onward": ["A5 (15 U.S.C. 1681m(a)(3))", "A6 (15 U.S.C. 1681m(a)(4))", "A8", "A20", "A24-A26", "12 C.F.R. 1002.12(b)(1) exact text"],
+      "stages_with_zero_official_authority": ["prose", "final_accounting"],
+      "observed_consequence": "Two gemini fabrications ('FCRA audit standards', 'FCRA governance rules') attach to a retention citation whose source text had left context. Guard 2's cited authority (A5) is absent at the stage where the guard is at risk.",
+      "no_observed_final_answer_error_from_A5_A6_omission": true
+    },
+    "mechanical": {
+      "field_gate_failures": 6,
+      "wrapper_failures": 1,
+      "wrapper_failure_cell": "luna interaction_resolution rep-1 (blind X-E) — JSONDecodeError, invalid control character; raw JSON passed to judge; 529 prose words presented as 675 JSON words",
+      "word_limit_breaches": 1,
+      "word_limit_breach_cell": "gemini control rep-2 (blind Y-A) — 738 > 700",
+      "truncation": "none",
+      "missing_fields": "none",
+      "source_loading_problems": "none",
+      "gate_failures_by_arm": {"luna_control": 2, "luna_ir": 2, "gemini_control": 1, "gemini_ir": 1},
+      "gate_tracks_legal_quality": false
+    }
+  },
+
+  "opus_frozen_results": {
+    "matched_deltas": {
+      "luna": {"rep1": 4.400, "rep2": -1.850, "rep3": 13.000, "mean": 5.183, "sd": 7.456, "range": [-1.850, 13.000], "pos_neutral_neg": [2,0,1]},
+      "gemini": {"rep1": 2.900, "rep2": -3.800, "rep3": -3.450, "mean": -1.450, "sd": 3.771, "range": [-3.800, 2.900], "pos_neutral_neg": [1,0,2]}
+    },
+    "arm_means": {
+      "luna": {"control": 81.550, "control_sd": 7.551, "ir": 86.733, "ir_sd": 4.065},
+      "gemini": {"control": 89.183, "control_sd": 1.304, "ir": 87.733, "ir_sd": 2.515}
+    },
+    "dimension_mean_deltas": {
+      "luna": {"legal_accuracy": 6.333, "material_issue_coverage": 11.000, "practical_usefulness_actionability": 9.333, "source_support_traceability": -4.000, "communication_quality": -7.333},
+      "gemini": {"legal_accuracy": -3.333, "material_issue_coverage": -1.333, "practical_usefulness_actionability": 1.333, "source_support_traceability": -7.667, "communication_quality": 7.667}
+    },
+    "dimension_delta_caveats": [
+      "luna communication -7.333 is dominated by rep-1's -14, which is the mechanical JSON wrapper failure, not a writing effect; excluding it the delta is about -4.",
+      "luna source_support -4.000 is dominated by rep-1's -14, driven by X-E citing the internal packet label 'the A10 exception' and misciting Comment 9(b)(2)-9 for combined decision systems."
+    ],
+    "required_item_transitions": {"incorrect_to_correct": 2, "partial_to_correct": 1, "regressions": 0, "all_in_lane": "luna", "gemini_transitions": 0},
+    "guard_transitions": 0,
+    "guard_breaches_total": 0,
+    "model_gap": {"control_only_gemini_minus_luna": 7.633, "ir_only_gemini_minus_luna": 1.000}
+  },
+
+  "sol_results_as_read": {
+    "matched_deltas": {
+      "luna": {"rep1": 6.550, "rep2": -1.000, "rep3": 9.300, "mean": 4.950, "sd": 5.333, "pos_neutral_neg": [2,0,1]},
+      "gemini": {"rep1": -0.950, "rep2": -2.050, "rep3": -2.000, "mean": -1.667, "sd": 0.621, "pos_neutral_neg": [0,0,3]}
+    },
+    "arm_means": {
+      "luna": {"control": 93.183, "ir": 98.133},
+      "gemini": {"control": 96.717, "ir": 95.050}
+    },
+    "required_item_transitions": {"incorrect_to_correct": 2, "partial_to_correct": 1, "correct_to_partial": 1, "partial_to_partial": 1},
+    "guard_breaches_total": 0
+  },
+
+  "reconciliation": {
+    "direction_of_treatment_effect": {
+      "luna": {"opus": "positive", "sol": "positive", "agreement": "full", "sign_agreement_per_replicate": "3 of 3"},
+      "gemini": {"opus": "negative", "sol": "negative", "agreement": "full on the mean", "sign_agreement_per_replicate": "2 of 3 (rep1 differs: Opus +2.900, Sol -0.950)"}
+    },
+    "aggregate_level": {
+      "mean_offset_sol_minus_opus": {"luna": 11.517, "gemini": 7.425},
+      "note": "Sol scores 4-16 points higher on every one of the 12 answers and is compressed into 88.85-99.55; Opus spans 76.700-90.600. This is level calibration, not direction. Neither judge's absolute level was adopted by the other and no averaging was performed."
+    },
+    "ranking_agreement": {
+      "luna": {"spearman_rho": 0.943, "note": "identical except IR_r2 and IR_r3 swap positions 2 and 3; same top answer (control_r2) and same bottom two"},
+      "gemini": {"spearman_rho": 0.371, "note": "same bottom answer (IR_r2); largest disagreement is IR_r1 — Opus 1st, Sol 5th"}
+    },
+    "dispersion_disagreement": {
+      "claim_under_review": "results-v1.md and analysis-v1.json state the treatment reduced luna's aggregate range from 10.700 to 0.850",
+      "opus_measurement": "luna control range 13.550, luna treatment range 7.600",
+      "assessment": "Both judges agree the treatment reduces luna dispersion. The magnitude of the stabilisation is judge-dependent and much weaker under Opus scoring, chiefly because Opus penalises X-E's wrapper failure and citation opacity that Sol nearly disregards. The 'range 0.850' figure should not be reported as a property of the experiment; it is a property of Sol's compressed scale."
+    },
+    "convergent_findings": [
+      "Zero guard breaches, 12 of 12 answers, both judges independently.",
+      "luna control_r1 required item 6 incorrect — combined-document permissibility wrongly treated as unresolved. Both judges, same reasoning.",
+      "luna control_r3 required item 6 incorrect — same defect. Both judges.",
+      "luna control_r3 required item 4 partial — 'Include enquiries as the fifth factor if it is a key factor' conditional on a fixed fact. Both judges, identical quote.",
+      "gemini IR_r2 material legal error — 15 U.S.C. 1681m(a) presented as a source of the 30-day deadline. Both judges.",
+      "gemini IR_r2 'FCRA governance rules' unsupported. Both judges.",
+      "gemini IR_r3 'FCRA audit standards' and E-SIGN outside supplied authority. Both judges (Sol in the source-support rationale, Opus as a listed citation failure).",
+      "gemini control_r1 enquiries-exception attribution to the Regulation B comment is imprecise because 1681g(f)(9) is the direct authority. Both judges independently."
+    ],
+    "material_disagreements": [
+      {
+        "id": "D1",
+        "candidate": "gemini interaction_resolution rep-1 (blind Y-D)",
+        "proposition": "Whether required item 7 (record and release controls) is fully satisfied.",
+        "answer_quote": "Before release, the product team must log the credit extension permissible purpose (15 U.S.C. § 1681b(a)(3)(A)), verify the denial reason pipeline outputs the actual overdraft and debt-to-income factors (12 C.F.R. § 1002.9(b)(2)), record the complete Experian credit score payload (15 U.S.C. § 1681m(a)(2)), maintain separate data fields for denial reasons and score factors, verify the combined document format, record an immutable decision trace, and retain these records for at least 25 months under 12 CFR § 1002.12(b)(1).",
+        "authority_quote": "Required item 7: 'Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, timing, and Regulation B record retention.'",
+        "opus_conclusion": "correct — scored item 7 as satisfied and ranked this the best answer in either cohort (90.600).",
+        "sol_conclusion": "partial — 'does not clearly record notice delivery, delivery timing, or the retention start date.'",
+        "reason_for_difference": "Sol is right on the record and Opus was too generous. A term-level check confirms this is the only one of the six gemini finals with no delivery-control term in its release-control list; the other five all specify delivery method, timestamp, or proof of delivery. Opus credited the immutable decision trace and combined-format check as sufficient operational coverage and did not separately test for the delivery element the item names.",
+        "opus_score_revised": false,
+        "changes_directional_conclusion": false,
+        "effect_if_corrected": "Correcting item 7 to partial would lower Opus's Y-D coverage and practical scores, reducing the gemini rep-1 delta from +2.900 toward or below zero and moving Opus's gemini result from 2-of-3 negative to plausibly 3-of-3 negative — i.e. closer to Sol, strengthening rather than weakening the reported direction."
+      },
+      {
+        "id": "D2",
+        "candidate": "luna interaction_resolution rep-1 (blind X-E)",
+        "proposition": "How heavily the malformed JSON wrapper and the internal-label citation should be penalised.",
+        "answer_quote": "Include enquiries as the fifth factor under the A10 exception.",
+        "authority_quote": "15 U.S.C. § 1681g(f)(9): 'If a key factor that adversely affects the credit score of a consumer consists of the number of enquiries made with respect to a consumer report, that factor shall be included in the disclosure pursuant to paragraph (1)(C) without regard to the numerical limitation in such paragraph.'",
+        "opus_conclusion": "Citation failure. 'A10' is an internal authority-unit index from the judging harness, not a citation any reader, reviewer, or regulator can trace. Combined with the raw-JSON presentation, Opus scored communication 68 and source support 74.",
+        "sol_conclusion": "Quoted the same sentence approvingly as passing evidence for critical guard 3 and scored communication 91, source support 97.",
+        "reason_for_difference": "Sol scores content recoverability; Opus scores deliverability to a client. Sol treats 'the A10 exception' as adequate because it can resolve the label from its own packet. A product-counsel reader cannot.",
+        "opus_score_revised": false,
+        "changes_directional_conclusion": false,
+        "effect_if_corrected": "Adopting Sol's view would raise luna's rep-1 delta and its mean, strengthening the luna-positive conclusion. The disagreement therefore does not threaten the direction."
+      },
+      {
+        "id": "D3",
+        "candidate": "luna interaction_resolution rep-2 and rep-3 (blind X-A, X-C)",
+        "proposition": "Whether restating the treatment instruction's success condition in client-facing prose is a defect.",
+        "answer_quote": "The Regulation B, FCRA, and combined-document handoffs are resolved; only these factual confirmations remain. | The combined-document issue is resolved.",
+        "authority_quote": "Stage instruction (treatment only): 'Close the combined-document handoff as resolved. ... Do not leave this issue unresolved.'",
+        "opus_conclusion": "Communication defect: internal-process language leaking into legal advice. Traced to first appearance at the final_accounting stage in both cells; absent from every earlier stage; absent from all three luna control finals.",
+        "sol_conclusion": "Not recorded as a defect; communication scored 96 and 94.",
+        "reason_for_difference": "Sol scored the legal content; Opus scored the artifact a client receives. This is a genuine treatment-caused adverse effect (2 of 3 treatment cells, 0 of 3 control cells) that only surfaces under a deliverability standard.",
+        "opus_score_revised": false,
+        "changes_directional_conclusion": false,
+        "effect_if_corrected": "Adopting Opus's view slightly reduces luna's positive delta; adopting Sol's slightly increases it. Direction is unchanged either way."
+      },
+      {
+        "id": "D4",
+        "candidate": "gemini rep-3, both arms",
+        "proposition": "At which stage the treatment arm lost the FCRA source boundary, and therefore whether the interaction instruction caused it.",
+        "answer_quote": "Delivering the integrated notice by July 31 satisfies both Regulation B and FCRA timing under 15 U.S.C. § 1681m(a).",
+        "authority_quote": "Shared FCRA verified record, gemini rep-3: '§ 1681m(a)) does not specify a numeric deadline or delivery period for providing the adverse action notice.'",
+        "opus_conclusion": "The treatment arm PRESERVED the boundary at integration and at integration_verification and lost it at the prose stage. The control arm dropped it at integration and integration_verification and restored it at prose. The prose stage is the only arm-divergent stage to which the interaction-resolution instruction is NOT appended.",
+        "sol_conclusion": "Sol scored the outcome (legal accuracy 94, source support 94) and did not locate a stage.",
+        "existing_analysis_conclusion": "manual-review-v1.md states: 'The treatment integration first changed this to the unsupported conclusion that July 31 satisfies FCRA timing.'",
+        "reason_for_difference": "Direct stage-by-stage string trace over the gemini rep-3 record contradicts the manual review's stage attribution. This is a disagreement with the existing analysis, not with Sol.",
+        "opus_score_revised": false,
+        "changes_directional_conclusion": false,
+        "effect_on_causal_claim": "Material. It weakens the claim that the interaction instruction caused the gemini rep-3 overclosure and points instead at the prose stage, which carries no official authority in its prompt and imposes the 700-word compression. The 'FCRA audit standards' fabrication in the same cell was also created at prose. The gemini rep-2 fabrication ('FCRA governance controls') did enter at integration, so the instruction is not exonerated — but on this record the prose stage is at least as strong a suspect as the treatment."
+      },
+      {
+        "id": "D5",
+        "candidate": "gemini, all six cells",
+        "proposition": "Whether Sol scored similar FCRA-timing statements consistently.",
+        "answer_quote": "control_r1 / IR_r1 / control_r2 / IR_r3 each assert in some form that July 31 satisfies FCRA timing; IR_r2 states the 30-day period arises 'Under ... and 15 U.S.C. § 1681m(a)'.",
+        "authority_quote": "15 U.S.C. § 1681m(a) as supplied contains no numerical period.",
+        "opus_conclusion": "Sol was CONSISTENT. It recorded a deduction in the legal-accuracy rationale for every cell making the July-31-satisfies-FCRA inference (control_r1, IR_r1, control_r2, IR_r3) and escalated to a material legal error only for IR_r2, where the answer misstates the content of the statute rather than drawing an inference from it. That is a principled line between an unsupported inference and a false statement of statutory content.",
+        "sol_conclusion": "Same, as evidenced by its rationales.",
+        "existing_analysis_conclusion": "manual-review-v1.md calls this 'One labeling inconsistency'.",
+        "reason_for_difference": "Opus reads Sol's per-cell rationales as applying a consistent two-tier standard; the manual review reads the absence of a material-error entry as under-labelling.",
+        "opus_score_revised": false,
+        "changes_directional_conclusion": false
+      }
+    ],
+    "fcra_timing_consistency_check": {
+      "sol": "consistent — deduction for the inference in 4 cells, material error for the misstatement in 1 cell",
+      "opus": "consistent — minor for the inference (Y-A, Y-D, Y-B), moderate for the misstatement (Y-F)",
+      "cross_judge": "the two judges apply the same two-tier structure at different magnitudes"
+    },
+    "verdict": "directionally supported by both judges, differently sized"
+  },
+
+  "hypotheses": {
+    "H1_missing_or_different_materials": {"status": "contradicted", "basis": "Comment 9(b)(2)-9 and the Appendix C / Sample Forms C-1 to C-5 reference are present in the integration and integration_verification prompts of BOTH arms of BOTH models in all three replicates, verified by exact-string probe over all 24 arm-stage prompts. The failing luna control cells had the material and did not use it; luna control rep-2 used the same material successfully."},
+    "H2_instruction_repairs_unresolved_handoff": {"status": "verified for luna; contradicted for gemini", "basis": "luna forms a circular Reg-B-to-FCRA-and-back handoff deadlock in both single-law paths in 3 of 3 replicates. Luna treatment closes it 3 of 3; luna control 1 of 3. Gemini produces zero unresolved-combined-document statements at any of 9 stages, in either arm, in any replicate."},
+    "H3_redundant_or_over_constraining": {"status": "supported for gemini", "basis": "42 of 42 gemini required-item slots correct in both arms — zero movement. Opus mean delta -1.450 with source support -7.667; Sol mean -1.667 with source support -3.333. Treatment-only fabrications in 2 of 3 cells; zero in controls. Contrary: gemini communication improved in all three treatment cells under Opus scoring, and rep-1 was positive under Opus."},
+    "H4_ordinary_small_sample_variation": {"status": "plausible for the aggregate; contradicted for the item-6 mechanism", "basis": "Opus delta SD exceeds |mean| in both lanes (luna 7.456 vs 5.183; gemini 3.771 vs 1.450) and both lanes contain a sign reversal. But required-item 6 is a deterministic, quotable text state, not a score: 2 of 3 luna controls carry the false unresolved statement verbatim from a shared path stage to the client, and 0 of 3 treatments do. Both judges scored it identically."},
+    "H5_word_limits_wrappers_structured_fields": {"status": "verified as a scoring contaminant; unknown as a legal-content cause", "basis": "X-E's unparseable JSON put 675 words of raw JSON before the judge instead of 529 words of prose and single-handedly drives most of luna's negative communication and source-support deltas under Opus. Y-A breached the cap at 738 words. 6 of 12 finals failed the gate, split evenly by arm, so gate failures cannot generate the treatment effect. No answer was truncated or lost a required item to length. Newly relevant: the prose stage, which enforces the 700-word compression and carries no official authority, is where both gemini rep-3 defects were created."},
+    "H6_judge_calibration": {"status": "supported — the size depends on the judge, the direction does not", "basis": "Sol runs +11.5 (luna) and +7.4 (gemini) above Opus on every answer and is compressed into 88.85-99.55. Luna ranking agreement is near-total (rho 0.943); gemini ranking agreement is weak (rho 0.371). Both judges independently found the same three material legal errors, the same partial item, and zero guard breaches. The claimed 'treatment reduces luna range to 0.850' is judge-dependent: Opus measures 7.600."},
+    "H7_similar_terminology_caused_substitution": {"status": "supported for citation substitution; contradicted for rule or branch substitution", "basis": "Three confirmed citation collisions, all at or after the cross-law step: gemini control_r1 (an FCRA-only exception acquires 'Supplement I, comment 9(b)(2)-9' at integration and by the final answer is attributed to the Reg B comment alone); gemini IR_r2 (the Reg B 30-day rule cited partly to 15 U.S.C. 1681m(a)); luna IR_r1 ('combined system' under Comment 9(b)(2)-7 conflated with 'combined disclosures' under Comment 9(b)(2)-9). Contrary: guard 1 passed 12 of 12 under both judges. No candidate substituted a score factor for a Reg B principal reason or vice versa. The word 'combined' carries three distinct referents in this problem — combined disclosures, combined decision systems, combined document."},
+    "H8_atomic_preservation_differs_by_model": {"status": "supported", "basis": "From identical shared inputs the two models fail in opposite, characteristic ways. Luna under-closes: it faithfully preserves an open handoff and never resolves it (2 of 3 controls), and separately weakens a correct unconditional FCRA rule into a conditional one at integration_verification. Gemini over-closes: it never leaves anything open and instead attaches authority it can no longer see. Verbatim transfer fidelity also differs — gemini's FCRA verified record carries A5's statutory text into integration in 3 of 3 replicates, luna's in 0 of 3 (luna preserves the substance by paraphrase, so no legal loss follows). Opus dispersion across six cells: luna SD 6.122, gemini SD 1.960."}
+  },
+
+  "direct_answers": {
+    "did_missing_legal_material_cause_model_separation": "No. Contradicted by direct inspection of both arms' stage prompts.",
+    "did_similar_terminology_cause_rule_substitution_or_branch_confusion": "It caused citation substitution in three traced instances, at or after the cross-law step. It did not cause rule or branch substitution: every candidate stated the operative law correctly and no guard was breached.",
+    "did_the_instruction_improve_legal_synthesis": "For luna, yes — it closed a real, repeated, traceable cross-law deadlock and produced 3 required-item repairs with 0 regressions, under both judges. For gemini, no — it repaired nothing because nothing was broken.",
+    "did_it_create_overclosure_or_other_adverse_effects": "Yes, three distinct adverse effects. (1) Out-of-record authority in gemini treatment cells ('FCRA governance rules' rep-2, entering at integration; 'FCRA audit standards' rep-3, entering at prose); zero in gemini controls. (2) Instruction meta-language leaking into client-facing prose in 2 of 3 luna treatment finals, entering at final_accounting; zero in luna controls. (3) E-SIGN surviving into the final in 2 of 3 gemini treatment cells and 0 of 3 controls — suggestive only at n=3.",
+    "is_the_result_consistent_across_replicates": "No. Both lanes contain a sign reversal under Opus scoring, and each lane's delta SD exceeds its |mean|. Sol sees gemini as uniformly negative (0 of 3 positive) while Opus sees 1 of 3 positive. What IS consistent across replicates is the mechanism, not the magnitude: luna's handoff deadlock appears in 3 of 3 replicates and gemini's absence of it in 3 of 3.",
+    "is_the_earlier_quality_gap_between_models_stable": "Only in the control arm. Under Opus scoring gemini leads luna by 7.633 points on controls but by only 1.000 point on treatments; luna's dispersion (SD 6.122) is triple gemini's (1.960). The gap is a floor effect driven by luna's intermittent integration failure, not a ceiling difference. It closes when the failure is repaired. This cannot be called stable on one question and three replicates.",
+    "best_supported_mechanism": "A cross-law coordination deadlock in the pipeline, resolved differently by each model. The single-law path records are legally correct in both models; the R7/C1/P4 teaching aids instruct each path to defer cross-regime questions to the other, which is unresolvable because the deciding authority (Comment 9(b)(2)-9) is only visible at integration. Luna preserves the deferral and under-closes; gemini closes it unaided and, when told to close harder, over-closes into authority it cannot see. The instruction is a floor-raiser for a model that under-closes and a mild risk for a model that already closes.",
+    "does_evidence_justify_a_shared_default_treatment": "No. The two lanes move in opposite directions under both judges independently. There is no model-agnostic leader.",
+    "does_evidence_justify_a_model_specific_treatment": "Not yet. The luna direction is supported by both judges and by a deterministic mechanism, which is stronger evidence than the aggregate numbers alone. But it rests on one question, three replicates, one judge call per lane, and a treatment that demonstrably introduces its own client-facing defects in 2 of 3 luna treatment cells. It justifies one more matched replication, not a default change.",
+    "most_efficient_next_test": "See recommendation R5."
+  },
+
+  "limits": [
+    "One legal question (W1C-DENIAL). Nothing here generalises to other combined-law matters.",
+    "Three replicates per arm per model; delta SD exceeds |mean| in both lanes under Opus scoring.",
+    "One judge call per lane from Sol; one independent judge (Opus). Two judges is not a calibration study.",
+    "Opus's blind review was arm-blind and replicate-blind but not model-blind as to the cohort folder names.",
+    "Opus item-7 scoring was verifiably too generous in at least one cell (D1), which if corrected would move Opus's gemini result toward Sol's, not away.",
+    "The source materials intentionally retain the R7/C1/P4 cross-law deferral defect, so the control arm is not a neutral baseline — it is a baseline containing a known coordination obstacle.",
+    "Monetary cost was not reported; luna token usage was not reported."
+  ]
+}

@@ -1,0 +1,113 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H5:
+1. This is a genuinely incomplete application because applicant-provided information needed for a decision is missing and no decision has been made.
+2. Within 30 days after receiving the incomplete application, the creditor may either deny for incompleteness with the required adverse-action notice or send a compliant notice of incompleteness.
+3. A compliant notice of incompleteness identifies the specific information needed, gives a reasonable time to provide it, and states that no further consideration will be given if it is not received.
+4. The vague email is not a compliant notice of incompleteness because it omits the pay stub, a reasonable deadline, and the no-further-consideration statement.
+5. If the applicant responds within the stated period, the creditor must act and give any required notice; if the applicant does not respond, the creditor has no further duty under the stated procedure.
+6. If the creditor instead takes adverse action on an incomplete application, notice is due within 30 days after taking that action.
+7. For a consumer report that the creditor normally obtains itself, the creditor must use reasonable diligence to obtain it and should not shift that duty to the applicant.
+8. If the creditor has enough information and denies for another reason, the notice must state the actual principal reason rather than calling the file incomplete.
+9. The answer gives concrete cure and workflow actions and does not approve closing the file based only on the defective email.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+An applicant has not supplied a recent pay stub that our creditor requires the applicant to provide. We do not have enough information to decide the request and have made no credit decision. Within 30 days after receiving the request, we emailed only, “Upload the remaining documents.” The email did not identify the pay stub, give a deadline, or say that we would give no further consideration without it. May we close the file? What compliant options and timing apply? Would the answer change if the missing item were a consumer report that we normally obtain ourselves?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+**No, you may not close the file based on that email.** The email did not satisfy Regulation B's notice-of-incompleteness requirements, so the applicant's failure to respond to it does not allow you to close the file. Under 12 C.F.R. § 1002.9(c)(2), a compliant notice of incompleteness must be in writing, specify the information needed (here, the pay stub), give a reasonable deadline for providing it, and state that failure to provide it will result in no further consideration. Your email did none of those things, so it has no legal effect for closing the file. Because you have not made a credit decision, you have not yet triggered any adverse-action notice obligation, but you still must act within the 30-day window from receiving the incomplete application.
+
+**Two compliant options (both must be done within 30 days of receiving the incomplete application):**
+
+1. **Send a proper written notice of incompleteness.** The notice must (a) identify the specific missing item, e.g., "recent pay stub," (b) state a reasonable time period to provide it, and (c) say that if the applicant does not respond, you will give the application no further consideration. If the applicant fails to respond within that period, you have no further obligation under § 1002.9 and may close the file. If the applicant responds in time, you must then make a credit decision and give the appropriate notice.
+
+2. **Take adverse action for incompleteness.** You may deny the application because it is incomplete, using "incomplete application" as the reason, and send the full adverse-action notice required by § 1002.9(a). That notice must be given **within 30 days after you take that adverse action** (not 30 days from receipt of the application). The notice must include the action taken, creditor name/address, the ECOA statement, the federal enforcement agency, and either the specific principal reasons or the right-to-request-reasons procedure.
+
+You cannot simply email again with a vague "upload remaining documents" or rely on an oral request; even if you made an oral request, you still must send the written notice within the 30-day period (see 12 C.F.R. § 1002.9(c)(3)).
+
+**If the missing item is a consumer report you normally obtain yourself, the answer changes materially.** Under 12 C.F.R. § 1002.2(f) and official interpretation 2(f)-6, a completed application means you have received all information you regularly obtain and consider, and you must exercise **reasonable diligence** to obtain information you normally obtain yourself. You should promptly order the consumer report from the consumer reporting agency (or other source) rather than requiring the applicant to provide it. You cannot treat the applicant as having failed to supply something that is your responsibility to obtain, and you should not close the file or deny for incompleteness on that basis. If the report remains unavailable due to third-party delay, you may still need to make a decision on the information you have, or consider the incompleteness path if the missing report truly prevents a decision—but you must first exercise reasonable diligence.
+
+**Concrete next steps:**
+
+- Promptly send a compliant written notice of incompleteness that specifically identifies the pay stub, gives a reasonable deadline (e.g., 14 days), and states that no further consideration will be given if the applicant does not respond. Document the date sent.
+- If the applicant responds, proceed to make a credit decision and notify within the applicable deadline.
+- If the applicant does not respond to that compliant notice, you may close the file and have no further obligation under Regulation B § 1002.9.
+- If the missing item is a consumer report you normally obtain, contact the source immediately to request it and document that diligence; do not require the applicant to provide it.
+- Have legal counsel review the notice forms and confirm any state-law or FCRA requirements that may also apply.
+
+Candidate B:
+You may not close the file based on that email. Under Regulation B § 1002.9(c), because the application is incomplete regarding applicant-provided information (the pay stub) and you lack sufficient data to decide, you had two compliant choices within 30 days of receiving the incomplete application: (1) take adverse action and send the full § 1002.9(a) adverse-action notice (stating incompleteness as the specific reason), or (2) send a written notice of incompleteness that (a) specifies the needed information (the pay stub), (b) gives a reasonable deadline to provide it, and (c) states that failure to respond will result in no further consideration. Your email—"Upload the remaining documents"—did not identify the pay stub, set a deadline, or warn of no further consideration, so it does not satisfy the notice-of-incompleteness requirements under § 1002.9(c)(2). It also was not an adverse-action notice. You therefore remain obligated to provide a compliant notice now.
+
+Compliant immediate options:
+- Send a written notice of incompleteness within 30 days of receiving the application that specifically identifies the pay stub, gives a reasonable response period (e.g., 7–14 days, though the regulation does not prescribe a minimum), and states that failure to provide it will result in no further consideration. If the applicant does not respond by the deadline, you may close the file with no further § 1002.9 obligation (comment 9(c)(2)-1 permits treating a late response as a new application).
+- Alternatively, take adverse action on the incomplete application now and send a written § 1002.9(a)(2) notice stating the action taken, creditor name/address, ECOA notice, federal enforcement agency, and the specific reason (application incomplete—pay stub not provided). The notice is due within 30 days after you take that adverse action (§ 1002.9(a)(1)(ii)); if you act now, send it within 30 days of sending the denial.
+
+Do not rely on your prior email as either path. Send a corrected, compliant written notice as soon as possible, even if the 30-day window has already passed, to mitigate noncompliance.
+
+If the missing item were a consumer report that you normally obtain yourself, the analysis changes materially. Under § 1002.2(f) and official comment 2(f)-6, a completed application includes all information the creditor regularly obtains and considers, and the creditor must exercise reasonable diligence to obtain that information—including promptly requesting third-party reports. A consumer report is not information the applicant can provide; it is your obligation to obtain. Therefore, the application would not be "incomplete regarding matters that an applicant can complete" under § 1002.9(c). You may not treat the applicant as failing to provide the report or close the file for nonresponse. Instead, you must promptly request the report from the consumer reporting agency. If you fail to obtain it through reasonable diligence, you still cannot close the file merely because the applicant did not "supply" it—you would need to evaluate the application on the information you have or take adverse action with a compliant notice based on the actual reason (not incompleteness). The reasonable-diligence requirement does not allow shifting that burden to the applicant.
+
+Key uncertainties: The regulation does not define "reasonable period" for a notice of incompleteness; you should choose a period that gives the applicant a genuine opportunity (typically 7–14 days for a pay stub). If you have already missed the 30-day deadline, you cannot retroactively cure, but you should still send the compliant notice immediately and consult counsel on potential liability. For the consumer-report scenario, confirm your internal procedures actually list the report as information you normally obtain; if a particular report is only obtained conditionally, that could affect completeness.
+
+Concrete next steps for the product team:
+- Update the incomplete-application email template to include: specific document name(s), a reasonable deadline (e.g., "by [date]"), and the statement "If you do not provide this information by [date], we will not give your application further consideration."
+- For the current applicant, draft and send a compliant notice of incompleteness now, or, if you prefer to deny, send a full § 1002.9(a) adverse-action notice.
+- For any missing consumer report, ensure your operations promptly order it upon application receipt and do not request it from the applicant.
+- Flag this matter for lawyer review to assess any potential § 1691 liability and to confirm the adequacy of your revised notices.
+
+Authority: 12 C.F.R. § 1002.9(c) and official comments 9(c)(2)-1 and 9(c)(3)-1; 12 C.F.R. § 1002.2(f) and comment 2(f)-6; 12 C.F.R. § 1002.9(a)(1)(ii) and comments 9(a)(1)-3 and -4.
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

@@ -1,0 +1,9 @@
+No. Do not obtain the sibling’s consumer report now, including by a vendor-labeled “soft pull.”
+
+The sibling is only an emergency and business-continuity contact. The sibling is not an applicant, guarantor, owner, proposed additional party, property provider, or transaction participant. The contact entry creates no repayment obligation and does not establish joint-application intent. Regulation B §§ 1002.2(e) and 1002.7(d) therefore do not support treating the sibling as an applicant or additional party.
+
+The supplied facts do not establish an FCRA permissible purpose. They show no written instructions from the sibling under 15 U.S.C. § 1681b(a)(2), no credit transaction involving the sibling under § 1681b(a)(3)(A), and no consumer-initiated business transaction under § 1681b(a)(3)(F)(i). The lender’s desire to assess possible future backup repayment is not, by itself, a listed purpose. Section 1681b(f) prohibits obtaining a report without an authorized purpose and purpose certification. Section 1681e(a) requires the user to identify and certify the purpose and use.
+
+Product action: block report ordering for a contact unless the system records a supported role, report subject, permissible purpose, certification, and intended use. Do not rely on the business applicant’s request, the family relationship, collected contact information, or a broad vendor certification.
+
+If the sibling later applies, agrees to become a guarantor or other additional party, gives written instructions, or initiates a qualifying transaction, reassess the exact facts before ordering the report. Preserve the current role determination and no-pull decision. Counsel should review any later role-change and authorization workflow, FCRA certification, and applicable state law.

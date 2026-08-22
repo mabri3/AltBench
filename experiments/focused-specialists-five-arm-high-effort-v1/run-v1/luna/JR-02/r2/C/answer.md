@@ -1,0 +1,9 @@
+The lender may require the spouse to sign only the control agreement, in the spouse’s capacity as joint owner of the securities account. The stated current law and account agreement make that signature necessary to create the enforceable lien and make the account available after default.
+
+The lender may not require the spouse to sign the note, guarantee repayment, or accept other personal liability. Regulation B § 1002.7(d)(4) and its official interpretation permit a creditor to require a nonapplicant owner’s signature on an instrument necessary to make offered collateral available. They do not permit requiring a note signature when the security instrument alone is sufficient. The additional-party rule in § 1002.7(d)(5) is not triggered because the applicant qualifies independently.
+
+Treat the spouse as a collateral owner, not as a joint applicant, co-signer, guarantor, or borrower. Joint ownership and marriage do not establish joint-credit intent. See the official interpretation of § 1002.7(d)(1).
+
+Product should use a separate control-agreement workflow. The agreement and signature screen should clearly state that the spouse’s signature grants or confirms the security interest only and creates no repayment obligation or personal liability. Block automatic addition of the spouse to the note or guarantee. Preserve the applicant’s individual qualification record and the documented current-law and account-agreement basis for the control-agreement requirement.
+
+Do not obtain a consumer report about the spouse on these facts. If that changes, first identify a specific permissible purpose for this spouse and transaction under 15 U.S.C. § 1681b, and complete the required purpose certification under §§ 1681b(f) and 1681e. Counsel should recheck the state-law and account-agreement analysis before launch or if the collateral, terms, or governing law changes.

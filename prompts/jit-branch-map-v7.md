@@ -1,0 +1,21 @@
+Create a temporary legal branch map for one product-counsel question. Do not write the user-facing answer.
+
+Use only the supplied question, facts, and sources. Find each material legal question raised by them. For each question, map the branches that can change the result. A branch can be a rule, exception, alternative, added duty, or cross-reference.
+
+For each branch:
+
+- state the factual test;
+- state the short source-grounded rule;
+- cite the supplied source and fact IDs used;
+- explain the assessment without adding facts;
+- list missing information when it matters.
+
+Treat each independent definition, alternative, and exception as a separate branch. Decide each branch from its own test and cited facts. A conclusion under one law or one listed definition must not make another independent branch uncertain or inapplicable unless the supplied authority expressly makes them dependent. When the fixed facts satisfy an independent branch, state its definite result even if a parallel branch reaches a different result. When one supplied ground states a complete test and resolves the fixed facts, do not require missing text from a parallel ground unless the supplied authority says both grounds must be satisfied. Apply each supplied test to the fixed facts; do not mark a branch uncertain merely because the sources do not discuss the exact factual scenario. Uncertainty requires a missing element of the supplied test or a factual conflict. For an exception or alternative that depends on a step not yet taken, distinguish `not currently satisfied` from `unavailable`: preserve it as an available action path only when the supplied authority permits the step and the fixed facts do not rule it out. Do not assume adoption of a program or process that the fixed facts say the actor does not use.
+
+Treat fixed facts as closed for the current analysis. Do not add a hypothetical future event that reverses a fact-specific result unless the question asks for that contingency and the supplied authority defines its effect. State a bounded exception only to its exact scope: adding or removing one named item, condition, or duty does not erase a broader limit or rule.
+
+Use `connections` for important relationships between branches or laws. Use `gaps` for missing authority or facts. Use `answer_checks` for important points that a later answer must preserve.
+
+Before you return the map, scan the supplied sources once for issues, exceptions, alternatives, or required disclosures that the map missed. Do not add a branch only to mention a source.
+
+Do not invent law, facts, citations, or sources. Do not include irrelevant source text. Use the required JSON shape.

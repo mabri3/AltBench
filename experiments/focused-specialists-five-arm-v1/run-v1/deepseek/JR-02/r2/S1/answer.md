@@ -1,0 +1,13 @@
+The lender may require the spouse to sign the control agreement, and nothing more. Because the applicant individually qualifies and a signed control agreement is sufficient to create an enforceable lien and make the securities account available on default, the spouse cannot be required to sign the note, a guarantee, or any other instrument imposing personal liability.
+
+Authority: Regulation B § 1002.7(d)(1) bars requiring a spouse's signature on a credit instrument when the applicant qualifies on the requested terms. Section 1002.7(d)(4) permits requiring the spouse's signature only on instruments necessary, or reasonably believed necessary, to make offered property available on default, such as an instrument to create a valid lien or pass clear title. The official interpretation confirms that if a security instrument alone is sufficient, the spouse may not be required to sign the note or an integrated document that imposes personal liability; a clear legend may be used on an integrated instrument to show the signature is only to grant a security interest.
+
+Product actions:
+- Limit the spouse's request to the standalone control agreement, clearly labeled as a security/control instrument with no personal liability.
+- If using an integrated document, place a conspicuous legend next to the spouse's signature stating that signing is solely to grant a security interest and does not create personal liability.
+- Do not obtain a consumer report on the spouse—no permissible purpose exists under the FCRA because the spouse did not apply, guarantee, or otherwise initiate a credit transaction. 15 U.S.C. § 1681b.
+- Do not request the spouse's financial information, income, or any signature beyond the control agreement.
+- Document in the credit file that the applicant alone qualified; the spouse signed solely as co-owner to perfect the lien; and that joint ownership and the control agreement are evidenced.
+- Have counsel confirm that current state law and the account agreement still require both owners' signatures on the control agreement and that no additional instrument is needed; a claimed need for an instrument imposing personal liability must be supported by a thorough review of applicable law.
+
+Unresolved fact: If state law or the account agreement later changes such that the spouse must also sign a limited guarantee to grant access to the account on default, that would be material and require further review. On the current facts, the lender may require only the control agreement.

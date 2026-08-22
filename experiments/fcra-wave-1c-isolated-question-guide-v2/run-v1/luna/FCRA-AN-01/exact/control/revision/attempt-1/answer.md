@@ -1,0 +1,13 @@
+Product decision: Do not release the denial notice until the product retrieves and verifies every required value. Then provide the FCRA notice. The supplied authority does not provide a statutory timing rule, so counsel must confirm the timing requirement and any response to the missed notice.
+
+The denial is an adverse action because it was adverse to the consumer and connected to the consumer’s credit application. See 15 U.S.C. §§ 1681a(k)(1)(A), (k)(1)(B)(iv). Because the consumer report contributed to the denial, the creditor must provide adverse-action notice under § 1681m(a).
+
+Notice requirements:
+- Provide oral, written, or electronic notice of the adverse action. § 1681m(a)(1).
+- Provide the numerical score used and the information required by § 1681g(f)(1)(B)–(E): the possible score range, all applicable adverse key factors, the score creation date, and the name of the person or entity that provided the score or the credit file used to create it. §§ 1681m(a)(2), 1681g(f)(1)(B)–(E).
+- Provide Experian’s exact current name, address, telephone number, and nationwide toll-free number. State that Experian did not make the decision and is unable to provide the consumer the specific reasons why the adverse action was taken. § 1681m(a)(3).
+- Provide notice of the right to obtain a free Experian report, including the required indication of the 60-day period, and the right to dispute the report’s accuracy or completeness with Experian. § 1681m(a)(4).
+
+The score disclosure must be written or electronic. §§ 1681m(a)(2). Preserve the four non-inquiry factors in their statutory order of importance and include enquiries as the fifth factor. The enquiry factor is included despite the four-factor limit. §§ 1681g(f)(2)(B), (f)(9). These are FCRA score factors. Regulation B principal reasons are outside this FCRA-only analysis and must be handled separately.
+
+Before release, preserve: the application and permissible-purpose link under §§ 1681b(a), (a)(3)(A); denial and decision timestamps; report and score identifiers and exact values; factor wording and order; evidence that only this report and score contributed; verified CRA contact values; statutory content version; notice method; rendered notice; destination; send and delivery records; failures and retries; verification logs; and product, decision, and model versions. Counsel should review timing, notice content, delivery evidence, and any remediation or affected applications.

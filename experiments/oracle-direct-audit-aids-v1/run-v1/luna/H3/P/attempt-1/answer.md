@@ -1,0 +1,10 @@
+Probably no. If the $17,500 offer was a genuine counteroffer to the completed $28,000 application, the refusal to provide $28,000 is not “adverse action” under 12 C.F.R. § 1002.2(c)(1)(i), because the applicant used or expressly accepted the alternative credit. The applicant did not need to click “Accept.” Signing the loan documents and drawing $500 are strong evidence of acceptance and use, if the draw was under that counteroffer. The system label “declined” does not control the legal classification.
+
+Timing:
+- Under § 1002.9(a)(1)(i), the creditor must notify the applicant within 30 days after receiving the completed application of the approval, counteroffer, or adverse action. The $17,500 offer appears to satisfy the counteroffer timing requirement if it was communicated within that period.
+- The 90-day adverse-action deadline in § 1002.9(a)(1)(iv) applies when the applicant does not expressly accept or use the counteroffer. It should not be used to send a later notice after the applicant accepted or used the offer.
+- A combined counteroffer/adverse-action notice is relevant only if the counteroffer was not accepted or used. See the Official Interpretation to § 1002.9(a)(1), comment 6.
+
+Therefore, do not send a later adverse-action notice solely because the original request was $28,000, unless the $500 draw was unrelated to the $17,500 offer, the documents did not implement that offer, or the offer was not a genuine counteroffer. If those facts are true, reassess the 90-day notice rule and any required adverse-action content under § 1002.9(a)(2), including specific principal reasons or the complete right-to-request-reasons disclosure.
+
+Product actions: preserve the application, counteroffer, signed documents, funding records, and communications; link the draw to the counteroffer; correct the “declined” status or add a clear audit explanation; and have counsel review the notice record and any separate state-law, FCRA, or electronic-delivery requirements. The supplied authority does not resolve those additional requirements.

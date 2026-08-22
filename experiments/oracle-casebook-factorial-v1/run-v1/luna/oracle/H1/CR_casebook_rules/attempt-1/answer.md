@@ -1,0 +1,7 @@
+Yes, assuming the creditor received all information it regularly obtains and considers for this loan. Under 12 C.F.R. § 1002.2(f) and official interpretation 2(f)-3, the label “credit range” and disclaimer do not control. The evaluation, denial, and communication made this a completed application and adverse action under § 1002.2(c).
+
+Send a written adverse-action notice within 30 days after receiving the completed application under § 1002.9(a)(1)(i). It must state the action, creditor name and address, the ECOA notice, the applicable federal enforcement agency, and either the specific principal reasons or the required right-to-request-reasons disclosure under § 1002.9(a)(2) and (b).
+
+State the actual reason specifically, for example: “Insufficient length of employment at current job.” Do not use only “did not meet our standards,” “internal policy,” or “failed to achieve a qualifying score.” Confirm that employment length was an actual principal decision factor. If a consumer report was used, provide the separate FCRA adverse-action disclosures; permission to obtain a report alone does not establish that it was used.
+
+Product next steps: treat this flow as an application for notice controls, preserve the decision inputs and reason mapping, and align the screen and notices. Counsel should confirm completeness, the actual decision factor, applicable federal agency, FCRA disclosures, and any state-law requirements.

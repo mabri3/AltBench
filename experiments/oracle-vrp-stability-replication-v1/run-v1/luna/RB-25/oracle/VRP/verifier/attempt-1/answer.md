@@ -1,0 +1,15 @@
+- **Claim:** The creditor did not comply with the incomplete-application rule. **Authority:** § 1002.9(c)(1) requires, within 30 days after receiving an incomplete application, notice of action taken or notice of incompleteness. § 1002.9(c)(3) requires written notice if an oral request does not produce the information. **Status:** Supported. **Correction:** State that the deadline was missed by day 35.
+
+- **Claim:** The day-5 oral request was not sufficient. **Authority:** § 1002.9(c)(3) permits an oral request, but requires a notice under § 1002.9(c)(1) if the application remains incomplete. **Status:** Supported. **Correction:** Explain that the oral request did not replace the required notice.
+
+- **Claim:** The creditor’s volume exceeded the oral-notification exception. **Authority:** § 1002.9(d) permits oral notifications only for a creditor that did not receive more than 150 applications in the preceding calendar year. **Status:** Supported. **Correction:** Apply the fixed fact that the creditor received more than 150 applications.
+
+- **Claim:** The day-35 silent “withdrawn” closure was too late and insufficient. **Authority:** § 1002.9(c)(1) sets the 30-day notice deadline. The supplied authority does not state that silent closure creates a valid withdrawal or satisfies notice duties. The express-withdrawal interpretation says only that an applicant’s express withdrawal removes the § 1002.9 notice requirement. **Status:** Supported as to lateness; unsupported as to any valid withdrawal treatment. **Correction:** Do not label the file withdrawn without an express applicant withdrawal or another supported action path.
+
+- **Claim:** The creditor may send a written incompleteness notice. **Authority:** § 1002.9(c)(1)(ii) and (c)(2). **Status:** Supported. **Correction:** The notice must identify the information needed, specify a reasonable period to provide it, and state that failure to provide it will result in no further consideration.
+
+- **Claim:** The creditor may instead take action and notify the applicant. **Authority:** § 1002.9(c)(1)(i). If adverse action is taken, § 1002.9(a)(2) requires a written notice stating the action, creditor name and address, the § 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the required reasons-request disclosure. **Status:** Supported, with omitted details. **Correction:** Use the applicable complete action notice.
+
+- **Claim:** Immediate correction is to prevent silent closure and force a timely written notice. **Authority:** The written notice and timing requirements are in § 1002.9(c)(1)-(2). **Status:** Supported as a legal requirement; workflow mechanics are recommendations. **Correction:** Require a day-30 decision: send a compliant incompleteness notice or take action and send the required notice. Add deadline alerts and delivery records as prudent controls, not stated legal requirements.
+
+- **Current product disposition:** Hold and repair. For this file, route to counsel to choose the appropriate current action. Do not treat the file as withdrawn based only on the silent system closure.

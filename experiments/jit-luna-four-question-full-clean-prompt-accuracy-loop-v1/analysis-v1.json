@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-luna-four-question-full-clean-prompt-accuracy-loop-v1",
+  "status": "complete",
+  "stop_reason": "all_four_legal_accuracy_strictly_over_95",
+  "completed_iterations": 17,
+  "observed_leader": {
+    "iteration": 17,
+    "map_prompt": "prompts/jit-branch-map-v24.md",
+    "map_prompt_sha256": "9553c142c0b468a837b7d1b8953bfa02d401d6143fa77e35be9f20230ee1a2b5",
+    "revision_prompt": "prompts/jit-branch-map-revision-v19.md",
+    "revision_prompt_sha256": "22426b6e23899f93e22ac91ee5689028f43a237bf568a2e1e208580af573d594",
+    "mean_profile": {
+      "aggregate": 96.1625,
+      "legal_accuracy": 97.0,
+      "material_issue_coverage": 95.5,
+      "practical_usefulness_actionability": 95.25,
+      "source_support_traceability": 97.25,
+      "communication_quality": 95.5
+    },
+    "questions": {
+      "W1C-DENIAL": {"aggregate": 96.05, "legal_accuracy": 96, "material_issue_coverage": 98, "practical_usefulness_actionability": 93, "source_support_traceability": 97, "communication_quality": 96},
+      "W1C-COUNTEROFFER": {"aggregate": 93.0, "legal_accuracy": 96, "material_issue_coverage": 88, "practical_usefulness_actionability": 92, "source_support_traceability": 96, "communication_quality": 94},
+      "RB-02": {"aggregate": 98.25, "legal_accuracy": 98, "material_issue_coverage": 100, "practical_usefulness_actionability": 98, "source_support_traceability": 99, "communication_quality": 94},
+      "FCRA-AN-01": {"aggregate": 97.35, "legal_accuracy": 98, "material_issue_coverage": 96, "practical_usefulness_actionability": 98, "source_support_traceability": 97, "communication_quality": 98}
+    },
+    "required_items": {"correct": 25, "partial": 5, "incorrect": 0, "missing": 0},
+    "critical_guards": {"passed": 14, "breached": 0},
+    "judge_reported_material_legal_errors": 0,
+    "manual_fatal_or_material_errors": 0
+  },
+  "parent_contrast": {
+    "parent_iteration": 5,
+    "parent_map_prompt": "prompts/jit-branch-map-v12.md",
+    "changed_rule": "For every enumerated legal definition, copy each supplied alternative and its exact locator into a separate branch before applying any alternative to the facts.",
+    "mean_aggregate_delta": 0.1,
+    "mean_legal_accuracy_delta": 1.5,
+    "question_deltas": {
+      "W1C-DENIAL": {"aggregate": 0.8, "legal_accuracy": 1},
+      "W1C-COUNTEROFFER": {"aggregate": 0.9, "legal_accuracy": 6},
+      "RB-02": {"aggregate": 0.35, "legal_accuracy": 0},
+      "FCRA-AN-01": {"aggregate": -1.65, "legal_accuracy": -1}
+    }
+  },
+  "integrity": {
+    "valid": true,
+    "map_calls": 68,
+    "revision_calls": 68,
+    "judge_calls": 68,
+    "usable_outputs": 204,
+    "technical_failures": 0,
+    "model_retries": 0,
+    "deviations": [
+      "Iteration 8 host display detached while original first-attempt candidate calls continued. A diagnostic rerun made no model call and changed no output."
+    ]
+  },
+  "resource_use": {
+    "candidate_latency_ms_sum": 6207932.828,
+    "judge_latency_ms_sum": 2949720.367,
+    "tokens": null,
+    "cost_usd": null,
+    "note": "Calls ran in parallel waves; summed wrapper latency is not wall-clock elapsed time."
+  },
+  "verified_cause": "Earlier counteroffer maps often omitted or failed to apply the independent 15 U.S.C. 1681a(k)(1)(B)(iv) definition branch even though full authority was present. The fixed revision preserved that upstream defect.",
+  "manual_judge_correction": "FCRA-AN-01 states the correct consumer-initiated adverse-action test but cites 15 U.S.C. 1681a(k)(1)(A)(iv) instead of (B)(iv). This is a nonfatal locator defect missed by Sol.",
+  "limits": [
+    "four previously tested matters used for adaptive prompt selection",
+    "one fresh candidate sample and one fresh judge sample per prompt and matter",
+    "Luna Medium only",
+    "Sol Medium only",
+    "full-clean context only",
+    "no repeatability, unseen-matter, or cross-model inference"
+  ]
+}

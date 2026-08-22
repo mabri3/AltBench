@@ -1,0 +1,219 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage?",
+      "branches": [
+        {
+          "test": "Does the supplied authority require a creditor to order or use a bureau report or credit score before denying a completed application?",
+          "rule": "RB1 states notice duties and reason-content rules. It does not require completion of every planned decision stage or use of a bureau report or credit score.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The supplied authority does not establish a duty to run the unused bureau stage. The application was finally denied at the automated cash-flow stage, and no bureau report or score was ordered or used.",
+          "missing_information": [
+            "Authority addressing whether a creditor must complete planned decision stages before denying an application."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What timing and content must the Regulation B adverse-action notice have?",
+      "branches": [
+        {
+          "test": "Was the application complete when the creditor made the adverse-action decision?",
+          "rule": "For a completed application, the creditor must notify the applicant within 30 days after receiving the completed application.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "This branch is satisfied. The notice deadline is 30 days after receipt of the completed application.",
+          "missing_information": [
+            "Date the completed application was received.",
+            "Date the adverse-action notice was or will be sent."
+          ]
+        },
+        {
+          "test": "Is the creditor providing specific reasons rather than only offering reasons on request?",
+          "rule": "A written adverse-action notice must state the action, creditor name and address, applicable section 701(a) statement, administering Federal agency name and address, and either specific reasons or the required right-to-reasons disclosure.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "The notice must include the required adverse-action content. The supplied facts do not show which reason-delivery option the creditor will use.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Applicable Federal agency name and address.",
+            "Whether the creditor will provide specific reasons directly or provide the right-to-reasons disclosure.",
+            "Notice date."
+          ]
+        },
+        {
+          "test": "Are the disclosed reasons the principal factors that were actually considered or scored?",
+          "rule": "Specific reasons must be specific, state the principal reasons, and relate to and accurately describe factors actually considered or scored. Internal standards, policies, or failure to achieve a qualifying score alone are insufficient.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "Recurring negative month-end balances and the two recent nonsufficient-funds events are definite notice reasons because they were the principal factors that caused the denial at the automated cash-flow stage.",
+          "missing_information": [
+            "The exact system labels needed to describe the two factors accurately, if the product uses more precise labels."
+          ]
+        },
+        {
+          "test": "Was a bureau report or credit score actually considered or scored as a denial factor?",
+          "rule": "Reasons must relate to factors actually considered or scored. If denial is based on credit scoring, disclosed reasons must be factors actually scored, and a principal reason cannot be omitted.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "No bureau-based reason belongs in the notice. No consumer report or credit score was ordered or used, and the supplied facts identify cash-flow factors as the principal denial factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Did a judgmental component review the applicant's record?",
+          "rule": "For a judgmental system, reasons must relate to factors in the applicant's record actually reviewed by the decision-maker. In a combined system, reasons come from the component that caused the denial unless the authority requires reasons from both components.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The judgmental-system branch is not satisfied because there was no manual or judgmental review. The automated cash-flow stage caused the denial, so the stated cash-flow factors control the reason analysis.",
+          "missing_information": []
+        },
+        {
+          "test": "Was the denial based on an automatic-denial factor?",
+          "rule": "When a creditor denies because of an automatic-denial factor, it must disclose that specific factor.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The facts establish automated denial at the cash-flow stage but do not state that the system used an automatic-denial feature as defined in RB1. If it did, the specific automatic-denial factor must be disclosed. The cash-flow factors remain definite principal reasons on the supplied facts.",
+          "missing_information": [
+            "Whether the cash-flow rules were an automatic-denial feature of the type described in RB1, rather than an automated scoring or evaluation stage."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product record?",
+      "branches": [
+        {
+          "test": "Does the supplied authority specify required product records or retention fields?",
+          "rule": "RB1 specifies notice timing, notice content, and the relationship between disclosed reasons and factors actually considered or scored. It does not specify product-record or retention requirements.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The supplied authority does not establish a separate recordkeeping duty. For support of the notice rules, the product should preserve the decision path and the actual principal factors used, but this is a practical record implication, not a source-stated retention requirement.",
+          "missing_information": [
+            "Authority addressing recordkeeping, retention, audit trails, or required product fields.",
+            "Whether the system can preserve the completed-application status, stage outcomes, denial timestamp, unused bureau-stage status, and the factor values or labels used for the decision."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application status triggers the 30-day adverse-action notice period, while the actual denial stage controls which factors must supply the specific reasons.",
+      "source_ids": [
+        "RB1"
+      ]
+    },
+    {
+      "description": "The requirement that reasons reflect factors actually considered or scored excludes unused bureau data and supports disclosure of the cash-flow factors that caused the denial.",
+      "source_ids": [
+        "RB1"
+      ]
+    },
+    {
+      "description": "The judgmental-system and combined-system branches do not replace the automated cash-flow analysis because the fixed facts state that no manual or judgmental review occurred.",
+      "source_ids": [
+        "RB1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "RB1 does not address whether a creditor must run every planned underwriting stage, including an unused bureau stage, before denial.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "RB1 does not provide product-record, audit-trail, or retention requirements.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The facts do not identify the creditor, administering Federal agency, notice dates, or the selected method for providing specific reasons.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F2",
+        "F6"
+      ]
+    },
+    {
+      "description": "The facts do not establish whether the automated cash-flow rules were an automatic-denial feature or another automated evaluation method.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that RB1 requires the unused bureau stage; identify that issue as unresolved by the supplied authority.",
+    "State that the completed application requires notice within 30 days after receipt.",
+    "Use the recurring negative month-end balances and two recent nonsufficient-funds events as the principal specific reasons.",
+    "Do not list a bureau report, credit score, or bureau factor as a reason because none was ordered or used.",
+    "Do not treat the passed fraud stage as a denial reason unless the facts separately show it was a principal factor causing denial.",
+    "Include the required written adverse-action and ECOA notice elements, or the compliant right-to-reasons alternative.",
+    "Do not invent a Regulation B record-retention duty from RB1."
+  ]
+}

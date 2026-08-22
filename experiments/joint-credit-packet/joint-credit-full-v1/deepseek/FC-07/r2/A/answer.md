@@ -1,0 +1,30 @@
+Short answer: For FCRA/Regulation V disclosures that include credit scores, no—you may not place both consumers' scores and score factors in one shared email or dashboard where both can see both sets. For Regulation B adverse-action notices that do not include scores, a single notice to one applicant may be permissible in some cases, but the shared-score display is the problem.
+
+Here is the analysis and next steps.
+
+**1. The controlling rule: each consumer gets only that consumer's score.**
+- Under 12 CFR § 1022.75(c), in a transaction with two or more consumers, each required risk-based pricing notice that includes a credit score must be a separate notice to each consumer and must contain only the score(s) of that consumer, not the other consumer's score(s). The same rule applies to credit-score disclosure notices under § 1022.74(d), (e), and (f). The examples in § 1022.75(c)(3)(i)–(ii) directly cover two consumers who jointly apply and reside at the same address: even with the same address, separate notices are required when scores are disclosed, and each notice may contain only that consumer's score.
+- This rule is not limited to the risk-based pricing notice in § 1022.72; it expressly covers the credit-score disclosure exceptions as well. Your proposed shared dashboard/email would violate the “only that consumer's score” requirement because each consumer would see the other's score and score factors.
+- Even if the notice contained no score, the rule only permits a single notice addressed to both consumers if they share an address (§ 1022.75(c)(1)). That narrow exception does not authorize a shared display of both consumers' scores.
+
+**2. The underlying FCRA/privacy principle.**
+- Credit scores and score factors are consumer report information. The FCRA's permissible-purpose framework (15 U.S.C. § 1681b) requires a statutory purpose before a report is used or obtained, and certification under § 1681e limits use to the certified purpose. Your fixed fact is that no consumer authorized disclosure of report information to the other beyond applying jointly. The mere act of applying jointly does not, by itself, constitute consent to share each other's scores or score factors. While Regulation B permits notice to only one applicant in some situations (§ 1002.9(f)), that rule does not override the FCRA/Regulation V requirement that each consumer receive only their own score or authorize sharing with the co-applicant.
+- Section 1681e(c) allows a user to disclose a consumer report to the consumer if adverse action was taken, but that supports disclosure to the consumer themselves, not to another consumer.
+- Therefore, absent separate authorization from each consumer to share their score and factors with the co-applicant, the shared display creates a compliance risk under FCRA's permissible-use and certification rules, in addition to violating the explicit Regulation V multiple-consumer rule when scores are included.
+
+**3. The ECOA/Regulation B notice—separate from the score issue.**
+- If you are sending an adverse-action notice under Regulation B § 1002.9, the regulation permits notification to only one applicant, with the primary applicant receiving it when readily apparent (§ 1002.9(f)). That could allow a single email to the primary applicant if the email contains no score and satisfies the FCRA/ECOA content requirements. However, if the notice includes a credit score disclosure, you must follow the separate FCRA/Regulation V rule requiring each consumer to receive their own score.
+- The regulation B reasons (principal reasons for denial) are not score factors; they are separate under § 1002.9(b)(2). Do not conflate them with FCRA score factors. If you are providing a combined ECOA/FCRA notice, the score portion must be individualized.
+
+**4. Electronic delivery.**
+- If you choose to deliver the required notices electronically (e.g., email/dashboard), you must also comply with 15 U.S.C. § 7001(c) for consumer disclosures that must be in writing. That requires prior affirmative consent and the full E-SIGN disclosure process. Your facts do not indicate that you have obtained E-SIGN consent for these specific records, so email/dashboard delivery is not yet validated.
+
+**Material issues and next steps:**
+1. **Immediate product change:** Do not place both consumers' scores and score factors in a single shared communication unless you obtain each consumer's specific, documented consent to share that information with the co-applicant.
+2. **Design alternative:** Provide each consumer separate access to their own score and score factors (e.g., individual dashboards, separate emails, or segmented views) to comply with § 1022.75(c). If you need to provide a combined notice without scores, you may use a single notice addressed to both if they share an address, but only if that notice is otherwise compliant and contains no scores.
+3. **Obtain E-SIGN consent:** Before delivering any required written disclosures electronically, ensure each consumer has separately consented under 15 U.S.C. § 7001(c) with the required disclosure and hardware/software statements.
+4. **Revisit authorization:** Update your application and disclosure forms to obtain explicit, informed consent from each applicant to share their credit score and report information with co-applicants, if that sharing is a product feature. Without that, the shared dashboard is not supportable.
+5. **Legal review:** Flag this issue for counsel to confirm whether state privacy law or your vendor agreements impose additional restrictions. The cited federal sources do not exhaust all potential obligations.
+6. **Preserve records:** Document each consumer's consent (joint application, E-SIGN consent, and any score-sharing authorization) and the delivery method to demonstrate compliance.
+
+**Bottom line:** You may not place both scores and factors in one shared email/dashboard under the current facts. Redesign the flow so each consumer receives only their own score/score factors, and obtain separate consents for any sharing. The single-ECOA-notice rule does not override this.

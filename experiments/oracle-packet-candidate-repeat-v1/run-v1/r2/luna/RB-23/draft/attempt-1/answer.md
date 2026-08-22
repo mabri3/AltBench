@@ -1,0 +1,7 @@
+The support-payment obligation field may remain. The “Other income source” field must change because it currently requires disclosure without telling the applicant that support income need not be disclosed unless the applicant wants it considered.
+
+Under current Regulation B, the creditor may not require an applicant to disclose alimony, child-support, or separate-maintenance income when the applicant does not want that income considered. The form must clearly state that the applicant may choose whether to disclose that income for consideration. The creditor may evaluate income the applicant chooses to rely on.
+
+If the applicant later chooses to rely on support income, the creditor must consider the income to the extent it is likely to be consistently available. The creditor may request appropriate information to evaluate that availability, but it must not treat the income less favorably because it is support income. See Regulation B, 12 C.F.R. §§ 1002.5(b) and 1002.6(b)(5).
+
+Product next steps: retain the required payment-obligation field; revise the other-income field and nearby instructions to state that the applicant need not disclose support income unless the applicant wants the creditor to consider it; and ensure underwriting considers disclosed support income based on likely consistent availability. Counsel should review the exact wording and the disclosure flow before release.

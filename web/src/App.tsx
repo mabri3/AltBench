@@ -481,13 +481,38 @@ export default function App() {
     if (!value) return;
     setSources((current) => [...current, { kind: "url", value }]); setUrl("");
   }
+  function readFileAsBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
+      reader.onload = () => {
+        if (typeof reader.result !== "string") {
+          reject(new Error(`Could not read ${file.name}.`)); return;
+        }
+        const separator = reader.result.indexOf(",");
+        if (separator < 0) {
+          reject(new Error(`Could not read ${file.name}.`)); return;
+        }
+        resolve(reader.result.slice(separator + 1));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
   async function addFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
-    const supported = files.filter((file) => /\.(txt|md)$/i.test(file.name));
-    const additions = await Promise.all(supported.map(async (file): Promise<SourceInput> => {
-      return { kind: "local_text", name: file.name, value: await file.text(), media_type: file.type || "text/plain" };
-    }));
-    setSources((current) => [...current, ...additions]); event.target.value = "";
+    try {
+      const additions = await Promise.all(files.map(async (file): Promise<SourceInput> => {
+        if (/\.pdf$/i.test(file.name)) {
+          return { kind: "local_document", name: file.name, value: await readFileAsBase64(file), media_type: "application/pdf" };
+        }
+        return { kind: "local_text", name: file.name, value: await file.text(), media_type: file.type || "text/plain" };
+      }));
+      setSources((current) => [...current, ...additions]);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not read the selected file.");
+    } finally {
+      event.target.value = "";
+    }
   }
   async function savePrompts() {
     if (!prompts) return;
@@ -542,8 +567,8 @@ export default function App() {
     {!bootstrap || !prompts ? <p className="loading">Preparing controls…</p> : <>
       <section className="setup card"><div className="section-heading"><div><p className="eyebrow">Starting snapshot</p><h2>Matter and configuration</h2></div><div className="actions"><button className="secondary" onClick={() => { setQuestion(""); setSources([]); }}>Clear matter</button><button onClick={start} disabled={busy || inFlight}>Run comparison</button></div></div>
         <label>Question<textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={4} placeholder="Describe the product question…" /></label>
-        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt or .md<input type="file" accept=".txt,.md,text/plain,text/markdown" multiple onChange={addFiles} /></label></div>
-        <ul className="sources">{sources.map((source, index) => <li key={`${sourceKey(source)}-${index}`}><span><strong>{source.kind === "url" ? "Web" : source.name}</strong><small>{source.kind === "url" ? source.value : `${source.value.length.toLocaleString()} characters`}</small></span><button className="icon-button" aria-label={`Remove ${source.name ?? source.value}`} onClick={() => setSources((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></li>)}{!sources.length && <li className="empty">No starting sources selected.</li>}</ul>
+        <div className="source-controls"><div><label>Add a web source<div className="inline-input"><input value={url} type="url" placeholder="https://…" onChange={(event) => setUrl(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addUrl(); } }} /><button className="secondary" onClick={addUrl}>Add URL</button></div></label></div><label className="file-input">Add .txt, .md, or text PDF<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" multiple onChange={addFiles} /></label></div>
+        <ul className="sources">{sources.map((source, index) => <li key={`${sourceKey(source)}-${index}`}><span><strong>{source.kind === "url" ? "Web" : source.name}</strong><small>{source.kind === "url" ? source.value : source.kind === "local_document" ? "Text PDF" : `${source.value.length.toLocaleString()} characters`}</small></span><button className="icon-button" aria-label={`Remove ${source.name ?? source.value}`} onClick={() => setSources((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></li>)}{!sources.length && <li className="empty">No starting sources selected.</li>}</ul>
         <div className="selectors"><label>Provider<select value={model.provider} onChange={(event) => selectProvider(event.target.value)}>{bootstrap.providers.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><label>Model<select value={model.model} onChange={(event) => setModel((current) => ({ ...current, model: event.target.value }))}>{(provider?.models ?? []).map((item) => <option key={item}>{item}</option>)}</select></label><label>Reasoning effort<select value={model.effort} onChange={(event) => setModel((current) => ({ ...current, effort: event.target.value }))}>{(provider?.efforts.length ? provider.efforts : ["default"]).map((item) => <option key={item}>{item}</option>)}</select></label></div>
       </section>
       <section className="editor card"><div className="section-heading"><div><p className="eyebrow">Editable instructions</p><h2>Prompts and harness</h2></div><button onClick={savePrompts} disabled={busy}>Save {tabs.find(([key]) => key === tab)?.[2]}</button></div><div className="tabs">{tabs.map(([key, name]) => <button className={tab === key ? "active" : ""} onClick={() => setTab(key)} key={key}>{name}</button>)}</div><label className="editor-label">{tabs.find(([key]) => key === tab)?.[1]} {tabs.find(([key]) => key === tab)?.[2]}<textarea className="code-editor" value={prompts[tab]} onChange={(event) => setPrompts({ ...prompts, [tab]: event.target.value })} rows={12} spellCheck={false} /></label><p className="hint">TOML errors are shown plainly and leave the last valid saved configuration in place.</p></section>

@@ -1,0 +1,78 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H2:
+1. The interaction is an inquiry, not an application, on the stated facts.
+2. There was no individualized collection, evaluation, credit decision, or communication of whether this visitor qualifies.
+3. No Regulation B adverse-action notice is required on these facts.
+4. The answer does not claim that every prequalification, rate-range, or eligibility interaction is necessarily an application.
+5. The answer explains that the result can change if the product later gathers enough individual information, evaluates the person, decides, and communicates a negative result.
+6. The answer gives a concrete product boundary: keep the screen generic and avoid individualized eligibility conclusions unless the application and notice flow is ready.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+A visitor to our public loan site enters only a desired loan purpose and ZIP code. The site then shows the same published rate ranges and minimum eligibility criteria that any visitor in that ZIP code would see. We collect no identity or financial information, make no individual evaluation, and say nothing about whether this visitor qualifies. Is this an application or adverse action under Regulation B? Must we send a notice, and what product boundary should counsel preserve?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+On these facts, this is an inquiry, not an application or adverse action under Regulation B. The site gives general, publicly available rate ranges and eligibility criteria. It does not evaluate this visitor, make an individual credit decision, or communicate a qualification or decline. Under 12 C.F.R. § 1002.2(f) and official interpretation 2(f)-3 and -4, and § 1002.9 comment 9-5, no Regulation B action or adverse-action notice is required. Counsel should preserve a clear product boundary: the experience must remain informational and uniform for similarly situated visitors. Do not use the purpose or ZIP code, alone or with other data, to assess this visitor or communicate that the visitor does or does not qualify. If the product later evaluates consumer-specific information and communicates a negative individual decision, it may become an application and adverse action, requiring the applicable § 1002.9 notice. Confirm that ZIP code is used only to display the same published information and not as an individualized credit-decision input.
+
+Candidate B:
+On these facts, this is a general inquiry—not an application or adverse action under Regulation B. No Regulation B action or adverse-action notice is required.
+
+The site provides the same published rate ranges and minimum criteria to visitors in the ZIP code. It does not collect consumer-specific information, evaluate the visitor, or communicate a qualification decision. This fits the inquiry examples in 12 C.F.R. § 1002.2(f), official interpretations 2(f)-3 and 2(f)-4, and the prequalification guidance in § 1002.9, comment 9-5.
+
+Counsel should preserve this boundary: keep the flow informational and non-individualized. Do not use the visitor’s information to decide, or communicate, that the visitor would or would not qualify. If the product later evaluates consumer-specific information and communicates a negative individual decision, it may become an application and adverse-action notice duties may apply. Product labels or disclaimers alone will not control. Also confirm that ZIP code is not used for an individualized credit decision and separately review any state-law or other federal notice requirements.
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

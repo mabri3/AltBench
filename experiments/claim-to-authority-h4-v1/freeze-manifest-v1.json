@@ -1,0 +1,42 @@
+{
+  "version": "claim-to-authority-h4-v1",
+  "frozen_at": "2026-08-19",
+  "expected_calls": {"verifier": 3, "revision": 3, "sol_judgment": 3, "total": 9, "opus": 0},
+  "connection_retry_limit": 1,
+  "artifacts": {
+    "experiments/claim-to-authority-h4-v1/test-protocol-v1.md": "1072bded737f3c3bb928b32f33d7cf7d20b617bdfee7c57e23ba3a7264450dc2",
+    "experiments/claim-to-authority-h4-v1/verifier-prompt-v1.md": "23b446fe2b177920d5bac99866bcc0b5e101643a6f9146adc0a020eb2e8ab3b1",
+    "experiments/claim-to-authority-h4-v1/revision-prompt-v1.md": "89491a4eba344429688d2a94980f56489921fc70a99b7db944693d13f6cc07bf",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/oracle-direct-audit-aids-v1/audit-instructions-v1.md": "a50357478cea465be022fcf74896d957a2938c713f6c0965be1609a3247f7fec",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/context-precision-oracle-repair-v2/sources-v2/oracle/1002.2.txt": "5df360a6e8d1052f27578b0d5724f8a83a8119f0b4c353e5fca5954ed8099abb",
+    "experiments/context-precision-oracle-repair-v2/sources-v2/oracle/1002.9.txt": "85d306b0501649874edb0215cc48fae3983a2ad053af8b7507018373dc9693cf"
+  },
+  "models": {
+    "luna": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    "gemini": {"provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"},
+    "deepseek": {"provider": "neuralwatt", "model": "deepseek-ai/DeepSeek-V4-Flash", "effort": "default"}
+  },
+  "controls": {
+    "luna": {
+      "D0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/luna/H4/D0/attempt-1/answer.md", "sha256": "22ada46643d7a6d61e05696917fd4e509404cc96479fea5bd5dfecd88125d250"},
+      "S0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/luna/H4/S0/attempt-1/answer.md", "sha256": "3458fe98af2ab7b56a3f045d49e2cea1192f882c6364e2dcbe20dee62e91e942"}
+    },
+    "gemini": {
+      "D0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/gemini/H4/D0/attempt-1/answer.md", "sha256": "0464b289657f049f83db0771eee0fca899f5474583765dd25bda9143dedde043"},
+      "S0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/gemini/H4/S0/attempt-1/answer.md", "sha256": "c5c20d9c558a2558a6327cc3c5b4f7325cf19bfea8dcc70800db63324599b124"}
+    },
+    "deepseek": {
+      "D0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/deepseek/H4/D0/attempt-1/answer.md", "sha256": "fb048b0932409c1dfe58430e6507d3cb8762b840465f9bede238462aa780d7d3"},
+      "S0": {"path": "experiments/oracle-direct-audit-aids-v1/run-v1/deepseek/H4/S0/attempt-1/answer.md", "sha256": "f3d91dba4726f0567382d6debf2af53543431c52c493e10343338781688e2bff"}
+    }
+  },
+  "question_source": "experiments/output-time-check-card-v1/freeze-manifest-v1.json#questions.H4",
+  "checklist_source": "experiments/output-time-check-card-v1/freeze-manifest-v1.json#checklists.H4",
+  "label_maps": {
+    "luna": {"Candidate A": "S0", "Candidate B": "V"},
+    "gemini": {"Candidate A": "V", "Candidate B": "S0"},
+    "deepseek": {"Candidate A": "S0", "Candidate B": "V"}
+  }
+}

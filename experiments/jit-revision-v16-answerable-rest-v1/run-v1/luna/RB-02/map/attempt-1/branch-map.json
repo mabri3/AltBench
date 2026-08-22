@@ -1,0 +1,85 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage?",
+      "branches": [
+        {
+          "test": "Whether a supplied RB-02 source requires a creditor to complete a planned bureau stage after an application is denied at an earlier automated stage.",
+          "rule": "RB1 states notice duties and rules for specific adverse-action reasons. It does not state a requirement to run an unused bureau stage.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The supplied authority does not establish a duty to run the unused bureau stage. The application was finally denied before that stage, and no report or score was ordered or used.",
+          "missing_information": [
+            "Authority addressing whether a planned but unused bureau stage must be completed before final denial."
+          ]
+        },
+        {
+          "test": "Whether bureau information or a credit score was actually considered or scored in the denial.",
+          "rule": "Specific reasons must relate to and accurately describe factors actually considered or scored. Credit-scoring reasons must relate only to factors actually scored.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "No bureau-based reason belongs in the notice because no consumer report or credit score was ordered or used.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The decision stage that caused the denial controls the source of the adverse-action reasons. The notice and product record should align with the automated cash-flow stage, not the unused bureau stage.",
+      "source_ids": [
+        "RB1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "RB-02 does not supply a recordkeeping rule stating what the product must retain or record.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The creditor name, creditor address, and responsible Federal agency name and address needed for the notice are not supplied.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The date of completed application or adverse action is not supplied, so the notice deadline cannot be calculated.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F1"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Treat the application as complete and apply the 30-day notice period after receipt of the completed application.",
+    "State the final adverse action and include a written ECOA notice with the required creditor and agency information.",
+    "Use specific principal reasons, not internal standards, policies, or a generic failure to achieve a qualifying score.",
+    "Use the recurring negative month-end balances and two recent nonsufficient-funds events because they were the principal factors that caused the denial.",
+    "Do not include fraud as a denial reason because the application passed that stage.",
+    "Do not include bureau or credit-score reasons because no report or score was ordered or used.",
+    "If giving specific reasons, provide them in the notice; alternatively, use the supplied right-to-request-reasons procedure.",
+    "Because no manual review occurred, do not describe judgmental factors as the basis for denial.",
+    "Preserve product records that support the actual denial stage, the factors actually considered or scored, the final decision, and the absence of bureau use, subject to the limitation that RB-02 supplies no express recordkeeping rule."
+  ]
+}

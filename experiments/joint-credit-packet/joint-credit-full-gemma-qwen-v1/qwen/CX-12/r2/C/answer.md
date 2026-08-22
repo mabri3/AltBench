@@ -1,0 +1,24 @@
+**Direct Answer**
+No. The workflow may not automatically convert a qualified individual applicant into a joint credit request, mandate a spousal signature or guarantee, pull the spouse's consumer report, or decline the application based on that report. Doing so triggers ECOA, FCRA, and Regulation B violations.
+
+**ECOA / Regulation B Analysis**
+• **Qualification sequence:** Under 12 C.F.R. § 1002.7(d)(1), a creditor may not require the signature of any person other than a joint applicant when the individual applicant qualifies for the requested amount and terms. The regulation requires evaluating the applicant alone first.
+• **Spouse/Additional-party rules:** If the individual applicant does not qualify, § 1002.7(d)(5) permits requesting a cosigner, guarantor, or similar party, but explicitly bars requiring that party to be the applicant’s spouse. A spouse does not become an applicant or guarantor by virtue of marriage, shared assets, or uploaded financial data (§ 1002.2(e), Official Interpretation 7(d)-1).
+• **Product fix:** Stop auto-requiring spouse consent or signatures. Route unqualified sole proprietors to a voluntary additional-party workflow where a guarantor may volunteer and must independently apply, sign the instrument, and certify a permissible purpose if a report is pulled.
+
+**FCRA Analysis**
+• **Permissible purpose:** Under 15 U.S.C. § 1681b(a), a consumer report may only be obtained for a current, authorized purpose. The spouse did not apply, did not sign a guarantee, and provided no written instructions (§ 1681b(a)(2)). Therefore, § 1681b(a)(3)(A) (credit transaction involving the consumer) does not attach to the spouse.
+• **Certification mismatch:** § 1681e requires the user to certify the purpose before the bureau furnishes the report. Certifying a credit-transaction purpose for a non-applicant/non-guarantor violates § 1681b(f) and creates strict FCRA liability.
+• **Product fix:** Hard-code a gating rule: lock the FCRA certification UI to prevent selection of a credit-purpose or consent-purpose for the spouse unless the application explicitly shows a contemporaneous spouse signature on a guarantee form or a written instruction card. Preserve the denied application file to prove the workflow flaw and the subsequent remediation.
+
+**Adverse-Action & Notice Routing**
+• **Regulation B business-credit notices:** The denial triggers notice duties to the sole proprietor under § 1002.9(a)(3). The branch depends on the sole proprietorship’s preceding fiscal-year gross revenue:
+  - **≤ $1 million:** § 1002.9(a)(3)(i) applies. Notify within 30 days (oral or written) and include specific principal reasons for the denial, or disclose the right to request them within 60 days.
+  - **> $1 million or trade/factoring credit:** § 1002.9(a)(3)(ii) applies. Notify within a reasonable time (oral/written). Provide written reasons and the ECOA notice only if the applicant makes a written request within 60 days.
+• **FCRA notice separation:** If an FCRA report was used against any consumer, § 1681m(a) requires a separate adverse-action notice to that consumer, including the furnishing bureau’s contact info, the standard disclaimer, and statutory free-report/dispute rights. Do not merge ECOA and FCRA recipient rules or assume the applicant and the report subject are identical.
+
+**Concrete Next Steps**
+1. **Product Implementation (Immediate):** Disable the production rule that automatically inserts the spouse as a guarantor or mandates a spouse data pull for qualified sole proprietors. Build a discrete 'voluntary guarantor' module requiring an explicit, contemporaneous signature and a fresh FCRA consent/permissible-purpose certification.
+2. **Notice Router (Next sprint):** Tag all sole-proprietor applications with the applicant's provided revenue figure. Route denials to either the ≤$1M or >$1M ECOA business-credit notice template. Add a parallel FCRA § 1681m(a) trigger check for any consumer whose report was lawfully pulled.
+3. **Counsel Review (This week):** (a) Verify whether our vendor CRAs support the hard-coded permissible-purpose certification guardrail; (b) confirm state-law property-access rules do not accidentally trigger a § 1002.7(d)(2)/(3)/(4) spousal signature requirement in our current workflow; (c) approve the revised notice templates for revenue-based routing.
+4. **Record Preservation:** Archive the flawed production configuration, the system logs showing the unauthorized spouse report pull(s), and the implementation tickets for remediation to demonstrate prompt corrective action and preserve the defense against enforcement or class claims.

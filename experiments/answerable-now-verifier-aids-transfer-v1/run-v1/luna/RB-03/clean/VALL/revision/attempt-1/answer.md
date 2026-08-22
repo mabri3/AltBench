@@ -1,0 +1,11 @@
+A compliant written adverse-action notice was required because the consumer did not accept or use the counteroffer. The June 1 message was not a compliant combined counteroffer and adverse-action notice, so it did not eliminate the need for a later notice. See 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(1)(iv), and the official interpretation of § 1002.9(a)(1)-6.
+
+The creditor also had to notify the consumer of the counteroffer within 30 days after receiving the completed application. For the May 10 application, that deadline was June 9, 2026. The June 1 counteroffer met that timing requirement. See § 1002.9(a)(1)(i).
+
+Because the counteroffer was not accepted or used, the outside deadline for the adverse-action notice was August 30, 2026—90 days after the June 1 counteroffer notification, assuming June 1 was the delivery date. The June 15 expiration does not reset the deadline. See § 1002.9(a)(1)(iv) and the official interpretation of § 1002.9(a)(1)-3.
+
+The written notice must state the action taken; identify the creditor by name and address; include the required ECOA notice and administering Federal agency; and provide either the specific principal reasons or the complete right-to-request-reasons disclosure. The reason must reflect the factors actually considered or scored. Here, the decision record should support wording such as insufficient income for the requested amount or payment too high relative to verified income. See § 1002.9(a)(2), the official interpretation of § 1002.9(b)(2), and Appendix C.
+
+The offer did not have to remain open for 90 days. The official interpretation of § 1002.9(a)(1)-5 expressly says that the rule does not require a counteroffer to remain open for 90 days or any other particular period.
+
+Next steps: send the compliant notice promptly; preserve the application, decision, counteroffer, expiration, delivery, and notice records; review similar counteroffers for the same issue; and have counsel confirm the notice wording and remediation approach. For a consumer application, retain the required records generally for 25 months after notification under § 1002.12(b)(1).

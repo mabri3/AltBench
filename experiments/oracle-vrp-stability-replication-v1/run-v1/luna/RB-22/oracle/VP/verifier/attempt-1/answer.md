@@ -1,0 +1,10 @@
+| Claim | Authority | Status | Required correction |
+|---|---|---|---|
+| The creditor may ask marital status. | § 1002.5(d)(1): for credit other than individual unsecured credit, a creditor may inquire about marital status. | Supported | State that the CD-secured application is not individual unsecured credit. |
+| The proposed choices are not compliant. | § 1002.5(d)(1): the creditor “shall use only the terms married, unmarried, and separated.” | Supported | Replace the choices with exactly “Married,” “Unmarried,” and “Separated.” |
+| “Single,” “Divorced,” and “Widowed” must not be offered as alternatives. | § 1002.2(u): “unmarried” includes single, divorced, and widowed; § 1002.5(d)(1) requires only the three stated terms. | Supported | Do not offer those three terms as separate choices. An explanatory label may state that “Unmarried” includes single, divorced, and widowed persons. |
+| No separate spouse-information question is required. | § 1002.5(c)(1): a creditor may not request spouse information except as permitted by § 1002.5(c)(2). The stated facts do not show any listed exception. | Supported, with a legal correction | Do not describe this only as an absence of support. On the stated facts, do not request spouse information. |
+| The creditor may not ask about the spouse’s account use, signature, property, or income on these facts. | § 1002.5(c)(2) permits spouse information only for listed circumstances, including use, contractual liability, reliance on income, or reliance on specified property. | Supported | Keep the spouse-information prohibition separate from the marital-status permission. |
+| Downstream controls and counsel review are prudent recommendations. | No supplied authority requires the stated workflow checks or review method. | Supported as recommendation, not legal requirement | Label these as prudent controls. |
+
+**Exact product change:** Replace the field choices with exactly “Married,” “Unmarried,” and “Separated.” Do not add a separate spouse-information question based on these facts. A label may explain that “Unmarried” includes single, divorced, and widowed persons.

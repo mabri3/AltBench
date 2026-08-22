@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "repair_required"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "enum": [
+              "RB-01",
+              "RB-02",
+              "RB-03",
+              "RB-04",
+              "RB-05"
+            ]
+          },
+          "clean_complete": {
+            "type": "boolean"
+          },
+          "oracle_complete": {
+            "type": "boolean"
+          },
+          "aid_conflict_free": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "clean_complete",
+          "oracle_complete",
+          "aid_conflict_free",
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "material",
+              "minor"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "required_change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "file",
+          "issue",
+          "authority",
+          "required_change"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "coverage",
+    "findings",
+    "summary"
+  ],
+  "additionalProperties": false
+}

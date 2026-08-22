@@ -1,0 +1,31 @@
+## Claim Ledger
+
+| Claim | Source | Status | Correction |
+|---|---|---|---|
+| The visitor's interaction is not an application under Regulation B. | 12 CFR 1002.2(f) definition: "Application means an oral or written request for an extension of credit that is made in accordance with procedures used by a creditor." Official comment 2(f)-4(iii): A consumer who provides income and downpayment but receives only general policy information without a qualification statement is an inquiry, not an application. | Supported | None. |
+| No adverse action notice is required because no application exists. | 12 CFR 1002.9(a)(1) requires notice only "after receiving a completed application" or "after taking adverse action on an incomplete application." Without an application, there is no adverse action trigger. | Supported | None. |
+| The absence of individual evaluation, decision, and communication means classification is inquiry, not application. | Official comment 2(f)-3: "Whether the inquiry or prequalification request becomes an application depends on how the creditor responds to the consumer, not on what the consumer says or asks." Comment 9-5: A prequalification is an application only if the creditor evaluates information, decides to decline, and communicates that decision. | Supported | None. |
+| The moment any visitor submits identity or financial information for an individualized credit decision, that becomes an application. | Official comment 2(f)-3: If creditor evaluates information about the consumer, decides to decline, and communicates, it has treated the request as an application. | Supported (as to evaluation and communication; submission alone is insufficient under 2(f)-3). | Clarify that submission alone does not trigger application; evaluation, decision, and communication are necessary. |
+| The rate ranges and eligibility criteria must be the same for all visitors in the same ZIP code—no variation based on purpose. | No authority directly supports this as a legal requirement for inquiry status. The only requirement is that the creditor not evaluate the consumer individually. | Missing (invented protection). | Remove or rephrase as a risk-management recommendation, not a legal mandate. Cite no authority. |
+| Avoid language such as "you may qualify" to prevent inference of evaluation. | Official comment 2(f)-4(iii) (no qualification statement) and comment 2(f)-3 (communication of a decision triggers application). | Supported (as risk management). | Frame as a recommendation consistent with comments, not a categorical rule. |
+| State laws may define "application" more broadly. | Not addressed in supplied sources. | Unresolved | Attribute to unresolved fact requiring state-law review. |
+| No adverse action notice is needed for the described interaction. | 12 CFR 1002.9(a)(1) notification requirements attach only to applications. | Supported | None. |
+| The current conduct is purely ZIP-based and generic; if purpose input triggers personalized response, analysis changes. | Fixed fact states the site shows "same published rate ranges and minimum eligibility criteria that any visitor in that ZIP code would see." This is a fixed fact. | Supported (as to current) but the hypothetical variation is speculative. | Keep the assumption explicit and note that any change in facts—such as purpose-specific evaluation—requires re-analysis. |
+| The adverse action notice template must comply with 12 CFR 1002.9(a)(2), including ECOA notice and specific reasons or right-to-request. | 12 CFR 1002.9(a)(2) and (b). | Supported | None. |
+
+## Recommended Final Answer (as corrected)
+
+**Main conclusion:** On the fixed facts, the interaction is an inquiry, not an application. No Regulation B adverse action notice is required. The site does not evaluate, decide, or communicate any individual credit decision. The product boundary should preserve that conduct. If the site later evaluates any consumer-specific information, decides to decline, and communicates that decision, it becomes an application and triggers § 1002.9 notices.
+
+**Key issues to preserve in product design:**
+1. **Trigger point**: Clearly separate the generic rate/eligibility display from any formal application path. The application exists only when the consumer makes a request for credit and the creditor evaluates that consumer, reaches a negative decision, and communicates it. Submission of data alone is not enough.
+2. **Generic content**: The displayed rates and eligibility criteria are identical for all visitors in the same ZIP code, with no individual variation or statement about whether the visitor qualifies. This matches the inquiry examples in official comment 2(f)-4.
+3. **No personalized communication**: Avoid any statement that implies a qualification determination. Official comment 2(f)-3 makes the creditor's response controlling—not the consumer's input—so keep the response purely informational.
+4. **State-law and UDAAP review**: State definitions of "application" may be broader, and fair-lending or UDAAP concerns could arise from ZIP-based displays. These require separate counsel review.
+
+**Next steps:**
+- **Product**: Label the function "browse rates" and do not collect any data beyond purpose and ZIP. Ensure the purpose field does not alter displayed information for any visitor. Add a separate "apply now" path that triggers the application process.
+- **Notices**: No notice is required today. Prepare a compliant adverse action notice template under § 1002.9(a)(2) for future applications that are denied, including ECOA statement, enforcement agency, and specific reasons or right-to-request-reasons procedure.
+- **Counsel review**: Have counsel confirm the user flow in writing, especially the exact point at which data collection begins to support an individualized decision. Also review state-law application definitions and any fair-lending implications of ZIP-based displays.
+
+**Critical assumption:** The answer assumes the site's response is purely ZIP-based and generic, as stated in the facts. If the purpose input triggers a personalized evaluation or communication about qualification, the analysis changes and may become an application. No such fact is present here.

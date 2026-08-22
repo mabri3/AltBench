@@ -1,0 +1,7 @@
+Roles: The company is the borrower. The 40% owner is a required business-credit guarantor. The spouse becomes a proposed additional guarantor, not merely a spouse, because the spouse affirmatively agrees to evaluation. Controlling branch: the owner does not qualify alone, so the lender may require or permit an additional guarantor under neutral standards; it may not select or require the spouse because of marriage.
+
+Rule and application: The lender may evaluate the spouse under the same lawful guarantor standards applied to any selected person. The spouse’s written instructions provide a supported consumer-report purpose for the stated guarantor evaluation, provided the lender certifies the purpose and uses the report only for that purpose. The spouse’s approval is not required before evaluation.
+
+Avoid: treating marriage, joint ownership, or collected financial information as automatic applicant or guarantor status; requiring spouses as a class; treating the owner’s request as automatically making the spouse part of the transaction; or relying only on a “soft pull” label or broad vendor certification.
+
+Controls: capture the owner’s documented failure to qualify, the neutral additional-guarantor policy, the spouse’s affirmative guarantor-evaluation consent, written report instructions, identity and role matching, purpose certification, restricted downstream use, and retained evidence. Counsel should confirm the report-purpose analysis and any applicable state-law or privacy requirements.

@@ -1,0 +1,11 @@
+This is an application, not a simple inquiry or prequalification. Under Regulation B, 12 C.F.R. § 1002.2(f), the consumer requests credit, provides the information the creditor normally obtains and considers, and the creditor evaluates that information to make a final credit decision. The “Check Your Rate” label does not change that result.
+
+The creditor must send an adverse action notice under 12 C.F.R. § 1002.9. Because the facts indicate a completed application, send the notice within 30 days after receiving the completed application. The notice must identify the creditor, state that the request was denied, include the required Equal Credit Opportunity Act notice, and give the principal specific reasons for the decision. “No offers available” is not sufficient. A suitable reason is: “Your verified recurring debt payments are too high in relation to your verified income.” Use the actual decision reason or reasons, and retain records showing the inputs, decision, reason code, notice content, delivery, and timing.
+
+Required product action:
+1. Treat the current flow as an application flow. Update disclosures, internal classifications, operational procedures, and compliance testing.
+2. Add a compliant adverse action notice at the point of decision or through a reliable post-decision channel.
+3. Replace the generic denial message with a clear denial message and the required specific reasons.
+4. Confirm that the tool makes one decision for each product and that notices cover each applicable product decision.
+
+If the business wants a true prequalification tool, it must redesign the process so it does not collect and consider the full application information and does not make a final credit decision. It should provide an indication only, clearly state that the result is not a credit decision, and require a later application for a final decision. Counsel should review the revised data collection, decision logic, consumer language, notice timing, and record-retention process before launch.

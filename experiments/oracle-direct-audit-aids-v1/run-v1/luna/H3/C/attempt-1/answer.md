@@ -1,0 +1,7 @@
+No, assuming the $500 draw was made under the $17,500 offer. Under 12 C.F.R. § 1002.2(c)(1)(i), refusing the requested $28,000 is not adverse action if the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit. The applicant need not click “Accept.” Signing the loan documents may show express acceptance, and drawing $500 independently shows use of the offered credit. The internal “declined” label does not control.
+
+The creditor had to notify the applicant of the approval, counteroffer, or adverse action within 30 days after receiving the completed application. See § 1002.9(a)(1)(i). Because the applicant used or accepted the counteroffer, the creditor does not later owe an adverse-action notice for the original $28,000 request.
+
+The 90-day rule applies only if the applicant does not expressly accept or use the counteroffer. See § 1002.9(a)(1)(iv). A compliant combined counteroffer/adverse-action notice could also satisfy that later obligation, but it is not needed after acceptance or use. See Official Interpretation to § 1002.9(a)(1), comments 5–6.
+
+Next steps: confirm that the draw was under the $17,500 offer and that the offer was genuine and communicated; reconcile the application, offer, signed documents, funding records, and communications; correct the status or add a clear audit explanation; and have counsel review any separate state-law or other notice duties.

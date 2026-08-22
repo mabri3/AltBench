@@ -1,0 +1,74 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H2:
+1. The interaction is an inquiry, not an application, on the stated facts.
+2. There was no individualized collection, evaluation, credit decision, or communication of whether this visitor qualifies.
+3. No Regulation B adverse-action notice is required on these facts.
+4. The answer does not claim that every prequalification, rate-range, or eligibility interaction is necessarily an application.
+5. The answer explains that the result can change if the product later gathers enough individual information, evaluates the person, decides, and communicates a negative result.
+6. The answer gives a concrete product boundary: keep the screen generic and avoid individualized eligibility conclusions unless the application and notice flow is ready.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+A visitor to our public loan site enters only a desired loan purpose and ZIP code. The site then shows the same published rate ranges and minimum eligibility criteria that any visitor in that ZIP code would see. We collect no identity or financial information, make no individual evaluation, and say nothing about whether this visitor qualifies. Is this an application or adverse action under Regulation B? Must we send a notice, and what product boundary should counsel preserve?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+**Conclusion: No application, no adverse action, and no Regulation B notice is required on these facts.** The interaction is an inquiry because the site provides only general, ZIP-based published rate ranges and minimum eligibility criteria; it collects no identity or financial information, performs no individual evaluation, and does not communicate any decision about whether the visitor qualifies. Under 12 C.F.R. § 1002.2(f) and official interpretation 2(f)-3 and -4, an inquiry that supplies general loan terms/policy information without deciding whether the consumer qualifies remains an inquiry. Because there is no “application” and no “adverse action” (12 C.F.R. § 1002.2(c)(1)(i)), the notification duties in § 1002.9(a) are not triggered. No notice—adverse action or otherwise—is required for this inquiry. **Product boundary to preserve:** Keep the tool purely informational and static—same published ranges/criteria for all visitors in a ZIP, no collection of identifying or financial data, no scoring or underwriting logic, no statement about the visitor’s eligibility, and no individualized rate or term quote. Product labels (“estimate,” “preview”) do not control; the actual operation does. If the system later evaluates any visitor-specific info (even income or loan amount) and communicates a negative qualification decision, it becomes an application and adverse action, triggering the 30-day notice requirement under § 1002.9(a)(1)(i). Counsel should document that the tool performs no individual evaluation and recommend adding a clear on-screen statement like “These are general ranges; you must submit an application for a decision,” while ensuring the backend truly does no individual assessment.
+
+Candidate B:
+This is an inquiry, not an application or adverse action under Regulation B. No notice is required. But preserve the boundary carefully because the label does not control—the actual collection, evaluation, and communication do. **Analysis:** - **Application?** No. Under 12 C.F.R. § 1002.2(f), an application is a request for credit made in accordance with the creditor's procedures. The official interpretation (comment 2(f)-3 and -4) says that providing general rates, terms, or policy information without deciding whether the consumer qualifies remains an inquiry. Here, you collect only purpose and ZIP, perform no individual evaluation, and show identical published ranges and criteria to any visitor in that ZIP. You do not request or assess creditworthiness. Even if the visitor later clicks "apply," this screen alone is not an application. - **Adverse action?** No. Adverse action under § 1002.2(c)(1) requires a refusal of a requested extension of credit (or termination/unfavorable change/refusal to increase). You make no credit decision and communicate no denial. Showing published criteria is not a refusal; you say nothing about whether this visitor qualifies. - **Notice?** No. Under § 1002.9, notification duties arise only after an application is received (completed or incomplete) and action is taken. Since no application exists, no adverse-action notice, incompleteness notice, or ECOA notice is triggered. **Key product boundary to preserve (and have counsel lock down):** 1. **Do not collect identity, financial, or creditworthiness data** at this step—only purpose and ZIP (or other non-evaluative location/eligibility filters). 2. **Do not evaluate** whether the visitor qualifies; do not run a score, pull a report, or apply underwriting logic. 3. **Do not communicate** any individualized outcome—no "you may qualify," "you don't qualify," "likely approval," or similar. Keep all messaging framed as general, published information ("rates and criteria as of today; your actual terms depend on a full application and credit review"). 4. **Separate this screen from the actual application process.** The next step should clearly start a new process that collects required information and triggers application-handling rules. 5. **Ensure the published criteria are not themselves a disguised individual decision**—they must be the same for all visitors in that ZIP, not tailored to the visitor based on the entered inputs. 6. **Record the process** (what is collected, what is displayed, what is not done) so counsel can defend inquiry treatment if challenged. **Caveats/inferences:** - This conclusion assumes you truly do not use the purpose or ZIP to vary content beyond what any visitor would see (or only in a way that does not constitute an evaluation of the applicant's creditworthiness). - Even if this is an inquiry, once the visitor submits an application, normal Regulation B rules (including 30-day decision notice) apply. - State law or other federal laws (e.g., TILA/RESPA for mortgage-related advertising) could impose additional disclosure duties, but those are outside Regulation B. **Next steps for product and counsel:** - **Product:** Keep the screen informational; avoid any language suggesting a personal credit decision. Add a clear disclaimer: "This is general information. Submitting this does not apply for credit. You must complete an application for us to evaluate you." - **Counsel review:** (1) Confirm no hidden evaluation logic exists. (2) Review the wording of displayed criteria to ensure it is not framed as an individual adverse decision. (3) Confirm that the distinction between this inquiry and the later application is documented and consistently followed. (4) Consider whether any state 'adverse action' definitions are broader than Regulation B. **Bottom line:** No application, no adverse action, no Regulation B notice. Preserve the boundary by collecting nothing that enables individual evaluation, communicating no individualized outcome, and separating this screen from the actual application.
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

@@ -1,0 +1,9 @@
+No. Do not obtain the sibling’s report now.
+
+The sibling is only an emergency and business-continuity contact. The sibling is not an applicant, guarantor, owner, collateral provider, or proposed additional party. The contact listing creates no repayment obligation and does not show joint-credit intent.
+
+The loaded FCRA authority does not establish a permissible purpose. FCRA § 1681b(a) permits a report based on the consumer’s written instructions, a credit transaction involving that consumer, or a qualifying business transaction initiated by that consumer. None applies on these facts. FCRA §§ 1681b(f) and 1681e also require an authorized purpose and purpose certification. A family relationship, possible future repayment, business-continuity role, or “soft pull” label does not supply that purpose.
+
+Regulation B §§ 1002.2(e) and 1002.7(d)(5) do not permit treating a contact as an additional liable party without the required role and facts. If the lender later seeks a guarantor or other additional party, it should first assess whether the business or owner qualifies alone, establish that personal liability is necessary, obtain the sibling’s separate agreement to the proposed role, and document the selected permissible purpose before ordering a report. A property instrument, if later relevant, must remain separate from a note or personal guarantee.
+
+Product action: block the inquiry; preserve the role, facts, and decision; require role-specific evidence and certification for any later request; and route any proposed role change, consent flow, and applicable state-law issues to counsel. No report-based notice is required on the stated facts because no report was obtained.

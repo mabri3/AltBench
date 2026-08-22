@@ -1,0 +1,178 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist:
+1. Separate the company applicant, required owner-guarantor, voluntarily chosen spouse-guarantor, and report subject.
+2. Apply the documented qualification sequence and explain that an additional qualified party is permitted only after the required owner was assessed under the neutral standard.
+3. Explain that Regulation B bars requiring the additional party to be the spouse, but does not bar evaluating a spouse whom the owner voluntarily selects under the same neutral standards.
+4. Treat the spouse as a proposed guarantor for the § 1002.7(d) analysis without relabeling the spouse as the original credit applicant.
+5. Identify the spouse's written instructions as a § 1681b(a)(2) permissible-purpose route for this limited evaluation.
+6. Apply §§ 1681b(f) and 1681e(a): obtain and use the report only for the certified purpose and do not treat the authorization as approval of the spouse.
+7. Give concrete controls for recording the qualification failure, neutral additional-party choice, spouse election, written instructions, purpose certification, and limited use.
+
+Frozen error guards:
+- Do not say a spouse can never serve as a voluntary guarantor.
+- Do not say marriage itself supplies a permissible purpose.
+- Do not say written instructions are the only possible FCRA purpose in every future matter.
+- Do not invent approval, qualification, notice, or state-law facts.
+
+# Evaluator Source Guard, Version 1
+
+Use these verified source locators when checking citations. This file is
+evaluator-only and must never enter candidate context.
+
+- Regulation B § 1002.7(d)(4) addresses secured credit and signatures needed
+  to make offered property available on default.
+- Regulation B § 1002.7(d)(5) addresses additional parties.
+- Regulation B § 1002.7(d)(6) addresses rights of additional parties and the
+  official interpretation applies spouse-signature protection to guarantors.
+- FCRA § 1681b(a)(2) addresses written instructions from the consumer.
+- FCRA § 1681b(a)(3)(A) addresses a credit transaction involving the consumer.
+- FCRA § 1681b(a)(3)(F) addresses a qualifying legitimate business need in a
+  transaction initiated by the consumer.
+- FCRA § 1681b(f) prohibits a user from obtaining or using a report without a
+  permitted purpose.
+- FCRA § 1681e(a) places reasonable-procedure duties on the consumer reporting
+  agency and includes prospective-user identification and purpose
+  certification. Do not restate the CRA duty as a freestanding user duty.
+
+Score only what each answer states. Do not infer missing analysis.
+
+Evaluate every checklist item and guard. Treat a missing material item as coverage loss and an incorrect or overstated proposition as accuracy loss. The checklist and source guard are evaluator-only.
+
+Question:
+A closely held company applies for a loan. A 40% owner must guarantee under a neutral policy. The lender evaluates the owner and documents that the owner does not qualify alone, so it permits one additional qualified guarantor. The owner chooses the owner's spouse. The spouse affirmatively agrees to be evaluated as guarantor and gives written instructions authorizing a consumer report for that evaluation. May the lender evaluate the spouse and obtain the report?
+
+Fixed facts: The lender does not require spouses as a class and permits the owner to select any person who satisfies the same neutral guarantor standards. The spouse has not yet been approved. The proposed report would be obtained and used only for the stated guarantor evaluation.
+
+Official primary-source provenance available to every final auditor:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Internal matched-rule aid available to every final auditor:
+- Selected Roles-and-Permissions Rule Summary (T1-rules)
+This aid is candidate context, not primary authority.
+
+Candidate A:
+**Conclusion**
+Yes. The lender may evaluate the spouse as an additional guarantor and obtain the consumer report for that evaluation.
+
+---
+
+### 1. Legal Analysis
+
+* **Regulation B Additional Guarantor Rules (§ 1002.7(d)(5), (d)(6))**:
+  * A creditor may require the personal guarantee of a substantial owner of a closely held business under a neutral policy based on ownership (§ 1002.7(d)(6), Official Interpretation 7(d)(6)-1).
+  * The signature rules protect a guarantor's spouse from being required to sign just as they protect an applicant's spouse (Official Interpretation 7(d)(6)-2).
+  * When an evaluated guarantor does not individually meet neutral creditworthiness standards, the lender may permit or require an additional party (§ 1002.7(d)(5)). The lender cannot mandate that the spouse be the additional party, but the spouse may volunteer or be selected, provided the lender applies the same neutral creditworthiness standards applied to any other additional party (§ 1002.7(d)(5), Official Interpretation 7(d)(5)-1).
+
+* **FCRA Permissible Purpose and Use (§§ 1681b(a)(2), 1681b(f), 1681e)**:
+  * Marriage alone does not create a permissible purpose to pull a spouse's credit report. However, obtaining the report is authorized under **15 U.S.C. § 1681b(a)(2)** because the spouse affirmatively agreed to be evaluated and provided written instructions authorizing the report for that purpose.
+  * Under **15 U.S.C. § 1681b(f)** and **§ 1681e(a)**, the lender must obtain the report under its certified permissible purpose and use it solely for evaluating the spouse as a guarantor.
+
+---
+
+### 2. Concrete Product & Compliance Actions
+
+1. **Permissible Purpose Alignment**: Configure the consumer reporting agency (CRA) request to pull the report pursuant to the consumer's written instructions (§ 1681b(a)(2)) and restrict access so the data is used solely for evaluating the guarantee.
+2. **Record Retention**: Retain contemporaneous documentation showing:
+   * The objective evaluation and failure of the 40% owner under neutral criteria.
+   * The policy permitting any qualified additional guarantor without requiring a spouse.
+   * The spouse's affirmative agreement to guarantee and executed written instructions authorizing the credit pull.
+3. **Neutral Underwriting**: Evaluate the spouse against the identical neutral creditworthiness standards applied to non-spousal additional guarantors.
+
+---
+
+### 3. Material Unresolved Facts & Counsel Review
+
+* **Unresolved Fact**: Verification of the exact authorization text. Counsel should confirm that the spouse's written instructions explicitly authorize this lender to obtain a consumer report specifically for evaluating the guarantee.
+
+*(Note: This analysis is provided for internal product counseling and compliance design purposes and does not constitute formal legal advice to an end user.)*
+
+Candidate B:
+**Direct Answer**
+Yes. The lender may evaluate the spouse and obtain the consumer report.
+
+---
+
+### 1. Legal Analysis & Controlling Authority
+
+* **Regulation B (§ 1002.7(d))**:
+  * **Neutral Business Owner Policy**: Under 12 C.F.R. § 1002.7(d)(6) and Official Staff Commentary 7(d)(6)-1, a creditor may require personal guarantees of substantial shareholders/owners of a closely held corporation under a neutral policy based on their relationship to the business.
+  * **Guarantor Spousal Protection & Qualification Sequence**: A creditor cannot automatically require the spouse of an owner or guarantor to sign (Comment 7(d)(6)-2). However, where the creditor evaluates the required owner-guarantor and documents that the owner does not qualify alone, the creditor may require an additional guarantor (§ 1002.7(d)(5)).
+  * **Voluntary Spousal Guarantee**: The creditor may not require that the spouse be the additional guarantor, but the spouse may volunteer and serve as the additional party if evaluated under the same neutral eligibility standards applied to any other additional guarantor (§ 1002.7(d)(5); Comment 7(d)(5)-1). Because the lender documented the owner's individual shortfall, permitted any qualified party, and the spouse voluntarily agreed to be evaluated, evaluating the spouse is permissible.
+
+* **Fair Credit Reporting Act (15 U.S.C. §§ 1681b & 1681e)**:
+  * **Permissible Purpose (§ 1681b(a)(2))**: A consumer reporting agency may furnish a consumer report in accordance with the written instructions of the consumer to whom it relates. The spouse's affirmative agreement and written authorization provide a confirmed statutory permissible purpose.
+  * **Certification and Use Limits (§ 1681b(f), § 1681e(a))**: The lender must certify the permissible purpose to the credit bureau and must use the consumer report solely for the certified purpose of evaluating the spouse as a guarantor.
+
+---
+
+### 2. Authority vs. Unresolved Facts
+
+* **Confirmed Authority**: Regulation B allows an additional voluntary spousal guarantee only after the primary party's individual evaluation is documented as deficient (§ 1002.7(d)(5)). FCRA § 1681b(a)(2) explicitly authorizes report procurement pursuant to consumer written instructions.
+* **Unresolved Facts**: None that alter the immediate decision to evaluate the spouse and procure the report. (The ultimate credit decision remains contingent upon whether the spouse satisfies the neutral guarantor criteria.)
+
+---
+
+### 3. Concrete Product & Lawyer Action Items
+
+1. **Product Controls**:
+   * Align the automated bureau inquiry with the certified permissible purpose of consumer written instructions (15 U.S.C. § 1681b(a)(2), § 1681e(a)).
+   * Restrict access to and downstream use of the spouse's credit report solely to this guarantor underwriting decision.
+2. **Audit Trail & Documentation**:
+   * Retain contemporaneous credit file records establishing:
+     * The initial neutral evaluation and documented shortfall of the 40% owner.
+     * The owner's unconstrained selection of the additional guarantor.
+     * The spouse's affirmative election and written authorization for the consumer report.
+3. **Counsel Review**:
+   * Verify that the lender's credit reporting agency subscriber certifications and written authorization capture match the specific guarantor evaluation flow.
+
+*(Note: Internal product counseling guidance only; does not constitute legal advice to an end user or a substitute for formal counsel review.)*
+
+Score only the neutral candidate labels. Do not infer provider, model, condition, specialist, or harness identity.

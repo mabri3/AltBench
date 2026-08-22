@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment_id": "narrow-authority-verifier-aids-factorial-v1",
+  "title": "Clean-versus-Oracle Verifier and Teaching-Aids Factorial",
+  "created_on": "2026-08-19",
+  "status": "frozen",
+  "connection_retry_limit": 1,
+  "design_files": {
+    "origin": {"path": "experiments/narrow-authority-verifier-aids-factorial-v1/origin-v1.md", "sha256": "81f43b138245ecd20006064820f938ca2e6bfce499e49aacb6b207678092a832"},
+    "protocol": {"path": "experiments/narrow-authority-verifier-aids-factorial-v1/test-protocol-v1.md", "sha256": "7b23100728730163983d71a33deecdeb23b5fd5b850989eab8b6eb074cc8e238"},
+    "coverage": {"path": "experiments/narrow-authority-verifier-aids-factorial-v1/source-coverage-v1.md", "sha256": "44f64688ff9b385f815860760737f4c81daf9257d779cea0268c7be6c72adb0f"}
+  },
+  "models": {
+    "luna": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    "gemini": {"provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"},
+    "deepseek": {"provider": "neuralwatt", "model": "deepseek-ai/DeepSeek-V4-Flash", "effort": "default"}
+  },
+  "judge": {"model": "gpt-5.6-sol", "effort": "medium", "blind": true, "answers_per_judgment": 10},
+  "questions": ["H1", "H2", "H3", "H5"],
+  "question_and_checklist_source": {
+    "path": "experiments/oracle-direct-audit-aids-v1/freeze-manifest-v1.json",
+    "sha256": "1497ad5a401d90f914de1a00ab012d7c00f75a18c35b67888c6d415f5ccf6e62"
+  },
+  "authority_doses": {
+    "clean": {
+      "1002.2": {"path": "experiments/context-precision-v1/sources-v1/clean/1002.2.txt", "sha256": "7c478a28ad6860660449a9698ccdfeb9ba9e1ac72769f2bc7a1f92ce4e730bea"},
+      "1002.9": {"path": "experiments/context-precision-v1/sources-v1/clean/1002.9.txt", "sha256": "49db736e16726fd0228c528b817e5d80d19cd372c31568d4c3f0bb42760c51f2"}
+    },
+    "oracle": {
+      "1002.2": {"path": "experiments/context-precision-oracle-repair-v2/sources-v2/oracle/1002.2.txt", "sha256": "5df360a6e8d1052f27578b0d5724f8a83a8119f0b4c353e5fca5954ed8099abb"},
+      "1002.9": {"path": "experiments/context-precision-oracle-repair-v2/sources-v2/oracle/1002.9.txt", "sha256": "85d306b0501649874edb0215cc48fae3983a2ad053af8b7507018373dc9693cf"}
+    }
+  },
+  "aids": {
+    "rules": {"path": "experiments/reg-b-casebook/matched-rule-summary-v2.md", "sha256": "865723887d6e55b3c784146833cf50cbdfc6bd2702b27cede838fbbb7c492d4e"},
+    "casebook": {"path": "experiments/reg-b-casebook/casebook-v2.md", "sha256": "4de536c742d19a270aa7650d13d3e893799783491140c94eb256e2f1571b1a1f"},
+    "playbook": {"path": "experiments/reg-b-casebook/adverse-action-playbook-v1.md", "sha256": "4c30defbc68835b7ef9de70f15b35b408f4d3a767f2fd752f93ada79c9a219b2"}
+  },
+  "packets": {
+    "V": [],
+    "VR": ["rules"],
+    "VC": ["casebook"],
+    "VP": ["playbook"],
+    "VALL": ["rules", "casebook", "playbook"]
+  },
+  "prompts": {
+    "core": {"path": "prompts/core.md", "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"},
+    "draft": {"path": "experiments/narrow-authority-verifier-aids-factorial-v1/draft-prompt-v1.md", "sha256": "e9dc3bf45cfc1b04c7bda84c0223a314c90f043b90d432b6454fb25bb5deeb84"},
+    "verifier": {"path": "experiments/claim-to-authority-covered-h1-h3-v1/verifier-prompt-v1.md", "sha256": "6a787bedc501a6674717f5d8499292cfd1aaa42dc2b48613258a1d77c8d50928"},
+    "topics": {"path": "experiments/narrow-authority-verifier-aids-factorial-v1/verifier-topics-v1.md", "sha256": "6951a4251ee9da01521c815dcc24d6d2635e9ccdf19a57f25255de116624b384"},
+    "audit": {"path": "experiments/oracle-direct-audit-aids-v1/audit-instructions-v1.md", "sha256": "a50357478cea465be022fcf74896d957a2938c713f6c0965be1609a3247f7fec"},
+    "revision": {"path": "experiments/claim-to-authority-covered-h1-h3-v1/revision-prompt-v1.md", "sha256": "26ffed7fcaf717459f283eb2ed8f902f19c39d9d39bf4d6a7e0499614cb7fc75"},
+    "answer_schema": {"path": "experiments/reg-b-casebook/answer-only-schema-v1.json", "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6"}
+  },
+  "shared_draft": {
+    "source_free": true,
+    "fresh_per_lane_question": true,
+    "shared_across_all_ten_conditions": true,
+    "count": 12
+  },
+  "conditions": ["clean:V", "clean:VR", "clean:VC", "clean:VP", "clean:VALL", "oracle:V", "oracle:VR", "oracle:VC", "oracle:VP", "oracle:VALL"],
+  "schedule": {
+    "cell_order": ["luna:H1", "luna:H2", "luna:H3", "luna:H5", "gemini:H1", "gemini:H2", "gemini:H3", "gemini:H5", "deepseek:H1", "deepseek:H2", "deepseek:H3", "deepseek:H5"],
+    "base_order": ["clean:V", "clean:VR", "clean:VC", "clean:VP", "clean:VALL", "oracle:V", "oracle:VR", "oracle:VC", "oracle:VP", "oracle:VALL"],
+    "rotation_offsets": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1],
+    "rule": "For each cell, rotate base_order left by its offset. Call in that order. Assign Candidate A through J in that same order for the blind judgment."
+  },
+  "expected_calls": {
+    "draft": 12,
+    "verifier": 120,
+    "revision": 120,
+    "candidate_successes": 252,
+    "judge_schema_probe": 1,
+    "sol_judgments": 12,
+    "opus": 0
+  },
+  "judge_schema_probe": {
+    "path": "experiments/narrow-authority-verifier-aids-factorial-v1/preflight/judge-schema-probe-v1/result.json",
+    "status": "pass",
+    "schema_sha256": "4d3fbe3b226e31ca2cbc7e8b5a3ec774d9f0df17dfd3af2008667a6811655cd2",
+    "output_sha256": "304bd0c1c8dd63567f32a1b802198588e254f021275156d4b1d635574c427057"
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

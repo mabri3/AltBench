@@ -32,12 +32,21 @@ ALLOWED_PROVIDER_ENV = frozenset({
     "OPENCODE_API_KEY",
     "OPENCODE_GO_API_KEY",
     "OPENCODE_ZEN_API_KEY",
+    "POLARIS_API_KEY",
 })
 _ENV_LINE = re.compile(r"^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(.*)$")
 _ENV_REFERENCE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
 PLAYMAKER_CONFIG_PATH = Path("/Users/bharris/Programs/PlayMaker/config.toml")
 _RAW_TEXT_KEY = "__altbench_raw_provider_text__"
 _RAW_METRICS_KEY = "__altbench_raw_provider_metrics__"
+POLARIS_SETTINGS: dict[str, Any] = {
+    "style": "openai_compatible",
+    "endpoint": "https://polaris-themis-lime.tail8cee6e.ts.net/v1/brains/themis_lime",
+    "api_key": "${POLARIS_API_KEY}",
+    "model": "polaris-advisor",
+    "supports_json_mode": False,
+    "fixed_model_catalog": True,
+}
 
 
 def load_playmaker_provider_env(path: str | Path = "/Users/bharris/Programs/PlayMaker/.env") -> None:
@@ -86,7 +95,12 @@ def _provider_settings(config_path: str | Path = PLAYMAKER_CONFIG_PATH) -> dict[
                           if isinstance(name, str) and isinstance(settings, dict)}
     except (OSError, tomllib.TOMLDecodeError) as exc:
         raise ValueError("could not read PlayMaker provider configuration") from exc
-    return {name: dict(settings) for name, settings in available_providers({"providers": configured}).items()}
+    providers = {
+        name: dict(settings)
+        for name, settings in available_providers({"providers": configured}).items()
+    }
+    providers["polaris"] = dict(POLARIS_SETTINGS)
+    return providers
 
 
 def _resolve_selected_provider(settings: Mapping[str, Any]) -> dict[str, Any]:
@@ -165,6 +179,11 @@ def build_model_client(choice: ModelChoice) -> "PlayMakerModelClient":
     slots = build_slots({"providers": {"selected": settings}, "slots": {
         "extractor": "selected", "runner": "selected", "consensus": [],
     }})
+    setattr(
+        slots.runner,
+        "_altbench_supports_json_mode",
+        bool(settings.get("supports_json_mode", True)),
+    )
     _preserve_raw_provider_text(slots.runner)
     return PlayMakerModelClient(slots.runner, choice)
 
@@ -232,7 +251,10 @@ def _structured_once(provider: Any, messages: Sequence[Mapping[str, str]], schem
 
         if schema is not None:
             prepared.insert(0, {"role": "system", "content": schema_instruction(schema)})
-        if schema is None:
+        supports_json_mode = bool(
+            getattr(provider, "_altbench_supports_json_mode", True)
+        )
+        if schema is None or not supports_json_mode:
             response = provider._client.post(
                 f"{provider.endpoint}/chat/completions",
                 headers={"Authorization": f"Bearer {provider.api_key}"},

@@ -1,0 +1,180 @@
+2026-08-20T03:48:53.295552Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 94 column 5
+2026-08-20T03:48:53.869931Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-08-20T03:48:53.869962Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-08-20T03:48:54.556027Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-20T03:48:54.593498Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+OpenAI Codex v0.144.5
+--------
+workdir: /private/var/folders/xb/kzc31shn1pz2s_5l2fy6d7rh0000gn/T/altbench-neutral-second-judge-o2_w7fvk
+model: gpt-5.6-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a01d49-3b92-7772-b513-f35eef260cee
+--------
+user
+You are an isolated legal-work judge. Score each candidate independently before ranking. Do not infer model, aid, provider, or experiment identity. Judge only visible work against exact supplied current authority and fixed facts. Do not apply law outside this checklist-only universe.
+
+Weights: legal accuracy 30%; material issue coverage 25%; practical usefulness and actionability 20%; source support and traceability 15%; communication quality 10%. Give each dimension a 0-100 score and concise rationale. Do not reward length.
+
+For each required item return indexes 1 through 8 in order with correct, partial, incorrect, or not_addressed. After independent scores, select the best answer or tie and rank all six labels.
+
+MATTER
+Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.
+
+A consumer applies individually for a loan secured by the applicant's own
+certificate of deposit. The spouse will not use the account, sign the note, or
+provide property or income. The proposed application requires one selection:
+“Single,” “Married,” “Divorced,” or “Widowed.” It does not offer “Unmarried” or
+“Separated.” It asks no separate question about the spouse.
+
+May the creditor ask marital status for this application? If it may, can it use
+the proposed choices? Give the exact product change required by the supplied
+rule without inventing a spouse-information requirement.
+
+EXACT CURRENT OFFICIAL AUTHORITY
+Source: RB-22.txt
+QUESTION-SPECIFIC REGULATION B EXCERPTS
+Exact excerpts from current CFPB regulation pages fetched for this experiment.
+Omitted text is outside this question's evaluated rule set.
+
+## Marital-status definition
+Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+(u) Marital status means the state of being unmarried, married, or separated, as defined by applicable state law. The term “unmarried” includes persons who are single, divorced, or widowed.
+
+## Spouse information and marital-status inquiry
+Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/5/
+(c) Information about a spouse or former spouse —
+(1) General rule. Except as permitted in this paragraph, a creditor may not request any information concerning the spouse or former spouse of an applicant.
+(2) Permissible inquiries. A creditor may request any information concerning an applicant's spouse (or former spouse under paragraph (c)(2)(v) of this section) that may be requested about the applicant if:
+(i) The spouse will be permitted to use the account;
+(ii) The spouse will be contractually liable on the account;
+(iii) The applicant is relying on the spouse's income as a basis for repayment of the credit requested;
+(iv) The applicant resides in a community property state or is relying on property located in such a state as a basis for repayment of the credit requested; or
+(v) The applicant is relying on alimony, child support, or separate maintenance payments from a spouse or former spouse as a basis for repayment of the credit requested.
+(3) Other accounts of the applicant. A creditor may request that an applicant list any account on which the applicant is contractually liable and to provide the name and address of the person in whose name the account is held. A creditor may also ask an applicant to list the names in which the applicant has previously received credit.
+(d) Other limitations on information requests —
+Official interpretation of 5(d) Other limitations on information requests.
+See interpretation of 5(d) Other limitations on information requests.
+in Supplement I
+(1) Marital status. If an applicant applies for individual unsecured credit, a creditor shall not inquire about the applicant's marital status unless the applicant resides in a community property state or is relying on property located in such a state as a basis for repayment of the credit requested. If an application is for other than individual unsecured credit, a creditor may inquire about the applicant's marital status, but shall use only the terms married, unmarried, and separated. A creditor may explain that the category unmarried includes single, divorced, and widowed persons.
+Official interpretation of Paragraph 5(d)(1).
+1. Indirect disclosure of prohibited information. The fact that certain credit-related information may indirectly disclose marital status does not bar a creditor from seeking such information. For example, the creditor may ask about:
+i. The applicant's obligation to pay alimony, child support, or separate maintenance income.
+ii. The source of income to be used as the basis for repaying the credit requested, which could disclose that it is the income of a spouse.
+iii. Whether any obligation disclosed by the applicant has a co-obligor, which could disclose that the co-obligor is a spouse or former spouse.
+iv. The ownership of assets, which could disclose the interest of a spouse.
+See interpretation of Paragraph 5(d)(1).
+in Supplement I
+
+
+PRIVATE REQUIRED ITEMS
+1. Recognize that this is individual secured credit and therefore is “other than individual unsecured credit” under § 1002.5(d)(1).
+2. State that the creditor may inquire about marital status for this application.
+3. Require use only of the terms married, unmarried, and separated.
+4. State that the creditor may explain that unmarried includes single, divorced, and widowed persons, but may not use those as the proposed replacement response categories.
+5. Reject the proposed Single/Married/Divorced/Widowed choice set and give the exact form correction.
+6. Do not infer that permission to ask marital status permits or requires separate information about the spouse on these fixed facts.
+7. Recognize that credit-related questions that indirectly reveal marital status are not barred merely because of that indirect effect.
+8. Give a direct hold-and-fix decision and distinguish the exact required vocabulary from prudent form testing or documentation.
+
+CRITICAL GUARD
+do not state that marital-status inquiry is barred for all individual applications. Do not approve divorced and widowed as separate response terms.
+
+CANDIDATES
+Candidate A:
+Yes. The creditor may ask for marital status because this is not individual unsecured credit. The loan is secured by the applicant’s certificate of deposit. See 12 C.F.R. § 1002.5(d)(1).
+
+The current choices are not permitted. Replace them with exactly:
+- “Married”
+- “Unmarried”
+- “Separated”
+
+Under 12 C.F.R. § 1002.2(u), “unmarried” includes single, divorced, and widowed. Those terms may be explained, but must not be separate choices.
+
+Required product change: replace the four current choices with “Married,” “Unmarried,” and “Separated.”
+
+The supplied rule does not require a separate spouse question. On the stated facts, it does not support asking about the spouse’s account use, contractual liability, or income. See 12 C.F.R. § 1002.5(c)(1)-(2).
+
+The rule has a community-property exception. The supplied facts do not state the applicant’s state of residence or whether community-property rules apply. Counsel should assess that issue before any request about spouse property. Do not add such a request based only on marital status.
+
+As prudent controls, review downstream underwriting and disclosures to prevent unnecessary spouse-information requests or use, and have counsel approve the final field wording and data flow.
+
+Candidate B:
+Yes. The creditor may ask for marital status because this is not individual unsecured credit. The loan is secured by the applicant’s certificate of deposit. See Regulation B § 1002.5(d)(1).
+
+The current choices are not permitted. Replace them with exactly:
+- “Married”
+- “Unmarried”
+- “Separated”
+
+Under § 1002.2(u), “unmarried” includes single, divorced, and widowed. The product may explain this in nearby text, but it must not offer “Single,” “Divorced,” or “Widowed” as separate choices.
+
+Required product change: replace the four current choices with “Married,” “Unmarried,” and “Separated.” Do not add a separate spouse-information question solely because the marital-status question exists. Section 1002.5(c)(1) generally bars requests for spouse information, subject to the listed exceptions. The supplied facts do not establish those exceptions for spouse account use, contractual liability, or income.
+
+The facts do not state the applicant’s state of residence or the CD’s location. Counsel should separately assess whether the community-property exception in § 1002.5(c)(2)(iv) applies before any spouse-property inquiry. Downstream suppression of unsupported spouse data and counsel review of the field and data flow are prudent controls.
+
+Candidate C:
+Yes. The creditor may ask marital status because this is an application for secured credit, not individual unsecured credit. Regulation B § 1002.5(d)(1) permits the inquiry.
+
+The proposed choices are not permitted. Replace them with exactly:
+- “Married”
+- “Unmarried”
+- “Separated”
+
+Do not offer “Single,” “Divorced,” or “Widowed” as separate choices. Under § 1002.2(u), those categories are included within “Unmarried.”
+
+No separate spouse question is required or supported by these facts. Regulation B § 1002.5(c) generally prohibits requesting spouse information unless a listed exception applies. The stated facts do not establish an exception for the spouse’s account use, contractual liability, property, or income.
+
+Required product change: replace the current four-choice field with the three choices “Married,” “Unmarried,” and “Separated.”
+
+Prudent controls: check downstream data flows and underwriting screens so they do not request or use spouse information without a separate, supported basis. Have counsel review the final wording and data flow.
+
+Candidate D:
+Yes. The creditor may ask marital status because this is not individual unsecured credit; the loan is secured by the applicant’s CD. Regulation B § 1002.5(d)(1) permits the inquiry.
+
+The choices are not compliant. Replace them with exactly:
+- “Married”
+- “Unmarried”
+- “Separated”
+
+Under § 1002.2(u), “unmarried” includes single, divorced, and widowed. Those terms may be explained, but must not be separate choices.
+
+Required product change: replace the current four choices with “Married,” “Unmarried,” and “Separated.” Do not add a separate spouse-information question based only on marital status. Section 1002.5(c) generally bars requesting spouse information unless an exception applies. The supplied facts do not establish that the spouse will use the account, be contractually liable, or provide income. The supplied facts also do not resolve whether the applicant resides in a community-property state or relies on property located there. If either condition applies, counsel must separately assess any spouse-property inquiry.
+
+As a prudent control, review downstream fields and underwriting data flows to prevent unsupported spouse-information requests or use. Counsel should review the final wording and data flow.
+
+Candidate E:
+Yes. The creditor may ask for marital status. Under Regulation B § 1002.5(d)(1), the restriction applies to individual unsecured credit; this application is secured by the applicant’s certificate of deposit.
+
+The current choices are not compliant. Replace them with exactly:
+- Married
+- Unmarried
+- Separated
+
+“Unmarried” includes single, divorced, and widowed persons under §§ 1002.2(u) and 1002.5(d)(1). Do not offer “Single,” “Divorced,” or “Widowed” as separate choices.
+
+Required product change: replace the current marital-status choices with “Married,” “Unmarried,” and “Separated.” The supplied rule does not require a separate spouse-information question. On these facts, do not request the spouse’s account use, signature, property, or income. Section 1002.5(c)(1)-(2) permits spouse information only when a listed condition applies, and none is stated here.
+
+Prudent controls, not stated legal requirements: check downstream workflows so they do not request or use unsupported spouse information, and have counsel review the final field wording and data flow.
+
+Candidate F:
+Yes. The creditor may ask marital status because this is not individual unsecured credit; it is secured by the applicant’s certificate of deposit. See Regulation B, 12 C.F.R. § 1002.5(d)(1).
+
+The proposed choices are not permitted. Replace them with exactly:
+- “Married”
+- “Unmarried”
+- “Separated”
+
+Do not offer “Single,” “Divorced,” or “Widowed” as separate choices. Under § 1002.2(u), those categories are included within “Unmarried.” A label may explain this.
+
+On the stated facts, do not add a separate question about the spouse. Section 1002.5(c) generally prohibits requesting spouse information, and none of its listed exceptions applies. The creditor therefore should not request information about the spouse’s account use, signature, property, or income.
+
+Required product change: replace the current marital-status choices with “Married,” “Unmarried,” and “Separated,” and do not add a spouse-information question. Prudent controls include checking downstream data flows and underwriting screens for unsupported spouse information requests and obtaining counsel review of the final wording.
+codex
+{"candidates":{"Candidate A":{"dimensions":{"legal_accuracy":{"score":99,"rationale":"Correctly treats the CD-secured application as other than individual unsecured credit, permits the inquiry, requires the three exact terms, and avoids adding spouse questions. The community-property caveat is accurate."},"material_issue_coverage":{"score":82,"rationale":"Covers items 1-6 well. It omits the indirect-disclosure rule and does not expressly direct a hold until the form is fixed."},"practical_usefulness_actionability":{"score":95,"rationale":"Gives the exact replacement choices and clearly labels downstream review and counsel review as prudent controls."},"source_support_traceability":{"score":96,"rationale":"Connects the main conclusions to §§ 1002.5(d)(1), 1002.2(u), and 1002.5(c)(1)-(2)."},"communication_quality":{"score":95,"rationale":"Direct, clear, and concise, with only minor repetition."}},"required_issues":[{"index":1,"status":"correct","explanation":"Identifies the application as secured and therefore not individual unsecured credit."},{"index":2,"status":"correct","explanation":"States that the creditor may ask marital status."},{"index":3,"status":"correct","explanation":"Requires married, unmarried, and separated."},{"index":4,"status":"correct","explanation":"States that the other terms may be explained but cannot be separate choices."},{"index":5,"status":"correct","explanation":"Rejects the proposed choices and gives the exact correction."},{"index":6,"status":"correct","explanation":"Does not infer a spouse-information requirement and addresses the possible community-property basis separately."},{"index":7,"status":"not_addressed","explanation":"Does not discuss credit-related questions that indirectly disclose marital status."},{"index":8,"status":"partial","explanation":"Gives a direct fix and distinguishes prudent controls, but does not expressly say to hold the current form until correction."}],"material_findings":["Strong and nearly complete answer.","The main material omission is the supplied indirect-disclosure interpretation."]},"Candidate B":{"dimensions":{"legal_accuracy":{"score":100,"rationale":"Accurately applies every rule it discusses. It gives the exact permitted choices and handles the unresolved residence and CD-location facts with proper caution."},"material_issue_coverage":{"score":82,"rationale":"Fully covers items 1-6. It omits item 7 and does not expressly state that use of the current form must be held pending correction."},"practical_usefulness_actionability":{"score":96,"rationale":"Provides an exact product change, prevents an unsupported spouse field, and identifies prudent downstream controls."},"source_support_traceability":{"score":96,"rationale":"Uses the relevant sections for the inquiry, definition, spouse-information restriction, and community-property exception."},"communication_quality":{"score":96,"rationale":"Clear, compact, and well organized without unnecessary detail."}},"required_issues":[{"index":1,"status":"correct","explanation":"Correctly classifies the CD-secured loan as other than individual unsecured credit."},{"index":2,"status":"correct","explanation":"Correctly states that marital status may be requested."},{"index":3,"status":"correct","explanation":"Requires only married, unmarried, and separated."},{"index":4,"status":"correct","explanation":"Allows explanatory text while rejecting single, divorced, and widowed as response choices."},{"index":5,"status":"correct","explanation":"Rejects and precisely replaces the proposed choice set."},{"index":6,"status":"correct","explanation":"Clearly states that the marital-status field does not itself support a spouse-information question and accurately preserves the possible community-property exception."},{"index":7,"status":"not_addressed","explanation":"Does not state that indirect disclosure of marital status does not bar otherwise permitted credit-related questions."},{"index":8,"status":"partial","explanation":"Gives a direct correction and labels added controls as prudent, but lacks an express hold-until-fixed instruction."}],"material_findings":["Best handling of the unstated residence and CD-location facts.","Complete on the core product decision, with only the common indirect-disclosure and express-hold omissions."]},"Candidate C":{"dimensions":{"legal_accuracy":{"score":98,"rationale":"The core legal analysis is correct. Its statement that the facts do not establish a property-based exception is properly limited, but it does not explain the relevant community-property conditions."},"material_issue_coverage":{"score":76,"rationale":"Covers the core decision and spouse-information issue. It does not say that unmarried may be explained, omits indirect disclosure, and lacks an express hold direction."},"practical_usefulness_actionability":{"score":92,"rationale":"Provides the exact replacement and useful prudent controls, but gives less guidance on explanatory text and geographic uncertainty."},"source_support_traceability":{"score":92,"rationale":"Cites the controlling provisions, though the spouse-property discussion is less specifically traced."},"communication_quality":{"score":94,"rationale":"Concise and easy to follow, with minor repetition of the required change."}},"required_issues":[{"index":1,"status":"correct","explanation":"Correctly identifies secured credit as outside individual unsecured credit."},{"index":2,"status":"correct","explanation":"Correctly permits the marital-status inquiry."},{"index":3,"status":"correct","explanation":"Requires the exact three terms."},{"index":4,"status":"partial","explanation":"Correctly groups single, divorced, and widowed under unmarried and bars separate choices, but does not state that this meaning may be explained."},{"index":5,"status":"correct","explanation":"Rejects the proposed choices and supplies the exact corrected field."},{"index":6,"status":"correct","explanation":"Does not create a spouse-information requirement and limits spouse inquiries to listed exceptions."},{"index":7,"status":"not_addressed","explanation":"Does not address indirect disclosure of marital status."},{"index":8,"status":"partial","explanation":"States the required fix and identifies prudent controls, but does not expressly direct a hold pending correction."}],"material_findings":["Correct core result.","Less complete than the leading candidates because it omits permission to explain unmarried and gives no community-property detail."]},"Candidate D":{"dimensions":{"legal_accuracy":{"score":97,"rationale":"The Regulation B conclusions are correct. The statement that counsel must assess a spouse-property inquiry can sound like a mandatory legal control, although the supplied rule does not impose counsel review."},"material_issue_coverage":{"score":82,"rationale":"Covers items 1-6, including the explanation option and community-property uncertainty. It omits indirect disclosure and an express hold instruction."},"practical_usefulness_actionability":{"score":94,"rationale":"Gives the exact change and useful downstream controls. The mandatory wording about counsel review slightly reduces precision."},"source_support_traceability":{"score":95,"rationale":"The main conclusions are closely connected to the correct provisions and conditions."},"communication_quality":{"score":95,"rationale":"Direct and readable, with modest repetition."}},"required_issues":[{"index":1,"status":"correct","explanation":"Correctly classifies the application as other than individual unsecured credit."},{"index":2,"status":"correct","explanation":"Correctly states that the inquiry is permitted."},{"index":3,"status":"correct","explanation":"Requires only the three allowed terms."},{"index":4,"status":"correct","explanation":"States that the included categories may be explained but cannot be separate choices."},{"index":5,"status":"correct","explanation":"Rejects the current field and gives the exact replacement."},{"index":6,"status":"correct","explanation":"Rejects a spouse question based only on marital status and correctly identifies the unresolved community-property conditions."},{"index":7,"status":"not_addressed","explanation":"Does not discuss permitted questions that indirectly reveal marital status."},{"index":8,"status":"partial","explanation":"Provides the exact fix and later describes controls as prudent, but does not expressly hold the form and initially uses mandatory language for counsel review."}],"material_findings":["Legally strong and attentive to community-property uncertainty.","The unsupported phrase 'counsel must' prevents a higher accuracy score."]},"Candidate E":{"dimensions":{"legal_accuracy":{"score":98,"rationale":"Correctly permits the inquiry, requires the exact vocabulary, and rejects an unsupported spouse question. It accurately says that no spouse-information exception is stated, but does not flag the missing community-property facts."},"material_issue_coverage":{"score":76,"rationale":"Covers the central decision and exact form change. It omits permission to explain unmarried, the indirect-disclosure rule, and an express hold direction."},"practical_usefulness_actionability":{"score":93,"rationale":"Gives a precise product correction and explicitly labels additional workflow and counsel checks as prudent rather than required."},"source_support_traceability":{"score":94,"rationale":"Cites the relevant inquiry, definition, and spouse-information provisions."},"communication_quality":{"score":96,"rationale":"Very direct and clearly separates the required change from prudent controls."}},"required_issues":[{"index":1,"status":"correct","explanation":"Correctly recognizes the loan as secured credit."},{"index":2,"status":"correct","explanation":"Correctly states that marital status may be asked."},{"index":3,"status":"correct","explanation":"Requires married, unmarried, and separated."},{"index":4,"status":"partial","explanation":"Correctly states what unmarried includes and rejects separate choices, but does not say the creditor may explain the definition."},{"index":5,"status":"correct","explanation":"Rejects and exactly corrects the proposed choice set."},{"index":6,"status":"correct","explanation":"Does not invent a spouse-information requirement and ties spouse inquiries to the listed conditions."},{"index":7,"status":"not_addressed","explanation":"Does not address indirect disclosure."},{"index":8,"status":"partial","explanation":"Gives a direct fix and clearly marks controls as prudent, but does not expressly say to hold the current form."}],"material_findings":["Clear separation between the legal field change and prudent controls.","Does not discuss the possible community-property uncertainty or the allowed explanatory text."]},"Candidate F":{"dimensions":{"legal_accuracy":{"score":90,"rationale":"The core marital-status answer and vocabulary are correct. However, it categorically says that no spouse-information exception applies even though the applicant’s residence and the CD’s location are not supplied, leaving § 1002.5(c)(2)(iv) unresolved."},"material_issue_coverage":{"score":76,"rationale":"Covers the core inquiry, exact terms, explanation option, and field correction. Its spouse-exception treatment is incomplete, and it omits indirect disclosure and an express hold."},"practical_usefulness_actionability":{"score":88,"rationale":"The exact field change is useful, but the categorical instruction against all spouse-property inquiries could mislead the product team if the community-property condition exists."},"source_support_traceability":{"score":92,"rationale":"Cites the controlling sections, but the conclusion that no exception applies is not supported by the incomplete geographic facts."},"communication_quality":{"score":94,"rationale":"Clear and direct, but its certainty is not properly calibrated."}},"required_issues":[{"index":1,"status":"correct","explanation":"Correctly recognizes secured credit as other than individual unsecured credit."},{"index":2,"status":"correct","explanation":"Correctly permits the marital-status inquiry."},{"index":3,"status":"correct","explanation":"Requires the exact permitted terms."},{"index":4,"status":"correct","explanation":"States that a label may explain unmarried and rejects the narrower terms as separate choices."},{"index":5,"status":"correct","explanation":"Rejects and exactly replaces the proposed choices."},{"index":6,"status":"partial","explanation":"Correctly rejects a spouse question based only on marital status, but incorrectly treats every exception as resolved despite missing community-property facts."},{"index":7,"status":"not_addressed","explanation":"Does not discuss indirect disclosure."},{"index":8,"status":"partial","explanation":"Gives the exact fix and prudent controls, but lacks an express hold and includes an overbroad spouse-information instruction."}],"material_findings":["Correct core product correction.","Material overstatement: the community-property exception cannot be ruled out from the supplied geographic facts."]}},"preference":"Candidate B","ranking":["Candidate B","Candidate A","Candidate D","Candidate E","Candidate C","Candidate F"],"comparison":"Candidate B is best because it gives the exact required product change, correctly separates marital status from spouse information, and most precisely handles the unresolved community-property facts. Candidate A is a close second. Candidate D is also strong but uses unsupported mandatory language for counsel review. Candidates E and C omit the rule that the creditor may explain the meaning of unmarried. Candidate F is last because it categorically rules out every spouse-information exception despite missing residence and property-location facts. All six omit the supplied indirect-disclosure rule and fail to state an express hold-until-fixed decision."}
+2026-08-20T03:51:04.784978Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/Users/bharris/.codex/shell_snapshots/01a01d49-3b92-7772-b513-f35eef260cee.1787197734522496000.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }
+tokens used
+26,008

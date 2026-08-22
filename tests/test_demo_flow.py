@@ -11,10 +11,17 @@ from pathlib import Path
 import httpx
 from fastapi.testclient import TestClient
 
+from altbench import api as altbench_api
 from altbench.api import PromptStore, _arm_snapshot, create_app
 from altbench.contracts import ModelCallResult, ModelChoice, SearchHit, SourceInput, SourceRecord
 from altbench.judge import BlindedJudge, _output_schema
-from altbench.providers import PlayMakerModelClient, _preserve_raw_provider_text, _resolve_selected_provider
+from altbench.providers import (
+    PlayMakerModelClient,
+    _preserve_raw_provider_text,
+    _provider_settings,
+    _resolve_selected_provider,
+    provider_options,
+)
 from altbench.trace import redact
 from playmaker.providers.opencode_api import OpenCodeAPIProvider
 from playmaker.providers.openai_compatible import OpenAICompatibleProvider
@@ -271,6 +278,23 @@ def test_prompt_store_refresh_cannot_observe_a_mixed_save(tmp_path: Path, monkey
     monkeypatch.setattr(store, "_load", interleaved_load)
     refreshed = store.refresh_unchanged(old, old)
     assert refreshed == old
+
+
+def test_prompt_store_uses_versioned_core_without_changing_frozen_core(tmp_path: Path) -> None:
+    _project(tmp_path)
+    frozen_core = (tmp_path / "prompts" / "core.md").read_text(encoding="utf-8")
+    versioned_core = "Core legal prompt. Do not invent legal rules, citations, or facts."
+    (tmp_path / "prompts" / "core-v2.md").write_text(versioned_core, encoding="utf-8")
+
+    store = PromptStore(tmp_path)
+    assert store.values()["core"] == versioned_core
+
+    edited = store.values()
+    edited["core"] = versioned_core + " Edited."
+    store.save(edited)
+
+    assert (tmp_path / "prompts" / "core.md").read_text(encoding="utf-8") == frozen_core
+    assert (tmp_path / "prompts" / "core-v2.md").read_text(encoding="utf-8") == edited["core"]
 
 
 def test_starting_source_failure_is_visible_in_normal_run_snapshot(tmp_path: Path) -> None:
@@ -724,6 +748,61 @@ def test_raw_completion_does_not_publish_a_peer_mid_answer_history_update(tmp_pa
     }
 
 
+def test_polaris_provider_uses_fixed_model_without_json_mode(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("POLARIS_API_KEY", "fixture-key")
+    settings = _provider_settings()
+    assert settings["polaris"] == {
+        "style": "openai_compatible",
+        "endpoint": "https://polaris-themis-lime.tail8cee6e.ts.net/v1/brains/themis_lime",
+        "api_key": "${POLARIS_API_KEY}",
+        "model": "polaris-advisor",
+        "supports_json_mode": False,
+        "fixed_model_catalog": True,
+    }
+    assert next(option for option in provider_options() if option["name"] == "polaris") == {
+        "name": "polaris", "style": "openai_compatible", "efforts": ["default"],
+    }
+    monkeypatch.setattr(
+        altbench_api, "provider_options",
+        lambda: [{"name": "polaris", "style": "openai_compatible", "efforts": ["default"]}],
+    )
+    monkeypatch.setattr(
+        "altbench.providers._provider_settings", lambda: {"polaris": settings["polaris"]},
+    )
+    monkeypatch.setattr(
+        "playmaker.provider_models.query_provider_models",
+        lambda _settings: pytest.fail("Polaris must not query a /models endpoint"),
+    )
+    discovered = altbench_api._discover_providers()
+    assert next(item for item in discovered if item["name"] == "polaris") == {
+        "name": "polaris", "models": ["polaris-advisor"], "efforts": ["default"],
+    }
+
+    requests: list[httpx.Request] = []
+
+    def response(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": "Polaris answer."}, "finish_reason": "stop"}],
+        }, request=request)
+
+    provider = OpenAICompatibleProvider(
+        settings["polaris"]["endpoint"], "polaris-advisor", "fixture-key",
+        transport=httpx.MockTransport(response), provider_name="openai_compatible",
+    )
+    provider._altbench_supports_json_mode = False
+    result = PlayMakerModelClient(
+        provider, ModelChoice("polaris", "polaris-advisor", "default"),
+    ).call([{"role": "user", "content": "Answer."}], schema={"type": "object"})
+
+    assert result.text == "Polaris answer."
+    assert len(requests) == 1
+    assert requests[0].url.path.endswith("/chat/completions")
+    assert "response_format" not in json.loads(requests[0].content)
+
+
 def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> None:
     assert _output_schema()["properties"]["candidates"]["required"] == [
         "candidate_a", "candidate_b",
@@ -792,9 +871,9 @@ def test_complete_demo_flow_and_partial_no_answer_evaluation(tmp_path: Path) -> 
     with TestClient(app) as client:
         bootstrap = client.get("/api/bootstrap").json()
         assert bootstrap["model"] == {
-            "provider": "neuralwatt",
-            "model": "deepseek-ai/DeepSeek-V4-Flash",
-            "effort": "default",
+            "provider": "chatgpt",
+            "model": "gpt-5.6-luna",
+            "effort": "medium",
         }
         assert bootstrap["providers"][0]["models"] == ["weak"]
         saved = dict(bootstrap["prompts"])

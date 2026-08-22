@@ -1,0 +1,7 @@
+No. Do not enforce the blanket spouse-guarantee policy. Regulation B § 1002.7(d)(6) and its official interpretation allow guarantees from owners or other business-related persons, but bar automatically requiring a guarantor’s spouse solely because of marriage. The spouse did not request credit or volunteer as a guarantor.
+
+The current facts also do not support requiring any additional liable party yet. First assess the business and owner-guarantor under the creditor’s neutral, individual creditworthiness standards. If another guarantor is then needed, use neutral criteria and allow a qualified person; do not require that person to be the spouse. See § 1002.7(d)(5).
+
+Product action now: stop the automatic spouse-guarantee step, remove the spouse guarantee from pending packets, and route the policy to counsel for revision. Consider a spouse signature only for a specific, documented state-law property-access or collateral requirement, and limit the signature to the necessary instrument rather than personal liability. The supplied sources do not establish state-law requirements or final contract enforceability.
+
+Do not obtain the spouse’s consumer report unless counsel confirms a permissible FCRA purpose tied to the spouse’s own supported transaction role and the product obtains any required instructions or authorization. See 15 U.S.C. §§ 1681b, 1681e.

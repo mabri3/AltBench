@@ -1,0 +1,209 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage before denying the completed application?",
+      "branches": [
+        {
+          "test": "The application is complete, and the creditor has sufficient data to make a credit decision.",
+          "rule": "Once the creditor has obtained all information it normally considers, the application is complete and the creditor has 30 days to notify the applicant of the decision. The supplied authority does not require the creditor to run every planned stage before taking adverse action.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "The application was complete, and the cash-flow stage caused the final denial. The bureau stage was not used. Under the supplied authority, no requirement to run that unused stage is established.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the Regulation B adverse-action notice contain and when must it be sent?",
+      "branches": [
+        {
+          "test": "The creditor takes adverse action on a completed application.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving the completed application. The written notice must state the action taken, creditor name and address, the section 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the right to request specific reasons within 60 days.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "The final denial followed a complete application. A written adverse-action notice is required within 30 days. The supplied facts do not provide the creditor or agency identifying information needed to complete every notice field.",
+          "missing_information": [
+            "Date the completed application was received, if needed to calculate the 30-day deadline.",
+            "Creditor name and address.",
+            "Applicable Federal agency name and address."
+          ]
+        },
+        {
+          "test": "The creditor provides specific reasons for the adverse action.",
+          "rule": "The reasons must be specific, must state the principal reasons, and must relate to and accurately describe factors actually considered or scored. Internal standards, policies, or a failure to achieve a qualifying system score are insufficient by themselves.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice should identify recurring negative month-end balances and two recent nonsufficient-funds events because the facts state that these were the principal factors that caused the denial. A generic reference to the automated cash-flow policy or failure to meet a score is insufficient.",
+          "missing_information": []
+        },
+        {
+          "test": "The denial is based on a credit scoring system.",
+          "rule": "The disclosed reasons must relate only to factors actually scored, and no factor that was a principal reason for adverse action may be excluded.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The supplied facts establish an automated cash-flow stage, but they do not establish whether it is a credit scoring system. If it is, the two identified cash-flow factors must be disclosed because they were principal scored factors. The unused bureau data cannot be a reason because no report or score was ordered or used.",
+          "missing_information": [
+            "Whether the automated cash-flow stage is legally and operationally a credit scoring system.",
+            "The exact system factor names, if needed for accurate notice wording."
+          ]
+        },
+        {
+          "test": "The denial is based on a judgmental system or a combined scoring-and-judgmental system.",
+          "rule": "For a judgmental system, reasons must relate to factors actually reviewed by the decision-maker. For a combined system, reasons must come from the component the applicant failed; if judgmental assessment followed a passed scoring stage, the reasons must relate to the judgmentally reviewed factors.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "There was no manual or judgmental review. Therefore, the judgmental-system and combined-system rules do not apply on the fixed facts. The denial reasons come from the failed automated cash-flow stage.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor denies because of an automatic-denial factor.",
+          "rule": "When an automatic-denial factor causes the denial, the creditor must disclose that specific factor.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The facts show automated denial at the cash-flow stage, but they do not establish that recurring negative balances or nonsufficient-funds events were designated automatic-denial factors. If either was an automatic-denial factor, that specific factor must be disclosed.",
+          "missing_information": [
+            "Whether either identified cash-flow factor was designated as an automatic-denial factor."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product record contain?",
+      "branches": [
+        {
+          "test": "The product record is intended to support the adverse-action notice and show the factors actually considered or scored.",
+          "rule": "The supplied authority requires notice reasons to be specific, principal, and accurate, and to relate to factors actually considered or scored.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The record should preserve the final denial, the failed automated cash-flow stage, recurring negative month-end balances, two recent nonsufficient-funds events, the passed fraud stage, the fact that the bureau stage was not run, and the fact that no manual review occurred. This supports accurate reason selection and avoids treating unused bureau information as a denial factor.",
+          "missing_information": []
+        },
+        {
+          "test": "The product record must satisfy a separate record-retention or documentation requirement.",
+          "rule": "The supplied source does not state a separate record-retention or product-record rule.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "No specific retention period, field list, audit format, or system-record duty can be determined from the supplied authority.",
+          "missing_information": [
+            "Any applicable Regulation B record-retention or documentation authority, if required.",
+            "The product's required record format and retention period."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "Because the application was complete and finally denied, the 30-day adverse-action timing rule applies independently of whether the unused bureau stage was run.",
+      "source_ids": [
+        "RB1"
+      ]
+    },
+    {
+      "description": "The notice-reason rule is tied to factors actually considered or scored. Therefore, the unused bureau stage and any unrequested bureau report or score are not denial reasons on the fixed facts.",
+      "source_ids": [
+        "RB1"
+      ]
+    },
+    {
+      "description": "The passed fraud stage and absence of manual review distinguish the failed automated cash-flow component as the source of the denial reasons under the supplied combined-system guidance.",
+      "source_ids": [
+        "RB1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not expressly state whether a creditor may stop a multistage process before a planned bureau stage; it provides no requirement to complete that stage.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The source does not provide the creditor and responsible Federal agency details needed for a complete notice.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The source does not specify separate product-record fields, retention periods, or audit requirements.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The facts do not identify whether the automated cash-flow stage is a credit scoring system or whether either cash-flow factor was an automatic-denial factor.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that the unused bureau stage must be run; the supplied authority does not impose that requirement.",
+    "State that the completed-application denial notice is due within 30 days.",
+    "Use the specific principal cash-flow factors: recurring negative month-end balances and two recent nonsufficient-funds events.",
+    "Do not list a bureau report or credit score as a denial reason because none was ordered or used.",
+    "Do not treat internal policy, a generic failure to meet a score, or the passed fraud stage as sufficient specific denial reasons.",
+    "Preserve the distinction between an automated cash-flow decision and a judgmental review.",
+    "Do not invent a separate product-record retention rule from the supplied source."
+  ]
+}

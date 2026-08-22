@@ -1,0 +1,9 @@
+No. The lender may not obtain the sibling's consumer report now. Under 15 U.S.C. § 1681b(a), a report may be furnished only for a listed permissible purpose. None applies: the sibling is not an applicant, guarantor, or party to any credit transaction; gave no written instructions (1681b(a)(2)); did not initiate a business transaction (1681b(a)(3)(F)(i)); and there is no credit transaction "involving the consumer on whom the information is to be furnished" (1681b(a)(3)(A)). Listing the sibling as an emergency/continuity contact creates no repayment obligation and no permissible purpose. Because § 1681b(f) independently prohibits obtaining a report without a certified purpose under § 1681e, and a vendor certification cannot cure the absence of a statutory purpose, the report must not be pulled. Regulation B is consistent: the sibling is not an "applicant" (12 CFR § 1002.2(e)), and § 1002.7(d) does not permit treating a mere contact as a proposed additional party.
+
+Product action:
+1. Do not order the report; halt any flow that would pull reports on non-party contacts.
+2. If backup repayment is needed, first evaluate whether the business applicant alone qualifies. Only if the applicant does not qualify may the lender request an additional party under § 1002.7(d)(5), and the sibling could then voluntarily apply as a guarantor/cosigner with a signed application, defined liability, and written authorization for a report (1681b(a)(2)).
+3. Update the contact field so it is used only for notifications, with clear language that it creates no credit obligation or report.
+4. Preserve certification records and ensure any future bureau certification matches the actual permissible purpose.
+
+Unresolved facts that could change the outcome: none identified; the fixed facts are dispositive. Counsel should still review the final product design and certification language before any future pull.

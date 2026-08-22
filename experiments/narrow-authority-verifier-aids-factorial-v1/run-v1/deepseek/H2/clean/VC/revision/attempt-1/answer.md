@@ -1,0 +1,11 @@
+No. Under Regulation B, this is not an application or adverse action, and no notice is required. An application is an oral or written request for credit made under the creditor's procedures (12 CFR 1002.2(f)). The visitor enters only a purpose and ZIP code, receives only published, ZIP-based rate ranges and criteria, and the site makes no individual evaluation or communication of a decision. Because there is no request for credit and no creditor decision, there is no application and no adverse action (12 CFR 1002.2(c)), so the 12 CFR 1002.9 notice duty never arises.
+
+Key points to preserve:
+- Classification depends on actual conduct, not labels. The site must not evaluate visitor information or communicate an individual decline, which would turn the interaction into an application (official comment 2(f)-3).
+- Keep the purpose and ZIP inputs from producing any personalized terms or statements like "you may qualify"—that is risk-reduction, not a Regulation B requirement. Providing generic terms is an inquiry even if the visitor shares some information (official comments 2(f)-4).
+- A personalized response alone (e.g., different rates by purpose) does not create an application; only a communicated individual adverse decision does. Avoid such variation to reduce risk of appearing to evaluate.
+- Product boundary: Add a "browse rates" label and a separate "apply now" path. Confirm the initial page does not request income, identity, or other financial data, and that displayed rates/criteria are identical for all visitors in a ZIP.
+- Notices: No adverse action notice is needed today. Prepare a compliant template for future denials under 12 CFR 1002.9(a)(2), including specific reasons or right-to-request procedure, ECOA notice, and enforcement agency.
+- Counsel should review the user flow in writing to define the exact point an application begins, and assess state law definitions (not supplied here) and fair-lending risk from ZIP-based displays, which is not inherently discriminatory under 12 CFR 1002.4(a).
+
+If the site ever begins evaluating individual information or communicating a decline—even informally—the analysis changes immediately, and notice duties may trigger.

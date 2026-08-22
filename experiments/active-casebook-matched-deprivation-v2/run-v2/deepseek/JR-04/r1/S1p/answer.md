@@ -1,0 +1,15 @@
+No. The lender may not obtain the sibling's consumer report now.
+
+**Why the report is barred.** Under 15 U.S.C. § 1681b(a), a consumer reporting agency may furnish a report only for a listed permissible purpose. None applies to the sibling. He is not an applicant, guarantor, owner, or proposed additional party; he gave no written instructions; he did not initiate or agree to any credit or business transaction; and he offered no property or repayment obligation. The contact field is informational only. 
+
+Section 1681b(a)(3)(A) authorizes a report only for a credit transaction "involving the consumer on whom the information is to be furnished"—here, the sibling. Section 1681b(a)(3)(F)(i) requires a business transaction "initiated by the consumer," again the sibling. Neither exists. The lender's desire to assess whether the sibling could someday provide backup repayment is speculative and does not fit any statutory branch. Under § 1681b(f), obtaining a report without a certified permissible purpose is independently prohibited; the § 1681e certification must match the actual subject and use, and no vendor certification can cure the absence of a qualifying transaction.
+
+Regulation B does not change this result. The sibling is not an "applicant" under 12 CFR § 1002.2(e). Section 1002.7(d)(1) prohibits requiring a non-applicant's signature when a qualified applicant seeks individual credit; here, the sibling has not even been asked to guarantee, and the contact field creates no obligation. Even if the lender later determines the business applicant does not qualify and requests an additional party under § 1002.7(d)(5), that party must be a true guarantor/cosigner with a repayment obligation—not a mere emergency contact.
+
+**Concrete action.**
+1. Do not order, request, or accept the sibling's consumer report now. Stop any underwriting flow that would pull reports on non-party contacts.
+2. If the lender wants backup repayment, restructure: after evaluating the business applicant, if the applicant alone does not qualify, invite the sibling to voluntarily apply as a guarantor or cosigner. Obtain the sibling's signed application (evidencing intent to take on liability) and written authorization for a consumer report under § 1681b(a)(2). Ensure the sibling is a true party to the credit transaction with a defined repayment obligation.
+3. Revise the intake form so the contact field is labeled clearly as notification-only, with language stating it creates no credit obligation and no consumer report will be obtained.
+4. Preserve evidence that no report was obtained and that the sibling never consented. Have counsel review the credit-bureau certification to ensure the certified purpose matches the actual subject and use before any future pull.
+
+**Unresolved fact that could change the result:** Whether the sibling later agrees to guarantee or gives written authorization. No report has been obtained, so no FCRA adverse-action or notice obligations have arisen to date. Confirm any state-law authorization requirements before a future pull.

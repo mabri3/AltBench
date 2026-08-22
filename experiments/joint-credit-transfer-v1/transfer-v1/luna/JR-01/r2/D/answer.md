@@ -1,0 +1,9 @@
+Yes, on the stated facts, the lender may evaluate the spouse and obtain the report.
+
+- **Role:** The spouse is a proposed additional guarantor and report subject. Marriage alone does not create that role. The spouse affirmatively chose evaluation as guarantor and gave written instructions for the report.
+- **Regulation B:** Because the owner does not qualify alone, the lender may require an additional liable party under § 1002.7(d)(5). The lender may apply neutral guarantor standards, but it may not require the spouse specifically. Section 1002.7(d)(6) applies these protections to guarantors. The facts show a neutral policy and voluntary spouse selection. No joint-applicant analysis is needed unless the spouse also seeks shared credit.
+- **Consumer report:** The spouse's written instructions support the permissible-purpose branch in 15 U.S.C. § 1681b(a)(2). The lender must also satisfy § 1681b(f) and § 1681e(a): identify and certify the purpose, use the report only for the guarantor evaluation, and limit access accordingly.
+
+**Product action:** Permit the report only after recording the spouse's proposed guarantor role, affirmative agreement, written instructions, and the lender's purpose certification. Apply the same guarantor criteria used for other selected persons. Do not preselect or require “spouse,” and do not treat the spouse as an approved guarantor before evaluation.
+
+The supplied sources do not establish adverse-action notice requirements, state-law requirements, or the required form and retention period for the authorization. Counsel should review those items and the workflow records before launch. No property-signature issue is presented on the stated facts.

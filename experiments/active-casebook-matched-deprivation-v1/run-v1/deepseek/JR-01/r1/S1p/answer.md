@@ -1,0 +1,14 @@
+Yes. The lender may evaluate the spouse and obtain the consumer report, provided it applies the same neutral guarantor standards and relies on the spouse's written instruction as the FCRA permissible purpose.
+
+**Regulation B (ECOA)** — The lender's neutral policy requiring a 40% owner to guarantee is permissible under §1002.7(d)(6) commentary, which allows guarantees from shareholders of closely held corporations when based on the relationship to the business. After evaluating the owner and documenting that the owner alone does not qualify, the lender may require an additional party under §1002.7(d)(5), but may not require that it be the spouse. Here, the lender did not require the spouse—it permitted any qualified additional party under neutral standards, and the owner selected the spouse. The spouse's affirmative agreement to be evaluated means the spouse is voluntarily serving as a guarantor, not that the lender imposed a spousal requirement. Under §1002.2(e), guarantors are included in the definition of "applicant" for §1002.7(d), so the spouse receives the same protections and must be evaluated under the same standards as any other proposed additional party.
+
+**FCRA** — The spouse's written instructions authorizing a consumer report for the guarantor evaluation create a permissible purpose under 15 U.S.C. §1681b(a)(2). This is the cleanest statutory branch; it does not depend on treating the spouse as part of the owner's credit transaction. The lender must also comply with §1681b(f) by ensuring the report is obtained for an authorized purpose and certifying that purpose to the consumer reporting agency under §1681e.
+
+**Product actions:**
+1. Retain the spouse's signed, dated written instruction authorizing the lender to obtain a consumer report for the guarantor evaluation—make it contemporaneous with the evaluation.
+2. Certify the permissible purpose to the credit bureau, identifying the spouse as the consumer, the purpose as §1681b(a)(2) (written instructions), and limiting the use to the guarantor evaluation.
+3. Document that the lender applied the same neutral guarantor standards to the spouse as it would to any other additional party.
+4. Use the report only for the stated purpose; do not use it for any other decision.
+5. If the spouse is later denied, provide the required adverse-action notices under Regulation B (§1002.9) and FCRA (§1681m) because the spouse is an applicant/guarantor.
+
+**Unresolved facts that could change the answer:** None material on these facts, assuming the written instruction is genuine, retained, and the lender's neutral standards are uniformly applied. Counsel should confirm the written instruction meets the creditor's evidentiary standard and that no other use of the report occurs. If the spouse is later rejected, the additional-party rules apply—do not require the spouse solely based on marriage.

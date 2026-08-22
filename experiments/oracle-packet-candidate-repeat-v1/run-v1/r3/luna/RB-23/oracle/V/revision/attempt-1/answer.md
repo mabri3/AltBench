@@ -1,0 +1,9 @@
+The payment-obligation field may remain. The required “Other income source” field must change.
+
+Regulation B § 1002.5(d)(1), official interpretation 1(i), permits asking about an applicant’s obligation to pay alimony, child support, or separate maintenance. This is different from asking about support income received.
+
+Under § 1002.5(d)(2), before making a general inquiry about income sources that could lead to disclosure of support income, the creditor must disclose that the applicant need not reveal alimony, child-support, or separate-maintenance income if the applicant does not want it considered. Therefore, the current required “Other income source” field cannot force disclosure of those sources without that disclosure. Add clear notice before or next to the field and allow the applicant to decline disclosure. The proposed notice is an example; counsel should confirm the final wording and placement.
+
+If the applicant later chooses to rely on support income, § 1002.6(b)(5) requires the creditor to consider the payments to the extent they are likely to be consistently made. The creditor may consider the amount and probable continuation, but may not discount or exclude the income solely because it is alimony, child support, or separate maintenance. Reliability must be assessed from the applicant’s actual circumstances, not group statistics or categorical assumptions. Permissible factors include payment history, a written agreement or court decree, enforcement procedures, and payor creditworthiness; these are not mandatory documentation in every case.
+
+Prudent controls: make support-income disclosure optional, record whether the applicant elected to rely on it, and use a neutral amount-and-continuation review.

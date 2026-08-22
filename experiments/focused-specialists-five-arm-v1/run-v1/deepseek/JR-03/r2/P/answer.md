@@ -1,0 +1,11 @@
+No. Regulation B does not require a separate e-signature from Applicant B before the creditor may treat the application as joint, provided the authenticated call creates a sufficient record of B's contemporaneous intent to apply jointly.
+
+Under § 1002.7(d)(1) and Official Comment 7(d)(1)-2 and -3, a joint applicant is someone who applies contemporaneously for shared or joint credit, and each person's intent must be evidenced at the time of application. The method must be distinct from merely affirming the accuracy of information; e-signature is one permissible method, not the exclusive one. Here, B's authenticated call—made before completion and evaluation, recorded with B's identity, statement of joint-credit intent, time, and application ID—is a separate affirmative act evidencing joint intent at the time of application. That satisfies Regulation B. The creditor may treat the application as joint without a separate e-signature from B.
+
+Material caveats:
+- Retain the recording and associated log as clear, retained evidence of B's intent. If retention is insufficient, implement a verification and audit trail. Have compliance/counsel validate that the record satisfies ESIGN/UETA and applicable state evidentiary standards if challenged.
+- The call must clearly articulate joint-credit intent, not mere consent to verify information or use joint assets; the fixed facts confirm this.
+- Before pulling B's consumer report, ensure a permissible purpose exists under 15 U.S.C. § 1681b(a)(3)(A) (credit transaction involving the consumer) and that the purpose is certified under § 1681e. A relationship alone is not a purpose; here B is a joint applicant, so the purpose is supported.
+- State contract law or the creditor's own procedures may still require a written or electronic signature for the final loan agreement or enforceability of the joint obligation, but that is not a Regulation B requirement for treating the application as joint.
+
+Product next steps: Update the application system to accept and timestamp authenticated call recordings as evidence of joint intent; flag the application record; ensure the call script explicitly captures B's intent to apply jointly and links to the application ID. Have counsel review call-retention practices and state-law contract-signature requirements.

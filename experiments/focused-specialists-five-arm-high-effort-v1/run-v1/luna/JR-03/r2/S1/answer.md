@@ -1,0 +1,7 @@
+No. On the fixed facts, Regulation B does not require B to provide a separate e-signature before the creditor treats the application as joint.
+
+Regulation B § 1002.7(d)(1), official interpretations 2-3, requires evidence that B intended to apply contemporaneously for shared credit. It does not prescribe an electronic-signature format. Section 1002.2(f) defines an application as an oral or written request and gives the creditor latitude to set its application process. Therefore, B’s authenticated, application-linked statement is strong evidence of joint intent because it was made before completion and evaluation and the record identifies B, the time, and the application. This assumes the creditor’s documented procedures accept that authenticated call as part of the application process.
+
+Product action: classify B as a joint applicant. Use a script that clearly confirms B is applying jointly, not only consenting to information verification or use of joint assets. Retain the call record and its identity, time, and application-ID link before completing or evaluating the application. Do not use marriage, shared assets, or a later note signature as evidence of joint intent.
+
+Counsel should confirm the call record and authentication method under the creditor’s procedures and review any separate contract, electronic-signature, or state-law requirements.

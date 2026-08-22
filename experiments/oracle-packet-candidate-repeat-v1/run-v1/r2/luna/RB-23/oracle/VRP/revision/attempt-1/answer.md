@@ -1,0 +1,7 @@
+The support-obligation field may remain. Regulation B § 1002.5(d)(1), official interpretation ¶ 1(i), permits asking about an applicant’s obligation to pay alimony, child support, or separate maintenance.
+
+The “Other income source” field must change. It is a general income-source inquiry that may lead to disclosure of support income. Under § 1002.5(d)(2) and official interpretation ¶ 2, the form must first disclose that the applicant need not reveal alimony, child-support, or separate-maintenance income if the applicant does not want the creditor to consider it. Counsel should approve the final wording and placement.
+
+If the applicant later relies on support income, the creditor must consider it to the extent the payments are likely to be consistently made. Under § 1002.6(b)(5) and official interpretation ¶¶ 1–3, the creditor must evaluate the income based on the applicant’s actual circumstances. It must not automatically discount or exclude the income because it is support income, or use group statistics. Relevant facts may include a written agreement or court decree, payment history, available enforcement procedures, and the payor’s creditworthiness.
+
+Product action: retain the obligation field; add the required disclosure before or with the general income-source inquiry; and verify that underwriting applies an individualized consistency review to disclosed support income. Counsel should review the form flow and underwriting logic before release.

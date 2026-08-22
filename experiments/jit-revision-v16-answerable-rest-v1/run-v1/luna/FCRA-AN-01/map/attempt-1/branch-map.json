@@ -1,0 +1,233 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the denial trigger FCRA adverse-action duties?",
+      "branches": [
+        {
+          "test": "The action is connected to a consumer-initiated application or transaction and is adverse to the consumer.",
+          "rule": "An adverse action includes a determination made in connection with a consumer application or transaction that is adverse to the consumer's interests.",
+          "source_ids": [
+            "A1",
+            "A2"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The consumer initiated a credit application, and the creditor denied it. The denial is an adverse action under the supplied definition.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "A person taking adverse action based in whole or in part on consumer-report information must provide adverse-action notice.",
+          "source_ids": [
+            "A3"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The report contributed to the denial. The notice duty applies. No notice has been sent.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What notice duties apply now?",
+      "branches": [
+        {
+          "test": "An adverse action based in whole or in part on a consumer report has occurred.",
+          "rule": "The person must provide oral, written, or electronic notice of the adverse action.",
+          "source_ids": [
+            "A3"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "The creditor must provide adverse-action notice. The supplied authority does not state a timing rule.",
+          "missing_information": [
+            "The required timing, if any, is not supplied."
+          ]
+        },
+        {
+          "test": "A numerical credit score defined by the statute was used in taking the adverse action based in whole or in part on the report.",
+          "rule": "The person must provide written or electronic disclosure of the numerical credit score used and the information specified in section 1681g(f)(1)(B)-(E).",
+          "source_ids": [
+            "A4",
+            "A8"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "The score meets the supplied definition and contributed to the denial. A written or electronic score disclosure is required; oral-only notice is insufficient for this component.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the score disclosure contain?",
+      "branches": [
+        {
+          "test": "The score was used in the adverse action.",
+          "rule": "Disclose the numerical credit score used, the model's possible score range, all adverse key factors subject to the statutory limit, the score creation date, and the score or credit-file provider.",
+          "source_ids": [
+            "A4",
+            "A7"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "The product must disclose the exact used score, possible range, ranked adverse factors, creation date, and provider. The supplied system has these values, but they must be retrieved and verified before release.",
+          "missing_information": []
+        },
+        {
+          "test": "A key factor adversely affecting the score is the number of enquiries.",
+          "rule": "The enquiries factor must be included without regard to the four-factor numerical limitation.",
+          "source_ids": [
+            "A7",
+            "A10"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The four non-inquiry factors and the number-of-enquiries factor must all be disclosed. The enquiries factor is the fifth factor but is required by the exception.",
+          "missing_information": []
+        },
+        {
+          "test": "The factors are relevant adverse elements for the individual score.",
+          "rule": "Key factors are all relevant elements or reasons adversely affecting the score, listed in order of importance based on their effect on the score.",
+          "source_ids": [
+            "A9"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The notice should preserve and use the supplied ranked factor wording and order.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What agency information and consumer rights must the notice contain?",
+      "branches": [
+        {
+          "test": "The report was furnished by a consumer reporting agency that maintains nationwide consumer files.",
+          "rule": "Provide the agency's name, address, telephone number, and its nationwide toll-free number if it compiles and maintains files nationwide. State that the agency did not make the adverse decision and cannot provide the specific reasons for it.",
+          "source_ids": [
+            "A5"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5",
+            "F7"
+          ],
+          "assessment": "The notice must identify Experian with its current address, telephone number, and nationwide toll-free number, and include the required decision-maker and specific-reasons statement.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse-action notice concerns a report from the identified agency.",
+          "rule": "Provide notice of the right to obtain a free consumer report from that agency, including the 60-day period, and the right to dispute the accuracy or completeness of the report with the agency.",
+          "source_ids": [
+            "A6"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The notice must include both consumer rights and the 60-day free-report indication.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Was the report obtained under the supplied permissible-purpose authority?",
+      "branches": [
+        {
+          "test": "The agency has reason to believe the recipient intends to use the report for a consumer credit transaction involving extension of credit.",
+          "rule": "A consumer reporting agency may furnish a report for a credit transaction involving the consumer and extension of credit, subject to the stated statutory limitation.",
+          "source_ids": [
+            "A24",
+            "A25"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application for an unsecured personal loan is a consumer credit application, and the report was obtained for that application. The supplied facts support this permissible purpose.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The consumer application and credit-report use establish both the adverse-action trigger and the supplied permissible purpose for obtaining the report.",
+      "source_ids": [
+        "A2",
+        "A3",
+        "A25"
+      ]
+    },
+    {
+      "description": "The score disclosure incorporates the section 1681g(f)(1)(B)-(E) information, including the key-factor rule and the separate enquiries exception.",
+      "source_ids": [
+        "A4",
+        "A7",
+        "A9",
+        "A10"
+      ]
+    },
+    {
+      "description": "The agency identity and consumer-rights disclosures are additional notice components and do not replace the adverse-action, score, or decision-maker statements.",
+      "source_ids": [
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA authority does not state when the notice must be sent.",
+      "source_ids": [
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied authority does not state a record-retention or preservation period. Preservation is therefore a product-control recommendation, not a stated duty in these sources.",
+      "source_ids": [],
+      "fact_ids": [
+        "F7"
+      ]
+    },
+    {
+      "description": "The actual score, range, factor wording, creation date, provider, and Experian contact values are not stated in the facts and must be retrieved and verified from the notice system before release.",
+      "source_ids": [
+        "A4",
+        "A5",
+        "A7"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the denial triggers FCRA adverse-action notice duties because the report contributed to the denial.",
+    "Require written or electronic disclosure of the exact numerical score used and the specified score information.",
+    "Include the four ranked non-inquiry factors and the number-of-enquiries factor despite the four-factor limit.",
+    "Include Experian's identity and contact information, the statement that Experian did not make the decision and cannot provide specific reasons, and both consumer rights notices.",
+    "Do not add Regulation B, state-law, timing, retention, or other outside-law requirements."
+  ]
+}

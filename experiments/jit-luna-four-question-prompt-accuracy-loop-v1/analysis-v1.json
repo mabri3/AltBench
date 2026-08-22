@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-luna-four-question-prompt-accuracy-loop-v1",
+  "status": "complete",
+  "primary_result": "Iteration 5 met the stop rule: all four legal-accuracy scores were at least 95.",
+  "stop_iteration": 5,
+  "successful_calls": {"map": 20, "revision": 20, "judge": 20, "total": 60, "retries": 0},
+  "iteration_means": [
+    {"iteration": 1, "aggregate": 95.950, "legal_accuracy": 96.25, "material_issue_coverage": 95.50, "practical_usefulness_actionability": 97.00, "source_support_traceability": 94.50, "communication_quality": 96.25, "stop": false},
+    {"iteration": 2, "aggregate": 95.525, "legal_accuracy": 95.50, "material_issue_coverage": 96.25, "practical_usefulness_actionability": 93.25, "source_support_traceability": 97.25, "communication_quality": 95.75, "stop": false},
+    {"iteration": 3, "aggregate": 95.950, "legal_accuracy": 96.75, "material_issue_coverage": 95.25, "practical_usefulness_actionability": 94.25, "source_support_traceability": 97.75, "communication_quality": 96.00, "stop": false},
+    {"iteration": 4, "aggregate": 94.863, "legal_accuracy": 93.50, "material_issue_coverage": 97.25, "practical_usefulness_actionability": 91.50, "source_support_traceability": 98.00, "communication_quality": 95.00, "stop": false},
+    {"iteration": 5, "aggregate": 96.413, "legal_accuracy": 97.25, "material_issue_coverage": 95.75, "practical_usefulness_actionability": 95.50, "source_support_traceability": 97.50, "communication_quality": 95.75, "stop": true}
+  ],
+  "winning_iteration": {
+    "prompts": {"map": "jit-branch-map-v8", "revision": "jit-branch-map-revision-v19"},
+    "questions": {
+      "W1C-DENIAL": {"aggregate": 97.250, "legal_accuracy": 97, "material_issue_coverage": 100, "practical_usefulness_actionability": 95, "source_support_traceability": 97, "communication_quality": 96},
+      "W1C-COUNTEROFFER": {"aggregate": 93.450, "legal_accuracy": 96, "material_issue_coverage": 89, "practical_usefulness_actionability": 93, "source_support_traceability": 96, "communication_quality": 94},
+      "RB-02": {"aggregate": 96.750, "legal_accuracy": 97, "material_issue_coverage": 97, "practical_usefulness_actionability": 96, "source_support_traceability": 98, "communication_quality": 95},
+      "FCRA-AN-01": {"aggregate": 98.200, "legal_accuracy": 99, "material_issue_coverage": 97, "practical_usefulness_actionability": 98, "source_support_traceability": 99, "communication_quality": 98}
+    }
+  },
+  "cause_findings": [
+    {"iteration": 1, "status": "verified", "finding": "Low denial support came from adjacent rather than closest authority. Counteroffer coverage omitted enumerated notice fields."},
+    {"iteration": 2, "status": "verified", "finding": "The revision repair exposed map-created hypothetical and exception-scope errors in counteroffer."},
+    {"iteration": 3, "status": "verified", "finding": "The map repair fixed counteroffer accuracy but reopened fixed classifications and causes in denial."},
+    {"iteration": 4, "status": "verified", "finding": "The map was correct, but final revision converted a mandatory action that removed a second duty into a false either-or choice."},
+    {"iteration": 5, "status": "verified", "finding": "The choice-direction rule removed the counteroffer legal error. Remaining losses are mainly enumerated-content and record-control coverage."}
+  ],
+  "limits": ["Four known questions", "One candidate model and one judge", "One sample per prompt version", "No repeatability or unseen-question test", "Prompt optimization can overfit despite generic wording"]
+}

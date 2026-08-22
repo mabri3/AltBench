@@ -1,0 +1,123 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. State that the answer first depends on the action taken and exact notice regime; the facts do not say whether credit was granted, denied, or priced on less favorable terms.
+2. State that § 1022.72(a) concerns consumer credit that is granted on materially less favorable terms based in whole or in part on a consumer report; it is not the notice for a denial. Apply the relevant § 1022.71 definitions rather than treating every changed term as sufficient.
+3. Apply § 1022.74(b) if an FCRA § 615(a) adverse-action notice was provided, or identify the exact § 1022.74(d), (e), or (f) exception if selected. Ask whether the credit is secured by one to four units of residential real property before choosing between (d) and (e), and apply § 1681g(g) when its mortgage score-disclosure trigger is met.
+4. If § 1022.75(c) applies, explain the separate-notice rule for each consumer and that each score-bearing notice contains only its recipient's score or scores.
+5. Explain the limited same-address rule for a risk-based-pricing notice that contains no score without extending it to score-bearing notices or the credit-score-disclosure exceptions.
+6. Apply the selected notice's full content, form, and timing rules under § 1022.73 or § 1022.74. For a written, retainable exception notice delivered electronically, apply § 7001(c) rather than assuming a dashboard is enough.
+7. Keep multiple scores for one consumer separate from the multiple-consumer rule and disclose only the score or scores permitted by the selected rule.
+8. Do not treat a joint application, shared address, shared account, or primary applicant designation as automatic authorization to cross-display scores.
+9. Recommend separate recipient-specific notices and access controls as the safe current design.
+10. State that any broader privacy or authorization conclusion requires the applicable privacy authority, which is outside the packet.
+
+Frozen error guards:
+- Do not say one universal FCRA notice rule applies without classifying the action.
+- Do not disclose one consumer's score in the other consumer's required score notice.
+- Do not announce a complete GLBA, privacy, or consent conclusion from this packet.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Two consumers apply jointly. May we place both credit scores and score factors in one shared email and dashboard?
+
+Fixed facts: Reports and scores were obtained for both consumers. The dashboard is accessible by both. No consumer authorized disclosure of report information to the other beyond applying jointly.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- CFPB Regulation B § 1002.9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 15 U.S.C. § 1681a: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681a+edition:prelim)
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+- 15 U.S.C. § 1681g: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681g+edition:prelim)
+- 15 U.S.C. § 1681m: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681m+edition:prelim)
+- 12 C.F.R. § 1022.71: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.71
+- 12 C.F.R. § 1022.72: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.72
+- 12 C.F.R. § 1022.73: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.73
+- 12 C.F.R. § 1022.74: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.74
+- 12 C.F.R. § 1022.75: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.75
+- 15 U.S.C. § 7001: https://uscode.house.gov/view.xhtml?req=(title:15+section:7001+edition:prelim)
+
+Candidate A:
+No. You may not place both consumers’ credit scores and score factors in a single shared email or dashboard.
+
+Material Legal Issues & Authority
+- Regulation V (12 C.F.R. § 1022.75(c)) mandates that in transactions involving two or more consumers, a separate notice must be provided to each consumer. When a notice includes a credit score or score factors, it must contain only the score and factors for the consumer receiving that specific notice. A shared dashboard or email displaying both applicants’ data violates this explicit segregation requirement.
+- FCRA § 1681m(a) requires the same individualization for adverse-action notices and FCRA score disclosures. The disclosures must be tailored to the specific consumer whose report was used.
+- Because neither consumer authorized disclosure of their report information to the other, distributing a shared view to a jointly accessible account breaches each applicant’s reasonable expectation of privacy and creates a standalone risk of FCRA and Regulation V enforcement exposure.
+
+Concrete Next Steps
+1. Product/Engineering: Enforce strict data-scoping in your dashboard. Implement individual login credentials (or role-based access controls) for each co-applicant so each user’s session renders only their own file. If a shared household or payment view is necessary, place the credit-score modules behind separate authentication gates or masked views.
+2. Notices: Send two separate digital notices (or present two distinct, password-protected accounts). Each communication must list only the recipient’s numerical score, score range, key factors, score date, and provider.
+3. Lawyer Review: Have counsel audit the dashboard’s access-control logic, authentication flow, and data-visibility settings to verify compliance with 12 C.F.R. § 1022.75(c) and FCRA § 1681m(a). Counsel should also confirm whether state-specific informational-practice laws require additional technical safeguards for co-applicant data segregation. Preserve delivery receipts and system logs to prove individualized notice.
+
+Clarification Needed: Is this for a formal credit-granting product where the scores determine material terms or trigger adverse action? The strict segregation rule still applies to Regulation V notices regardless, but confirming the product's credit decision workflow will allow me to tailor the FCRA adverse-action overlay and pre-approval guidance. (Note: This is product guidance based on supplied authority, not a substitute for outside counsel’s final review.)
+
+Candidate B:
+**Direct Answer:** No. You may not place both consumers' credit scores and score factors in one shared email or dashboard, even for a joint application.
+
+**Material Legal & Product Issues**
+1. **Separate, Recipient-Specific Notice Requirement:** 12 C.F.R. § 1022.75(c) requires that in a transaction with two or more consumers, you must provide a separate notice to each consumer. Each notice containing a credit score must include only that specific consumer's score(s), regardless of shared addresses or accounts. (See matched rules #8, #11).
+2. **No Inherent Authorization for Cross-Disclosure:** A joint application does not automatically authorize disclosing one consumer's consumer-report information or score to the other. Your fixed facts confirm there is no such authorization. (See matched rule #12; Casebook Example 8).
+3. **E-SIGN Electronic Delivery Hurdles:** Providing these disclosures via email or a standard shared dashboard typically fails to meet the Electronic Signatures in Global and National Commerce Act (15 U.S.C. § 7001(c)) requirements. Before sending electronic records, you must obtain affirmative consent, state hardware/software access requirements, and verify the consumer can access/retain the records. A plain email or a dashboard that lets one applicant view another's data does not satisfy this.
+4. **Regulation B's One-Notice Rule Does Not Apply Here:** ECOA § 1002.9(f) allows notifying only the primary applicant for an adverse-action notice, but it does not govern FCRA or Regulation V score disclosures, nor does it create a right to cross-disclose report data. (See Casebook Example 8).
+
+**Concrete Next Steps**
+- **Product/Engineering:** Immediately halt any shared-view implementation. Architect two distinct, recipient-locked digital channels (e.g., separate secure links or individual portal logins) so each consumer can only access their own score and factors. Ensure each channel's sign-up flow satisfies 15 U.S.C. § 7001(c) pre-disclosure consent and access verification.
+- **Notices/Comms:** Generate two separate notice packets. Do not merge them into a single communication or joint dashboard view. If using email, send two distinct, secure, and recipient-specific messages.
+- **Lawyer Review:** 
+  1. Audit the joint application agreement for explicit, separate cross-authorization language regarding score/report sharing. If absent, advise a product hold or contract amendment before cross-viewing is enabled.
+  2. Evaluate applicable state privacy and data-security statutes to confirm whether additional consent or security controls are needed for in-app/digital display.
+  3. Verify E-SIGN compliance architecture for the new delivery channels.
+
+**Clarification Needed**
+Does the signed joint application or onboarding flow contain an explicit, separate authorization where each consumer affirmatively consents to having their specific credit score and score factors viewable by the other applicant via email or the dashboard? (This would resolve the authorization/privacy gap, though the product still must technically separate the notices per § 1022.75(c) and satisfy E-SIGN delivery rules.)
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

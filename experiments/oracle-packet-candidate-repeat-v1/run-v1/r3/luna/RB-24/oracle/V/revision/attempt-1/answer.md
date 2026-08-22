@@ -1,0 +1,9 @@
+No. Providing the AVM report at account opening is not compliant.
+
+The report is covered by Regulation B § 1002.14(a)(1). The credit will be secured by a first lien on a dwelling, and a one-unit residential structure is a dwelling under § 1002.14(b)(2). The report is a valuation because it estimates the dwelling’s value, and the official interpretation expressly includes AVM reports. See § 1002.14(b)(3), Official Interpretation 1.iv. Acceptance without revision does not remove coverage.
+
+The report was complete on business day 5. Under § 1002.14(a)(1), the creditor must provide the copy promptly upon completion and no later than three business days before account opening. “Provide” means deliver. See Official Interpretation 14(a)(1)-4. The latest delivery date is business day 17, assuming no holiday or other business-day adjustment. Account-opening delivery on business day 20 is too late. The absence of a waiver does not change this result.
+
+Practical correction: deliver the complete report promptly after business day 5 and, in all cases, by business day 17. If delivery is electronic, confirm E-Sign Act consent and retain evidence of delivery or actual receipt. Do not charge the applicant for providing the copy, including delivery costs. A reasonable fee to reimburse the valuation cost may be permitted under § 1002.14(a)(3), subject to that rule.
+
+The business-day-two notice appears timely because § 1002.14(a)(2) requires notice no later than the third business day after application. Counsel should review the completion record, business-day calculation, notice, delivery evidence, fee treatment, and any electronic-delivery process. An account-opening block or date change when delivery is late is a prudent product control, not an expressly stated Regulation B requirement.

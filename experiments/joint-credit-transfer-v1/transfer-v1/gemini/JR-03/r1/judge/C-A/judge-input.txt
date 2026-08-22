@@ -1,0 +1,152 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Identify the controlling question as evidence of each person's intent to apply jointly at the time of application.
+2. Explain that § 1002.7(d)(1) does not impose one mandatory method or a separate e-signature requirement.
+3. Apply the fixed authenticated, contemporaneous statement and audit record as evidence of B's joint intent.
+4. Do not treat A's sole e-signature as defeating B's separately documented intent.
+5. Distinguish this record from a later note, financial statement, document upload, data-verification consent, or use of joint assets.
+6. Recommend preserving the authenticated statement, time, identity, application link, and version before decisioning.
+
+Frozen error guards:
+- Do not invent a rule that both applicants must sign the same application document.
+- Do not treat later loan documents as the evidence on these fixed facts.
+- Do not ignore the express timing and content of B's statement.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Applicant A starts a digital application for a joint consumer loan. Before the creditor treats the application as complete or evaluates it, Applicant B calls through an authenticated channel and states that B intends to apply jointly with A. The creditor records B's identity, statement, time, and application ID. Only A e-signs the digital application. Does Regulation B require a separate e-signature from B before the creditor may treat the application as joint?
+
+Fixed facts: The authenticated call is genuine and linked to the same application. B's statement is made before completion and before any credit decision. The record states joint-credit intent, not only consent to verify information or use joint assets.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Candidate A:
+**Direct Answer**
+No. Regulation B does not require a separate e-signature from Applicant B before the creditor may treat the application as joint.
+
+---
+
+### Legal Analysis & Source Authority
+
+1. **Parties and Roles**
+   * **Applicant A & Applicant B (Joint Applicants):** Under 12 CFR § 1002.7(d)(1) Official Interpretation 7(d)(1)-2, a joint applicant is someone who applies contemporaneously with the applicant for shared or joint credit. B is a joint applicant, not an involuntary co-signer, guarantor, or non-applicant spouse.
+   * **Application Format:** Under 12 CFR § 1002.2(f) and Official Interpretation 2(f)-2, an application may be oral or written depending on the creditor’s actual practices and procedures.
+
+2. **Timing and Evidence of Joint Intent**
+   * **Evidence at Application:** Under 12 CFR § 1002.7(d)(1) and Official Interpretation 7(d)(1)-3, a person's intent to be a joint applicant must be evidenced at the time of application. While written signatures or initials on an application are recognized methods, Regulation B does not mandate a specific electronic signature or control mechanism.
+   * **Distinct Intent Requirement:** Official Interpretation 7(d)(1)-3 requires that the method establishing joint intent be distinct from simply affirming information accuracy or signing a note at closing. B’s authenticated oral statement of joint-credit intent prior to credit evaluation satisfies the timing and substance of this requirement.
+
+3. **Consumer Report Permissible Purpose & Certification**
+   * **Permissible Purpose:** Because B has applied as a joint borrower, the creditor has a permissible purpose under FCRA § 604(a)(3)(A) (15 U.S.C. § 1681b(a)(3)(A)) to obtain B's consumer report in connection with a credit transaction involving the extension of credit to B.
+   * **Certification Limits:** Under 15 U.S.C. § 1681b(f) and § 1681e(a), the creditor must obtain the report under an active certification for credit underwriting and ensure the information is used for no other purpose.
+
+---
+
+### Unresolved Facts & Assumptions
+
+* **Creditor's Established Procedures:** Under § 1002.2(f) and Comment 2(f)-2, an application is governed by the creditor's actual procedures. It is assumed the creditor’s operating policy permits intake or addition of joint applicants via authenticated phone channels rather than strictly mandating exclusive digital portal submissions.
+
+---
+
+### Concrete Product & Legal Next Steps
+
+* **Product & Workflow:**
+  1. **Intake & Underwriting:** Route the file as a joint application for evaluation. Order B's consumer report under the certified credit-underwriting purpose (15 U.S.C. § 1681b(a)(3)(A), § 1681b(f)).
+  2. **Audit Trail:** Maintain and link the authenticated call log, recording/transcript, timestamp, and explicit statement of joint intent to the application record.
+  3. **Consummation / Closing:** Ensure both Applicant A and Applicant B execute the underlying note/credit agreement prior to consummation so both are contractually liable (12 CFR § 1002.2(i)).
+
+* **Counsel Review:**
+  1. Confirm standard operating procedures (SOPs) explicitly recognize authenticated oral intake as a valid procedure under § 1002.2(f).
+  2. Confirm downstream credit agreement workflows require all joint applicants to execute the obligation before funding.
+
+*(Note: Prepared for internal product counsel and legal review; not formal legal advice to an end user.)*
+
+Candidate B:
+**Direct Answer:**
+No. Regulation B does not specifically mandate a separate e-signature from Applicant B to establish joint intent before the creditor may treat the application as joint, provided the creditor's established procedures permit oral application requests and the contemporaneous oral expression of joint intent is clearly documented and retained.
+
+---
+
+### 1. Legal Analysis & Confirmed Authority
+* **No Mandatory Signature Form for Joint Intent:** Under Regulation B § 1002.7(d)(1) and Official Staff Commentary Paragraph 7(d)(1)-3, evidence of intent to apply jointly must be established at the time of application. While written signatures or initials on an application form are explicitly recognized as an acceptable method, Regulation B does not prescribe a single mandatory electronic control or require a physical/electronic signature to evidence joint intent.
+* **Oral Applications & Procedures:** Under § 1002.2(f) and Comment 2(f)-2, an application may be oral or written according to the creditor’s actual practices and procedures.
+* **Separation of Intent from Veracity / Liability:** Comment 7(d)(1)-3 requires that the method used to establish joint intent be distinct from simply affirming the accuracy of financial information or signing a promissory note at closing. Because Applicant B provided an authenticated statement explicitly expressing joint-credit intent prior to credit evaluation, the substantive evidentiary requirement of § 1002.7(d)(1) is satisfied.
+* **Permissible Purpose for Credit Reports:** Once Applicant B contemporaneously applies as a joint applicant in connection with a credit transaction involving B, the creditor has a permissible purpose under FCRA § 604(a)(3)(A) (15 U.S.C. § 1681b(a)(3)(A)) to obtain B's consumer report for underwriting, subject to user certification requirements under § 1681e and § 1681b(f).
+
+---
+
+### 2. Distinctions: Inferences, Assumptions & Unresolved Issues
+* **Creditor's Internal Application Procedures (Assumption):** Regulation B defines an application as a request made in accordance with the creditor's procedures (§ 1002.2(f)). We assume the creditor’s operational policies permit oral additions/intake of joint applicants via authenticated phone channels. If internal policies strictly restrict applications to written/digital e-signed channels only, processing an oral request may create an operational policy exception.
+* **Application Stage vs. Consummation / Contractual Liability:** Evidencing joint intent at application allows the creditor to evaluate the applicants jointly under § 1002.7(d)(1). It does not substitute for obtaining enforceable signatures on the underlying credit agreement/note at loan closing to make B contractually liable (§ 1002.2(i)).
+
+---
+
+### 3. Concrete Next Steps
+
+#### Product & Systems
+1. **Application Intake & Underwriting:** Proceed with treating the file as a joint application and proceed with underwriting (including pulling credit reports under 15 U.S.C. § 1681b(a)(3)(A)).
+2. **Audit Trail & Record Retention:** Attach the authenticated call log, recording/transcript metadata (timestamp, agent/system ID, application ID, and explicit joint intent affirmation) directly to the loan file in accordance with Regulation B recordkeeping rules (12 C.F.R. § 1002.12).
+3. **Closing Flow Configuration:** Ensure the downstream closing/origination system is configured to require both Applicant A and Applicant B to execute the final credit agreement/note prior to funding.
+
+#### Notices & Disclosures
+1. **Adverse Action & Communications:** If the joint application is denied or modified, ensure adverse action notices and credit score disclosures under § 1002.9 and FCRA are appropriately addressed and delivered to both applicants as required.
+2. **Joint Disclosures:** Verify that any required pre-close disclosures (e.g., appraisal notices, privacy notices) are triggered for both parties.
+
+#### Counsel Review
+1. **Review Application Procedures:** Review and update standard operating procedures (SOPs) and credit policy documentation to formally align phone intake protocols with digital originations for joint applicants.
+2. **State Law & Enforceability:** Confirm that state contract laws or specific product licensing guidelines do not impose independent writing/signature requirements prior to credit evaluation.
+
+*(Note: This analysis is prepared for internal product and legal review and does not constitute formal legal advice to an end user.)*
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

@@ -1,0 +1,11 @@
+No, you cannot enforce a blanket policy requiring the spouse of every owner-guarantor to sign a personal guarantee.
+
+**Legal Issue & Authority**
+ECOA and Regulation B prohibit discrimination based on marital status. CFPB Reg B § 1002.7(d) and its official commentary explicitly state that while a creditor may require owners, officers, or shareholders to personally guarantee a business loan based on their relationship to the company, it may not automatically require the spouses of those married guarantors to also sign. (Comment 7(d)(6)-1; Comment 7(d)(6)-2). Because the spouse has not requested credit or volunteered, mandating their signature solely due to marriage violates federal law regardless of whether the owner-guarantor has been evaluated for creditworthiness.
+
+**Concrete Next Steps**
+1. **Product (Immediate):** Remove the automatic spouse-guarantee field from the application and closing workflows. If an owner-guarantor later fails a lawful credit standard and an additional party is needed, the policy must allow the applicant to provide any qualified additional party meeting neutral standards. You cannot substitute “spouse” for a qualified additional party.
+2. **Notices:** Because the loan has not yet been approved or denied, no ECOA adverse action (§ 1002.9(a)(3)) or FCRA adverse action (§ 1681m(a)) notice is currently triggered. Do not document or communicate a denial based on the spouse’s refusal or the illegal policy. If a notice is later required for permissible reasons, ensure it cites only validated, non-discriminatory factors.
+3. **Lawyer Review:** Counsel must update the credit policy and guarantee forms to comply with § 1002.7(d)(5), ensuring guarantee requirements are strictly tied to an individual’s business relationship (e.g., ownership/directorship thresholds). Counsel should also review any state-law rules on spousal signatures for secured property to ensure they are not being misapplied as blanket personal-liability requirements.
+
+*Assumption: The spouse holds no independent ownership, officer, or shareholder interest in the business. If the spouse does hold such a role, the neutral guarantee requirement would apply to the spouse in their individual capacity, independent of the owner-guarantor.*

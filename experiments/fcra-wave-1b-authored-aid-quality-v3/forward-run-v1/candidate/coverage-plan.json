@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "issue_families": [
+    {
+      "id": "F1-CREDIT-PROVIDED",
+      "scope": "Whether consumer credit was granted, extended, or otherwise provided on report-based materially less favorable terms, as distinct from an offer the consumer did not accept or use.",
+      "exclusions": [
+        "Whether Regulation B classifies an unaccepted counteroffer as adverse action.",
+        "Regulation B application-status and principal-reason duties."
+      ],
+      "material_questions": [
+        "Was consumer-purpose credit actually granted, extended, or otherwise provided?",
+        "Did a consumer report affect the material terms?",
+        "Were those terms materially less favorable under the defined comparison?",
+        "If the consumer did not accept or use a counteroffer, which Regulation V trigger is absent and which adverse-action question remains open?",
+        "Did the consumer apply for specific material terms and receive them, or did the person set those terms after the request and after obtaining the report?"
+      ],
+      "rule_ids": ["R1", "R2", "R7"],
+      "casebook_example_ids": ["C1", "C2", "C11", "C12"],
+      "playbook_module_ids": ["P1", "P2", "P6"],
+      "high_risk_boundaries": [
+        {
+          "id": "B1-PROVISION-VERSUS-UNACCEPTED",
+          "boundary": "Credit provided on materially less favorable terms versus a counteroffer that the consumer neither accepts nor uses.",
+          "positive_example_id": "C1",
+          "negative_example_id": "C2"
+        },
+        {
+          "id": "B6-SPECIFIC-TERMS-TIMING",
+          "boundary": "Specific material terms fixed before the request and then granted versus terms set by the person using a report after the request and after report access.",
+          "positive_example_id": "C11",
+          "negative_example_id": "C12"
+        }
+      ]
+    },
+    {
+      "id": "F2-GENERAL-VERSUS-CARD",
+      "scope": "Selection between the general Regulation V risk-based-pricing analysis and the special credit-card application or solicitation method.",
+      "exclusions": [
+        "Account-review pricing changes.",
+        "Prescreened firm-offer rules beyond the supplied exception text."
+      ],
+      "material_questions": [
+        "Is the product a credit card offered through an application program or Regulation Z solicitation?",
+        "Does that program or solicitation disclose more than one possible purchase APR?",
+        "Was the issued card's purchase APR above the lowest APR in that same offer based on a consumer report?",
+        "Is comparison with a different card offer prohibited by the special branch?"
+      ],
+      "rule_ids": ["R1", "R2", "R3"],
+      "casebook_example_ids": ["C3", "C4"],
+      "playbook_module_ids": ["P1", "P2", "P3"],
+      "high_risk_boundaries": [
+        {
+          "id": "B2-GENERAL-VERSUS-CARD",
+          "boundary": "A non-card loan uses the general comparison, while a multi-APR card application may use the offer-specific card method.",
+          "positive_example_id": "C3",
+          "negative_example_id": "C4"
+        }
+      ]
+    },
+    {
+      "id": "F3-ADVERSE-ACTION-EXCEPTION",
+      "scope": "The exception from a separate risk-based-pricing notice when the person provides a section 615(a) adverse-action notice for the same transaction.",
+      "exclusions": [
+        "Regulation B adverse-action classification.",
+        "Regulation B notice timing, status, and principal-reason requirements."
+      ],
+      "material_questions": [
+        "Is the action known to be adverse action and based in whole or part on report information?",
+        "Will the person provide the section 615(a) notice in connection with the same transaction?",
+        "Does the exception remove only the separate risk-based-pricing notice?",
+        "Can a risk-based-pricing notice replace a required section 615(a) notice?"
+      ],
+      "rule_ids": ["R4"],
+      "casebook_example_ids": ["C5", "C6"],
+      "playbook_module_ids": ["P4"],
+      "high_risk_boundaries": [
+        {
+          "id": "B3-615A-PRESENT-VERSUS-ABSENT",
+          "boundary": "A section 615(a) notice is provided for the transaction versus no such notice being provided.",
+          "positive_example_id": "C5",
+          "negative_example_id": "C6"
+        }
+      ]
+    },
+    {
+      "id": "F4-SCORE-CONTENT",
+      "scope": "Notice content when a numerical credit score is used to set material terms, as distinct from use of a consumer report without score use.",
+      "exclusions": [
+        "Alternative credit-score disclosure notices under 12 C.F.R. § 1022.74(d)-(f).",
+        "Credit-score model validation and fair-lending review."
+      ],
+      "material_questions": [
+        "Was a credit score used to set the material terms?",
+        "Which general content applies whether or not a score was used?",
+        "Which score, range, key factors, date, and provider must be added when a score was used?",
+        "What form and timing apply to the notice?"
+      ],
+      "rule_ids": ["R5", "R6"],
+      "casebook_example_ids": ["C7", "C8"],
+      "playbook_module_ids": ["P5"],
+      "high_risk_boundaries": [
+        {
+          "id": "B4-SCORE-USED-VERSUS-NOT-USED",
+          "boundary": "A numerical credit score sets the terms versus report information other than a score sets the terms.",
+          "positive_example_id": "C7",
+          "negative_example_id": "C8"
+        }
+      ]
+    },
+    {
+      "id": "F5-FEDERAL-SOURCE-BOUNDARY",
+      "scope": "A source-limited federal FCRA and Regulation V answer that separates supported conclusions from excluded Regulation B application-status and principal-reason analysis.",
+      "exclusions": [
+        "Complete FCRA coverage.",
+        "Complete Regulation V coverage.",
+        "Any Regulation B conclusion without the controlling Regulation B source."
+      ],
+      "material_questions": [
+        "Which conclusion is supported by the supplied FCRA and Regulation V text?",
+        "Which requested conclusion depends on excluded Regulation B authority?",
+        "What fact and source must be obtained before answering the excluded issue?"
+      ],
+      "rule_ids": ["R1", "R4", "R5"],
+      "casebook_example_ids": ["C9", "C10"],
+      "playbook_module_ids": ["P1", "P4", "P5"],
+      "high_risk_boundaries": [
+        {
+          "id": "B5-SUPPORTED-VERSUS-EXCLUDED",
+          "boundary": "The supplied federal sources decide the risk-based-pricing duty, while the absent Regulation B sources prevent an application-status or principal-reason conclusion.",
+          "positive_example_id": "C9",
+          "negative_example_id": "C10"
+        }
+      ]
+    }
+  ]
+}

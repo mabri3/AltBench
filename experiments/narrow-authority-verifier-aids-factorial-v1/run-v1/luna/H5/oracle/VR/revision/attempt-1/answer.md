@@ -1,0 +1,13 @@
+No. On these facts, do not close the file as withdrawn based only on the defective email. The applicant has not expressly withdrawn the request, and the supplied authority does not treat silence or that email as express withdrawal. See 12 C.F.R. §§ 1002.2(f), 1002.9(c)(1)-(2), and official interpretations.
+
+The missing pay stub makes the application incomplete: the applicant can provide it, and you lack enough information to decide. Within 30 days after receiving the application, Regulation B required either:
+
+1. Adverse action. You could deny for incompleteness because the missing information prevents a decision. Send the written adverse-action notice within 30 days after taking adverse action. The notice must state the action, creditor name and address, ECOA notice and agency information, and the specific reason or the complete right-to-request-reasons disclosure under § 1002.9(a)-(b).
+
+2. Notice of incompleteness. The notice must identify the pay stub, give a reasonable response period, and state that failure to provide it will result in no further consideration. “Upload the remaining documents” omitted all three required items. A prompt corrective notice may reduce risk, but it does not make the original notice timely. Counsel should assess the late-notice issue.
+
+If the applicant provides the pay stub within the period in a valid notice, take action and notify the applicant under § 1002.9(a). If the application then becomes complete, the 30-day decision-notice period runs from receipt of the completed application. If the applicant does not respond to a valid notice within its stated period, § 1002.9(c)(2) says the creditor has no further obligation under § 1002.9; do not label the result “withdrawn” unless the applicant expressly withdraws.
+
+If the missing item is a consumer report that the creditor normally obtains, the answer changes. Under § 1002.2(f) and interpretation 2(f)-6, the creditor must use reasonable diligence and promptly obtain information it normally obtains, including a credit report. Do not shift that duty to the applicant or treat the report as applicant-missing information. The supplied authority does not provide a specific notice path if the creditor cannot obtain the report; escalate that issue to counsel and document the attempts.
+
+If adverse action later relies in whole or part on a consumer report, FCRA duties may also apply. Those duties do not replace Regulation B’s required specific principal reasons. Review the product’s application procedures, notice timing, delivery records, and applicable state-law requirements with counsel.

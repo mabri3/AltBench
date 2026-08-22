@@ -1,0 +1,16 @@
+No—under the facts given, this proposed practice would violate Regulation B (ECOA) and the FCRA, and should not be implemented.
+
+**Confirmed violations (based on authority supplied):**
+- Under 12 CFR § 1002.7(d) (Regulation B), a creditor may not require the signature of an applicant's spouse unless the applicant alone does not qualify. The owner has not been found unqualified, and the spouse did not apply, guarantee, or provide written instructions. Treating the spouse as a guarantor solely because of marriage, without first finding the owner unqualified, is barred. The official interpretation (comment 7(d)-1) confirms that a qualified applicant requesting individual credit cannot be required to provide another person's signature. Even if an additional party were needed, the spouse could not be required; the creditor may only ask for a cosigner/guarantor and must not require the spouse (comment 7(d)(5)-1).
+- Under 15 U.S.C. § 1681b(a)(2)-(3), a consumer report may be obtained only under a permissible purpose, such as the consumer's written instructions or a credit transaction involving that consumer. The spouse is not an applicant, guarantor, or otherwise involved in the credit transaction. The owner's application does not create a permissible purpose to pull the spouse's report. Section 1681b(f) separately prohibits obtaining a consumer report without a permissible purpose and proper certification.
+
+**Legal risk and next steps:**
+- Implement a product change: Do not automatically treat a spouse as a guarantor. Only after the owner is found unqualified may you request an additional party, and even then you must not require the spouse. If you need a guarantor, ask the owner to provide one, and if the spouse volunteers, ensure the spouse receives required disclosures and consents.
+- For any consumer report (owner or spouse), ensure a permissible purpose exists under § 1681b before ordering. For the spouse, obtain the spouse's written instructions or separate guaranty application before pulling a report.
+- If the owner is denied or receives adverse action, comply with Regulation B notice requirements (§ 1002.9) and FCRA adverse action notice requirements (§ 1681m(a)) if the decision is based on a consumer report.
+- Have counsel review your application flow to ensure no automated spouse-guarantor logic exists, and update training and system controls to prevent this.
+- Preserve records of this review and any corrective actions.
+
+**Unresolved/uncertainty:** No need to ask a clarification; the facts are clear. However, state law on spousal guarantees (e.g., community property) is not analyzed here. If you later consider the spouse's property as security, separate rules apply under § 1002.7(d)(2)-(4).
+
+**Bottom line:** Stop this practice. The owner is creditworthy on the given facts, and the spouse is not a party to the transaction. Proceed only after the owner is evaluated and any additional party request is lawful and based on the owner's lack of qualification, not marriage.

@@ -1,0 +1,11 @@
+No—not safely based on the email. Under 12 C.F.R. § 1002.9(c)(1) and the official interpretation of § 1002.9, because the pay stub is applicant-provided and prevents a decision, you must either:
+
+1. Take adverse action for incompleteness. Send the required § 1002.9 adverse-action notice, including the ECOA notice and the specific reason that the application is incomplete. The notice is due within 30 days after the adverse action.
+
+2. Send a written notice of incompleteness. It must identify the pay stub, provide a reasonable response period, and state that the application will receive no further consideration if the applicant does not respond. After that period expires without a response, you may close the file with no further Regulation B action notice. If the applicant responds on time, evaluate the application and send the applicable action notice.
+
+“Upload the remaining documents” likely does not satisfy option 2 because it does not identify the missing information, provide a deadline, or state the consequence of nonresponse. The original 30-day period has passed, so counsel should assess the apparent timing violation. Send a compliant notice promptly and preserve the application record; do not backdate it.
+
+If the missing item is a consumer report that the creditor normally obtains, the answer changes. Under 12 C.F.R. § 1002.2(f) and official interpretation 2(f)-6, the creditor must exercise reasonable diligence and promptly obtain information it normally obtains itself, including a consumer report. It should not require the applicant to supply that report or close the file for the applicant’s failure to provide it. Document the efforts to obtain the report and have counsel review any closure or notice if the report remains unavailable.
+
+If a later decision relies on a consumer report, separate FCRA adverse-action disclosures may also apply under 15 U.S.C. § 1681m, in addition to Regulation B requirements. State-law and product-specific timing rules may add requirements.

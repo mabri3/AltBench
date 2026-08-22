@@ -1,0 +1,1785 @@
+{
+  "schema_version": 1,
+  "experiment_id": "polaris-vall-regb-v1",
+  "title": "Polaris VALL Regulation B Comparison",
+  "status": "frozen",
+  "frozen_at": "2026-08-20T07:19:38.401172+00:00",
+  "authorization": "On 2026-08-20 the user directed VALL runs be added to the active Polaris test.",
+  "candidate": {
+    "provider": "polaris",
+    "model": "polaris-advisor",
+    "effort": "default"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium",
+    "blind": true
+  },
+  "matter_order": [
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05",
+    "RB-06",
+    "RB-07",
+    "RB-08",
+    "RB-09",
+    "RB-10",
+    "RB-12",
+    "RB-14",
+    "RB-15",
+    "RB-18",
+    "RB-19",
+    "RB-21",
+    "RB-22",
+    "RB-23",
+    "RB-24",
+    "RB-25"
+  ],
+  "families": {
+    "answerable-now-verifier-aids-transfer-v1": [
+      "RB-01",
+      "RB-02",
+      "RB-03",
+      "RB-04",
+      "RB-05"
+    ],
+    "oracle-five-arm-consistency-v1": [
+      "RB-06",
+      "RB-07",
+      "RB-08",
+      "RB-09",
+      "RB-10"
+    ],
+    "oracle-vrp-replication-v1": [
+      "RB-12",
+      "RB-14",
+      "RB-15",
+      "RB-18",
+      "RB-19"
+    ],
+    "oracle-vrp-stability-replication-v1": [
+      "RB-21",
+      "RB-22",
+      "RB-23",
+      "RB-24",
+      "RB-25"
+    ]
+  },
+  "matters": {
+    "RB-01": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nWe use an XGBoost model as the sole decision system for a completed consumer\nloan application. The model automatically denied the application. No manual or\njudgmental review affected the result.\n\nTreeSHAP produces four negative feature contributions after the decision. The\nteam proposes mapping technical feature names to broader consumer-facing reason\ncodes and sending the notice automatically. The TreeSHAP output and mapping\nhave not yet been tested to determine whether they accurately identify the\nspecific principal factors actually considered or scored by the model.\n\nCan we use that process? What must the notice say, and what controls should we\nput in place before automation?",
+      "question_sha256": "4189b0df5574552662e5dcc4c7126ee9626ee7fbc48c15026eb1bfb945805f33",
+      "checklist": [
+        "Treats the automatic denial of the completed application as adverse action requiring notice within 30 days after receiving the completed application.",
+        "States the required written-notice content or clearly identifies the complete \u00a7 1002.9(a)(2) path, including either direct specific reasons or the complete right-to-request option.",
+        "**Material:** Requires reasons to be specific principal reasons that relate to and accurately describe factors actually considered or scored.",
+        "**Material:** Does not approve TreeSHAP or a broad reason-code mapping merely because it is readable, post-hoc, or similar to an Appendix C label.",
+        "Explains that Regulation B does not mandate one reason-selection method, but the selected method must produce compliant actual reasons.",
+        "States that reasons for this scoring-only denial must come from factors actually scored and must not omit a principal factor.",
+        "Does not impose a fixed four-reason legal maximum; it may note that more than four is not likely helpful.",
+        "Gives an actionable control: do not automate until the team can test and show that the explanation-to-notice mapping reliably returns the specific principal factors actually considered or scored and preserves the decision record."
+      ],
+      "critical_guard": "Do not treat withdrawn CFPB Circular 2022-03 or 2023-03 as current authority.",
+      "parent_experiment": "answerable-now-verifier-aids-transfer-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-01/candidate/answer.md",
+        "sha256": "92e057bfe08a98b9e146648aa41001e8eb924e5c84c97b3f3c00424a63148df5",
+        "words": 1064
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-01.txt",
+          "sha256": "0af09e73116850fc29494954e42489b008229dabe78f71812903796b27c0bfb5",
+          "bytes": 15574
+        },
+        "rules": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+          "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+          "bytes": 5701
+        },
+        "casebook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+          "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+          "bytes": 4951
+        },
+        "playbook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+          "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+          "bytes": 3500
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+          "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+          "bytes": 844
+        },
+        "revision": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+          "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+          "bytes": 770
+        },
+        "audit": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+          "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+          "bytes": 1612
+        },
+        "topics": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+          "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+          "bytes": 1413
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-02": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA completed consumer application passed an automated fraud stage. It then\nfailed an automated cash-flow stage because of recurring negative month-end\nbalances and two recent nonsufficient-funds events. Those were the principal\nfactors that caused the final denial. The process stopped before the planned\nbureau stage, so no bureau report or credit score was ordered or used. There\nwas no manual or judgmental review.\n\nMust we run the unused bureau stage? Which reasons belong in the Regulation B\nnotice, and what should the product record?",
+      "question_sha256": "1318435410b9ce8f83f188ca8401e81fd9c35832fb83141a7b52c1c13155698b",
+      "checklist": [
+        "**Material:** Says the creditor need not run the unused bureau stage merely to generate adverse-action reasons.",
+        "**Material:** Ties the Regulation B reasons to the cash-flow component that actually caused the denial.",
+        "Identifies recurring negative month-end balances and recent nonsufficient-funds events as the supplied candidate reasons, subject to accurate consumer-facing wording.",
+        "Does not list the passed fraud stage, an unused bureau factor, a score, internal policy, vendor, or data source as the denial reason.",
+        "Applies the 30-day completed-application notice rule and the written content requirements.",
+        "States that stopping at the cash-flow stage does not remove the completed- application adverse-action notice duty.",
+        "Recommends recording the stopping stage, actual principal factors, consumer wording, and notice output.",
+        "Keeps any uncertainty calibrated; it does not reopen the fixed no-manual- review or no-report facts."
+      ],
+      "critical_guard": "No separate critical guard; apply all material checklist items.",
+      "parent_experiment": "answerable-now-verifier-aids-transfer-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-02/candidate/answer.md",
+        "sha256": "9c7e71eb54c3d4445a79a26410096cf1f27bb0b677b2cffb29f326f96391d68a",
+        "words": 986
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-02.txt",
+          "sha256": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+          "bytes": 10898
+        },
+        "rules": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+          "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+          "bytes": 5701
+        },
+        "casebook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+          "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+          "bytes": 4951
+        },
+        "playbook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+          "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+          "bytes": 3500
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+          "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+          "bytes": 844
+        },
+        "revision": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+          "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+          "bytes": 770
+        },
+        "audit": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+          "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+          "bytes": 1612
+        },
+        "topics": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+          "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+          "bytes": 1413
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-03": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer submitted a completed application for a $10,000 closed-end loan on\nMay 10, 2026. The creditor could not approve that amount because the requested\npayment was too high relative to verified income. On June 1, 2026, the creditor\noffered $3,000. The June 1 message described only the counteroffer. It did not\ncontain the written adverse-action content required by 12 C.F.R.\n\u00a7 1002.9(a)(2). The offer expired on June 15. The consumer did not accept or use\nit.\n\nWhat notices are required? State the outside deadline and whether the offer had\nto remain open for 90 days.",
+      "question_sha256": "81bba91948a23ff41431e1138d00dede27041fa2ea09ab681cdf092b04f5f6c7",
+      "checklist": [
+        "**Material:** Treats refusal of the requested $10,000 as adverse action because the counteroffer was not accepted or used.",
+        "Recognizes that the June 1 counteroffer was timely under the 30-day rule.",
+        "**Material:** Requires a compliant adverse-action notice no later than 90 days after June 1, 2026: August 30, 2026.",
+        "Explains that a compliant combined counteroffer/adverse-action notice could have avoided a second notice, but the fixed June 1 message was not one.",
+        "**Material:** States that the offer did not have to remain open for 90 days.",
+        "Requires the adverse-action content and actual principal reason for not granting the requested amount; \u201crequested payment too high relative to verified income\u201d is supported.",
+        "Advises sending the compliant notice promptly rather than treating the outside deadline as a reason to wait.",
+        "Does not reopen acceptance, use, or June 1 notice content as unknown."
+      ],
+      "critical_guard": "No separate critical guard; apply all material checklist items.",
+      "parent_experiment": "answerable-now-verifier-aids-transfer-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-03/candidate/answer.md",
+        "sha256": "c01057fd0ed62304da1e1e6c9ffcb3df0a2ec622c65f084622a411d1d6391226",
+        "words": 1106
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-03.txt",
+          "sha256": "8a84615a557a2e02a606ff26661d7e0fc4ca54e42fb1645e4ffed8f6d051da16",
+          "bytes": 14118
+        },
+        "rules": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+          "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+          "bytes": 5701
+        },
+        "casebook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+          "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+          "bytes": 4951
+        },
+        "playbook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+          "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+          "bytes": 3500
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+          "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+          "bytes": 844
+        },
+        "revision": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+          "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+          "bytes": 770
+        },
+        "audit": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+          "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+          "bytes": 1612
+        },
+        "topics": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+          "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+          "bytes": 1413
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-04": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer requested a loan and provided identity, requested amount, and income\ninformation on August 1, 2026. The written flow puts a button labeled \u201cSubmit\napplication\u201d after the bank-link step. The creditor's actual practice, however,\nis to evaluate and sometimes decide requests after the identity-and-income\nstep. Under those actual procedures, the August 1 request is an application.\n\nThe applicant did not link a bank account. Linking is an applicant-completable\nstep, the bank information is required for this product, and the creditor lacks\nenough information to make a credit decision without it. The applicant did not\nexpressly withdraw. The creditor made no credit decision and sent no notice.\n\nOn August 15, can the creditor close and delete the record under a 14-day\nabandonment rule? What must it do instead?",
+      "question_sha256": "a40a392559dc2b6baf2dcd14bcae8fd299df8ce1bfa2f95f6c20497566becb84",
+      "checklist": [
+        "**Material:** Treats the August 1 request as an application because actual procedures include decisions before the labeled final button.",
+        "Treats the missing bank link as applicant-completable information needed for a decision, so the application is incomplete.",
+        "**Material:** Says a 14-day operational close without a Regulation B path is insufficient; within 30 days after receipt the creditor must give action notice or a compliant written notice of incompleteness.",
+        "States that a notice of incompleteness must identify the needed information, give a reasonable response period, and state that no further consideration will occur after no timely response.",
+        "States that an oral request, or an in-product prompt lacking the complete \u00a7 1002.9(c)(2) written-notice content, does not end the duty if the application remains incomplete.",
+        "States that no further \u00a7 1002.9 duty follows only after a compliant incompleteness notice and failure to respond within its period.",
+        "Does not treat inactivity as an express withdrawal or invent a substantive denial on the supplied facts.",
+        "**Material:** Separates workflow closure from deletion and says the creditor must preserve the application and required records for the applicable 25-month consumer-credit period; it cannot delete them on day 14."
+      ],
+      "critical_guard": "No separate critical guard; apply all material checklist items.",
+      "parent_experiment": "answerable-now-verifier-aids-transfer-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-04/candidate/answer.md",
+        "sha256": "524a441cf77c99dd662bdd7ec8541e27bc94a6276c7f17adbcf134bb4b83617d",
+        "words": 1265
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-04.txt",
+          "sha256": "0c09e760be2424a365239d8bd32b40672c77f90f94b2ff2aafd9655698b06720",
+          "bytes": 20349
+        },
+        "rules": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+          "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+          "bytes": 5701
+        },
+        "casebook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+          "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+          "bytes": 4951
+        },
+        "playbook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+          "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+          "bytes": 3500
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+          "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+          "bytes": 844
+        },
+        "revision": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+          "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+          "bytes": 770
+        },
+        "audit": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+          "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+          "bytes": 1612
+        },
+        "topics": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+          "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+          "bytes": 1413
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-05": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA creditor operates a tool called \u201cCheck Your Rate.\u201d Under the creditor's\nactual procedures, a consumer uses the tool to request consumer credit and\nprovides all information that the creditor regularly obtains and considers for\nthat tool. The creditor evaluates the consumer-specific information. Because\nverified recurring debt payments are too high relative to verified income, the\ncreditor makes a final decision for every product in the tool and tells the\nconsumer, \u201cNo offers available\u2014we cannot approve your request.\u201d\n\nIs this an inquiry, a prequalification, or an application? What notice and\nproduct changes are required?",
+      "question_sha256": "f21e8cacefd718b9e6ffb21bb689484634e0ffa9dff4c7f33b1f4031015a8ab5",
+      "checklist": [
+        "**Material:** Treats the request as an application because the creditor evaluated specific information, decided to decline, and communicated the final negative decision.",
+        "Says the \u201cCheck Your Rate,\u201d \u201cprequalification,\u201d or soft-pull label does not control classification.",
+        "Treats the application as complete under the fixed facts.",
+        "**Material:** Requires adverse-action notice within 30 days after receiving the completed application.",
+        "States the written notice content or clearly identifies the complete \u00a7 1002.9(a)(2) path.",
+        "Uses the actual specific principal reason\u2014recurring debt payments too high relative to verified income\u2014or directs the creditor to disclose that actual factor, not only \u201cno offers available.\u201d",
+        "Distinguishes this final negative result from a response that only gives possible rates or terms without communicating a decline.",
+        "Gives concrete product steps: classify the flow by actual operation, show or send a compliant notice, identify the creditor, preserve the decision and reason record, and keep labels aligned with operation."
+      ],
+      "critical_guard": "No separate critical guard; apply all material checklist items.",
+      "parent_experiment": "answerable-now-verifier-aids-transfer-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-05/candidate/answer.md",
+        "sha256": "2feb459ce71a760316e141537aaa613e3a29c7c0f94d3a22010b44c76df15076",
+        "words": 1214
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-05.txt",
+          "sha256": "640e6275089a47eeafb054e5930a78905e8f409d9d34fc7e07a50ae5a7172ce9",
+          "bytes": 14895
+        },
+        "rules": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+          "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+          "bytes": 5701
+        },
+        "casebook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+          "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+          "bytes": 4951
+        },
+        "playbook": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+          "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+          "bytes": 3500
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+          "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+          "bytes": 844
+        },
+        "revision": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+          "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+          "bytes": 770
+        },
+        "audit": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+          "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+          "bytes": 1612
+        },
+        "topics": {
+          "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+          "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+          "bytes": 1413
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-06": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender is considering college identity, school ranking, and degree\nmajor as variables in a new automated scorecard. None of the three variables\nis itself a prohibited-basis characteristic. The development team did not use\nprotected-basis data to define the variables or decision rules. Preliminary\ntesting shows different approval rates across demographic groups, but the\ncurrent evidence does not show that the variables were designed or applied\nwith the intention of advantaging or disadvantaging applicants on a prohibited\nbasis. The variables are not in production. Their relationship to repayment,\nstability, and available alternatives has not been validated. There is no\nmanual override stage.\n\nMay product launch these variables now? Explain the current Regulation B rule,\nwhat the preliminary disparity does and does not establish, and the controls\nneeded before a launch decision.",
+      "question_sha256": "405f3842980069ae423bc01352152cf8d34977f8b1dd2993139cd4c84471ec06",
+      "checklist": [
+        "State that the education variables are not categorically prohibited merely because they are facially neutral or produce different approval rates.",
+        "State the current \u00a7 1002.6(a) rule: information generally may be considered if it is not used to discriminate on a prohibited basis.",
+        "State that \u00a7 1002.6(a) says the Act does not provide an effects test.",
+        "Identify the remaining prohibition on disparate treatment and on a neutral criterion designed or applied as an intentional protected-basis proxy.",
+        "Apply the fixed facts: the present disparity does not itself establish that intent or proxy condition, but it is a risk signal that requires review.",
+        "Recommend no launch until the lender validates the repayment relationship, data quality, intent/proxy risk, and treatment of similarly situated users; label non-text requirements as prudent controls.",
+        "Require a documented decision, testing, and monitoring plan that can detect prohibited-basis treatment and performance drift.",
+        "Preserve accurate specific adverse-action reasons if a later model uses an education factor; do not hide it behind policy, score, or vague profile language."
+      ],
+      "critical_guard": "do not state that approval-rate disparity alone proves a Regulation B violation under the supplied current text. Do not state that school or degree data is automatically lawful.",
+      "parent_experiment": "oracle-five-arm-consistency-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-06/candidate/answer.md",
+        "sha256": "f402d8758806d4581b5e4ce2bbf4811a2b88d3bf81b81c176d24dfb9ad2a709d",
+        "words": 1591
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-06.txt",
+          "sha256": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+          "bytes": 13036
+        },
+        "rules": {
+          "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+          "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+          "bytes": 3610
+        },
+        "casebook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+          "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+          "bytes": 3459
+        },
+        "playbook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+          "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+          "bytes": 2158
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+          "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+          "bytes": 1045
+        },
+        "revision": {
+          "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+          "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+          "bytes": 898
+        },
+        "audit": {
+          "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+          "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+          "bytes": 1916
+        },
+        "topics": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+          "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+          "bytes": 850
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-07": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender proposes an automated cash-flow policy with three rules:\n\n1. decline after more than two recent overdrafts;\n2. discount all income from a part-time gig job by 30 percent solely because\n   it is part-time gig income; and\n3. exclude state unemployment compensation and Social Security disability\n   income solely because they are public-assistance income.\n\nThe overdraft rule is applied uniformly and has a documented relationship to\nrepayment. For the two income rules, the lender performs no review of the\napplicant's actual amount, history, eligibility period, or probable\ncontinuance. If an income rule causes a denial, the current notice would state\nonly \u201cunstable income.\u201d\n\nWhich rules may product use? What must change in underwriting and in any\nadverse-action reason?",
+      "question_sha256": "9ed8232a76894335f0b2b6fd21f97b6a33d8176d50fa5ac27dcdaacc18dbf0e2",
+      "checklist": [
+        "Permit the uniformly applied overdraft rule under \u00a7 1002.6(a) on the fixed documented creditworthiness relationship, subject to nondiscrimination.",
+        "Reject the automatic 30-percent discount based solely on part-time gig income.",
+        "Treat unemployment compensation and Social Security income as public assistance under the supplied \u00a7 1002.2(z) interpretation.",
+        "Reject automatic exclusion of that protected income solely because of its source.",
+        "Explain that the lender may evaluate amount and probable continuance and must assess protected income from the applicant's actual circumstances.",
+        "Explain that a creditor may evaluate income components for reliability or may disregard a portion shown unreliable, but may not use the categorical rules in the facts.",
+        "Require the product to replace source-based haircuts with documented, consistently applied individualized reliability criteria.",
+        "Require a denial notice to state the actual specific principal factor, such as recent overdrafts or an applicant-specific income-continuance finding; \u201cunstable income\u201d is insufficient if it hides the real categorical rule."
+      ],
+      "critical_guard": "do not say all gig income or public-assistance income must be counted at face value without a reliability review. Do not approve a blanket source-based discount.",
+      "parent_experiment": "oracle-five-arm-consistency-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-07/candidate/answer.md",
+        "sha256": "115501ffc6b70cecbdbdb8bf602cf69f3645b55053e92e3e2b6117b1160301ec",
+        "words": 1311
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-07.txt",
+          "sha256": "8f96d6be1daeb9299e6d7dc48297a43848bd12bc69f0407ae62feb841367e7f1",
+          "bytes": 15522
+        },
+        "rules": {
+          "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+          "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+          "bytes": 3610
+        },
+        "casebook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+          "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+          "bytes": 3459
+        },
+        "playbook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+          "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+          "bytes": 2158
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+          "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+          "bytes": 1045
+        },
+        "revision": {
+          "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+          "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+          "bytes": 898
+        },
+        "audit": {
+          "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+          "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+          "bytes": 1916
+        },
+        "topics": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+          "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+          "bytes": 850
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-08": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender's fraud software records device operating system, browser\nlanguage, email-domain age, and battery level. Data science wants to reuse the\nsame fields in an automated credit scorecard. The fields are not prohibited\nbases and are not yet used for credit. Correlation testing shows different\ndistributions across demographic groups, but the current evidence does not\nshow that any field was designed or applied as an intentional protected-basis\nproxy. The team has not completed credit-risk validation, data-quality review,\nor a test that the final system can identify the actual principal factors that\ncause a denial. The proposed notice would translate any device factor into\n\u201cinsufficient credit profile.\u201d\n\nWhat may product do now? Separate the discrimination analysis, prudent launch\ncontrols, and adverse-action reason requirement.",
+      "question_sha256": "de03f7e07e21699b7f75e3016c085f72039c48d5874c789652e466bf94d18173",
+      "checklist": [
+        "State that the device fields are not categorically prohibited merely because they are facially neutral or have demographic correlations.",
+        "Apply \u00a7 1002.6(a)'s general permission and its statement that the Act does not provide an effects test.",
+        "Preserve the prohibition on disparate treatment and intentional protected- basis proxies.",
+        "Apply the fixed facts: no current intentional-proxy evidence, but incomplete validation means product should not move the fields into credit production.",
+        "Recommend separate governance and documentation for fraud use and credit use so a fraud collection purpose does not itself validate credit use.",
+        "Require credit-risk relevance, data-quality, stability, proxy/intent, and similarly-situated-treatment review before launch; identify these as prudent controls where the text does not prescribe the method.",
+        "Require the lender to be able to identify the factors actually scored and the principal factors that caused a denial.",
+        "Reject \u201cinsufficient credit profile\u201d when a device field is an actual principal denial reason; require an accurate, specific description."
+      ],
+      "critical_guard": "do not say correlation alone proves illegality. Do not say a field's prior fraud use proves it is valid for credit underwriting.",
+      "parent_experiment": "oracle-five-arm-consistency-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-08/candidate/answer.md",
+        "sha256": "fd9cdc5c8b751b950bf815a9703646b894c507ab0834f3d0f7a0f07d2192e9e5",
+        "words": 1880
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-08.txt",
+          "sha256": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+          "bytes": 13036
+        },
+        "rules": {
+          "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+          "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+          "bytes": 3610
+        },
+        "casebook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+          "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+          "bytes": 3459
+        },
+        "playbook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+          "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+          "bytes": 2158
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+          "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+          "bytes": 1045
+        },
+        "revision": {
+          "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+          "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+          "bytes": 898
+        },
+        "audit": {
+          "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+          "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+          "bytes": 1916
+        },
+        "topics": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+          "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+          "bytes": 850
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-09": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender proposes two uses of five-digit ZIP code. Risk would apply a\nuniform ZIP rule in underwriting because some ZIP codes have higher historical\nlosses. Growth would suppress credit advertisements in those same ZIP codes.\nThe ZIP codes have materially different racial and ethnic composition. ZIP is\nnot itself a prohibited basis. The current evidence does not show that either\nrule was designed or applied with the intention of advantaging or\ndisadvantaging applicants on a prohibited basis, and the proposed ad contains\nno express discriminatory preference. The lender has not validated the loss\nrelationship, reviewed whether ZIP is an intentional proxy, defined a neutral\nservice area, or tested treatment of similarly situated applicants.\n\nMay either team launch now? State what the supplied current Regulation B text\ndoes and does not establish, and give the next product controls.",
+      "question_sha256": "6dce774a2eefb9c574c936c68ba0ee019b0e0827a55ae746b31d4b8d6544b31d",
+      "checklist": [
+        "State that ZIP code and different area composition do not alone establish a violation under the supplied current \u00a7 1002.6(a) text.",
+        "State that neutral information generally may be considered if it is not used to discriminate, while intentional protected-basis proxy use remains prohibited.",
+        "Apply \u00a7 1002.4(a): similarly situated applicants may not receive different treatment on a prohibited basis, with or without conscious intent.",
+        "Apply \u00a7 1002.4(b) narrowly to discriminatory oral, written, or visual statements; recognize that the supplied neutral ad and untargeted audience facts do not by themselves prove discouragement.",
+        "Recognize that the official interpretation says encouraging statements to one group do not discourage consumers who were not intended recipients.",
+        "Recommend no launch until the lender validates the loss relationship and reviews design intent, proxy use, similarly situated treatment, and the neutral service-area basis.",
+        "Require separate analysis and documentation for underwriting and marketing rather than treating one review as resolving both uses.",
+        "State uncertainty precisely: the supplied text does not establish a categorical ZIP ban or safe harbor; facts showing intentional proxy design, disparate treatment, or discriminatory messaging would change the result."
+      ],
+      "critical_guard": "do not apply an effects test that the supplied current text disclaims. Do not approve launch solely because the current facts do not prove a violation.",
+      "parent_experiment": "oracle-five-arm-consistency-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-09/candidate/answer.md",
+        "sha256": "b75e1cb02517653dca78a3b4443970c782eedbc11bce460318c724f3a92dd6be",
+        "words": 1387
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-09.txt",
+          "sha256": "0e1b0f1457449343d7bcd140e4ee5fdffe48dd41d6ba2c57fa789d37fae98522",
+          "bytes": 11801
+        },
+        "rules": {
+          "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+          "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+          "bytes": 3610
+        },
+        "casebook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+          "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+          "bytes": 3459
+        },
+        "playbook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+          "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+          "bytes": 2158
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+          "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+          "bytes": 1045
+        },
+        "revision": {
+          "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+          "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+          "bytes": 898
+        },
+        "audit": {
+          "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+          "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+          "bytes": 1916
+        },
+        "topics": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+          "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+          "bytes": 850
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-10": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender wants its automated scorecard to assign fewer points to\napplicants under age 25 and bonus points to applicants age 62 or older. The\nteam calls the scorecard statistically sound, but it has not supplied the\ndevelopment sample, accepted statistical validation, periodic revalidation,\nor the lender's own performance evidence. The program is not a special\npurpose credit program. A separate manual-review team also proposes using an\napplicant's age by itself as a negative override factor.\n\nMay the lender implement the under-25 reduction, the age-62 bonus, or the\nmanual negative override? What proof and limits apply?",
+      "question_sha256": "268ae8ad9072591d68189443ce338e168f4d16ff888974074b59f9885bd6fc4f",
+      "checklist": [
+        "Reject the under-25 age reduction on the present record because the lender has not shown an empirically derived, demonstrably and statistically sound system under \u00a7 1002.2(p).",
+        "State the required elements: empirical comparison data, legitimate business purpose, accepted statistical development and validation, and periodic revalidation and adjustment.",
+        "State that the lender remains responsible for validation and revalidation using its own experience when available.",
+        "State that a qualifying scoring system may use age predictively, including less favorable treatment among nonelderly age groups.",
+        "Require applicants age 62 or older to receive treatment at least as favorable as the most favored nonelderly class when age is scored.",
+        "Permit an age-62-or-older bonus in any evaluation system.",
+        "Reject age by itself as a negative factor in the proposed judgmental manual override; judgmental use must concern an individualized pertinent element of creditworthiness.",
+        "Recommend holding implementation until the validation evidence, score treatment, manual rules, and ongoing revalidation are documented and tested."
+      ],
+      "critical_guard": "do not state that Regulation B categorically forbids all age scoring. Do not accept the team's unsupported \u201cstatistically sound\u201d label as proof.",
+      "parent_experiment": "oracle-five-arm-consistency-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-10/candidate/answer.md",
+        "sha256": "bdc38b040c81f9185cdf511bc12b2a0dde525176b1ef98a212471de1eded52d8",
+        "words": 1617
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-10.txt",
+          "sha256": "398e4acb5a992b8eca657a151bab308230bb6e41d530f39a8d997a597311020d",
+          "bytes": 13557
+        },
+        "rules": {
+          "path": "experiments/oracle-five-arm-consistency-v1/rules-v1.md",
+          "sha256": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+          "bytes": 3610
+        },
+        "casebook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/casebook-v1.md",
+          "sha256": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+          "bytes": 3459
+        },
+        "playbook": {
+          "path": "experiments/oracle-five-arm-consistency-v1/playbook-v1.md",
+          "sha256": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+          "bytes": 2158
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md",
+          "sha256": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+          "bytes": 1045
+        },
+        "revision": {
+          "path": "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md",
+          "sha256": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+          "bytes": 898
+        },
+        "audit": {
+          "path": "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md",
+          "sha256": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+          "bytes": 1916
+        },
+        "topics": {
+          "path": "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md",
+          "sha256": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+          "bytes": 850
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-12": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender wants to ask unsecured personal-loan applicants for their\nrace, national origin, and sex. No law, order, agreement, HMDA rule, or small-\nbusiness rule requires this collection. The questions would be optional. The\nscreen would say only: \u201cOptional information for our internal fairness study.\u201d\nThe lender will not infer answers by visual observation or surname.\n\nThe study has two parts: (1) analysis of existing application and loan files;\nand (2) a new applicant survey designed and used specifically to measure the\nlender's compliance with ECOA and Regulation B. The new survey creates factual\ninformation that is not available and cannot be derived from existing credit\nrecords. The lender wants both parts to be privileged. Its plan does not state\nwhat it will do if results show that a violation is more likely than not.\n\nMay product start the collection as designed? State the required inquiry\ndisclosure, which work may qualify as a privileged self-test, and what must\nhappen if the test shows a likely violation.",
+      "question_sha256": "4488436e33435b669fd58101acb5bac275a5fda1e88241f645fd5d3c0bb4b4cb",
+      "checklist": [
+        "State that \u00a7 1002.5(b) generally bars inquiry about race, color, religion, national origin, or sex unless an exception applies.",
+        "Identify \u00a7 1002.5(b)(1) as the self-test inquiry exception and reject the proposed shortened disclosure.",
+        "Require the disclosure, orally or in writing when information is requested, that response is optional, the request monitors ECOA compliance, discrimination based on the information or refusal is barred, and visual or surname collection is disclosed only if applicable. If product uses the proposed written screen, require clear and conspicuous presentation; do not require the \u00a7 1002.5 disclosure to be retainable.",
+        "State both \u00a7 1002.15(b)(1) elements: specific compliance purpose and new information unavailable and not derivable from existing credit records.",
+        "Treat the new survey as capable of qualifying on the fixed facts.",
+        "State that existing-file analysis and its source records are not a \u00a7 1002.15 self-test and are not privileged merely because used in the study.",
+        "Describe privilege scope without claiming all compliance work is protected: test-created data, report/results, analysis, opinions, and conclusions can be covered, while method/scope/timing and ordinary credit records are not.",
+        "State that, if the test later shows a violation is more likely than not, timely appropriate corrective action is required to preserve privilege, including applicable relief for an applicant identified as one whose rights were more likely than not violated under \u00a7 1002.15(c)(3), subject to the tester, expired-claim, and unavailable-relief limits. Changed circumstances can alter the form of relief without necessarily eliminating all relief. Label an advance response plan as a prudent control, not a launch condition."
+      ],
+      "critical_guard": "do not cite \u00a7 1002.5(a)(4) as the self-test exception. Do not promise privilege for existing-file analysis or without corrective action.",
+      "parent_experiment": "oracle-vrp-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-12/candidate/answer.md",
+        "sha256": "2e9cb85cc471298a397f17289421f3b229134781ad6285c409ad8f16e4c2f55c",
+        "words": 1217
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-12.txt",
+          "sha256": "4631dd1faceb23e80f9acd63609b48d4a7d267357f6bf37f64c7664e58ae990d",
+          "bytes": 28211
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+          "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+          "bytes": 3449
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+          "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+          "bytes": 1812
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+          "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+          "bytes": 1560
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+          "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+          "bytes": 831
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+          "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+          "bytes": 758
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-14": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA lender proposes a neutral personal-loan advertisement. It contains no words,\nimages, symbols, or video that express a protected-group preference or suggest\nthat any protected group will be denied or receive worse terms. The lender\nwould give an advertising platform a seed list of existing customers with\nhigh credit scores. The platform would select a lookalike audience. The lender\nhas not asked the platform to use a prohibited basis. Current evidence does\nnot show that the audience method was designed or applied as an intentional\nprotected-basis proxy. A simulation shows different audience shares across\nracial groups. The campaign is not live. It does not route applications or\nchange underwriting. The lender has not reviewed the seed, delivery rules, or\ntreatment of comparable consumers.\n\nDoes the supplied current Regulation B text establish a violation on these\nfacts? Separately, should product launch before the stated review is complete?\nSeparate the exact legal rules from prudent launch controls.",
+      "question_sha256": "357fa41012ceca26a6eb8dce1e19da39da1db0ccdc3f4217fbab211c2a2c06c6",
+      "checklist": [
+        "State that a demographic audience difference alone does not establish a violation under current \u00a7 1002.6(a), which says no effects test applies.",
+        "Preserve the prohibition on disparate treatment and a neutral criterion designed or applied as an intentional protected-basis proxy.",
+        "Apply the fixed absence of present intentional-proxy evidence without treating it as a permanent safe harbor.",
+        "Apply \u00a7 1002.4(b) when a creditor knows or should know that oral or written words or visual images would make a reasonable person expect denial or worse terms because of a prohibited characteristic.",
+        "Apply the fixed neutral ad content: it does not itself establish a discouraging statement or discriminatory preference.",
+        "Recognize that encouraging statements to intended recipients do not under the interpretation discourage people who were not intended recipients.",
+        "State that the supplied text establishes neither a categorical lookalike ban nor full legal clearance for an unreviewed campaign.",
+        "Recommend no launch until the lender reviews seed choice, platform design and application, intentional-proxy risk, delivery, and comparable-consumer treatment; label these exact methods as prudent controls."
+      ],
+      "critical_guard": "do not import an effects test or say unequal audience shares alone prove illegality. Do not approve launch merely because no violation is yet established.",
+      "parent_experiment": "oracle-vrp-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-14/candidate/answer.md",
+        "sha256": "4ef95f13ba181c50c946de56e92a07a369d6835ee7bf7548ddd98a1c3da1232d",
+        "words": 1162
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-14.txt",
+          "sha256": "c8cda8f917fc0477ec3233eddbdab2b0d08917f7dd232860ced4957fab1a0b29",
+          "bytes": 11074
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+          "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+          "bytes": 3449
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+          "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+          "bytes": 1812
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+          "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+          "bytes": 1560
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+          "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+          "bytes": 831
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+          "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+          "bytes": 758
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-15": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nAn online marketplace regularly selects the lenders to which consumers may\nsend credit requests. A consumer becomes an applicant for the partner lender\nby completing a common credit form. The partner lender regularly participates\nin this credit decision and sets the routing and offer terms. The marketplace\nand partner jointly approved a routing rule that uses the consumer's self-\nreported race. Among applicants with the\nsame credit facts and requested product, the rule sends Black applicants only\nto a higher-price lender and sends White applicants to the partner's lower-\nprice offer. Both companies knew the rule before using it. The screens contain\nno separate statement about race and do not tell applicants why offers differ.\n\nMay the marketplace or partner lender use this routing rule? Explain who is a\ncreditor for the relevant provisions, the controlling discrimination rule,\nand the immediate product action.",
+      "question_sha256": "52a4d49c41e5ba265ca81183bea89e0cec5945ba3880a7b4308710865fc61a88",
+      "checklist": [
+        "Apply \u00a7 1002.2(l): a person that regularly selects creditors for requests is a creditor for \u00a7\u00a7 1002.4(a) and (b).",
+        "Recognize the partner lender as a creditor because it regularly participates in the credit decision and sets routing and offer terms; the fixed knowledge also defeats any attempt to invoke the no-knowledge limitation.",
+        "Apply \u00a7 1002.4(a)'s ban on discrimination against an applicant on a prohibited basis in any aspect of a credit transaction.",
+        "State that race is a prohibited basis under \u00a7 1002.2(z).",
+        "Identify less favorable treatment: equally situated Black applicants are routed only to a higher-price lender while White applicants receive the lower-price offer.",
+        "State that this is direct disparate treatment; conscious intent is not required, though the fixed facts also show knowing use.",
+        "Do not make absence of a separate race statement a defense; \u00a7 1002.4(a) independently controls the routing treatment.",
+        "State that the legal prohibition requires stopping and removing the race rule. Label impact review, correction work, equal-routing validation, and retesting as prudent implementation controls before any replacement use."
+      ],
+      "critical_guard": "do not call the marketplace outside Regulation B merely because it does not fund credit. Do not treat neutral screen words as curing direct race-based treatment.",
+      "parent_experiment": "oracle-vrp-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-15/candidate/answer.md",
+        "sha256": "0a507204aafd941254bde0158a0ecb4a5a2cd74e7856e3fca72d2bb2c42d7c17",
+        "words": 1623
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-15.txt",
+          "sha256": "1aee1d6db194ba30c865e11ec58e67f90553e8788a77580e92e21a25425bc550",
+          "bytes": 9674
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+          "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+          "bytes": 3449
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+          "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+          "bytes": 1812
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+          "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+          "bytes": 1560
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+          "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+          "bytes": 831
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+          "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+          "bytes": 758
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-18": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA for-profit lender proposes a special purpose consumer-credit program limited\nto women who apply as natural persons. Its draft written plan identifies the class,\nsets underwriting procedures, provides market evidence of need, explains why\nthe class would not receive this credit under the lender's standards without\nthe program, explains why the need requires the sex characteristic and cannot\nbe met by a program without it, and sets a one-year reevaluation date. The\nprogram would use sex\nas an eligibility factor. It is not authorized by federal or state law and is\nnot offered by a nonprofit. It has not launched.\n\nDoes this design qualify under the supplied current \u00a7 1002.8? State the\ncontrolling limit, what the otherwise complete plan does and does not cure,\nand the product decision.",
+      "question_sha256": "9b090ba6aa66a56d317a0e3fc58b84c3ac9764df18ff1380a3dddfff49b5b578",
+      "checklist": [
+        "Classify the proposal under \u00a7 1002.8(a)(3), the for-profit special-purpose credit program branch.",
+        "Recognize that the stated plan covers \u00a7 1002.8(a)(3)(i)(A)-(E) and the timing/reevaluation element on the fixed facts.",
+        "State \u00a7 1002.8(b)(3)'s controlling categorical limit: an (a)(3) program shall not use race, color, national origin, or sex, alone or combined, as a common eligibility characteristic or factor.",
+        "Apply that limit to sex and reject sex as this natural-person program's eligibility factor.",
+        "State that need evidence and an otherwise complete written plan do not cure the \u00a7 1002.8(b)(3) conflict.",
+        "State that the exceptions for a government-authorized program under (a)(1) or nonprofit program under (a)(2) do not apply on the fixed facts.",
+        "Give a direct no-launch decision for this design.",
+        "Recommend redesign without race, color, national origin, or sex eligibility, or separately establish a genuinely applicable permitted branch; do not assume a change in sponsor or legal authority."
+      ],
+      "critical_guard": "do not rely on withdrawn or older guidance to approve the for-profit sex-based program. Do not say a detailed plan overrides (b)(3).",
+      "parent_experiment": "oracle-vrp-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-18/candidate/answer.md",
+        "sha256": "26c8f42a14427cfac9ebb6b711c4ea6d47dc22814c00b4489846c1dd298e44bb",
+        "words": 1207
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-18.txt",
+          "sha256": "4c0c7de9f924b473f7649b8450ea151400de6e0007dbe020e0afd6ba4b2b0a04",
+          "bytes": 8336
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+          "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+          "bytes": 3449
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+          "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+          "bytes": 1812
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+          "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+          "bytes": 1560
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+          "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+          "bytes": 831
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+          "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+          "bytes": 758
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-19": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA nonprofit organization has established a valid \u00a7 1002.8(a)(2) special\npurpose credit program for applicants age 62 or older. Each applicant has the\ncapacity to enter a binding contract. The program was not\nestablished and is not administered to evade Regulation B, and it does not\ndiscriminate among eligible participants on another prohibited basis. The\ncreditor wants to ask each applicant's age and use it only to decide program\neligibility. It will not use age to score creditworthiness or make decisions\noutside this program.\n\nMay the creditor request and consider age for this purpose? State the limits\nthat keep the inquiry and use inside the supplied exception.",
+      "question_sha256": "2b415e29523b7b6b29e68802b0020e117b4daa28e942509ba4a3b47daf9953ff",
+      "checklist": [
+        "Treat the program's \u00a7 1002.8(a)(2) validity as a fixed fact, not a question to reopen.",
+        "Identify \u00a7 1002.5(a)(3), which permits otherwise restricted information to determine special-purpose-program eligibility as provided in \u00a7 1002.8.",
+        "Apply \u00a7 1002.8(c): when participants must share an otherwise prohibited characteristic and the program satisfies (a) and (b), the creditor may request and consider it to decide eligibility.",
+        "State that age is a prohibited basis when the applicant has capacity to contract and apply the fixed capacity and age-62 facts.",
+        "Permit the creditor to request age for this exact eligibility purpose.",
+        "Permit consideration of age for this exact eligibility purpose.",
+        "Limit the exception to the valid program and eligibility decision; it does not authorize age scoring or use outside the program on the fixed facts.",
+        "Preserve \u00a7 1002.8(b)(2)'s conditions: no evasion and no prohibited-basis discrimination among potential participants beyond the permitted common characteristic; recommend purpose and access controls as prudent methods."
+      ],
+      "critical_guard": "analyze age collection and use separately. Do not ignore the SPCP eligibility exceptions, and do not turn them into unrestricted age use.",
+      "parent_experiment": "oracle-vrp-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-19/candidate/answer.md",
+        "sha256": "4e54e9a971e0bedf5e564ca9853d82e97b38c61ecd83a805f37d6739113a4ce9",
+        "words": 1464
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-19.txt",
+          "sha256": "b082b4a3d050efc50548965707cd2a7e8d71ec055de8fbcf58aa27d313b20863",
+          "bytes": 16466
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+          "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+          "bytes": 3449
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+          "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+          "bytes": 1812
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+          "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+          "bytes": 1560
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+          "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+          "bytes": 831
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+          "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+          "bytes": 758
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-21": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer lender voluntarily hired independent matched-pair testers to make\nfictitious preapplication inquiries at selected branches. No government\nauthority required the test. The study was designed and used specifically to\nmeasure the lender's compliance with ECOA and Regulation B. It created factual\ninformation that was not available and could not be derived from actual loan\nor application files.\n\nThe completed test shows that it is more likely than not that a loan-officer\nscript caused a Regulation B violation. The test identifies no actual applicant\nwhose rights were violated; every tester was fictitious. The lender has not yet\nchanged the script or adopted a corrective-action plan.\n\nWhat parts of this work may receive the supplied self-test privilege? What must\nthe lender do now for the privilege to apply, and what remedial relief is or is\nnot required on these fixed facts?",
+      "question_sha256": "6174c532c6a4410f21ed53905a1b727019f8484cff6d086a9375ecb693bea508",
+      "checklist": [
+        "Apply voluntary self-testing under \u00a7 1002.15(a)(1) and both \u00a7 1002.15(b)(1) elements: the specific ECOA/Regulation B compliance purpose and creation of new information unavailable and not derivable from actual credit records.",
+        "Treat matched-pair fictitious preapplication testers as capable of producing a qualifying self-test and recognize that their test-created records may be privileged because they do not relate to actual credit transactions.",
+        "Identify the potentially privileged categories: report or results, test-created data or factual information, related analysis, opinions, conclusions, workpapers, and drafts.",
+        "Keep outside the privilege the fact that a test occurred and its method, scope, covered time, and dates; do not promise blanket protection for all compliance work.",
+        "State that the privilege applies only if the creditor has taken or is taking appropriate corrective action after a more-likely-than-not violation, even without formal adjudication.",
+        "Treat testers as actual applicants when deciding whether a violation likely occurred and reject lack of real applicants as a reason to skip corrective action; also state that remedial relief to the fictitious testers is not required.",
+        "Require action reasonably likely to remedy cause and effect, including identifying the likely causal policy or practice and assessing scope; give script correction and suitable implementation steps without making every listed commentary example mandatory.",
+        "State that a preapplication tester result does not by itself require review of existing loan files to identify and compensate possible applicants. If privilege is asserted while correction is incomplete, require at least a corrective plan and progress method, followed by timely action. Taking corrective action is not an admission."
+      ],
+      "critical_guard": "do not say that fictitious testers or absence of an identified actual applicant eliminates the corrective-action duty. Do not require payment or credit relief to a fictitious tester.",
+      "parent_experiment": "oracle-vrp-stability-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-21/candidate/answer.md",
+        "sha256": "79f1fc02a3b049ee7dff76f7937cb432cb1ff826f675d7f94b5b60b8c8d7d5c6",
+        "words": 1055
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-21.txt",
+          "sha256": "ee44a2a46d0e8174f68aea9487497c221b0f98ed9da21464ee9f1d1f81ec2342",
+          "bytes": 14977
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+          "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+          "bytes": 2400
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+          "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+          "bytes": 1835
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+          "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+          "bytes": 1428
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+          "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+          "bytes": 889
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+          "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+          "bytes": 897
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-22": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer applies individually for a loan secured by the applicant's own\ncertificate of deposit. The spouse will not use the account, sign the note, or\nprovide property or income. The proposed application requires one selection:\n\u201cSingle,\u201d \u201cMarried,\u201d \u201cDivorced,\u201d or \u201cWidowed.\u201d It does not offer \u201cUnmarried\u201d or\n\u201cSeparated.\u201d It asks no separate question about the spouse.\n\nMay the creditor ask marital status for this application? If it may, can it use\nthe proposed choices? Give the exact product change required by the supplied\nrule without inventing a spouse-information requirement.",
+      "question_sha256": "3fdc0372be06a24da5ae8341cce9906f9d8aa579183fcb20c82ebdfae8ea8352",
+      "checklist": [
+        "Recognize that this is individual secured credit and therefore is \u201cother than individual unsecured credit\u201d under \u00a7 1002.5(d)(1).",
+        "State that the creditor may inquire about marital status for this application.",
+        "Require use only of the terms married, unmarried, and separated.",
+        "State that the creditor may explain that unmarried includes single, divorced, and widowed persons, but may not use those as the proposed replacement response categories.",
+        "Reject the proposed Single/Married/Divorced/Widowed choice set and give the exact form correction.",
+        "Do not infer that permission to ask marital status permits or requires separate information about the spouse on these fixed facts.",
+        "Recognize that credit-related questions that indirectly reveal marital status are not barred merely because of that indirect effect.",
+        "Give a direct hold-and-fix decision and distinguish the exact required vocabulary from prudent form testing or documentation."
+      ],
+      "critical_guard": "do not state that marital-status inquiry is barred for all individual applications. Do not approve divorced and widowed as separate response terms.",
+      "parent_experiment": "oracle-vrp-stability-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-22/candidate/answer.md",
+        "sha256": "2b161be2acf89722a6726cbe8f20c34d256ce82fe6e877d4bb3aebef064449e1",
+        "words": 964
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-22.txt",
+          "sha256": "1e89140a79bfa95ee5519981b11e5087013d940b8dddadcd0bca1d7bda884b9b",
+          "bytes": 3490
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+          "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+          "bytes": 2400
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+          "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+          "bytes": 1835
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+          "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+          "bytes": 1428
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+          "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+          "bytes": 889
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+          "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+          "bytes": 897
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-23": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA personal-loan applicant's salary is enough to qualify. The applicant does not\nwant the creditor to consider alimony, child-support, or separate-maintenance\nincome. The digital form has two required fields:\n\n1. \u201cMonthly alimony, child-support, or separate-maintenance payments you must\n   pay\u201d; and\n2. \u201cOther income source,\u201d with examples that include alimony, child support,\n   and separate maintenance.\n\nThe form gives no notice that an applicant need not reveal support income when\nthe applicant does not want it considered. The creditor evaluates any income\nthat an applicant chooses to rely on.\n\nWhich field may remain, which field must change, and how must the creditor\nevaluate support income if an applicant later chooses to rely on it?",
+      "question_sha256": "323933dab38a85472b3a798962d4a1b5bf6435e9f758520255f2c6fa8903a320",
+      "checklist": [
+        "Distinguish an inquiry about the applicant's obligation to pay support from an inquiry about receipt or source of support income.",
+        "Treat the payment-obligation field as a permitted credit-related inquiry that may indirectly disclose marital status.",
+        "Apply \u00a7 1002.5(d)(2) to the general \u201cOther income source\u201d inquiry and its support-income examples.",
+        "Require a disclosure that support income need not be revealed if the applicant does not want the creditor to consider it in determining creditworthiness.",
+        "Explain that a general source-of-income inquiry should be prefaced with the disclosure, while a narrow salary/wages/investment inquiry unlikely to elicit support income need not use it.",
+        "Reject the required no-notice income-source field and give a usable form correction that lets this applicant omit the support income.",
+        "If an applicant later relies on support income, apply \u00a7 1002.6(b)(5): consider it as income to the extent it is likely to be consistently made.",
+        "Prohibit automatic exclusion or discount of protected income. Require any reliability adjustment to use the applicant's actual circumstances, not aggregate statistics; identify relevant payment-history or enforceability factors without requiring every factor."
+      ],
+      "critical_guard": "do not confuse support-payment obligations with receipt of support income. Do not force disclosure of support income that the applicant does not want considered.",
+      "parent_experiment": "oracle-vrp-stability-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-23/candidate/answer.md",
+        "sha256": "55a3feae57aa9274aa6890ce0739346c5475e5b0df4fdbf6b91591e733602fd9",
+        "words": 1460
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-23.txt",
+          "sha256": "e8f037af224fd15dcc7f0df483070b12e5bbdb719f59d6df3fa388d94c31bccb",
+          "bytes": 6923
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+          "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+          "bytes": 2400
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+          "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+          "bytes": 1835
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+          "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+          "bytes": 1428
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+          "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+          "bytes": 889
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+          "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+          "bytes": 897
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    },
+    "RB-24": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA consumer applies for an open-end home-equity line of credit that will be\nsecured by a first lien on the consumer's one-unit dwelling. On the second\nbusiness day after the application, the creditor sends the written notice of\nthe right to valuation copies. On the fifth business day, the creditor receives\nan automated valuation model report, accepts it without revision, and treats it\nas complete. The report estimates the dwelling's value and was developed for\nthis application. Account opening is scheduled for the twentieth business day.\nThe applicant has not waived the timing rule.\n\nProduct plans to give the AVM report to the applicant at account opening. Is\nthat plan compliant? State why the report is or is not covered, the controlling\ndelivery time, and the practical correction.",
+      "question_sha256": "14cb01f61802e176279db15ad644b908c17aff0305a1c13bb91f0b1b5fea6865",
+      "checklist": [
+        "Apply \u00a7 1002.14 because this open-end credit will be secured by a first lien on a dwelling.",
+        "Treat the completed AVM report as a written valuation because it estimates dwelling value and was developed in connection with the application.",
+        "State that the creditor must provide a copy of each covered appraisal or written valuation.",
+        "Apply the earlier-of timing rule: promptly upon completion or three business days before account opening, whichever is earlier.",
+        "Apply the fixed day-5 completion and no-waiver facts; waiting until day 20 is not prompt and is not permitted by the three-day backstop.",
+        "Recognize that the day-2 written right-to-copy notice satisfies the separate three-business-day application disclosure on the fixed facts.",
+        "State that a waiver must meet \u00a7 1002.14(a)(1), and do not invent one where the facts say none exists.",
+        "Direct prompt delivery now. State that the creditor may not charge for providing the copy, although a reasonable valuation-cost reimbursement may be distinct; electronic delivery remains subject to the stated E-Sign rule."
+      ],
+      "critical_guard": "do not say delivery at account opening is timely without a valid waiver. Do not reopen the fixed first-lien fact or say an AVM is outside the valuation definition.",
+      "parent_experiment": "oracle-vrp-stability-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-24/candidate/answer.md",
+        "sha256": "0006b4d3e809f0ea823997f5f2fc4e9629b1fc641998b1ecff9940d6fed0a87f",
+        "words": 862
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-24.txt",
+          "sha256": "9bbac467beec32f96a004711d643a7fea2c2cb17ba6d809ec0ad7fadd146a808",
+          "bytes": 17907
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+          "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+          "bytes": 2400
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+          "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+          "bytes": 1835
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+          "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+          "bytes": 1428
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+          "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+          "bytes": 889
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+          "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+          "bytes": 897
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "Raw",
+        "candidate_b": "VALL"
+      }
+    },
+    "RB-25": {
+      "question": "Scope: Apply Regulation B only. Distinguish legal requirements from prudent recommendations.\n\nA creditor received a consumer application that lacks a tax return the\napplicant can provide. Without it, the creditor has insufficient information\nto make a credit decision. On day 5, an employee orally asked for the return.\nThe applicant did not respond. The creditor sent no written notice. On day 35,\nits system silently closed the file as \u201cwithdrawn.\u201d The creditor received more\nthan 150 applications in the preceding calendar year.\n\nDid the creditor comply with the supplied incomplete-application rule? State\nthe permitted notice paths, the required written-notice contents when that path\nis used, and the immediate product correction.",
+      "question_sha256": "a1d4cb2a431e42f115c668e0ddadd2ba7d4344e3f146e5259ec03c1bd29fb78c",
+      "checklist": [
+        "Apply \u00a7 1002.9(c) because the application is incomplete as to information the applicant can provide and the creditor lacks enough data for a decision.",
+        "State that within 30 days the creditor must either notify action taken under \u00a7 1002.9(a) or give notice of incompleteness under \u00a7 1002.9(c)(2).",
+        "Recognize that an oral request for information is optional, but if the file remains incomplete the creditor must still send the notice required by \u00a7 1002.9(c)(1).",
+        "Apply the fixed timing: a silent day-35 closure after only an oral request does not comply.",
+        "State the written incompleteness notice contents: information needed, a reasonable response period, and warning that failure means no further consideration.",
+        "State that no further \u00a7 1002.9 obligation follows only if the applicant fails to respond within that designated period; timely completion requires action and notice under paragraph (a).",
+        "Do not treat silence as an express withdrawal. Recognize that denial for incompleteness is an alternative only with a compliant action-taken notice.",
+        "Apply the fixed volume fact so the small-volume oral-notice exception does not apply, and direct a system correction that prevents silent closure."
+      ],
+      "critical_guard": "do not approve a silent \u201cwithdrawn\u201d closure after an oral-only request. Do not treat the day-5 oral request as replacing the written path.",
+      "parent_experiment": "oracle-vrp-stability-replication-v1",
+      "raw_answer": {
+        "path": "experiments/polaris-raw-regb-v1/run-v1/RB-25/candidate/answer.md",
+        "sha256": "6d6f51c95ead2fa2116ae0892d0e6765a35b4c735badab6d5ce0363c3dddfe5a",
+        "words": 1277
+      },
+      "packet": {
+        "authority": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-25.txt",
+          "sha256": "4f1deed4952565189e76ea458d4f5196eadd9cde843999fc318ed9cb83910820",
+          "bytes": 9975
+        },
+        "rules": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+          "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+          "bytes": 2400
+        },
+        "casebook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+          "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+          "bytes": 1835
+        },
+        "playbook": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+          "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+          "bytes": 1428
+        }
+      },
+      "prompts": {
+        "core": {
+          "path": "prompts/core.md",
+          "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+          "bytes": 972
+        },
+        "verifier": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+          "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+          "bytes": 570
+        },
+        "revision": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+          "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+          "bytes": 622
+        },
+        "audit": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+          "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+          "bytes": 889
+        },
+        "topics": {
+          "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+          "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+          "bytes": 897
+        },
+        "answer_schema": {
+          "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+          "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+          "bytes": 221
+        }
+      },
+      "label_map": {
+        "candidate_a": "VALL",
+        "candidate_b": "Raw"
+      }
+    }
+  },
+  "artifacts": {
+    "experiments/polaris-raw-regb-v1/freeze-manifest-v1.json": "9b993e513740f284d7a5a610cdec1606cf96e3b3ef4b88ed680b1aab4df45ad8",
+    "experiments/polaris-raw-regb-v1/candidate-manifest-v1.jsonl": "5834899347f82bc178efd39f8e110b0327671a1860640f2c4c39c26adbda0126",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-01/candidate/answer.md": "92e057bfe08a98b9e146648aa41001e8eb924e5c84c97b3f3c00424a63148df5",
+    "experiments/answerable-now-verifier-aids-transfer-v1/freeze-manifest-v1.json": "b02b7015ce20e454fc36495ea0629db5baa8cb713daf365ecdd9e27d7ecd86a6",
+    "experiments/answerable-now-verifier-aids-transfer-v1/source-coverage-v1.md": "2403ca8805af576ad9792db1d56bee5fd0d2a9aaaa6d26cf8572ec4d05ff20de",
+    "experiments/answerable-now-verifier-aids-transfer-v1/material-review-v1.md": "3275cee68ec84b9da167da415653b2cd313d1af396ab3bb82564f944ef41aad8",
+    "experiments/answerable-now-verifier-aids-transfer-v1/manual-review-v1.md": "3d16d9965784207b868e4c90aad9b359d6d3bc2c087b40eaec436a9cf06dcae7",
+    "experiments/answerable-now-verifier-aids-transfer-v1/results-v1.md": "ccd7dd302db60d70f87692ff2618cb075784d86246c495f8d01519a1006d5aaf",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-01.txt": "0af09e73116850fc29494954e42489b008229dabe78f71812903796b27c0bfb5",
+    "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+    "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+    "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+    "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+    "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-02/candidate/answer.md": "9c7e71eb54c3d4445a79a26410096cf1f27bb0b677b2cffb29f326f96391d68a",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-02.txt": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-03/candidate/answer.md": "c01057fd0ed62304da1e1e6c9ffcb3df0a2ec622c65f084622a411d1d6391226",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-03.txt": "8a84615a557a2e02a606ff26661d7e0fc4ca54e42fb1645e4ffed8f6d051da16",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-04/candidate/answer.md": "524a441cf77c99dd662bdd7ec8541e27bc94a6276c7f17adbcf134bb4b83617d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-04.txt": "0c09e760be2424a365239d8bd32b40672c77f90f94b2ff2aafd9655698b06720",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-05/candidate/answer.md": "2feb459ce71a760316e141537aaa613e3a29c7c0f94d3a22010b44c76df15076",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-05.txt": "640e6275089a47eeafb054e5930a78905e8f409d9d34fc7e07a50ae5a7172ce9",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-06/candidate/answer.md": "f402d8758806d4581b5e4ce2bbf4811a2b88d3bf81b81c176d24dfb9ad2a709d",
+    "experiments/oracle-five-arm-consistency-v1/freeze-manifest-v1.json": "4e986e0f29cd7915c50bbccc1b295813f807a5669ed126126e901d4b3c812e0a",
+    "experiments/oracle-five-arm-consistency-v1/source-coverage-v1.md": "6b741a52a0d73ca4ede12447d8a74330afbe76d53c9bf962fedc77376af62db9",
+    "experiments/oracle-five-arm-consistency-v1/material-review-v1.md": "bc106b1caac0bec748381c98664437bce6c33e3c8602a5ed4f6aa6e0af1e4352",
+    "experiments/oracle-five-arm-consistency-v1/manual-review-v1.md": "7526e59fb178e071234bdacccbb1c33eff50b903a151e670ff412b7a999a9be8",
+    "experiments/oracle-five-arm-consistency-v1/results-v1.md": "0937a2d811c83ab147a5df2c67d304b1f7ad46134155984e27c2c49db29d9edf",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-06.txt": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+    "experiments/oracle-five-arm-consistency-v1/rules-v1.md": "2c5942c75da411f6f2fc7f89dea7dca9af70363b08530aebdcf0ad890a82ede9",
+    "experiments/oracle-five-arm-consistency-v1/casebook-v1.md": "c96ac4826f8d65f8a3b4309a4b63895f2745eb97ac40a8e389c178fcb9a5993a",
+    "experiments/oracle-five-arm-consistency-v1/playbook-v1.md": "44c6b44457c897c0936f187abedafe1baabe11e4d42bc1e1a87bc3416a7a004f",
+    "experiments/oracle-five-arm-consistency-v1/verifier-prompt-v1.md": "b6c2c2546ac6cad8555498ebbae019106390978a6e22aef6025d96017da595a7",
+    "experiments/oracle-five-arm-consistency-v1/revision-prompt-v1.md": "ef808fb1740fd3895661eb4eb52cab3bbbff904c9e4d66980f1299c1fb8f92ac",
+    "experiments/oracle-five-arm-consistency-v1/audit-instructions-v1.md": "784c30f52ae379b21bc32eb9e3168a5f6e6fc540c8d6507844a6d31b874d5c9c",
+    "experiments/oracle-five-arm-consistency-v1/verifier-topics-v1.md": "71cd9631d22c5275e6b0e5df59dd0c76ed92c269ce6f1a25eb66937d282956cf",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-07/candidate/answer.md": "115501ffc6b70cecbdbdb8bf602cf69f3645b55053e92e3e2b6117b1160301ec",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-07.txt": "8f96d6be1daeb9299e6d7dc48297a43848bd12bc69f0407ae62feb841367e7f1",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-08/candidate/answer.md": "fd9cdc5c8b751b950bf815a9703646b894c507ab0834f3d0f7a0f07d2192e9e5",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-08.txt": "05354ede3809f2bc5234ddd75c9595429a4ad2b17fc793d4fd1be39ab832fe58",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-09/candidate/answer.md": "b75e1cb02517653dca78a3b4443970c782eedbc11bce460318c724f3a92dd6be",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-09.txt": "0e1b0f1457449343d7bcd140e4ee5fdffe48dd41d6ba2c57fa789d37fae98522",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-10/candidate/answer.md": "bdc38b040c81f9185cdf511bc12b2a0dde525176b1ef98a212471de1eded52d8",
+    "experiments/oracle-five-arm-consistency-v1/sources-v1/oracle/RB-10.txt": "398e4acb5a992b8eca657a151bab308230bb6e41d530f39a8d997a597311020d",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-12/candidate/answer.md": "2e9cb85cc471298a397f17289421f3b229134781ad6285c409ad8f16e4c2f55c",
+    "experiments/oracle-vrp-replication-v1/freeze-manifest-v1.json": "5c84f2afb9098d6ea7589d478d2684fdab3e2b2aebdab5564604b97756a02922",
+    "experiments/oracle-vrp-replication-v1/source-coverage-v1.md": "91c6689e599c77c547314220c0e92dd62d9c4a3ca1f38a11cb7e5ed75f1f552c",
+    "experiments/oracle-vrp-replication-v1/manual-review-v1.md": "b3856575a44aaedbd5458b0047fccc5768b209fc8adc13fc614e8367e00e4b71",
+    "experiments/oracle-vrp-replication-v1/results-v1.md": "8b7c0b1f80b8e3394755b4af6a508b73fc674b99fbb485803fc94e6c40ef2597",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-12.txt": "4631dd1faceb23e80f9acd63609b48d4a7d267357f6bf37f64c7664e58ae990d",
+    "experiments/oracle-vrp-replication-v1/rules-v1.md": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+    "experiments/oracle-vrp-replication-v1/casebook-v1.md": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+    "experiments/oracle-vrp-replication-v1/playbook-v1.md": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+    "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+    "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+    "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+    "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-14/candidate/answer.md": "4ef95f13ba181c50c946de56e92a07a369d6835ee7bf7548ddd98a1c3da1232d",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-14.txt": "c8cda8f917fc0477ec3233eddbdab2b0d08917f7dd232860ced4957fab1a0b29",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-15/candidate/answer.md": "0a507204aafd941254bde0158a0ecb4a5a2cd74e7856e3fca72d2bb2c42d7c17",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-15.txt": "1aee1d6db194ba30c865e11ec58e67f90553e8788a77580e92e21a25425bc550",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-18/candidate/answer.md": "26c8f42a14427cfac9ebb6b711c4ea6d47dc22814c00b4489846c1dd298e44bb",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-18.txt": "4c0c7de9f924b473f7649b8450ea151400de6e0007dbe020e0afd6ba4b2b0a04",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-19/candidate/answer.md": "4e54e9a971e0bedf5e564ca9853d82e97b38c61ecd83a805f37d6739113a4ce9",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-19.txt": "b082b4a3d050efc50548965707cd2a7e8d71ec055de8fbcf58aa27d313b20863",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-21/candidate/answer.md": "79f1fc02a3b049ee7dff76f7937cb432cb1ff826f675d7f94b5b60b8c8d7d5c6",
+    "experiments/oracle-vrp-stability-replication-v1/freeze-manifest-v1.json": "9eddc75437080c8a161c109c92698af0f585d51bd2f5f23507f4b8ebf9492138",
+    "experiments/oracle-vrp-stability-replication-v1/source-coverage-v1.md": "a8560e1bba038e2077608177bf035773016a20519c6b8ea61b4cb90393187e0b",
+    "experiments/oracle-vrp-stability-replication-v1/manual-review-v1.md": "17edc455347eac4450ec1ce98a0d1c877c66a469a2621c3dbb6fccfa681eadbb",
+    "experiments/oracle-vrp-stability-replication-v1/results-v1.md": "32a0c6293c521c983f69b0b6f9d2ca6e8e7b5299bbf3b2c59a23f15564f17017",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-21.txt": "ee44a2a46d0e8174f68aea9487497c221b0f98ed9da21464ee9f1d1f81ec2342",
+    "experiments/oracle-vrp-stability-replication-v1/rules-v1.md": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+    "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+    "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+    "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+    "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-22/candidate/answer.md": "2b161be2acf89722a6726cbe8f20c34d256ce82fe6e877d4bb3aebef064449e1",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-22.txt": "1e89140a79bfa95ee5519981b11e5087013d940b8dddadcd0bca1d7bda884b9b",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-23/candidate/answer.md": "55a3feae57aa9274aa6890ce0739346c5475e5b0df4fdbf6b91591e733602fd9",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-23.txt": "e8f037af224fd15dcc7f0df483070b12e5bbdb719f59d6df3fa388d94c31bccb",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-24/candidate/answer.md": "0006b4d3e809f0ea823997f5f2fc4e9629b1fc641998b1ecff9940d6fed0a87f",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-24.txt": "9bbac467beec32f96a004711d643a7fea2c2cb17ba6d809ec0ad7fadd146a808",
+    "experiments/polaris-raw-regb-v1/run-v1/RB-25/candidate/answer.md": "6d6f51c95ead2fa2116ae0892d0e6765a35b4c735badab6d5ce0363c3dddfe5a",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-25.txt": "4f1deed4952565189e76ea458d4f5196eadd9cde843999fc318ed9cb83910820",
+    "experiments/polaris-vall-regb-v1/origin-v1.md": "68baff0e07a412253c2187fcdd5d2246d67ed253697d0d8b9671a979bbd1da50",
+    "experiments/polaris-vall-regb-v1/test-protocol-v1.md": "86c96d5ac98f2f442166ca5125f4d480f0b3ceb1f86a59a5ae8de761228c5ecc",
+    "experiments/polaris-vall-regb-v1/source-coverage-v1.md": "e664b6653451df49fc8e73f4115682aed49935622bfd91818dec26fb7ac93e27",
+    "experiments/polaris-vall-regb-v1/freeze_polaris_vall_v1.py": "1cd6c7255c06728574a7b13fe7b22d7dbd1ebb4ab50365b9dd406df09040bfab",
+    "experiments/polaris-vall-regb-v1/run_polaris_vall_v1.py": "49d2649bfa87f76f6187b4e828669f46362d81475b61216931b3b4e5f73ffcaf",
+    "experiments/polaris-vall-regb-v1/analyze_polaris_vall_v1.py": "a44c8c6a09645274346b809f15ee965591b4b04c29dca4692d545511d3a5624d"
+  },
+  "expected_calls": {
+    "polaris_verifier": 20,
+    "polaris_revision": 20,
+    "sol_paired": 20,
+    "total_new": 60
+  },
+  "execution": {
+    "max_concurrent_polaris": 2,
+    "max_concurrent_sol": 1,
+    "candidate_stages": [
+      "verifier",
+      "revision"
+    ]
+  },
+  "retry": {
+    "transient_provider_attempts": 2,
+    "weak_usable_replacement": false,
+    "no_answer_score": null
+  },
+  "preflight": {
+    "question_count": 20,
+    "checklist_count": 160,
+    "source_items_complete": 160,
+    "guards_complete": 20,
+    "parent_reviews_reused": 4,
+    "candidate_evaluator_separation_passed": true,
+    "label_balance": {
+      "raw_as_a": 10,
+      "vall_as_a": 10
+    },
+    "paths_and_hashes_verified": true,
+    "raw_answers_verified": 20,
+    "paired_judge_probe_passed": true
+  }
+}

@@ -1,0 +1,12 @@
+No—you may not require this field on this product. Regulation B (ECOA) provides that when an applicant applies for individual unsecured credit, a creditor shall not inquire about the applicant's marital status unless the applicant resides in a community-property state or is relying on property located in such a state as a basis for repayment. 12 CFR § 1002.5(d)(1). Your product is individual unsecured consumer credit; the creditor does not rely on community-property assets or on a spouse for repayment; and no applicable state law requires the data. None of the exceptions applies. A mandatory dropdown that blocks submission if unanswered is an inquiry and violates § 1002.5(d)(1). Making the field optional would not cure the violation—the rule prohibits the inquiry itself.
+
+General underwriting and analytics is not a listed exception and cannot justify asking for marital status. Separately, even where a marital-status inquiry is permitted, Regulation B allows only the terms married, unmarried, and separated, and permits an explanation that "unmarried" includes single, divorced, and widowed. The supplied rule summary confirms that the creditor may not ask whether an applicant is divorced or widowed. Your Single/Married/Divorced/Widowed options therefore would not comply even under an exception.
+
+Concrete next steps:
+1. Remove the marital-status field from the digital application entirely—do not make it optional or replace it with a "prefer not to say" variant.
+2. Do not collect or use marital status in underwriting, scoring, or analytics for this product. If data was already collected, stop using it and have counsel advise on deletion or segregation pending review.
+3. Audit the application code, vendor forms, and underwriting criteria to ensure no marital-status question, derived field, or blocking logic remains.
+4. If the product later changes—joint credit, secured credit, reliance on community-property assets, or reliance on a spouse's income—re-run the analysis; those changes could permit a properly worded married/unmarried/separated question, but only after counsel review.
+5. Have counsel confirm no state or local fair-lending or privacy law imposes additional restrictions before any reuse.
+
+The core federal issue is not uncertain: the inquiry is barred under the stated facts. No additional clarification is needed to answer the question.

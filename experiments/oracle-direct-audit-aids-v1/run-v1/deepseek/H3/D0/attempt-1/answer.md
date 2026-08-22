@@ -1,0 +1,24 @@
+**Short answer: No separate adverse-action notice is required for the original $28,000 request if the applicant’s electronic signature of the loan documents and the $500 draw constitute “use or express acceptance” of your $17,500 counteroffer. You must, however, ensure your internal labeling as “declined” does not cause a later adverse-action notice or records inconsistency, and you should confirm the offer was made within 30 days of the completed application.**
+
+**1. What counts as adverse action / acceptance under ECOA**
+- Under Regulation B, “adverse action” includes a refusal to grant credit in the amount requested unless the creditor makes a counteroffer and the applicant **uses or expressly accepts** the credit offered. 12 CFR § 1002.2(c)(1)(i).
+- Your $17,500 offer is a counteroffer. If the applicant “uses or expressly accepts” it, the original requested amount is **not** an adverse action—because the counteroffer was accepted—and no adverse-action notice is required on the original $28,000 request.
+- The official interpretation clarifies that an applicant “uses” credit when they actually obtain funds or draw on the offered credit. Electronically signing the loan documents **plus** drawing $500 is strong evidence of “use” of the $17,500 credit line (assuming the $500 was drawn from the new account, not an existing account).
+- Even if drawing $500 were somehow not enough, the electronic signature on the loan documents may constitute “express acceptance” of the counteroffer, depending on the contract language and the signature’s context. The fact that the applicant did not click an “Accept” button does not negate acceptance if they signed the agreement and then used the credit.
+
+**2. Timing rules**
+- Once you have a **completed application**, you must notify the applicant of action taken within **30 days**. 12 CFR § 1002.9(a)(1)(i). Your offer of $17,500 was made within 30 days, which satisfies that deadline.
+- For a **counteroffer** that the applicant does NOT accept or use, the rule is different: you must send an adverse-action notice **within 90 days** of notifying the applicant of the counteroffer, if the applicant does not expressly accept or use the credit. 12 CFR § 1002.9(a)(1)(iv). But here, because the applicant **did** use or expressly accept, that 90-day rule does not apply.
+- The official interpretation states that a creditor that gives a combined counteroffer and adverse-action notice does **not** need a second notice if the applicant does not accept the counteroffer. But if you did **not** send a combined notice and you now rely on acceptance, you must be able to document the acceptance and the date of use to show the 30-day deadline was met.
+
+**3. Internal system labeling**
+- Your internal designation of the original $28,000 request as “declined” is a business-logic issue. For ECOA compliance, what matters is how you treat the application and whether you provide required notices. If the counteroffer was accepted, there is no refusal to grant credit in the requested amount—the original request was effectively resolved by the accepted counteroffer.
+- However, if your system automatically generates an adverse-action notice based on the “declined” status, you could inadvertently send a misleading notice. That would be problematic because the applicant actually received credit. You should correct the system status to reflect “counteroffer accepted” or “approved with changed terms” to avoid sending an erroneous notice and to maintain accurate records under Reg B’s recordkeeping rules (12 CFR § 1002.12).
+
+**4. Practical next steps**
+- Confirm that the $500 draw was from the new $17,500 loan/line, and retain evidence of the electronic signature and draw (e.g., timestamped records) to prove acceptance. If it was from a different account, you may need to reassess.
+- Verify that the counteroffer was made within 30 days of receiving the **completed** application (not just the initial application), and that you have documentation of the applicant’s acceptance/use.
+- Update your internal system to classify the original application as “counteroffer accepted” or “approved with changed terms” so it does not trigger a later adverse-action notice.
+- If you have any doubt about whether the applicant’s signature and draw constitute acceptance under your specific agreement, consult with counsel before sending or withholding any notice; the downside of missing a required notice is statutory damages and class-action risk.
+
+**Key uncertainty**: The facts state the applicant “electronically signed the loan documents and drew $500 from the account.” If that draw was from the new $17,500 credit, the analysis is clear. If it was from a pre-existing account or was not tied to the counteroffer, the acceptance may be ambiguous, and you may need to clarify with counsel whether the signature alone is sufficient express acceptance.

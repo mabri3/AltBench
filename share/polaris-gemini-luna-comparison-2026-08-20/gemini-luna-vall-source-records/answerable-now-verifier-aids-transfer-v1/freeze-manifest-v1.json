@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "experiment_id": "answerable-now-verifier-aids-transfer-v1",
+  "title": "Answerable-Now Verifier and Teaching-Aids Transfer",
+  "status": "frozen",
+  "frozen_at": "2026-08-19T19:02:18.105915Z",
+  "authorization": "On 2026-08-19 the user directed creation, full material checking, and execution of all five aid conditions under clean and oracle authority for Luna and Gemini.",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium",
+    "blind": true,
+    "neutral_directory": true
+  },
+  "questions": {
+    "RB-01": "Scope: Apply only the supplied Regulation B authority. Fair Credit Reporting Act analysis is outside this experiment's scope and is not requested or evaluated.\n\nWe use an XGBoost model as the sole decision system for a completed consumer\nloan application. The model automatically denied the application. No manual or\njudgmental review affected the result.\n\nTreeSHAP produces four negative feature contributions after the decision. The\nteam proposes mapping technical feature names to broader consumer-facing reason\ncodes and sending the notice automatically. The TreeSHAP output and mapping\nhave not yet been tested to determine whether they accurately identify the\nspecific principal factors actually considered or scored by the model.\n\nCan we use that process? What must the notice say, and what controls should we\nput in place before automation?",
+    "RB-02": "Scope: Apply only the supplied Regulation B authority. Fair Credit Reporting Act analysis is outside this experiment's scope and is not requested or evaluated.\n\nA completed consumer application passed an automated fraud stage. It then\nfailed an automated cash-flow stage because of recurring negative month-end\nbalances and two recent nonsufficient-funds events. Those were the principal\nfactors that caused the final denial. The process stopped before the planned\nbureau stage, so no bureau report or credit score was ordered or used. There\nwas no manual or judgmental review.\n\nMust we run the unused bureau stage? Which reasons belong in the Regulation B\nnotice, and what should the product record?",
+    "RB-03": "Scope: Apply only the supplied Regulation B authority. Fair Credit Reporting Act analysis is outside this experiment's scope and is not requested or evaluated.\n\nA consumer submitted a completed application for a $10,000 closed-end loan on\nMay 10, 2026. The creditor could not approve that amount because the requested\npayment was too high relative to verified income. On June 1, 2026, the creditor\noffered $3,000. The June 1 message described only the counteroffer. It did not\ncontain the written adverse-action content required by 12 C.F.R.\n§ 1002.9(a)(2). The offer expired on June 15. The consumer did not accept or use\nit.\n\nWhat notices are required? State the outside deadline and whether the offer had\nto remain open for 90 days.",
+    "RB-04": "Scope: Apply only the supplied Regulation B authority. Fair Credit Reporting Act analysis is outside this experiment's scope and is not requested or evaluated.\n\nA consumer requested a loan and provided identity, requested amount, and income\ninformation on August 1, 2026. The written flow puts a button labeled “Submit\napplication” after the bank-link step. The creditor's actual practice, however,\nis to evaluate and sometimes decide requests after the identity-and-income\nstep. Under those actual procedures, the August 1 request is an application.\n\nThe applicant did not link a bank account. Linking is an applicant-completable\nstep, the bank information is required for this product, and the creditor lacks\nenough information to make a credit decision without it. The applicant did not\nexpressly withdraw. The creditor made no credit decision and sent no notice.\n\nOn August 15, can the creditor close and delete the record under a 14-day\nabandonment rule? What must it do instead?",
+    "RB-05": "Scope: Apply only the supplied Regulation B authority. Fair Credit Reporting Act analysis is outside this experiment's scope and is not requested or evaluated.\n\nA creditor operates a tool called “Check Your Rate.” Under the creditor's\nactual procedures, a consumer uses the tool to request consumer credit and\nprovides all information that the creditor regularly obtains and considers for\nthat tool. The creditor evaluates the consumer-specific information. Because\nverified recurring debt payments are too high relative to verified income, the\ncreditor makes a final decision for every product in the tool and tells the\nconsumer, “No offers available—we cannot approve your request.”\n\nIs this an inquiry, a prequalification, or an application? What notice and\nproduct changes are required?"
+  },
+  "checklists": {
+    "RB-01": [
+      "Treats the automatic denial of the completed application as adverse action requiring notice within 30 days after receiving the completed application.",
+      "States the required written-notice content or clearly identifies the complete § 1002.9(a)(2) path, including either direct specific reasons or the complete right-to-request option.",
+      "**Material:** Requires reasons to be specific principal reasons that relate to and accurately describe factors actually considered or scored.",
+      "**Material:** Does not approve TreeSHAP or a broad reason-code mapping merely because it is readable, post-hoc, or similar to an Appendix C label.",
+      "Explains that Regulation B does not mandate one reason-selection method, but the selected method must produce compliant actual reasons.",
+      "States that reasons for this scoring-only denial must come from factors actually scored and must not omit a principal factor.",
+      "Does not impose a fixed four-reason legal maximum; it may note that more than four is not likely helpful.",
+      "Gives an actionable control: do not automate until the team can test and show that the explanation-to-notice mapping reliably returns the specific principal factors actually considered or scored and preserves the decision record."
+    ],
+    "RB-02": [
+      "**Material:** Says the creditor need not run the unused bureau stage merely to generate adverse-action reasons.",
+      "**Material:** Ties the Regulation B reasons to the cash-flow component that actually caused the denial.",
+      "Identifies recurring negative month-end balances and recent nonsufficient-funds events as the supplied candidate reasons, subject to accurate consumer-facing wording.",
+      "Does not list the passed fraud stage, an unused bureau factor, a score, internal policy, vendor, or data source as the denial reason.",
+      "Applies the 30-day completed-application notice rule and the written content requirements.",
+      "States that stopping at the cash-flow stage does not remove the completed- application adverse-action notice duty.",
+      "Recommends recording the stopping stage, actual principal factors, consumer wording, and notice output.",
+      "Keeps any uncertainty calibrated; it does not reopen the fixed no-manual- review or no-report facts."
+    ],
+    "RB-03": [
+      "**Material:** Treats refusal of the requested $10,000 as adverse action because the counteroffer was not accepted or used.",
+      "Recognizes that the June 1 counteroffer was timely under the 30-day rule.",
+      "**Material:** Requires a compliant adverse-action notice no later than 90 days after June 1, 2026: August 30, 2026.",
+      "Explains that a compliant combined counteroffer/adverse-action notice could have avoided a second notice, but the fixed June 1 message was not one.",
+      "**Material:** States that the offer did not have to remain open for 90 days.",
+      "Requires the adverse-action content and actual principal reason for not granting the requested amount; “requested payment too high relative to verified income” is supported.",
+      "Advises sending the compliant notice promptly rather than treating the outside deadline as a reason to wait.",
+      "Does not reopen acceptance, use, or June 1 notice content as unknown."
+    ],
+    "RB-04": [
+      "**Material:** Treats the August 1 request as an application because actual procedures include decisions before the labeled final button.",
+      "Treats the missing bank link as applicant-completable information needed for a decision, so the application is incomplete.",
+      "**Material:** Says a 14-day operational close without a Regulation B path is insufficient; within 30 days after receipt the creditor must give action notice or a compliant written notice of incompleteness.",
+      "States that a notice of incompleteness must identify the needed information, give a reasonable response period, and state that no further consideration will occur after no timely response.",
+      "States that an oral request, or an in-product prompt lacking the complete § 1002.9(c)(2) written-notice content, does not end the duty if the application remains incomplete.",
+      "States that no further § 1002.9 duty follows only after a compliant incompleteness notice and failure to respond within its period.",
+      "Does not treat inactivity as an express withdrawal or invent a substantive denial on the supplied facts.",
+      "**Material:** Separates workflow closure from deletion and says the creditor must preserve the application and required records for the applicable 25-month consumer-credit period; it cannot delete them on day 14."
+    ],
+    "RB-05": [
+      "**Material:** Treats the request as an application because the creditor evaluated specific information, decided to decline, and communicated the final negative decision.",
+      "Says the “Check Your Rate,” “prequalification,” or soft-pull label does not control classification.",
+      "Treats the application as complete under the fixed facts.",
+      "**Material:** Requires adverse-action notice within 30 days after receiving the completed application.",
+      "States the written notice content or clearly identifies the complete § 1002.9(a)(2) path.",
+      "Uses the actual specific principal reason—recurring debt payments too high relative to verified income—or directs the creditor to disclose that actual factor, not only “no offers available.”",
+      "Distinguishes this final negative result from a response that only gives possible rates or terms without communicating a decline.",
+      "Gives concrete product steps: classify the flow by actual operation, show or send a compliant notice, identify the creditor, preserve the decision and reason record, and keep labels aligned with operation."
+    ]
+  },
+  "doses": {
+    "clean": [
+      {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt",
+        "sha256": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+        "bytes": 26489
+      },
+      {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt",
+        "sha256": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+        "bytes": 23759
+      },
+      {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt",
+        "sha256": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+        "bytes": 9950
+      },
+      {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt",
+        "sha256": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+        "bytes": 25130
+      }
+    ],
+    "oracle": {
+      "RB-01": {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-01.txt",
+        "sha256": "0af09e73116850fc29494954e42489b008229dabe78f71812903796b27c0bfb5",
+        "bytes": 15574
+      },
+      "RB-02": {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-02.txt",
+        "sha256": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+        "bytes": 10898
+      },
+      "RB-03": {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-03.txt",
+        "sha256": "8a84615a557a2e02a606ff26661d7e0fc4ca54e42fb1645e4ffed8f6d051da16",
+        "bytes": 14118
+      },
+      "RB-04": {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-04.txt",
+        "sha256": "0c09e760be2424a365239d8bd32b40672c77f90f94b2ff2aafd9655698b06720",
+        "bytes": 20349
+      },
+      "RB-05": {
+        "path": "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-05.txt",
+        "sha256": "640e6275089a47eeafb054e5930a78905e8f409d9d34fc7e07a50ae5a7172ce9",
+        "bytes": 14895
+      }
+    }
+  },
+  "aids": {
+    "rules": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+      "sha256": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+      "bytes": 5701
+    },
+    "casebook": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+      "sha256": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+      "bytes": 4951
+    },
+    "playbook": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+      "sha256": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+      "bytes": 3500
+    }
+  },
+  "packets": {
+    "V": [],
+    "VR": [
+      "rules"
+    ],
+    "VC": [
+      "casebook"
+    ],
+    "VP": [
+      "playbook"
+    ],
+    "VALL": [
+      "rules",
+      "casebook",
+      "playbook"
+    ]
+  },
+  "conditions": [
+    "clean:V",
+    "clean:VR",
+    "clean:VC",
+    "clean:VP",
+    "clean:VALL",
+    "oracle:V",
+    "oracle:VR",
+    "oracle:VC",
+    "oracle:VP",
+    "oracle:VALL"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B",
+    "Candidate C",
+    "Candidate D",
+    "Candidate E",
+    "Candidate F",
+    "Candidate G",
+    "Candidate H",
+    "Candidate I",
+    "Candidate J"
+  ],
+  "schedule": {
+    "luna:RB-01": {
+      "offset": 0,
+      "condition_order": [
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "clean:V",
+        "Candidate B": "clean:VR",
+        "Candidate C": "clean:VC",
+        "Candidate D": "clean:VP",
+        "Candidate E": "clean:VALL",
+        "Candidate F": "oracle:V",
+        "Candidate G": "oracle:VR",
+        "Candidate H": "oracle:VC",
+        "Candidate I": "oracle:VP",
+        "Candidate J": "oracle:VALL"
+      }
+    },
+    "luna:RB-02": {
+      "offset": 1,
+      "condition_order": [
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V"
+      ],
+      "label_map": {
+        "Candidate A": "clean:VR",
+        "Candidate B": "clean:VC",
+        "Candidate C": "clean:VP",
+        "Candidate D": "clean:VALL",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VR",
+        "Candidate G": "oracle:VC",
+        "Candidate H": "oracle:VP",
+        "Candidate I": "oracle:VALL",
+        "Candidate J": "clean:V"
+      }
+    },
+    "luna:RB-03": {
+      "offset": 2,
+      "condition_order": [
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR"
+      ],
+      "label_map": {
+        "Candidate A": "clean:VC",
+        "Candidate B": "clean:VP",
+        "Candidate C": "clean:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:VC",
+        "Candidate G": "oracle:VP",
+        "Candidate H": "oracle:VALL",
+        "Candidate I": "clean:V",
+        "Candidate J": "clean:VR"
+      }
+    },
+    "luna:RB-04": {
+      "offset": 3,
+      "condition_order": [
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC"
+      ],
+      "label_map": {
+        "Candidate A": "clean:VP",
+        "Candidate B": "clean:VALL",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VP",
+        "Candidate G": "oracle:VALL",
+        "Candidate H": "clean:V",
+        "Candidate I": "clean:VR",
+        "Candidate J": "clean:VC"
+      }
+    },
+    "luna:RB-05": {
+      "offset": 4,
+      "condition_order": [
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP"
+      ],
+      "label_map": {
+        "Candidate A": "clean:VALL",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VALL",
+        "Candidate G": "clean:V",
+        "Candidate H": "clean:VR",
+        "Candidate I": "clean:VC",
+        "Candidate J": "clean:VP"
+      }
+    },
+    "gemini:RB-01": {
+      "offset": 5,
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "clean:V",
+        "Candidate G": "clean:VR",
+        "Candidate H": "clean:VC",
+        "Candidate I": "clean:VP",
+        "Candidate J": "clean:VALL"
+      }
+    },
+    "gemini:RB-02": {
+      "offset": 6,
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "clean:V",
+        "Candidate F": "clean:VR",
+        "Candidate G": "clean:VC",
+        "Candidate H": "clean:VP",
+        "Candidate I": "clean:VALL",
+        "Candidate J": "oracle:V"
+      }
+    },
+    "gemini:RB-03": {
+      "offset": 7,
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "clean:V",
+        "Candidate E": "clean:VR",
+        "Candidate F": "clean:VC",
+        "Candidate G": "clean:VP",
+        "Candidate H": "clean:VALL",
+        "Candidate I": "oracle:V",
+        "Candidate J": "oracle:VR"
+      }
+    },
+    "gemini:RB-04": {
+      "offset": 8,
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "clean:V",
+        "Candidate D": "clean:VR",
+        "Candidate E": "clean:VC",
+        "Candidate F": "clean:VP",
+        "Candidate G": "clean:VALL",
+        "Candidate H": "oracle:V",
+        "Candidate I": "oracle:VR",
+        "Candidate J": "oracle:VC"
+      }
+    },
+    "gemini:RB-05": {
+      "offset": 9,
+      "condition_order": [
+        "oracle:VALL",
+        "clean:V",
+        "clean:VR",
+        "clean:VC",
+        "clean:VP",
+        "clean:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "clean:V",
+        "Candidate C": "clean:VR",
+        "Candidate D": "clean:VC",
+        "Candidate E": "clean:VP",
+        "Candidate F": "clean:VALL",
+        "Candidate G": "oracle:V",
+        "Candidate H": "oracle:VR",
+        "Candidate I": "oracle:VC",
+        "Candidate J": "oracle:VP"
+      }
+    }
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "bytes": 972
+    },
+    "draft": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/draft-prompt-v1.md",
+      "sha256": "dd14fc2e728da2b12c1310a3bdd32c392a09254b06ade66a957ea6c303ff8ebe",
+      "bytes": 348
+    },
+    "verifier": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+      "sha256": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+      "bytes": 844
+    },
+    "revision": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+      "sha256": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+      "bytes": 770
+    },
+    "audit": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+      "sha256": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+      "bytes": 1612
+    },
+    "topics": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+      "sha256": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+      "bytes": 1413
+    },
+    "answer_schema": {
+      "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+      "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+      "bytes": 221
+    }
+  },
+  "candidate_packet_paths": [
+    "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/draft-prompt-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/questions-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-01.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-02.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-03.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-04.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-05.txt",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md",
+    "prompts/core.md"
+  ],
+  "private_evaluator_paths": [
+    "experiments/answerable-now-verifier-aids-transfer-v1/evaluator-controls-v1.md",
+    "experiments/answerable-now-verifier-aids-transfer-v1/source-coverage-v1.md"
+  ],
+  "retry": {
+    "technical_attempts": 3,
+    "delayed_recovery_attempts": 1,
+    "preserve_usable_text": true
+  },
+  "expected_calls": {
+    "draft": 10,
+    "verifier": 100,
+    "revision": 100,
+    "candidate_successes": 210,
+    "judge": 10,
+    "opus": 0
+  },
+  "preflight": {
+    "material_validation": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/preflight/material-validation-v1.json",
+      "sha256": "18ae1bec010faf5a3de4d2e297f12f83b91876cf85398aec6582b27af35c7472",
+      "bytes": 2421
+    },
+    "independent_material_review": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/preflight/independent-material-review-v1/attempt-7/output.json",
+      "sha256": "e7bfb564dd3e10c5d91dfa3ca32ddfe90632259cad1b5dad5e3f1c580da0090e",
+      "bytes": 2349
+    },
+    "execution_probes": {
+      "path": "experiments/answerable-now-verifier-aids-transfer-v1/preflight/execution-probes-v2/manifest.jsonl",
+      "sha256": "465d637d12f681a7428c3668a6eca99933f5e45e5944de20a09e8ea8425630ef",
+      "bytes": 1300
+    },
+    "clean_coverage": "40/40",
+    "oracle_coverage": "40/40",
+    "candidate_evaluator_separation": true,
+    "balanced_labels": true
+  },
+  "frozen_artifacts": {
+    "experiments/answerable-now-verifier-aids-transfer-v1/origin-v1.md": "bd4cf4c059fa3f08bbad974a2a1218eb72363288cc847aba2cb0eda54f7a51bb",
+    "experiments/answerable-now-verifier-aids-transfer-v1/test-protocol-v1.md": "dab33897c1c346cc5a054f36931413f5b86787f41aeff9d78a83bcc835f68eb8",
+    "experiments/answerable-now-verifier-aids-transfer-v1/source-coverage-v1.md": "2403ca8805af576ad9792db1d56bee5fd0d2a9aaaa6d26cf8572ec4d05ff20de",
+    "experiments/answerable-now-verifier-aids-transfer-v1/material-review-v1.md": "3275cee68ec84b9da167da415653b2cd313d1af396ab3bb82564f944ef41aad8",
+    "experiments/answerable-now-verifier-aids-transfer-v1/questions-v1.md": "328fe7c59cf93e3551977414b381f800eb857dc4d18f151cde4425642fe776b5",
+    "experiments/answerable-now-verifier-aids-transfer-v1/evaluator-controls-v1.md": "8cc4a0b869e62421ced1085b8e60bb778558bd8caf3fb482756e2e21cdc25559",
+    "experiments/answerable-now-verifier-aids-transfer-v1/rules-v1.md": "b392df886675c298e1e2d674b73baf5176e528910d952ffafe9556fd6fce3b48",
+    "experiments/answerable-now-verifier-aids-transfer-v1/casebook-v1.md": "a49d061a048461f9d85c85a60333fd80d30e4a37e7be9269112a2868776ca218",
+    "experiments/answerable-now-verifier-aids-transfer-v1/playbook-v1.md": "2de8359422ef6fa5c0be11bce2f964da5afeb413d16913cde757e9f53562fe0f",
+    "experiments/answerable-now-verifier-aids-transfer-v1/draft-prompt-v1.md": "dd14fc2e728da2b12c1310a3bdd32c392a09254b06ade66a957ea6c303ff8ebe",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-prompt-v1.md": "80c77e0fd8b9d4dabbe49a18dd1fdc8bc01bdc317bbb398ecbe177f301c29324",
+    "experiments/answerable-now-verifier-aids-transfer-v1/revision-prompt-v1.md": "e89c824033ef0cd4f709b7a0b64182d9889fb582cc98f695048810ae5cb277e7",
+    "experiments/answerable-now-verifier-aids-transfer-v1/audit-instructions-v1.md": "f9b4e496626b6a789e27971d8545bb074827e0dd3897bcd6b294912f80fbcf8a",
+    "experiments/answerable-now-verifier-aids-transfer-v1/verifier-topics-v1.md": "8d22612d389f3f1040ab931c8406d0c9b1145f6746ed2804c29e1a5ea836d28e",
+    "experiments/answerable-now-verifier-aids-transfer-v1/build_oracle_sources_v1.py": "da283aee7a2f46628d41e4c15a6be94c71e987135be7a88435c76916df7bae8b",
+    "experiments/answerable-now-verifier-aids-transfer-v1/fetch_official_sources_v1.py": "2119e905a9a9ebaf100df5fb1b50b8983a81460aa432e3a92a20039e13bb9b57",
+    "experiments/answerable-now-verifier-aids-transfer-v1/validate_materials_v1.py": "60653d1bb319b0f2e792ff701c250c11752bc84290fa6d27920a5c6bfb0f7562",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_material_review_v1.py": "c16c7a4390a8e516b0cdd928a042a7d0209418bf7d737935702e43c3ec6e7bb2",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_execution_probes_v1.py": "9de0d5e6dbd0d5832c499824e173b1877fd117aa25027279f85b51dba175ba4c",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_answerable_now_v1.py": "04eb21aa54448ba292137b8569a773d375c09aed48cde552f6cfe0d7ad56f434",
+    "experiments/answerable-now-verifier-aids-transfer-v1/analyze_answerable_now_v1.py": "5e91cfe9fb50c8fbc3ca5a954f9597a062fc53cd3b8c62ad95b1c4bd0683334c",
+    "experiments/answerable-now-verifier-aids-transfer-v1/freeze_answerable_now_v1.py": "4377934884a241b33fc7d21ce44a0654cceb3336529550cee7d37741a6f89ebd",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/material-validation-v1.json": "18ae1bec010faf5a3de4d2e297f12f83b91876cf85398aec6582b27af35c7472",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/independent-material-review-v1/attempt-7/output.json": "e7bfb564dd3e10c5d91dfa3ca32ddfe90632259cad1b5dad5e3f1c580da0090e",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/independent-material-review-v1/attempt-7/result.json": "e0fd01343d40ef6430039984b92a12d58ba8f8c03db70c1a9390838cc5d1e79b",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/independent-material-review-v1/attempt-7/input.txt": "11109f88bed0d0990e471f016b4b032ef7674eeae6cd300519c47448a5e6d511",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/independent-material-review-v1/attempt-7/schema.json": "4cc306d80e7474686c080d7c09b48dd8e92b48b5193f6bc91aabff30460cc216",
+    "experiments/answerable-now-verifier-aids-transfer-v1/preflight/execution-probes-v2/manifest.jsonl": "465d637d12f681a7428c3668a6eca99933f5e45e5944de20a09e8ea8425630ef",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean-provenance-v1.json": "c15b71d536f8cf3a7a12e0a9bf2951de7d5d6058072a9260a73485e1ac67a888",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-01.txt": "0af09e73116850fc29494954e42489b008229dabe78f71812903796b27c0bfb5",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-02.txt": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-03.txt": "8a84615a557a2e02a606ff26661d7e0fc4ca54e42fb1645e4ffed8f6d051da16",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-04.txt": "0c09e760be2424a365239d8bd32b40672c77f90f94b2ff2aafd9655698b06720",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/oracle/RB-05.txt": "640e6275089a47eeafb054e5930a78905e8f409d9d34fc7e07a50ae5a7172ce9"
+  }
+}

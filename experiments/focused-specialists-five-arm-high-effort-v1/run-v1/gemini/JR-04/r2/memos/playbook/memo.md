@@ -1,0 +1,7 @@
+1. Controlling Roles & Branch: The sibling is solely an emergency/business-continuity contact with no transaction, ownership, or repayment role. Controlling branch: Permissible purpose for obtaining a consumer report (Rule Summary § 6; FCRA §§ 1681b, 1681b(f)).
+
+2. Rule & Application: A report user must establish a statutory permissible purpose (e.g., consumer written instructions, a credit transaction involving the consumer, or a consumer-initiated business transaction) before pulling a report. A lender's desire to evaluate risk or potential backup repayment does not create a permissible purpose. Because the sibling provided no written instructions, is not an applicant or guarantor, offered no collateral, and initiated no transaction, the lender cannot obtain the report now.
+
+3. Errors & Irrelevant Branches to Avoid: Do not treat emergency contact information as joint intent, a guaranty, or written authorization. Do not treat prospective risk assessment as a permissible purpose. Avoid irrelevant branches such as spousal signature rules (§ 1002.7(d)), property-access instruments, or adverse action notices.
+
+4. Product Controls & Lawyer Follow-up: Enforce a hard system block preventing consumer report pulls on emergency contact fields. Ensure § 1681e purpose certifications match validated applicant/guarantor roles. If backup support is needed, follow lawful additional-party qualification procedures and obtain written instructions or an executed guaranty before requesting a report.

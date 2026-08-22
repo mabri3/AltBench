@@ -1,0 +1,5 @@
+1. Do not treat B as needing a separate e-signature. The matched rules allow a distinct affirmative act, and they do not require one specific electronic control. B’s authenticated, contemporaneous joint-application statement and retained record can establish intent.
+2. Do not invent that B is A’s spouse, guarantor, property owner, or separately liable party.
+3. Exclude spouse-signature, cosigner, guarantor, collateral-access, and consumer-report branches. The facts concern joint-applicant intent only.
+4. The advice is incomplete unless it states that the creditor must preserve clear evidence linking B’s statement to the application and made at the required time.
+5. Safest correction: permit treatment as a joint application without a second e-signature, provided the creditor retains the authenticated call record and can show B’s affirmative joint intent before completion or evaluation.

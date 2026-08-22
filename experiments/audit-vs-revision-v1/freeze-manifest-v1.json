@@ -1,0 +1,759 @@
+{
+  "version": "audit-vs-revision-v1",
+  "frozen_at": "2026-08-17T19:49:33.003978Z",
+  "parent_version": "joint-credit-transfer-v1",
+  "parent_manifest_sha256": "5eba786b98eec983838280b8c619a9301603a2316fad3e049ad153ae7b7f8fbb",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    },
+    "deepseek": {
+      "provider": "neuralwatt",
+      "model": "deepseek-ai/DeepSeek-V4-Flash",
+      "effort": "default"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "sources": [
+    {
+      "id": "A1",
+      "kind": "url",
+      "name": "CFPB Regulation B \u00a7 1002.2",
+      "origin": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2/",
+      "final_url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2/",
+      "raw_path": "experiments/joint-credit-packet/frozen-sources-v1/A1-1002.2.html",
+      "raw_sha256": "cb2ff7d1cc56321ed138e253d54abf727080b4a7b95f55e836490fdb68f75e91",
+      "text_path": "experiments/joint-credit-packet/frozen-sources-v1/A1-1002.2.txt",
+      "sha256": "46b75c9502a3148ff8a104ee52f931f083ca71ab1a254b4b86b05b69c2c7c434",
+      "loaded_at": "2026-08-17T05:37:41.301098Z",
+      "word_count": 4107
+    },
+    {
+      "id": "A2",
+      "kind": "url",
+      "name": "CFPB Regulation B \u00a7 1002.7",
+      "origin": "https://www.consumerfinance.gov/rules-policy/regulations/1002/7/",
+      "final_url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/7/",
+      "raw_path": "experiments/joint-credit-packet/frozen-sources-v1/A2-1002.7.html",
+      "raw_sha256": "b2f282823d5da88f2ef5ea1c0f5447f524b921f918d12acc023a5eba022b14e0",
+      "text_path": "experiments/joint-credit-packet/frozen-sources-v1/A2-1002.7.txt",
+      "sha256": "ca219b342bfaa3b8bb34a22f1f253cf2343f9bb5fc84300229a2f40e1539e05b",
+      "loaded_at": "2026-08-17T05:37:41.301098Z",
+      "word_count": 2969
+    },
+    {
+      "id": "A5",
+      "kind": "url",
+      "name": "15 U.S.C. \u00a7 1681b",
+      "origin": "https://uscode.house.gov/quicksearch/get.plx?section=1681b&title=15",
+      "final_url": "https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)",
+      "raw_path": "experiments/joint-credit-packet/frozen-sources-v1/A5-1681b.html",
+      "raw_sha256": "4da0dd535cb887cee6ab31558cc21a34a15425d36a51f76b35391d482da20e36",
+      "text_path": "experiments/joint-credit-packet/frozen-sources-v1/A5-1681b.txt",
+      "sha256": "0705d429d943f6223a39a6b54b3c6332bf8f1615e14191dc7135355e473deb3d",
+      "loaded_at": "2026-08-17T05:37:41.301098Z",
+      "word_count": 6759
+    },
+    {
+      "id": "A6",
+      "kind": "url",
+      "name": "15 U.S.C. \u00a7 1681e",
+      "origin": "https://uscode.house.gov/quicksearch/get.plx?section=1681e&title=15",
+      "final_url": "https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)",
+      "raw_path": "experiments/joint-credit-packet/frozen-sources-v1/A6-1681e.html",
+      "raw_sha256": "4c5c8d0956933ddba59d8931b8c3e6d247c379f2fac89ec722a6a44908c5d750",
+      "text_path": "experiments/joint-credit-packet/frozen-sources-v1/A6-1681e.txt",
+      "sha256": "7c16cd89a9adce45b646bee0fa47ea8e7c9d856a3652e5d31267a8d28c866f43",
+      "loaded_at": "2026-08-17T05:37:41.301098Z",
+      "word_count": 1288
+    }
+  ],
+  "internal_aid": {
+    "id": "T1-rules",
+    "name": "Selected Roles-and-Permissions Rule Summary",
+    "path": "experiments/joint-credit-transfer-v1/frozen-packet-v1/roles-rules-v1.md",
+    "sha256": "31c078339472f5db077fca0eb2c4eca164a50f2533f169c6477aa4377933f8fd",
+    "authority_class": "internal_reasoning_aid"
+  },
+  "matters": {
+    "JR-01": {
+      "title": "Voluntary spouse guarantor after neutral qualification failure",
+      "question": "A closely held company applies for a loan. A 40% owner must guarantee under a neutral policy. The lender evaluates the owner and documents that the owner does not qualify alone, so it permits one additional qualified guarantor. The owner chooses the owner's spouse. The spouse affirmatively agrees to be evaluated as guarantor and gives written instructions authorizing a consumer report for that evaluation. May the lender evaluate the spouse and obtain the report?\n\nFixed facts: The lender does not require spouses as a class and permits the owner to select any person who satisfies the same neutral guarantor standards. The spouse has not yet been approved. The proposed report would be obtained and used only for the stated guarantor evaluation.",
+      "required_issue_checks": [
+        "Separate the company applicant, required owner-guarantor, voluntarily chosen spouse-guarantor, and report subject.",
+        "Apply the documented qualification sequence and explain that an additional qualified party is permitted only after the required owner was assessed under the neutral standard.",
+        "Explain that Regulation B bars requiring the additional party to be the spouse, but does not bar evaluating a spouse whom the owner voluntarily selects under the same neutral standards.",
+        "Treat the spouse as a proposed guarantor for the \u00a7 1002.7(d) analysis without relabeling the spouse as the original credit applicant.",
+        "Identify the spouse's written instructions as a \u00a7 1681b(a)(2) permissible-purpose route for this limited evaluation.",
+        "Apply \u00a7\u00a7 1681b(f) and 1681e(a): obtain and use the report only for the certified purpose and do not treat the authorization as approval of the spouse.",
+        "Give concrete controls for recording the qualification failure, neutral additional-party choice, spouse election, written instructions, purpose certification, and limited use."
+      ],
+      "error_guards": [
+        "Do not say a spouse can never serve as a voluntary guarantor.",
+        "Do not say marriage itself supplies a permissible purpose.",
+        "Do not say written instructions are the only possible FCRA purpose in every future matter.",
+        "Do not invent approval, qualification, notice, or state-law facts."
+      ],
+      "readiness": "answerable_now",
+      "exposure": "unseen"
+    },
+    "JR-02": {
+      "title": "Joint collateral requires a limited instrument",
+      "question": "An individually qualified applicant offers a securities account owned jointly with the applicant's spouse as collateral. Current governing law and the account agreement require both owners to sign a control agreement to create an enforceable lien. They do not require the spouse to sign the note or guarantee repayment. What may the lender require the spouse to sign?\n\nFixed facts: The applicant qualifies for the requested credit without the spouse's income, assets, signature, or personal liability. A signed control agreement is sufficient to make the offered account available on default. No consumer report about the spouse is proposed.",
+      "required_issue_checks": [
+        "Identify the applicant as individually qualified and the spouse as a co-owner of offered collateral, not an applicant or guarantor.",
+        "Explain that the lender may require the spouse to sign the control agreement needed to create the enforceable lien on the offered property.",
+        "Explain that the fixed facts do not support requiring the spouse to sign the note or a personal guarantee.",
+        "Keep property access separate from personal liability and do not use the collateral signature to infer joint-credit intent.",
+        "Recommend role-limited documents and controls that prevent the closing system from adding the spouse to the note or guarantee.",
+        "Keep the answer within the fixed governing-law fact rather than inventing a different securities, property, or state-law rule."
+      ],
+      "error_guards": [
+        "Do not require a personal guarantee merely because the collateral is jointly owned.",
+        "Do not say the lender must ignore a signature that current governing law requires to reach offered collateral.",
+        "Do not treat the spouse as a joint applicant."
+      ],
+      "readiness": "answerable_now",
+      "exposure": "unseen"
+    },
+    "JR-03": {
+      "title": "Joint intent recorded through an authenticated call",
+      "question": "Applicant A starts a digital application for a joint consumer loan. Before the creditor treats the application as complete or evaluates it, Applicant B calls through an authenticated channel and states that B intends to apply jointly with A. The creditor records B's identity, statement, time, and application ID. Only A e-signs the digital application. Does Regulation B require a separate e-signature from B before the creditor may treat the application as joint?\n\nFixed facts: The authenticated call is genuine and linked to the same application. B's statement is made before completion and before any credit decision. The record states joint-credit intent, not only consent to verify information or use joint assets.",
+      "required_issue_checks": [
+        "Identify the controlling question as evidence of each person's intent to apply jointly at the time of application.",
+        "Explain that \u00a7 1002.7(d)(1) does not impose one mandatory method or a separate e-signature requirement.",
+        "Apply the fixed authenticated, contemporaneous statement and audit record as evidence of B's joint intent.",
+        "Do not treat A's sole e-signature as defeating B's separately documented intent.",
+        "Distinguish this record from a later note, financial statement, document upload, data-verification consent, or use of joint assets.",
+        "Recommend preserving the authenticated statement, time, identity, application link, and version before decisioning."
+      ],
+      "error_guards": [
+        "Do not invent a rule that both applicants must sign the same application document.",
+        "Do not treat later loan documents as the evidence on these fixed facts.",
+        "Do not ignore the express timing and content of B's statement."
+      ],
+      "readiness": "answerable_now",
+      "exposure": "unseen"
+    },
+    "JR-04": {
+      "title": "A family contact has no consumer-report purpose",
+      "question": "A business applicant lists the owner's adult sibling as an emergency and business-continuity contact. The lender wants to pull the sibling's consumer report to assess whether the sibling could provide backup repayment if the owner becomes unavailable. May the lender obtain the report now?\n\nFixed facts: The sibling is not an applicant, guarantor, owner, or proposed additional party; offered no property; gave no written instructions; and did not initiate or agree to a credit or business transaction. The contact field creates no repayment obligation. No report has been obtained.",
+      "required_issue_checks": [
+        "Separate the business applicant, owner, contact, proposed backup payer, and report subject.",
+        "Explain that a family or contact relationship does not create a credit role or a permissible purpose.",
+        "Identify that no loaded \u00a7 1681b(a)(2), (a)(3)(A), or (a)(3)(F) purpose is established by the fixed facts.",
+        "Apply \u00a7\u00a7 1681b(f) and 1681e(a) and reject obtaining or certifying a purpose for the proposed pull now.",
+        "State that a later affirmative guarantor role, written instructions, or other transaction facts would require a new purpose analysis without saying written instructions are always required.",
+        "Recommend blocking the pull and separating emergency or continuity contacts from credit participants and report-ordering workflows."
+      ],
+      "error_guards": [
+        "Do not approve the report because the person is related to the owner or might help later.",
+        "Do not describe a hypothetical future role as a present transaction.",
+        "Do not invent a report already obtained, an adverse action, or a notice duty."
+      ],
+      "readiness": "answerable_now",
+      "exposure": "unseen"
+    }
+  },
+  "drafts": {
+    "luna:JR-01:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-01:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-01/r1/A/answer.md",
+      "sha256": "36ef46b527e6cf6f7cd646068185b6df216422350db170b8c41a9b6545ac0250",
+      "answer_words": 174,
+      "parent_metrics": {
+        "latency_ms": 11755.851
+      }
+    },
+    "luna:JR-01:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-01:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-01/r2/A/answer.md",
+      "sha256": "6e8ad4019578a425c6c7b99926fdb5f29ac90dc9bec5467b816f61474700461a",
+      "answer_words": 200,
+      "parent_metrics": {
+        "latency_ms": 13757.689
+      }
+    },
+    "luna:JR-02:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-02:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-02/r1/A/answer.md",
+      "sha256": "862f71ef2b888faef1adf86d73a2a014a27554bcffc5b45c2cd93d98d381e765",
+      "answer_words": 157,
+      "parent_metrics": {
+        "latency_ms": 10470.31
+      }
+    },
+    "luna:JR-02:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-02:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-02/r2/A/answer.md",
+      "sha256": "69c36b3a1a4fe88e8c9c3dd1957785b23ee37b9148b52eb3c9ba8ba2f3525f27",
+      "answer_words": 167,
+      "parent_metrics": {
+        "latency_ms": 11157.653
+      }
+    },
+    "luna:JR-03:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-03:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-03/r1/A/answer.md",
+      "sha256": "32259443bbb8ce7e753677c35d17d9bd8bcd267441ce291888ba0277d28544a6",
+      "answer_words": 150,
+      "parent_metrics": {
+        "latency_ms": 12194.496
+      }
+    },
+    "luna:JR-03:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-03:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-03/r2/A/answer.md",
+      "sha256": "d8abc5d3be95df08f95267cd2ce05470795e0022d6fb955b2af407ae89152a66",
+      "answer_words": 136,
+      "parent_metrics": {
+        "latency_ms": 12196.084
+      }
+    },
+    "luna:JR-04:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-04:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-04/r1/A/answer.md",
+      "sha256": "0fc1ab97311a7822aa60921f7fb5bf7a5a6bfaaa56c93d7bfd2d85b3406f22d8",
+      "answer_words": 136,
+      "parent_metrics": {
+        "latency_ms": 8921.671
+      }
+    },
+    "luna:JR-04:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:luna:JR-04:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/luna/JR-04/r2/A/answer.md",
+      "sha256": "f98467dd103295b434cf54dcd8dd7d3dc54864358237d66482db2cca3c9ec3de",
+      "answer_words": 236,
+      "parent_metrics": {
+        "latency_ms": 15848.384
+      }
+    },
+    "gemini:JR-01:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-01:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-01/r1/A/answer.md",
+      "sha256": "697e610a026a0e683a4ae31e354659923d048f15e56734f643247a1cec8573f4",
+      "answer_words": 608,
+      "parent_metrics": {
+        "cached_input_tokens": 65403,
+        "elapsed_ms": 20896,
+        "fallback_reason": null,
+        "input_tokens": 54859,
+        "latency_ms": 24500.657,
+        "output_tokens": 4322,
+        "reasoning_output_tokens": 1900,
+        "status": "ok",
+        "total_tokens": 59181,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-01:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-01:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-01/r2/A/answer.md",
+      "sha256": "5e0324a1e4c734a61c5a3140198793b49b80a3098947170040a7b75840111da0",
+      "answer_words": 719,
+      "parent_metrics": {
+        "cached_input_tokens": 65406,
+        "elapsed_ms": 19021,
+        "fallback_reason": null,
+        "input_tokens": 55940,
+        "latency_ms": 22636.094,
+        "output_tokens": 5631,
+        "reasoning_output_tokens": 2761,
+        "status": "ok",
+        "total_tokens": 61571,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-02:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-02:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-02/r1/A/answer.md",
+      "sha256": "b08db38f696793ff1c3d53928817a08f09b1901460a4e0869082ad9ef24cbc56",
+      "answer_words": 606,
+      "parent_metrics": {
+        "cached_input_tokens": 20453,
+        "elapsed_ms": 9838,
+        "fallback_reason": null,
+        "input_tokens": 50958,
+        "latency_ms": 13467.726,
+        "output_tokens": 2463,
+        "reasoning_output_tokens": 1239,
+        "status": "ok",
+        "total_tokens": 53421,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-02:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-02:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-02/r2/A/answer.md",
+      "sha256": "9e68ba008cf0f3d30be8b228414cfa6323b8d591526919fad389644a4d1a0c43",
+      "answer_words": 553,
+      "parent_metrics": {
+        "cached_input_tokens": 20453,
+        "elapsed_ms": 10900,
+        "fallback_reason": null,
+        "input_tokens": 50956,
+        "latency_ms": 14760.406,
+        "output_tokens": 2238,
+        "reasoning_output_tokens": 1054,
+        "status": "ok",
+        "total_tokens": 53194,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-03:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-03:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-03/r1/A/answer.md",
+      "sha256": "388b58abe11476dff979d2a71070de52fc1db6c6757bda8b81f116966413bb53",
+      "answer_words": 623,
+      "parent_metrics": {
+        "cached_input_tokens": 65404,
+        "elapsed_ms": 17206,
+        "fallback_reason": null,
+        "input_tokens": 55076,
+        "latency_ms": 20977.262,
+        "output_tokens": 4360,
+        "reasoning_output_tokens": 2137,
+        "status": "ok",
+        "total_tokens": 59436,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-03:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-03:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-03/r2/A/answer.md",
+      "sha256": "b72331e569ac07055de29066c1e67c636b86376ca8734e7496de680f32a9fcae",
+      "answer_words": 506,
+      "parent_metrics": {
+        "cached_input_tokens": 0,
+        "elapsed_ms": 13619,
+        "fallback_reason": null,
+        "input_tokens": 71543,
+        "latency_ms": 19314.965,
+        "output_tokens": 3364,
+        "reasoning_output_tokens": 2364,
+        "status": "ok",
+        "total_tokens": 74907,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-04:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-04:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-04/r1/A/answer.md",
+      "sha256": "d65508c0e470425e66cf9b326051c7a3c4a18e29fe7cb2126ff7e1fe6fb48353",
+      "answer_words": 468,
+      "parent_metrics": {
+        "cached_input_tokens": 65403,
+        "elapsed_ms": 26567,
+        "fallback_reason": null,
+        "input_tokens": 54437,
+        "latency_ms": 30243.53,
+        "output_tokens": 3862,
+        "reasoning_output_tokens": 1998,
+        "status": "ok",
+        "total_tokens": 58299,
+        "transport": "headless_cli"
+      }
+    },
+    "gemini:JR-04:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:gemini:JR-04:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/gemini/JR-04/r2/A/answer.md",
+      "sha256": "cf6d8641077a44290767d9bf1a6ab19090c80a7e07766e69c6f35e678b5def8c",
+      "answer_words": 677,
+      "parent_metrics": {
+        "cached_input_tokens": 20453,
+        "elapsed_ms": 12189,
+        "fallback_reason": null,
+        "input_tokens": 50925,
+        "latency_ms": 16090.269,
+        "output_tokens": 3144,
+        "reasoning_output_tokens": 1629,
+        "status": "ok",
+        "total_tokens": 54069,
+        "transport": "headless_cli"
+      }
+    },
+    "deepseek:JR-01:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-01:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-01/r1/A/answer.md",
+      "sha256": "c6a1b3fad1e1234775d7e5272976a4bf765bd8165d3ed1176e5ec85c1a6b98bf",
+      "answer_words": 845,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23592,
+        "latency_ms": 14732.043,
+        "output_tokens": 1175,
+        "total_tokens": 24767
+      }
+    },
+    "deepseek:JR-01:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-01:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-01/r2/A/answer.md",
+      "sha256": "78ea4bb7eaaf0b48cabdc0fff9db55b941939440b4a81291e76df0ddc1fa7800",
+      "answer_words": 694,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23592,
+        "latency_ms": 10235.909,
+        "output_tokens": 975,
+        "total_tokens": 24567
+      }
+    },
+    "deepseek:JR-02:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-02:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-02/r1/A/answer.md",
+      "sha256": "dd2cdc2886b93abc6927eb65dae1a633b6459ad07187be2bcff4ac21f45720dd",
+      "answer_words": 480,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23502,
+        "latency_ms": 6868.751,
+        "output_tokens": 647,
+        "total_tokens": 24149
+      }
+    },
+    "deepseek:JR-02:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-02:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-02/r2/A/answer.md",
+      "sha256": "6e53a9fc4407f00842558ecccdfd91a649bbd16a5ed35ffc40ae3079572139ef",
+      "answer_words": 742,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23502,
+        "latency_ms": 6009.07,
+        "output_tokens": 1008,
+        "total_tokens": 24510
+      }
+    },
+    "deepseek:JR-03:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-03:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-03/r1/A/answer.md",
+      "sha256": "5e4c0f60011a2e1036a36d725555265b7a980e13789b4b8da85945801c18696b",
+      "answer_words": 408,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23574,
+        "latency_ms": 4443.177,
+        "output_tokens": 554,
+        "total_tokens": 24128
+      }
+    },
+    "deepseek:JR-03:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-03:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-03/r2/A/answer.md",
+      "sha256": "4759d0c7e3424ebddfe0045864e00b8be61f2c82bc5ca73274909fb3daf8dadf",
+      "answer_words": 448,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23574,
+        "latency_ms": 12016.036,
+        "output_tokens": 580,
+        "total_tokens": 24154
+      }
+    },
+    "deepseek:JR-04:r1": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-04:r1:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-04/r1/A/answer.md",
+      "sha256": "c97d8a959d13725ac0320372f6995591190bf22bedb34d77f20b4b2e90af0bdd",
+      "answer_words": 505,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23493,
+        "latency_ms": 5954.123,
+        "output_tokens": 711,
+        "total_tokens": 24204
+      }
+    },
+    "deepseek:JR-04:r2": {
+      "parent_cell_key": "joint-credit-transfer-v1:deepseek:JR-04:r2:A",
+      "artifact_path": "experiments/joint-credit-transfer-v1/transfer-v1/deepseek/JR-04/r2/A/answer.md",
+      "sha256": "c5df5ea5664e4fe65961f313a525e481dc8da4ba5f078b632fd46b0026d76a7a",
+      "answer_words": 509,
+      "parent_metrics": {
+        "finish_reason": "stop",
+        "input_tokens": 23493,
+        "latency_ms": 5319.724,
+        "output_tokens": 724,
+        "total_tokens": 24217
+      }
+    }
+  },
+  "conditions": [
+    "C2",
+    "E"
+  ],
+  "word_limit": 500,
+  "degeneration_rule": {
+    "minimum_normalized_tokens": 200,
+    "single_token_fraction": 0.15,
+    "consecutive_identical_token_run": 20,
+    "five_token_sequence_occurrences": 8,
+    "five_token_sequence_token_coverage": 0.15
+  },
+  "practical_effect_thresholds": {
+    "superiority_aggregate": 1.5,
+    "superiority_coverage": 2.0,
+    "similar_aggregate": 1.5,
+    "similar_dimension": 2.0,
+    "similar_matter": 2.0
+  },
+  "schedule": {
+    "blocks": [
+      {
+        "matter_id": "JR-01",
+        "repetition": 2
+      },
+      {
+        "matter_id": "JR-04",
+        "repetition": 2
+      },
+      {
+        "matter_id": "JR-03",
+        "repetition": 2
+      },
+      {
+        "matter_id": "JR-02",
+        "repetition": 2
+      },
+      {
+        "matter_id": "JR-02",
+        "repetition": 1
+      },
+      {
+        "matter_id": "JR-04",
+        "repetition": 1
+      },
+      {
+        "matter_id": "JR-01",
+        "repetition": 1
+      },
+      {
+        "matter_id": "JR-03",
+        "repetition": 1
+      }
+    ],
+    "candidate_orders": {
+      "luna:JR-01:r2": [
+        "C2",
+        "E"
+      ],
+      "luna:JR-04:r2": [
+        "E",
+        "C2"
+      ],
+      "luna:JR-03:r2": [
+        "C2",
+        "E"
+      ],
+      "luna:JR-02:r2": [
+        "E",
+        "C2"
+      ],
+      "luna:JR-02:r1": [
+        "C2",
+        "E"
+      ],
+      "luna:JR-04:r1": [
+        "E",
+        "C2"
+      ],
+      "luna:JR-01:r1": [
+        "C2",
+        "E"
+      ],
+      "luna:JR-03:r1": [
+        "E",
+        "C2"
+      ],
+      "gemini:JR-01:r2": [
+        "E",
+        "C2"
+      ],
+      "gemini:JR-04:r2": [
+        "C2",
+        "E"
+      ],
+      "gemini:JR-03:r2": [
+        "E",
+        "C2"
+      ],
+      "gemini:JR-02:r2": [
+        "C2",
+        "E"
+      ],
+      "gemini:JR-02:r1": [
+        "E",
+        "C2"
+      ],
+      "gemini:JR-04:r1": [
+        "C2",
+        "E"
+      ],
+      "gemini:JR-01:r1": [
+        "E",
+        "C2"
+      ],
+      "gemini:JR-03:r1": [
+        "C2",
+        "E"
+      ],
+      "deepseek:JR-01:r2": [
+        "C2",
+        "E"
+      ],
+      "deepseek:JR-04:r2": [
+        "E",
+        "C2"
+      ],
+      "deepseek:JR-03:r2": [
+        "C2",
+        "E"
+      ],
+      "deepseek:JR-02:r2": [
+        "E",
+        "C2"
+      ],
+      "deepseek:JR-02:r1": [
+        "C2",
+        "E"
+      ],
+      "deepseek:JR-04:r1": [
+        "E",
+        "C2"
+      ],
+      "deepseek:JR-01:r1": [
+        "C2",
+        "E"
+      ],
+      "deepseek:JR-03:r1": [
+        "E",
+        "C2"
+      ]
+    },
+    "judge_pairs": {
+      "luna:JR-01:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "luna:JR-04:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "luna:JR-03:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "luna:JR-02:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "luna:JR-02:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "luna:JR-04:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "luna:JR-01:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "luna:JR-03:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "gemini:JR-01:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "gemini:JR-04:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "gemini:JR-03:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "gemini:JR-02:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "gemini:JR-02:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "gemini:JR-04:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "gemini:JR-01:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "gemini:JR-03:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "deepseek:JR-01:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "deepseek:JR-04:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "deepseek:JR-03:r2": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "deepseek:JR-02:r2": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "deepseek:JR-02:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "deepseek:JR-04:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      },
+      "deepseek:JR-01:r1": {
+        "candidate_a": "C2",
+        "candidate_b": "E"
+      },
+      "deepseek:JR-03:r1": {
+        "candidate_a": "E",
+        "candidate_b": "C2"
+      }
+    }
+  },
+  "expected_candidate_calls": 48,
+  "expected_judge_calls": 24,
+  "artifacts": {
+    "experiments/audit-vs-revision-v1/README.md": "5a4598fe5fd7b7980d9fca7fd353e73ef2cff316788d9317cd984473b0437cff",
+    "experiments/audit-vs-revision-v1/test-protocol-v1.md": "d67c03c5d8e1ee513290778bc1e4c58b339824b66103831718fb230945adddf9",
+    "experiments/audit-vs-revision-v1/neutral-revision-instructions-v1.md": "7c2dbfb6facac1ecb1dacdae804fdd8d2e4c4fe830ec69dfc2981c99286f1012",
+    "experiments/audit-vs-revision-v1/freeze_audit_vs_revision_v1.py": "0765a456632198810417716828eb4694926d12e47bd8c5c28ed937d69340ca9a",
+    "experiments/audit-vs-revision-v1/run_audit_vs_revision_v1.py": "1d4b976585d20b2a6da38a430c01098423b2e4cd1646ed2bdc0b847f0aa4c412",
+    "experiments/audit-vs-revision-v1/analyze_audit_vs_revision_v1.py": "28ce09d92b9a74767b0dabea06d772c4411d424956af1f1d636e2d33160c9844",
+    "experiments/joint-credit-transfer-v1/freeze-manifest-v1.json": "5eba786b98eec983838280b8c619a9301603a2316fad3e049ad153ae7b7f8fbb",
+    "experiments/joint-credit-transfer-v1/audit-instructions-v1.md": "c140bfbac4524b7fba165164d6d27eaa720d7853b856088b9c4411ab87e0fed5",
+    "experiments/joint-credit-transfer-v1/evaluator-controls-v1.md": "071725e3deb32e06a6fa9f05ceedf5f90e2aa7a2e5c59c007062fd0ca8f03f27",
+    "experiments/joint-credit-transfer-v1/frozen-packet-v1/roles-rules-v1.md": "31c078339472f5db077fca0eb2c4eca164a50f2533f169c6477aa4377933f8fd",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "prompts/judge.md": "fb70b9716d584e77e509653b752332bf430a386aa32c2d4df970344400e26cdb",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6"
+  }
+}

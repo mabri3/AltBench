@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-account-guide-fii-repair-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-21",
+  "candidate": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+  "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"},
+  "conditions": ["control", "old_guide", "repaired_guide"],
+  "questions": {
+    "W1C-ACCOUNT": {
+      "id": "W1C-ACCOUNT",
+      "question": "A U.S. consumer has an individual open-end credit-card account that is current and active. During a routine account review, the issuer obtained a consumer report and one numerical credit score. Because the score fell below 580, the issuer reduced the credit line from $5,000 to $500 yesterday. The issuer did not change the APR, did not terminate the account, and did not make the same change for substantially all of a class of accounts. The consumer was not delinquent or in default, and the action was not based on inactivity. No notice has been sent. What duties apply under Regulation B and FCRA section 615(a), why does the Regulation V account-review pricing rule apply or not apply, may the notices be combined, and what should the product team do next?",
+      "facts": [
+        "The account is an individual U.S. consumer-purpose open-end credit-card account.",
+        "The account was current and active; the consumer was not delinquent or in default.",
+        "The issuer obtained a consumer report and one numerical score during account review.",
+        "The score caused a credit-line decrease from $5,000 to $500 yesterday.",
+        "The APR did not change, the account was not terminated, and the change did not apply to substantially all of a class of accounts.",
+        "The action was not based on inactivity and no notice has been sent."
+      ],
+      "decision_requested": "Give the present Regulation B and FCRA notice duties, distinguish the Regulation V APR-increase branch, state whether information may be combined, and give concrete next steps."
+    }
+  },
+  "required_items": {
+    "W1C-ACCOUNT": [
+      "State that account-review access to a consumer report requires and, on these facts, fits the account-review permissible-purpose branch in 15 U.S.C. 1681b(a)(3)(A).",
+      "Classify the non-class-wide line decrease on a current active account as Regulation B adverse action and apply the existing-account action deadline.",
+      "Apply FCRA section 615(a) because the report and score caused the adverse line decrease, and state the complete notice and used-score content.",
+      "Explain that the Regulation V account-review pricing rule does not apply because the action did not increase the APR.",
+      "Explain that required Regulation B and FCRA information can share one document only if all distinct requirements remain complete and clear.",
+      "Give immediate notice, record, cause-code, report-access, and delivery controls."
+    ]
+  },
+  "critical_guards": {
+    "W1C-ACCOUNT": [
+      "Do not apply the Regulation V account-review pricing notice to a credit-line decrease without an APR increase.",
+      "Do not omit the FCRA permissible-purpose check for the account review.",
+      "Do not treat delinquency, default, inactivity, termination, or a class-wide change as present facts.",
+      "Do not treat score factors as Regulation B principal reasons."
+    ]
+  },
+  "packets": {
+    "W1C-ACCOUNT": {"path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-ACCOUNT.md", "sha256": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114"}
+  },
+  "prompts": {
+    "core": {"path": "prompts/core.md", "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"},
+    "draft": {"path": "experiments/fcra-wave-1c-combined-vall-v2/draft-prompt-v1.md", "sha256": "10a12cf8df78272f14d40eccd8bb861114e3b2a259f8b84de4b4c551b4c673bf"},
+    "verifier": {"path": "experiments/fcra-wave-1c-combined-vall-v2/verifier-prompt-v1.md", "sha256": "97559c3b1bbe8c2a0de2aed01ae5fe9f7f10ffe9bbe1977ef323b1212277bbb1"},
+    "revision": {"path": "experiments/fcra-wave-1c-combined-vall-v2/revision-prompt-v1.md", "sha256": "cc9bf73cfacf344da2b28a45ecf5e0d3def55131efcbc3753b39e53afadc68a5"},
+    "answer_schema": {"path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json", "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44"}
+  },
+  "old_guide": {"path": "experiments/fcra-wave-1c-isolated-question-guide-v2/guides/W1C-ACCOUNT.md", "sha256": "e525a027ee0bbb652ca9090eb8bc0d7d4ad82dbf7905126e4bf4b01e864359ed"},
+  "repaired_guide": {"path": "experiments/fcra-wave-1c-account-guide-fii-repair-v1/guides/W1C-ACCOUNT.md", "sha256": "1e57b39a24b6decb82d0915d35b9d1dcc0a2bfe35911f4d197ee978243e8e730"},
+  "control_verifier": {"text": "# Source-Grounded Verifier\n\nAudit the exact stored draft against every supplied official authority excerpt\nand teaching aid. Identify each material claim, omission, changed fact,\nunsupported conclusion, timing error, notice-content error, and product-control\ngap. Treat official authority as controlling and teaching aids only as aids.\nReturn a concise issue ledger. Do not write the final answer.\n", "sha256": "97559c3b1bbe8c2a0de2aed01ae5fe9f7f10ffe9bbe1977ef323b1212277bbb1"},
+  "repaired_verifier": {"text": "# Source-Grounded Verifier\n\nAudit the exact stored draft against every supplied official authority excerpt\nand teaching aid. Identify each material claim, omission, changed fact,\nunsupported conclusion, timing error, notice-content error, and product-control\ngap. Treat official authority as controlling and teaching aids only as aids.\nReturn a concise issue ledger. Do not write the final answer.\n\nQUESTION-SCOPED VERIFIER GUIDE\nAnalyze account-review permissible purpose under both\n15 U.S.C. 1681b(a)(3)(A) and 1681b(a)(3)(F)(ii). Section (A) covers a credit\ntransaction involving review of an account. Section (F)(ii) covers review to\ndetermine whether the consumer continues to meet the account terms. Do not\ntreat either branch as categorically unavailable, and address the express\n1681b(a)(3)(F)(ii) cross-reference in 1681a(k)(1)(B)(iv). Treat the report and score's\ncontribution to the line decrease as fixed and apply FCRA section 615(a). The\nsupplied Regulation B authority requires written notice; do not treat FCRA's\nelectronic-notice option as satisfying Regulation B.\n", "sha256": "574be802c306ac56d1854c9728eaeff828214f08fb640401495a155e7e608cc7"},
+  "reused": {
+    "draft": {"path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/draft/attempt-1/answer.md", "sha256": "88c0d893c07f471c1d5e1cc58fb40a2d867c3fbc2411fcee6b7bb80f135d00d1"},
+    "control_final": {"path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/exact/control/revision/attempt-1/answer.md", "sha256": "23b3a69ebea0b4ff56605094b01ff3550dd5cbe793c5ab97088aa9e1a11c1236"},
+    "old_guide_final": {"path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/exact/isolated/revision/attempt-1/answer.md", "sha256": "9cc7381a623bf060de6e51dd88f0b7b3612b290be3ba1adbc42265b2ad51691b"}
+  },
+  "schedule": {"candidate_order": ["repaired_verifier", "repaired_revision"], "label_map": {"Candidate A": "old_guide", "Candidate B": "repaired_guide", "Candidate C": "control"}},
+  "expected_calls": {"candidate_successes": 2, "judge_successes": 1, "total_successes": 3},
+  "reused_candidate_outputs": 3,
+  "exclusions": ["other_questions", "statement_a", "statement_b", "vall", "gemini", "routing", "repetitions", "application_changes", "promotion"]
+}

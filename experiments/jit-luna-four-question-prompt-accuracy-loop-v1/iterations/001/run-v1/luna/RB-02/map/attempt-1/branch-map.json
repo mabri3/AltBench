@@ -1,0 +1,72 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage?",
+      "branches": [
+        {
+          "test": "Whether supplied Regulation B authority requires ordering or using a consumer report or credit score after an application is finally denied at an earlier automated stage.",
+          "rule": "RB1 requires notice after a completed application and specifies notice content. It does not require completing a planned bureau stage after an earlier final denial.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "assessment": "No supplied Regulation B rule requires running the unused bureau stage. The application was finally denied before that stage, and no report or score was ordered or used.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "Because the application was complete, the notice deadline is tied to receipt of the completed application; the reasons must come from the automated component that caused the denial.",
+      "source_ids": [
+        "RB1"
+      ]
+    },
+    {
+      "description": "The planned bureau stage is not a source of notice reasons because no report or score was ordered or used. The cash-flow factors remain independently applicable notice reasons.",
+      "source_ids": [
+        "RB1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "RB1 does not state whether any separate operational, recordkeeping, or validation rule requires running a planned but unused bureau stage.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F4",
+        "F6"
+      ]
+    },
+    {
+      "description": "RB1 does not specify product-record fields, retention periods, audit requirements, or system-evidence requirements.",
+      "source_ids": [
+        "RB1"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that no supplied Regulation B authority requires running the unused bureau stage.",
+    "Treat the application as complete and apply the 30-day adverse-action notice deadline.",
+    "Provide a written adverse-action notice with the required ECOA and agency disclosures, plus either specific reasons or the permitted right-to-reasons disclosure.",
+    "Use the principal cash-flow factors actually considered or scored: recurring negative month-end balances and two recent nonsufficient-funds events.",
+    "Do not state that a bureau report, credit score, or bureau-stage factor caused the denial.",
+    "Do not use only generic reasons such as internal standards, policies, or failure to achieve a qualifying score.",
+    "Recognize that RB1 supplies no express product-record or retention rule; at most, the record should support the accurate, factor-based reasons required by the notice rule."
+  ]
+}

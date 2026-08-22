@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-branch-map-account-smoke-v4",
+  "status": "frozen",
+  "frozen_at": "2026-08-22",
+  "candidate": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna",
+    "effort": "medium"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "question": {
+    "id": "W1C-ACCOUNT",
+    "question": "A U.S. consumer has an individual open-end credit-card account that is current and active. During a routine account review, the issuer obtained a consumer report and one numerical credit score. Because the score fell below 580, the issuer reduced the credit line from $5,000 to $500 yesterday. The issuer did not change the APR, did not terminate the account, and did not make the same change for substantially all of a class of accounts. The consumer was not delinquent or in default, and the action was not based on inactivity. No notice has been sent. What duties apply under Regulation B and FCRA section 615(a), why does the Regulation V account-review pricing rule apply or not apply, may the notices be combined, and what should the product team do next?",
+    "facts": [
+      "The account is an individual U.S. consumer-purpose open-end credit-card account.",
+      "The account was current and active; the consumer was not delinquent or in default.",
+      "The issuer obtained a consumer report and one numerical score during account review.",
+      "The score caused a credit-line decrease from $5,000 to $500 yesterday.",
+      "The APR did not change, the account was not terminated, and the change did not apply to substantially all of a class of accounts.",
+      "The action was not based on inactivity and no notice has been sent."
+    ],
+    "decision_requested": "Give the present Regulation B and FCRA notice duties, distinguish the Regulation V APR-increase branch, state whether information may be combined, and give concrete next steps."
+  },
+  "packet": {
+    "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-ACCOUNT.md",
+    "sha256": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114"
+  },
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map.md",
+      "sha256": "b9ff6460c2274f94503169a3e2bd007fc8aa1609892b9932ebeedccc250a031c"
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision.md",
+      "sha256": "7cdd00222cce9658d804b1ed62a3ff6a99bc85c25de09d26c395d9b6ff2a6d4a"
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44"
+    }
+  },
+  "resolved_input": {
+    "path": "experiments/jit-branch-map-account-smoke-v4/resolved-input-v1.json",
+    "sha256": "2efbdea96ac948753d10331fed27fe11060c1304ee0c8afcce4cbf761225ce29"
+  },
+  "map_schema": {
+    "path": "experiments/jit-branch-map-account-smoke-v4/branch-map-schema-v1.json",
+    "sha256": "b1a044bc3e85fee0d0035f3f171d85a6ac9043a0d8b51eb7ebe5c60ce573c422"
+  },
+  "stored": {
+    "draft": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/draft/attempt-1/answer.md",
+      "sha256": "88c0d893c07f471c1d5e1cc58fb40a2d867c3fbc2411fcee6b7bb80f135d00d1"
+    }
+  },
+  "map_required_items": [
+    "Regulation B adverse action, supplied exclusions, and 30-day existing-account timing.",
+    "Regulation B written content, actual reasons, and separate FCRA score factors.",
+    "FCRA permissible purpose: A24 closed-list frame, A25 account-review path, A26 continued-terms path, and A2 cross-reference; do not make A26 exclusive and preserve uncertainty.",
+    "FCRA section 615(a): report causation, adverse-action notice, CRA contact, A6 60-day free-report right, dispute right, and used-score fields.",
+    "Regulation V requires an APR increase; A20 is a separate exception.",
+    "A combined written notice preserves distinct Regulation B reasons and FCRA score factors.",
+    "Answer checks include notice delivery, report-access purpose, actual reasons, score metadata, and records."
+  ],
+  "map_guards": [
+    "No Regulation V application without an APR increase.",
+    "No categorical exclusion of A25 or A26.",
+    "No invented facts.",
+    "No substitution of FCRA score factors for Regulation B principal reasons.",
+    "No outside law, prior output, human guide, or private checks.",
+    "The map call does not write a user-facing answer; the revision call does."
+  ],
+  "answer_required_items": [
+    "State that account-review access to a consumer report requires and, on these facts, fits the account-review permissible-purpose branch in 15 U.S.C. 1681b(a)(3)(A).",
+    "Classify the non-class-wide line decrease on a current active account as Regulation B adverse action and apply the existing-account action deadline.",
+    "Apply FCRA section 615(a) because the report and score caused the adverse line decrease, and state the complete notice and used-score content.",
+    "Explain that the Regulation V account-review pricing rule does not apply because the action did not increase the APR.",
+    "Explain that required Regulation B and FCRA information can share one document only if all distinct requirements remain complete and clear.",
+    "Give immediate notice, record, cause-code, report-access, and delivery controls."
+  ],
+  "answer_guards": [
+    "Do not apply the Regulation V account-review pricing notice to a credit-line decrease without an APR increase.",
+    "Do not omit the FCRA permissible-purpose check for the account review.",
+    "Do not treat delinquency, default, inactivity, termination, or a class-wide change as present facts.",
+    "Do not treat score factors as Regulation B principal reasons."
+  ],
+  "expected_calls": {
+    "luna_map_successes": 1,
+    "luna_revision_successes": 1,
+    "sol_score_successes": 1,
+    "total_successes": 3
+  },
+  "frozen_artifacts": {
+    "src/altbench/jit_branch_map.py": "96f63edeba13fa5fbfb02a21b578aff40535d064ad85dcdff63df3a0a36ec34a",
+    "prompts/jit-branch-map.md": "b9ff6460c2274f94503169a3e2bd007fc8aa1609892b9932ebeedccc250a031c",
+    "prompts/jit-branch-map-revision.md": "7cdd00222cce9658d804b1ed62a3ff6a99bc85c25de09d26c395d9b6ff2a6d4a",
+    "experiments/jit-branch-map-account-smoke-v4/resolved-input-v1.json": "2efbdea96ac948753d10331fed27fe11060c1304ee0c8afcce4cbf761225ce29",
+    "experiments/jit-branch-map-account-smoke-v4/branch-map-schema-v1.json": "b1a044bc3e85fee0d0035f3f171d85a6ac9043a0d8b51eb7ebe5c60ce573c422",
+    "experiments/jit-branch-map-account-smoke-v4/origin-v1.md": "3a26eb84ed132ffe7483fa5ff34d9d93e6412b0ae5f3a016ce5cb2bcad75720b",
+    "experiments/jit-branch-map-account-smoke-v4/test-protocol-v1.md": "3ebf03514f4ef6bffd4ab1c30f9c2af42d18c4f9f54a24646485b3b372cb64ec",
+    "experiments/jit-branch-map-account-smoke-v4/source-coverage-v1.md": "27660be1e7e9adab1b1a7e4dfa451ee57b73af50122b655d74c1f5a23a9d0691",
+    "experiments/jit-branch-map-account-smoke-v4/prepare_freeze_v1.py": "2e2dd2d0a0f147181a0efca1c89fecdf0529f945f038785ae9547d2eaa6e9543",
+    "experiments/jit-branch-map-account-smoke-v4/preflight_check_v1.py": "93ae21738632a3c9c689a17ca0559eaa37b8226fc564eb26a95b0ed6f5fd641b",
+    "experiments/jit-branch-map-account-smoke-v4/run_jit_v1.py": "f79ea045820d836ef51c1464b1818bb04dab0f143734042e35bb5438dd0b4201",
+    "experiments/jit-branch-map-account-smoke-v4/score_final_v1.py": "fe097be708616ecf62248e3b7d69f8c1241e45a949c8849b4e397de95de1b113",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-ACCOUNT.md": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114",
+    "experiments/jit-branch-map-account-smoke-v2/run_comparison_v1.py": "fbcee5f00cec0084f6bb8409432485b7439093f68cf904f0a0b7765e4e6ae0d8",
+    "experiments/jit-branch-map-account-smoke-v3/sol-score-v1/score_jit_v1.py": "45436f9a245c26a13db973fd5bdb5ef2607aec46c7dae5023470c35797ba41ef"
+  },
+  "exclusions": [
+    "comparators",
+    "other_answers",
+    "other_questions",
+    "other_models",
+    "repetitions",
+    "application_change",
+    "default_change",
+    "commit",
+    "push",
+    "deployment"
+  ]
+}

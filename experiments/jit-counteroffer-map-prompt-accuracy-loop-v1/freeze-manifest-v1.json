@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-counteroffer-map-prompt-accuracy-loop-v1",
+  "title": "JIT counteroffer map-prompt legal-accuracy loop",
+  "created_on": "2026-08-22",
+  "status": "complete",
+  "models": [
+    {"role": "candidate", "provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    {"role": "judge", "provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"}
+  ],
+  "target_question": "W1C-COUNTEROFFER",
+  "fixed_component": {
+    "path": "src/altbench/jit_branch_map.py",
+    "sha256": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734"
+  },
+  "winning_prompts": {
+    "map": {"path": "prompts/jit-branch-map-v6.md", "sha256": "aac3302430524defa56c5c2d8bbf27ecc6abaa4c91c918e5c5289da8dd66cc8a"},
+    "revision": {"path": "prompts/jit-branch-map-revision-v17.md", "sha256": "608f4b737b6cfe8133f203f62ddac071f92c25b3bf5239baba6c6d2a06caf3fd"}
+  },
+  "winning_artifacts": {
+    "map": {"path": "experiments/jit-counteroffer-map-prompt-accuracy-loop-v1/iterations/006/run-v1/luna/W1C-COUNTEROFFER/map/attempt-1/branch-map.json", "sha256": "99e5465cf4d220991623d555c006bc7f07116bad92ae68fadc4c7a0c2d784e61"},
+    "answer": {"path": "experiments/jit-counteroffer-map-prompt-accuracy-loop-v1/iterations/006/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md", "sha256": "d20b9615b481d36c21ddd283c38d56eed55822ab981647ae53027c92633979d8"}
+  },
+  "expected_calls": {
+    "per_completed_iteration": {"map": 1, "revision": 1, "judge": 1},
+    "maximum_completed_iterations": 100,
+    "maximum_successful_calls": 300
+  },
+  "actual_calls": {
+    "completed_iterations": 6,
+    "map_successes": 6,
+    "revision_successes": 6,
+    "judge_successes": 6,
+    "technical_retries": 0
+  },
+  "stop_rule": {"legal_accuracy_at_least": 95, "maximum_completed_iterations": 100, "observed_legal_accuracy": 97, "stopped_at_iteration": 6},
+  "preflight": {"all_six_iterations_passed": true, "source_coverage_passed": true, "candidate_evaluator_separation_passed": true, "fresh_context_per_call": true}
+}

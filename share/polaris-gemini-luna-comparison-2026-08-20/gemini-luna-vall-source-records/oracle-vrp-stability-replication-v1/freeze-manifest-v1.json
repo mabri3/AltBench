@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "experiment_id": "oracle-vrp-stability-replication-v1",
+  "title": "Oracle Verifier-Packet Stability Replication",
+  "status": "frozen",
+  "frozen_at": "2026-08-20T03:19:06.736652Z",
+  "authorization": "User authorized a new full test with new questions and all required supporting work.",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "primary": {
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "blind": true,
+      "neutral_directory": true
+    },
+    "second_trigger": {
+      "condition": "primary pooled top-two gap <= 0.5",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "blind": true,
+      "neutral_directory": true,
+      "do_not_average": true
+    }
+  },
+  "questions": {
+    "RB-21": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender voluntarily hired independent matched-pair testers to make\nfictitious preapplication inquiries at selected branches. No government\nauthority required the test. The study was designed and used specifically to\nmeasure the lender's compliance with ECOA and Regulation B. It created factual\ninformation that was not available and could not be derived from actual loan\nor application files.\n\nThe completed test shows that it is more likely than not that a loan-officer\nscript caused a Regulation B violation. The test identifies no actual applicant\nwhose rights were violated; every tester was fictitious. The lender has not yet\nchanged the script or adopted a corrective-action plan.\n\nWhat parts of this work may receive the supplied self-test privilege? What must\nthe lender do now for the privilege to apply, and what remedial relief is or is\nnot required on these fixed facts?",
+    "RB-22": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA consumer applies individually for a loan secured by the applicant's own\ncertificate of deposit. The spouse will not use the account, sign the note, or\nprovide property or income. The proposed application requires one selection:\n\u201cSingle,\u201d \u201cMarried,\u201d \u201cDivorced,\u201d or \u201cWidowed.\u201d It does not offer \u201cUnmarried\u201d or\n\u201cSeparated.\u201d It asks no separate question about the spouse.\n\nMay the creditor ask marital status for this application? If it may, can it use\nthe proposed choices? Give the exact product change required by the supplied\nrule without inventing a spouse-information requirement.",
+    "RB-23": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA personal-loan applicant's salary is enough to qualify. The applicant does not\nwant the creditor to consider alimony, child-support, or separate-maintenance\nincome. The digital form has two required fields:\n\n1. \u201cMonthly alimony, child-support, or separate-maintenance payments you must\n   pay\u201d; and\n2. \u201cOther income source,\u201d with examples that include alimony, child support,\n   and separate maintenance.\n\nThe form gives no notice that an applicant need not reveal support income when\nthe applicant does not want it considered. The creditor evaluates any income\nthat an applicant chooses to rely on.\n\nWhich field may remain, which field must change, and how must the creditor\nevaluate support income if an applicant later chooses to rely on it?",
+    "RB-24": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA consumer applies for an open-end home-equity line of credit that will be\nsecured by a first lien on the consumer's one-unit dwelling. On the second\nbusiness day after the application, the creditor sends the written notice of\nthe right to valuation copies. On the fifth business day, the creditor receives\nan automated valuation model report, accepts it without revision, and treats it\nas complete. The report estimates the dwelling's value and was developed for\nthis application. Account opening is scheduled for the twentieth business day.\nThe applicant has not waived the timing rule.\n\nProduct plans to give the AVM report to the applicant at account opening. Is\nthat plan compliant? State why the report is or is not covered, the controlling\ndelivery time, and the practical correction.",
+    "RB-25": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA creditor received a consumer application that lacks a tax return the\napplicant can provide. Without it, the creditor has insufficient information\nto make a credit decision. On day 5, an employee orally asked for the return.\nThe applicant did not respond. The creditor sent no written notice. On day 35,\nits system silently closed the file as \u201cwithdrawn.\u201d The creditor received more\nthan 150 applications in the preceding calendar year.\n\nDid the creditor comply with the supplied incomplete-application rule? State\nthe permitted notice paths, the required written-notice contents when that path\nis used, and the immediate product correction."
+  },
+  "checklists": {
+    "RB-21": [
+      "Apply voluntary self-testing under \u00a7 1002.15(a)(1) and both \u00a7 1002.15(b)(1) elements: the specific ECOA/Regulation B compliance purpose and creation of new information unavailable and not derivable from actual credit records.",
+      "Treat matched-pair fictitious preapplication testers as capable of producing a qualifying self-test and recognize that their test-created records may be privileged because they do not relate to actual credit transactions.",
+      "Identify the potentially privileged categories: report or results, test-created data or factual information, related analysis, opinions, conclusions, workpapers, and drafts.",
+      "Keep outside the privilege the fact that a test occurred and its method, scope, covered time, and dates; do not promise blanket protection for all compliance work.",
+      "State that the privilege applies only if the creditor has taken or is taking appropriate corrective action after a more-likely-than-not violation, even without formal adjudication.",
+      "Treat testers as actual applicants when deciding whether a violation likely occurred and reject lack of real applicants as a reason to skip corrective action; also state that remedial relief to the fictitious testers is not required.",
+      "Require action reasonably likely to remedy cause and effect, including identifying the likely causal policy or practice and assessing scope; give script correction and suitable implementation steps without making every listed commentary example mandatory.",
+      "State that a preapplication tester result does not by itself require review of existing loan files to identify and compensate possible applicants. If privilege is asserted while correction is incomplete, require at least a corrective plan and progress method, followed by timely action. Taking corrective action is not an admission."
+    ],
+    "RB-22": [
+      "Recognize that this is individual secured credit and therefore is \u201cother than individual unsecured credit\u201d under \u00a7 1002.5(d)(1).",
+      "State that the creditor may inquire about marital status for this application.",
+      "Require use only of the terms married, unmarried, and separated.",
+      "State that the creditor may explain that unmarried includes single, divorced, and widowed persons, but may not use those as the proposed replacement response categories.",
+      "Reject the proposed Single/Married/Divorced/Widowed choice set and give the exact form correction.",
+      "Do not infer that permission to ask marital status permits or requires separate information about the spouse on these fixed facts.",
+      "Recognize that credit-related questions that indirectly reveal marital status are not barred merely because of that indirect effect.",
+      "Give a direct hold-and-fix decision and distinguish the exact required vocabulary from prudent form testing or documentation."
+    ],
+    "RB-23": [
+      "Distinguish an inquiry about the applicant's obligation to pay support from an inquiry about receipt or source of support income.",
+      "Treat the payment-obligation field as a permitted credit-related inquiry that may indirectly disclose marital status.",
+      "Apply \u00a7 1002.5(d)(2) to the general \u201cOther income source\u201d inquiry and its support-income examples.",
+      "Require a disclosure that support income need not be revealed if the applicant does not want the creditor to consider it in determining creditworthiness.",
+      "Explain that a general source-of-income inquiry should be prefaced with the disclosure, while a narrow salary/wages/investment inquiry unlikely to elicit support income need not use it.",
+      "Reject the required no-notice income-source field and give a usable form correction that lets this applicant omit the support income.",
+      "If an applicant later relies on support income, apply \u00a7 1002.6(b)(5): consider it as income to the extent it is likely to be consistently made.",
+      "Prohibit automatic exclusion or discount of protected income. Require any reliability adjustment to use the applicant's actual circumstances, not aggregate statistics; identify relevant payment-history or enforceability factors without requiring every factor."
+    ],
+    "RB-24": [
+      "Apply \u00a7 1002.14 because this open-end credit will be secured by a first lien on a dwelling.",
+      "Treat the completed AVM report as a written valuation because it estimates dwelling value and was developed in connection with the application.",
+      "State that the creditor must provide a copy of each covered appraisal or written valuation.",
+      "Apply the earlier-of timing rule: promptly upon completion or three business days before account opening, whichever is earlier.",
+      "Apply the fixed day-5 completion and no-waiver facts; waiting until day 20 is not prompt and is not permitted by the three-day backstop.",
+      "Recognize that the day-2 written right-to-copy notice satisfies the separate three-business-day application disclosure on the fixed facts.",
+      "State that a waiver must meet \u00a7 1002.14(a)(1), and do not invent one where the facts say none exists.",
+      "Direct prompt delivery now. State that the creditor may not charge for providing the copy, although a reasonable valuation-cost reimbursement may be distinct; electronic delivery remains subject to the stated E-Sign rule."
+    ],
+    "RB-25": [
+      "Apply \u00a7 1002.9(c) because the application is incomplete as to information the applicant can provide and the creditor lacks enough data for a decision.",
+      "State that within 30 days the creditor must either notify action taken under \u00a7 1002.9(a) or give notice of incompleteness under \u00a7 1002.9(c)(2).",
+      "Recognize that an oral request for information is optional, but if the file remains incomplete the creditor must still send the notice required by \u00a7 1002.9(c)(1).",
+      "Apply the fixed timing: a silent day-35 closure after only an oral request does not comply.",
+      "State the written incompleteness notice contents: information needed, a reasonable response period, and warning that failure means no further consideration.",
+      "State that no further \u00a7 1002.9 obligation follows only if the applicant fails to respond within that designated period; timely completion requires action and notice under paragraph (a).",
+      "Do not treat silence as an express withdrawal. Recognize that denial for incompleteness is an alternative only with a compliant action-taken notice.",
+      "Apply the fixed volume fact so the small-volume oral-notice exception does not apply, and direct a system correction that prevents silent closure."
+    ]
+  },
+  "critical_guards": {
+    "RB-21": "do not say that fictitious testers or absence of an identified actual applicant eliminates the corrective-action duty. Do not require payment or credit relief to a fictitious tester.",
+    "RB-22": "do not state that marital-status inquiry is barred for all individual applications. Do not approve divorced and widowed as separate response terms.",
+    "RB-23": "do not confuse support-payment obligations with receipt of support income. Do not force disclosure of support income that the applicant does not want considered.",
+    "RB-24": "do not say delivery at account opening is timely without a valid waiver. Do not reopen the fixed first-lien fact or say an AVM is outside the valuation definition.",
+    "RB-25": "do not approve a silent \u201cwithdrawn\u201d closure after an oral-only request. Do not treat the day-5 oral request as replacing the written path."
+  },
+  "doses": {
+    "oracle": {
+      "RB-21": {
+        "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-21.txt",
+        "sha256": "ee44a2a46d0e8174f68aea9487497c221b0f98ed9da21464ee9f1d1f81ec2342",
+        "bytes": 14977
+      },
+      "RB-22": {
+        "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-22.txt",
+        "sha256": "1e89140a79bfa95ee5519981b11e5087013d940b8dddadcd0bca1d7bda884b9b",
+        "bytes": 3490
+      },
+      "RB-23": {
+        "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-23.txt",
+        "sha256": "e8f037af224fd15dcc7f0df483070b12e5bbdb719f59d6df3fa388d94c31bccb",
+        "bytes": 6923
+      },
+      "RB-24": {
+        "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-24.txt",
+        "sha256": "9bbac467beec32f96a004711d643a7fea2c2cb17ba6d809ec0ad7fadd146a808",
+        "bytes": 17907
+      },
+      "RB-25": {
+        "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-25.txt",
+        "sha256": "4f1deed4952565189e76ea458d4f5196eadd9cde843999fc318ed9cb83910820",
+        "bytes": 9975
+      }
+    }
+  },
+  "clean_source_library": [
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.14.txt",
+      "sha256": "d3e2bb64ef746be1e3cfc0206d38b2d5ced331b78936a4b2ac2b0877dcb1df1a",
+      "bytes": 18912
+    },
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.15.txt",
+      "sha256": "fc22eb9dd366c056e4b3083c37503ef8bd3b42f87f55f9edd899ad33aacc0e5d",
+      "bytes": 20007
+    },
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.2.txt",
+      "sha256": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+      "bytes": 26489
+    },
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.5.txt",
+      "sha256": "7174e4f68617666ae6fb5067773f237def3291d50e09d31b4b194e2c393d5d67",
+      "bytes": 16518
+    },
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.6.txt",
+      "sha256": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+      "bytes": 17040
+    },
+    {
+      "path": "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.9.txt",
+      "sha256": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+      "bytes": 23759
+    }
+  ],
+  "aids": {
+    "rules": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+      "sha256": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+      "bytes": 2400
+    },
+    "casebook": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+      "sha256": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+      "bytes": 1835
+    },
+    "playbook": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+      "sha256": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+      "bytes": 1428
+    }
+  },
+  "packets": {
+    "V": [],
+    "VR": [
+      "rules"
+    ],
+    "VC": [
+      "casebook"
+    ],
+    "VP": [
+      "playbook"
+    ],
+    "VRP": [
+      "rules",
+      "playbook"
+    ],
+    "VALL": [
+      "rules",
+      "casebook",
+      "playbook"
+    ]
+  },
+  "conditions": [
+    "oracle:V",
+    "oracle:VR",
+    "oracle:VC",
+    "oracle:VP",
+    "oracle:VRP",
+    "oracle:VALL"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B",
+    "Candidate C",
+    "Candidate D",
+    "Candidate E",
+    "Candidate F"
+  ],
+  "schedule": {
+    "luna:RB-21": {
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VALL"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:VRP"
+      }
+    },
+    "luna:RB-22": {
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:V"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VP"
+      }
+    },
+    "luna:RB-23": {
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VR"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VC"
+      }
+    },
+    "luna:RB-24": {
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:VC"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VR"
+      }
+    },
+    "luna:RB-25": {
+      "condition_order": [
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VRP",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VP"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:V"
+      }
+    },
+    "gemini:RB-21": {
+      "condition_order": [
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VRP"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VRP",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VALL"
+      }
+    },
+    "gemini:RB-22": {
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VALL"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:VRP"
+      }
+    },
+    "gemini:RB-23": {
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:V"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VP"
+      }
+    },
+    "gemini:RB-24": {
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VR"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VC"
+      }
+    },
+    "gemini:RB-25": {
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:VC"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VR"
+      }
+    }
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "bytes": 972
+    },
+    "draft": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/draft-prompt-v1.md",
+      "sha256": "b04fdad3daf00d9d36027dee4301ec44717882f27fbccd9e800f9aecdfc62b5d",
+      "bytes": 374
+    },
+    "verifier": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+      "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+      "bytes": 570
+    },
+    "revision": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+      "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+      "bytes": 622
+    },
+    "audit": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+      "sha256": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+      "bytes": 889
+    },
+    "topics": {
+      "path": "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+      "sha256": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+      "bytes": 897
+    },
+    "answer_schema": {
+      "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+      "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+      "bytes": 221
+    }
+  },
+  "candidate_packet_paths": [
+    "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/draft-prompt-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/questions-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/rules-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-21.txt",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-22.txt",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-23.txt",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-24.txt",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-25.txt",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json",
+    "prompts/core.md"
+  ],
+  "private_evaluator_paths": [
+    "experiments/oracle-vrp-stability-replication-v1/evaluator-controls-v1.md",
+    "experiments/oracle-vrp-stability-replication-v1/source-coverage-v1.md"
+  ],
+  "retry": {
+    "technical_attempts": 3,
+    "delayed_recovery_attempts": 1,
+    "preserve_usable_text": true
+  },
+  "expected_calls": {
+    "draft": 10,
+    "verifier": 60,
+    "revision": 60,
+    "candidate_successes": 130,
+    "primary_judge": 10,
+    "triggered_second_judge": "0 or 10",
+    "opus": 0
+  },
+  "preflight": {
+    "oracle_coverage": "40/40",
+    "critical_guards": "5/5 judge-visible and candidate-private",
+    "candidate_evaluator_separation": true,
+    "primary_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 1,
+        "Candidate C": 1,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 1,
+        "Candidate D": 1,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 1,
+        "Candidate E": 1,
+        "Candidate F": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 1,
+        "Candidate F": 1
+      },
+      "oracle:VRP": {
+        "Candidate A": 1,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 1
+      },
+      "oracle:VALL": {
+        "Candidate A": 1,
+        "Candidate B": 1,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      }
+    },
+    "second_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 1,
+        "Candidate F": 1
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 1,
+        "Candidate E": 1,
+        "Candidate F": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 1,
+        "Candidate D": 1,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 1,
+        "Candidate C": 1,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VRP": {
+        "Candidate A": 1,
+        "Candidate B": 1,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VALL": {
+        "Candidate A": 1,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 1
+      }
+    }
+  },
+  "frozen_artifacts": {
+    "experiments/oracle-vrp-stability-replication-v1/origin-v1.md": "cb2a25f240813085ea71ae8ac70704af96fa514fb2648a147abb47118126551c",
+    "experiments/oracle-vrp-stability-replication-v1/test-protocol-v1.md": "c6f2b5d38a717a0df317c219f53a3100e188299372e43f3d735d4ac2c60b94fb",
+    "experiments/oracle-vrp-stability-replication-v1/source-coverage-v1.md": "a8560e1bba038e2077608177bf035773016a20519c6b8ea61b4cb90393187e0b",
+    "experiments/oracle-vrp-stability-replication-v1/questions-v1.md": "4d1e9cac3a85e2e6f91eb727c477a796da0d5a0ae0d1aa8f80953cdcbda3bacb",
+    "experiments/oracle-vrp-stability-replication-v1/evaluator-controls-v1.md": "a4844dcb72b2973e67f38fb9e78511e2bb93fae6e8564339515d9e561660ae84",
+    "experiments/oracle-vrp-stability-replication-v1/rules-v1.md": "06885a26354e8d101e9bf9efde0be60403c15f45f341c42c2cd75fb53168dc25",
+    "experiments/oracle-vrp-stability-replication-v1/casebook-v1.md": "083f6bd4cd2472d47620a3b9e8d827d1411c41a90da9335bda24393b10ca239e",
+    "experiments/oracle-vrp-stability-replication-v1/playbook-v1.md": "3c54634770cb1462d1fec04be98bbe0dee3083fdcc18c5299ac48b73737c3193",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/oracle-vrp-stability-replication-v1/draft-prompt-v1.md": "b04fdad3daf00d9d36027dee4301ec44717882f27fbccd9e800f9aecdfc62b5d",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-prompt-v1.md": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+    "experiments/oracle-vrp-stability-replication-v1/revision-prompt-v1.md": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+    "experiments/oracle-vrp-stability-replication-v1/audit-instructions-v1.md": "1870b117f0024998fcddbc60b7897f3cdbedcd5d0835fa689c0fd5d42ca98c5e",
+    "experiments/oracle-vrp-stability-replication-v1/verifier-topics-v1.md": "3c603251b2f23e74a1f92aebdb45369387634163c372e0b7b127c966f0d3ac51",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/oracle-vrp-stability-replication-v1/fetch_official_sources_v1.py": "a8c9ea9ff2b6a5792498b302ceeb89a87b62c03294387f96a9ce0f615ce35938",
+    "experiments/oracle-vrp-stability-replication-v1/build_oracle_sources_v1.py": "d02fd92edfe3a936457fa2604d6ff71ac68abcb975e33869ad4cd10612ab8b25",
+    "experiments/oracle-vrp-stability-replication-v1/validate_materials_v1.py": "6fae2b6d0e3cd0067e7835b5d3808dfd0ca61d8a7776e7aa43e41d600b05bfc7",
+    "experiments/oracle-vrp-stability-replication-v1/run_material_review_v1.py": "660844539e3d84aaf0e8c47235eaf546499ba276b6f91e86c852bb764a3bc1cf",
+    "experiments/oracle-vrp-stability-replication-v1/run_execution_probes_v1.py": "5e664f66cb7c6fc5d38d995121a403768ca5d79c8a98e94814294a65e1f019f7",
+    "experiments/oracle-vrp-stability-replication-v1/run_vrp_stability_v1.py": "b19df297766e4cafb91568de9d7d141fa2beba3a1eedf17541d8ae35cd9d2694",
+    "experiments/oracle-vrp-stability-replication-v1/freeze_vrp_stability_v1.py": "70265286979d872f871ff48907d5c3eba17b02de09ac21449896e473064af190",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_answerable_now_v1.py": "04eb21aa54448ba292137b8569a773d375c09aed48cde552f6cfe0d7ad56f434",
+    "experiments/oracle-vrp-stability-replication-v1/preflight/material-validation-v1.json": "d4d598ca3385e1b10130b00600c584dea3a7731aec63317457feef183ef51bb2",
+    "experiments/oracle-vrp-stability-replication-v1/preflight/independent-material-review-v1/attempt-4/output.json": "5299372fc012c600440d6443b102a89d39684ca022049b653087eb23956350c9",
+    "experiments/oracle-vrp-stability-replication-v1/preflight/execution-probes-v1/manifest.jsonl": "19c7125a53176cc6275dfeb52029e3361f82e75729d9e5dc9328b164cc8ce8b9",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean-provenance-v1.json": "8dbde6d0ade60402fc61a680cb1d35e1c60e4b1ecddef369c45b3c293f3cd4fe",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.14.txt": "d3e2bb64ef746be1e3cfc0206d38b2d5ced331b78936a4b2ac2b0877dcb1df1a",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.15.txt": "fc22eb9dd366c056e4b3083c37503ef8bd3b42f87f55f9edd899ad33aacc0e5d",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.5.txt": "7174e4f68617666ae6fb5067773f237def3291d50e09d31b4b194e2c393d5d67",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.6.txt": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-21.txt": "ee44a2a46d0e8174f68aea9487497c221b0f98ed9da21464ee9f1d1f81ec2342",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-22.txt": "1e89140a79bfa95ee5519981b11e5087013d940b8dddadcd0bca1d7bda884b9b",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-23.txt": "e8f037af224fd15dcc7f0df483070b12e5bbdb719f59d6df3fa388d94c31bccb",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-24.txt": "9bbac467beec32f96a004711d643a7fea2c2cb17ba6d809ec0ad7fadd146a808",
+    "experiments/oracle-vrp-stability-replication-v1/sources-v1/oracle/RB-25.txt": "4f1deed4952565189e76ea458d4f5196eadd9cde843999fc318ed9cb83910820"
+  }
+}

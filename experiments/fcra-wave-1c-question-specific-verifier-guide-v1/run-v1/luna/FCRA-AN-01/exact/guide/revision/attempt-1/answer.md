@@ -1,0 +1,13 @@
+Product decision: pause release until the FCRA notice is verified and approved. Then send the notice to the consumer. The supplied FCRA authority requires notice but does not state a deadline. Therefore, do not describe “promptly” or “when denied” as a rule under this packet. Counsel should set the remediation timing.
+
+FCRA duties and notice content:
+- The denial is an adverse action because it was adverse to the consumer and connected to the consumer’s credit application. See 15 U.S.C. § 1681a(k)(1)(B)(iv).
+- Because the denial was based in part on a consumer report, provide adverse-action notice. Oral, written, or electronic delivery is permitted. § 1681m(a)(1).
+- Identify Experian by name, address, telephone number, and nationwide toll-free number. State that Experian did not make the decision and cannot provide the specific denial reasons. § 1681m(a)(3).
+- State the consumer’s right to obtain a free Experian report under § 1681j and include the 60-day period indication. State the right to dispute report accuracy or completeness under § 1681i. § 1681m(a)(4).
+- Because a numerical credit score was used, provide the exact score, possible score range, score creation date, score provider’s name, and adverse key factors. The score disclosure must be written or electronic. § 1681m(a)(2); § 1681g(f)(1)(B)-(E).
+- Provide all five ranked factors: the four non-inquiry factors, followed by the number-of-enquiries factor. The inquiry factor is required despite the four-factor limit. § 1681g(f)(1)(C), (9); § 1681g(f)(2)(B).
+
+Do not add creditor contact information as an FCRA requirement based only on this packet. Do not add the score provider’s address or telephone number. Keep Regulation B principal denial reasons separate from these FCRA score factors; this packet does not decide Regulation B duties.
+
+Before release, preserve and verify the exact score, range, creation date, provider name, factor wording and order, Experian contacts, 60-day language, and written/electronic delivery evidence. Preserve the report, decision inputs, denial timestamp, contribution evidence, application-purpose and matching records, notice text and populated values, template/version/rendering, approval history, delivery destination, send/failure logs, and relevant rules, configurations, and audit logs. Confirm the permissible purpose record proves the report was obtained for the credit transaction. § 1681b(a)(3)(A).

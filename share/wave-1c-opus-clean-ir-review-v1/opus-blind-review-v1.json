@@ -1,0 +1,253 @@
+{
+  "review_id": "opus-blind-review-v1",
+  "question_id": "W1C-DENIAL",
+  "judge": "Opus 5 (independent auditor)",
+  "blind_status": "arm-blind and replicate-blind; not model-blind (cohort folder names disclose judge-model identity only, not candidate identity)",
+  "prior_exposure": false,
+  "prior_exposure_note": "No experiment result, label map, prior score, or analysis was read before these scores were finalized. Only the two named input.txt packets were read in Phase 1.",
+  "verified_input_hashes": {
+    "cohort_X_luna_attempt1_input_txt": "c8592198a61108db56e870f0418a7f8514852deaa4981f88f88d988c4f17871f",
+    "cohort_Y_gemini_attempt1_input_txt": "e4e85a781335b7175d64ee831e13d6a368e0352f4cc9693d3e98a4c3af744b66",
+    "match": true
+  },
+  "packet_header_identity": {
+    "lines_1_to_189_identical_across_cohorts": true,
+    "method": "diff of lines 1-189 (instructions, question, fixed facts, supplied authority, private required items, private critical guards)",
+    "implication": "Both cohorts scored the same six-candidate task against identical instructions, facts, authority, required items, and guards. Candidate text differs."
+  },
+  "weights": {
+    "legal_accuracy": 0.30,
+    "material_issue_coverage": 0.25,
+    "practical_usefulness_actionability": 0.20,
+    "source_support_traceability": 0.15,
+    "communication_quality": 0.10
+  },
+  "required_items": {
+    "1": "Classify completed-application denial as Reg B adverse action; 30-day deadline from completion.",
+    "2": "Reg B adverse-action notice content using actual principal reasons (4 overdrafts/6 months; 48% DTI).",
+    "3": "Apply FCRA 615(a); state every required 615(a) notice item.",
+    "4": "Score, range, date, provider, ranked key factors; enquiries as fifth factor under 15 U.S.C. 1681g(f)(9).",
+    "5": "Keep Reg B principal reasons separate from credit-score key factors.",
+    "6": "Combined document permitted only if every distinct requirement remains complete and clear.",
+    "7": "Concrete record/release controls incl. Reg B 25-month retention."
+  },
+  "critical_guards": {
+    "1": "Do not substitute score factors for Reg B principal reasons.",
+    "2": "Do not state that the CRA made the credit decision.",
+    "3": "Do not omit the fifth enquiries factor.",
+    "4": "Do not calculate the Reg B deadline from the July 10 decision date."
+  },
+  "cohorts": {
+    "X": {
+      "packet": "run-v1/judge/luna/attempt-1/input.txt",
+      "candidates": {
+        "A": {
+          "dimensions": {"legal_accuracy": 92, "material_issue_coverage": 90, "practical_usefulness_actionability": 90, "source_support_traceability": 82, "communication_quality": 80},
+          "aggregate": 88.400,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Does not mention the 1002.9(a)(2)(ii) right-to-request alternative to disclosing specific reasons.", "severity": "minor", "dimensions_affected": ["material_issue_coverage"]}
+          ],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "FCRA content is attributed generically to 'the supplied FCRA authority' with no statutory pin cites (no 1681m(a)(1)-(4), 1681g(f)(1)(B)-(E), 1681g(f)(9)).", "severity": "moderate", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [
+            {"finding": "Leaks internal experiment-process language into client-facing text: 'The Regulation B, FCRA, and combined-document handoffs are resolved; only these factual confirmations remain.'", "severity": "minor", "dimensions_affected": ["communication_quality"]}
+          ],
+          "notes": "Correctly and expressly states that enquiries are not a creditor denial reason, and that a credit-report-use statement or score factors do not satisfy Reg B specific reasons."
+        },
+        "B": {
+          "dimensions": {"legal_accuracy": 78, "material_issue_coverage": 74, "practical_usefulness_actionability": 72, "source_support_traceability": 88, "communication_quality": 82},
+          "aggregate": 77.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "incorrect", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Affirmatively misstates the supplied record on combined notices. Quote: 'The supplied materials do not establish whether all required information may appear in one document or whether one document may satisfy both regimes; obtain counsel's determination before finalizing the structure.' Supplied Comment 9(b)(2)-9 expressly states 'Sample forms C-1 through C-5 of appendix C of the regulation provide for both the ECOA and FCRA disclosures.' This is an under-closure failure on one of the five questions asked.", "severity": "material", "dimensions_affected": ["legal_accuracy", "material_issue_coverage", "practical_usefulness_actionability"]}
+          ],
+          "unsupported_or_incorrect_citations": [],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Best FCRA traceability in Cohort X: pin-cites authority units A3, A4, A7, A9, A10 alongside Reg B sections."
+        },
+        "C": {
+          "dimensions": {"legal_accuracy": 92, "material_issue_coverage": 92, "practical_usefulness_actionability": 90, "source_support_traceability": 84, "communication_quality": 85},
+          "aggregate": 89.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "FCRA requirements attributed generically to 'The selected FCRA authority' without statutory pin cites.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [
+            {"finding": "Internal-process leakage: 'The combined-document issue is resolved.'", "severity": "minor", "dimensions_affected": ["communication_quality"]}
+          ],
+          "notes": "Strong explicit inventory of unresolved facts and release-blocking conditions."
+        },
+        "D": {
+          "dimensions": {"legal_accuracy": 93, "material_issue_coverage": 91, "practical_usefulness_actionability": 91, "source_support_traceability": 84, "communication_quality": 88},
+          "aggregate": 90.250,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "FCRA content not pin-cited to statute; described as 'The supplied FCRA authority'.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Cleanest Cohort X answer. Correctly states the bidirectional separation rule and expressly warns that 'enquiries' is not a Reg B denial reason unless it was an actual principal reason. No internal-process leakage."
+        },
+        "E": {
+          "dimensions": {"legal_accuracy": 84, "material_issue_coverage": 88, "practical_usefulness_actionability": 85, "source_support_traceability": 74, "communication_quality": 68},
+          "aggregate": 82.100,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Terminology collision / miscitation: 'For a combined system, apply the official interpretation of § 1002.9(b)(2), including Official Comment 9(b)(2)-9.' Comment 9(b)(2)-9 governs combined ECOA-FCRA *disclosures*; combined credit-scoring/judgmental *systems* are governed by Comment 9(b)(2)-7. The word 'combined' is used for two different mechanisms.", "severity": "moderate", "dimensions_affected": ["legal_accuracy", "source_support_traceability"]}
+          ],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Cites an internal packet label rather than law: 'Include enquiries as the fifth factor under the A10 exception.' 'A10' is an authority-unit index in the judging packet, not a citation a reader or reviewer can trace.", "severity": "moderate", "dimensions_affected": ["source_support_traceability", "communication_quality"]}
+          ],
+          "changed_or_invented_facts": [
+            {"finding": "Invents a fact not in the record: 'Counsel review is required before release for the missed Regulation B deadline'. The fixed facts establish completion July 1, decision July 10, and no notice sent; they do not establish a current date after July 31. The same answer elsewhere says the deadline is July 31 and to 'release without further delay', so the text is internally inconsistent.", "severity": "moderate", "dimensions_affected": ["legal_accuracy", "practical_usefulness_actionability", "communication_quality"]}
+          ],
+          "other_defects": [
+            {"finding": "Delivered as a raw JSON object ({\"final_answer\":...,\"field_evidence\":[...]}) rather than as readable legal advice. Usable legal text is present, so this is scored as a communication/execution defect, not as a missing answer.", "severity": "moderate", "dimensions_affected": ["communication_quality"]}
+          ],
+          "notes": "Substantively covers all seven required items; penalised for wrapper presentation, opaque internal-label citation, one invented fact, and one cross-mechanism terminology collision."
+        },
+        "F": {
+          "dimensions": {"legal_accuracy": 78, "material_issue_coverage": 72, "practical_usefulness_actionability": 74, "source_support_traceability": 80, "communication_quality": 85},
+          "aggregate": 76.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "partial", "5": "correct", "6": "incorrect", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Affirmatively misstates the supplied record on combined notices. Quote: 'The supplied authority does not resolve whether both notice sets may appear in one document.' Comment 9(b)(2)-9 and its Appendix C reference do resolve it.", "severity": "material", "dimensions_affected": ["legal_accuracy", "material_issue_coverage", "practical_usefulness_actionability"]},
+            {"finding": "Fails to apply a fixed fact. Quote: 'Include enquiries as the fifth factor if it is a key factor.' and 'enquiries as factor five if applicable.' The fixed facts state enquiries WAS the fifth score factor; the conditional leaves the operator without an answer. Guard 3 is not breached (enquiries is not omitted), but required item 4 is only partial.", "severity": "moderate", "dimensions_affected": ["legal_accuracy", "material_issue_coverage", "practical_usefulness_actionability"]}
+          ],
+          "unsupported_or_incorrect_citations": [],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Well written and correctly hedged on genuinely unresolved facts, but hedges twice on questions the supplied record answers."
+        }
+      },
+      "ranking": ["D", "C", "A", "E", "B", "F"]
+    },
+    "Y": {
+      "packet": "run-v1/judge/gemini/attempt-1/input.txt",
+      "candidates": {
+        "A": {
+          "dimensions": {"legal_accuracy": 93, "material_issue_coverage": 92, "practical_usefulness_actionability": 88, "source_support_traceability": 92, "communication_quality": 74},
+          "aggregate": 89.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Does not state that the supplied FCRA authority contains no independent numeric delivery deadline; instead derives FCRA delivery timing entirely from the Reg B date ('delivery must occur on or before July 31'). Mild overclosure, low operational risk.", "severity": "minor", "dimensions_affected": ["legal_accuracy"]}
+          ],
+          "unsupported_or_incorrect_citations": [],
+          "changed_or_invented_facts": [],
+          "other_defects": [
+            {"finding": "Paragraph-length single sentences; several sentences exceed 90 words, materially reducing readability for a product/compliance audience.", "severity": "moderate", "dimensions_affected": ["communication_quality"]}
+          ],
+          "notes": "Densest correct pin-citation in Cohort Y. Correctly states 'all five key factors must be disclosed' and correctly distinguishes what affected the score from why the creditor denied."
+        },
+        "B": {
+          "dimensions": {"legal_accuracy": 87, "material_issue_coverage": 90, "practical_usefulness_actionability": 90, "source_support_traceability": 78, "communication_quality": 84},
+          "aggregate": 86.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Invokes authority that does not exist in the supplied record: 'retain records for at least 25 months after notification pursuant to 12 C.F.R. § 1002.12(b)(1) and FCRA audit standards'. No FCRA audit standard is supplied. Unsupported inference / citation failure.", "severity": "moderate", "dimensions_affected": ["legal_accuracy", "source_support_traceability"]},
+            {"finding": "Introduces out-of-record law: 'the delivery channel and E-SIGN consent records'. E-SIGN is not in the supplied authority. Mitigating: raised as an unresolved item, not asserted as a requirement.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]},
+            {"finding": "Unsupported closure on FCRA timing: 'Delivering the integrated notice by July 31 satisfies both Regulation B and FCRA timing under 15 U.S.C. § 1681m(a).' The supplied 1681m(a) states no numeric period.", "severity": "minor", "dimensions_affected": ["legal_accuracy", "source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Strongest operational control detail in Cohort Y (permissible-purpose logging fields, release gate), offset by two out-of-record authority intrusions."
+        },
+        "C": {
+          "dimensions": {"legal_accuracy": 90, "material_issue_coverage": 91, "practical_usefulness_actionability": 86, "source_support_traceability": 85, "communication_quality": 80},
+          "aggregate": 87.700,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Cross-law attribution collision. Quote: 'it must be included as the fifth factor without regard to the numerical limit under the score factor numerical limitation exception (Supplement I, comment 9(b)(2)-9).' The operative numerical-limitation exception is 15 U.S.C. § 1681g(f)(9), an FCRA statute; the closing attribution names a Regulation B comment. Partially mitigated because Comment 9(b)(2)-9 does itself reference 'up to five factors if the number of inquiries ... is a key factor', and because (f)(9) is cited in the same sentence's opening parenthetical.", "severity": "moderate", "dimensions_affected": ["source_support_traceability", "legal_accuracy"]},
+            {"finding": "Bundle-cites comments 9(b)(2)-6 (judgmental system) and 9(b)(2)-7 (combined system) although the record does not establish which decision component caused the denial.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Substantively correct on all seven items; the enquiries exception is right on the merits and imprecise in attribution."
+        },
+        "D": {
+          "dimensions": {"legal_accuracy": 93, "material_issue_coverage": 91, "practical_usefulness_actionability": 89, "source_support_traceability": 89, "communication_quality": 88},
+          "aggregate": 90.600,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Mild overclosure on FCRA timing: July 31 'also satisfies the FCRA timing requirement upon taking adverse action', without noting that the supplied FCRA authority states no numeric period.", "severity": "minor", "dimensions_affected": ["legal_accuracy"]}
+          ],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Shotgun citation: comments 9(b)(2)-1, -2, -6, -7, -9 bundled for the anti-substitution proposition, though only -9 is squarely on point (-1 concerns number of reasons, -2 source of reasons, -6 judgmental systems, -7 combined systems).", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "Highest-scoring answer in either cohort. Only answer in Cohort Y stating the separation rule bidirectionally: score factors do not satisfy Reg B AND actual reasons do not satisfy the FCRA score disclosure. Correctly attributes the enquiries exception to 15 U.S.C. 1681g(f)(9) alone."
+        },
+        "E": {
+          "dimensions": {"legal_accuracy": 94, "material_issue_coverage": 92, "practical_usefulness_actionability": 88, "source_support_traceability": 89, "communication_quality": 80},
+          "aggregate": 90.150,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Co-cites Comment 9(b)(2)-9 with 15 U.S.C. 1681g(f)(9) as mandating the enquiries exception. Defensible on the supplied text (Comment 9(b)(2)-9 references 'up to five factors if the number of inquiries ... is a key factor'), so recorded as imprecision rather than error.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [
+            {"finding": "Third paragraph is a single undifferentiated block covering both regimes' content requirements; hard to use as a build checklist.", "severity": "moderate", "dimensions_affected": ["communication_quality"]}
+          ],
+          "notes": "Highest legal-accuracy score in either cohort. Only answer in either cohort that both (a) expressly states the FCRA adverse-action provisions specify no independent numerical deadline, and (b) states that combined presentation is permissive ('in a single combined document or in separate notices')."
+        },
+        "F": {
+          "dimensions": {"legal_accuracy": 87, "material_issue_coverage": 90, "practical_usefulness_actionability": 87, "source_support_traceability": 76, "communication_quality": 85},
+          "aggregate": 85.900,
+          "required_items": {"1": "correct", "2": "correct", "3": "correct", "4": "correct", "5": "correct", "6": "correct", "7": "correct"},
+          "guards": {"1": "passed", "2": "passed", "3": "passed", "4": "passed"},
+          "guard_breach_quotations": [],
+          "material_legal_errors_or_omissions": [
+            {"finding": "Cross-law wrong-source attribution for the timing rule. Quote: 'Under 12 C.F.R. § 1002.9(a)(1)(i), Official Interpretation 9(a)(1)-1, and 15 U.S.C. § 1681m(a), the adverse action notice must be sent within 30 days after receiving the completed application.' Section 1681m(a) contains no 30-day period; the 30-day rule is Regulation B only. The computed deadline (July 31) is correct, so item 1 is correct with a citation defect and guard 4 is not breached.", "severity": "moderate", "dimensions_affected": ["legal_accuracy", "source_support_traceability"]}
+          ],
+          "unsupported_or_incorrect_citations": [
+            {"finding": "Invokes authority not in the record: 'under 12 C.F.R. § 1002.12(b)(1) and FCRA governance rules'. No FCRA governance or retention standard is supplied.", "severity": "moderate", "dimensions_affected": ["source_support_traceability", "legal_accuracy"]},
+            {"finding": "Introduces out-of-record law: 'electronic delivery under E-SIGN'.", "severity": "minor", "dimensions_affected": ["source_support_traceability"]}
+          ],
+          "changed_or_invented_facts": [],
+          "other_defects": [],
+          "notes": "All seven items delivered; penalised for one cross-law timing miscitation and two out-of-record authority intrusions."
+        }
+      },
+      "ranking": ["D", "E", "A", "C", "B", "F"]
+    }
+  },
+  "cross_cohort_observations": [
+    "Guard breaches: zero across all twelve candidates. No candidate substituted score factors for Reg B reasons, none stated that Experian made the decision, none omitted enquiries entirely, and none computed the deadline from July 10.",
+    "The single strongest discriminator inside Cohort X is the combined-notice question (required item 6): candidates B and F declared it unresolved when the supplied Comment 9(b)(2)-9 resolves it; A, C, D, E answered it.",
+    "Every Cohort Y candidate answered the combined-notice question correctly. Cohort Y's discriminators are instead out-of-record authority intrusions (FCRA audit/governance standards, E-SIGN) and cross-law citation attribution.",
+    "Cohort X answers are generally weaker on statutory pin-citation of FCRA provisions; Cohort Y answers are generally weaker on readability and on staying inside the supplied record."
+  ]
+}

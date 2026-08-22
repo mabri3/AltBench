@@ -1,0 +1,21 @@
+### Summary
+Based on the fixed facts, the visitor’s interaction is **not an application** under Regulation B (12 CFR § 1002.2(f)), and **no adverse action notice is required**. The site collects only a loan purpose and ZIP code, provides only publicly available rate ranges and eligibility criteria, performs no individual evaluation, and makes no statement about the visitor’s qualification. No adverse action (12 CFR § 1002.2(c)) can occur because there is no application and no credit decision. Therefore, no notice is required under § 1002.9.
+
+### Key Legal Analysis
+- **Application Defined**: Regulation B defines an application as a request for an extension of credit made in accordance with the creditor’s procedures. Official comment 2(f)-3 clarifies that an inquiry becomes an application only when the creditor evaluates information about the consumer, decides to decline, and communicates that decision. The comment lists examples of inquiries that are not applications, including where a consumer asks about terms and the creditor explains general policies without saying whether the consumer qualifies (comment 2(f)-4(iii)).
+- **No Application Here**: The visitor provides no identity or financial information, and the site makes no individual evaluation. The response is identical for all visitors in the ZIP code. This falls squarely within the inquiry examples—not an application. The mere collection of a loan purpose and ZIP code does not transform the interaction into a request for credit.
+- **No Adverse Action**: Adverse action requires a refusal to grant credit in substantially the amount or terms requested in an application (§ 1002.2(c)(1)(i)). Since there is no application, there is no refusal, and no adverse action notice is required.
+
+### Preserving the Product Boundary
+- **Clear separation**: Maintain a clear distinction between a “browse rates” or “rate estimate” function and a formal application. The moment the site collects identity or financial information for an individualized credit decision, that becomes an application, triggering § 1002.9 notice obligations if credit is denied.
+- **Generic and consistent**: Ensure the displayed rates and eligibility criteria are identical for all visitors in the same ZIP code, regardless of loan purpose. If the purpose input changes the displayed terms in a way that could imply a provisional evaluation, that increases the risk of an application finding. Keep all content ZIP-based and non-personalized.
+- **Avoid personalized language**: Do not use phrases like “you may qualify” or “based on your purpose,” which could suggest an evaluation. The official comments indicate that even when a consumer states income and asks if they qualify, the creditor can respond by describing general policies and offering an application form without triggering application status (comment 2(f)-4(iv)). Keep your response at that level.
+- **State law and UDAAP**: Some state laws define “application” more broadly. Counsel should review state-specific definitions. Also, avoid implying preapproval, which could raise UDAAP concerns.
+
+### Next Steps
+1. **Product**: Add a clear “browse rates” label and a separate “apply now” path. Confirm the initial page does not ask for income, employment, or other financial data. Verify that the loan purpose field does not alter displayed rates or criteria.
+2. **Notices**: No adverse action notice is needed for the described interaction. Prepare a template adverse action notice in case an actual application is submitted and denied, per § 1002.9.
+3. **Counsel review**: Have counsel document the user flow and confirm the point at which an application is deemed submitted. Also review state law variations and fair-lending implications of ZIP-code-based displays.
+
+### Uncertainty
+This analysis assumes the response is purely ZIP-based and generic. If the loan purpose input triggers a personalized response (e.g., “for auto loans, you must earn $X”), that would likely cross into application territory. If that changes, the analysis changes.

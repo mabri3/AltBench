@@ -1,0 +1,15 @@
+You may not close the file based on the email. Under Regulation B § 1002.9(c), within 30 days of receiving an application incomplete as to information the applicant can provide, you must either take adverse action with a compliant notification under § 1002.9(a)(1)(ii) and (a)(2), or send a written notice of incompleteness that (1) specifies the needed information (the pay stub), (2) designates a reasonable deadline, and (3) states that failure to provide it will result in no further consideration. Your email failed all three content requirements, so it does not satisfy § 1002.9(c)(2) and does not permit file closure. The 30-day clock continues from application receipt. Email may be acceptable as “written” only if you have valid E-SIGN consent; verify that with counsel before relying on it.
+
+Your compliant options:
+- **Cure with a proper notice of incompleteness now** (if within 30 days of receipt): Specify the pay stub, set a reasonable deadline, and include the “no further consideration” statement. If the applicant responds timely, you must act and notify under § 1002.9(a). If not, you may close the file with no further ECOA obligation, but retain records.
+- **Close immediately by denying on incompleteness**: Send a written adverse action notice under § 1002.9(a)(2) stating the specific reason (e.g., “Incomplete application—required income verification not provided”). This is expressly permitted by Official Interpretation to § 1002.9(a)(1)-3. Include all required content: action taken, creditor name/address, ECOA notice, agency contact, and either specific reasons or the right-to-request-reasons procedure with its timing.
+
+**Consumer report scenario**: If the missing item is a consumer report you normally obtain yourself, the analysis changes. Under § 1002.2(f), a consumer report you regularly obtain is part of a completed application, and you must exercise reasonable diligence to obtain it (e.g., request it promptly). You cannot treat the applicant’s failure to provide it as an applicant-curable incompleteness unless the applicant must supply something (e.g., authorization). If you obtain the report and still lack sufficient data, then you may use the incompleteness path. If you can decide despite the missing report, you must decide and, if denying, give the actual specific reasons.
+
+**Practical steps**:
+- Immediately issue a compliant notice of incompleteness (or adverse action notice) before the 30th day; verify E-SIGN consent for email.
+- For consumer reports, document that you requested them promptly; if blocked by the applicant, send a § 1002.9(c)(2) notice only after diligence.
+- Update procedures so any request for additional information automatically generates a compliant § 1002.9(c)(2) notice.
+- Have counsel review notices, delivery method, and state law before finalizing.
+
+Unresolved: E-SIGN validity and whether the applicant’s failure to provide the pay stub actually leaves you without sufficient data—if you have enough to decide, you must act on the merits and not deny for incompleteness.

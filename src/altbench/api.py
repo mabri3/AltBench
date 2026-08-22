@@ -47,11 +47,17 @@ STARTER_SOURCES = [
     {"kind": "url", "value": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2/"},
 ]
 DEFAULT_MODEL = {
-    "provider": "neuralwatt",
-    "model": "deepseek-ai/DeepSeek-V4-Flash",
-    "effort": "default",
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna",
+    "effort": "medium",
 }
 PROMPT_NAMES = ("core", "analyze", "research", "judge")
+PROMPT_FILES = {
+    "core": "core-v2.md",
+    "analyze": "analyze.md",
+    "research": "research.md",
+    "judge": "judge.md",
+}
 
 
 class PromptStore:
@@ -64,8 +70,12 @@ class PromptStore:
         _validate_harness(self._values["harness"])
 
     def _load(self) -> dict[str, str]:
-        values = {name: (self.root / "prompts" / f"{name}.md").read_text(encoding="utf-8")
-                  for name in PROMPT_NAMES}
+        values: dict[str, str] = {}
+        for name in PROMPT_NAMES:
+            path = self.root / "prompts" / PROMPT_FILES[name]
+            if name == "core" and not path.exists():
+                path = self.root / "prompts" / "core.md"
+            values[name] = path.read_text(encoding="utf-8")
         values["harness"] = (self.root / "config" / "harness.toml").read_text(encoding="utf-8")
         return values
 
@@ -80,7 +90,9 @@ class PromptStore:
         with self._lock:
             _validate_harness(values["harness"])
             for name in PROMPT_NAMES:
-                (self.root / "prompts" / f"{name}.md").write_text(values[name], encoding="utf-8")
+                (self.root / "prompts" / PROMPT_FILES[name]).write_text(
+                    values[name], encoding="utf-8"
+                )
             (self.root / "config" / "harness.toml").write_text(values["harness"], encoding="utf-8")
             self._values = values
             return dict(self._values)
@@ -155,6 +167,8 @@ def _discover_providers() -> list[dict[str, Any]]:
     def query(name: str) -> tuple[str, list[str]]:
         configured = settings.get(name, {})
         fallbacks = [str(configured["model"])] if configured.get("model") else []
+        if configured.get("fixed_model_catalog"):
+            return name, fallbacks
         try:
             resolved = _resolve_selected_provider(configured)
             return name, query_provider_models(resolved)

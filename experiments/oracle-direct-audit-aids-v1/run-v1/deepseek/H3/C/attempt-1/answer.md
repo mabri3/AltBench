@@ -1,0 +1,9 @@
+No, you are not required to send a separate adverse-action notice on the original $28,000 request if the applicant's electronic signature and $500 draw constitute "use or expressly accept" of the $17,500 counteroffer. Under 12 CFR § 1002.2(c)(1)(i), a refusal to grant the requested amount is not adverse action when the creditor makes a counteroffer and the applicant uses or expressly accepts it. Electronic signing of the loan documents likely constitutes express acceptance, and drawing $500 strongly indicates use, provided the draw was from the new $17,500 credit. The applicant's failure to click an "Accept" button does not negate acceptance if they signed and used the credit.
+
+Timing: You must notify the applicant of action taken within 30 days after receiving the completed application (§ 1002.9(a)(1)(i)). Your offer within 30 days satisfies that. Because the counteroffer was accepted/used, the 90-day adverse-action rule for unaccepted counteroffers (§ 1002.9(a)(1)(iv)) does not apply. No second adverse-action notice is needed.
+
+Internal labeling: Your system's "declined" status is inaccurate and risky. If it auto-generates adverse-action notices, you could send a misleading notice. Update the status to "counteroffer accepted" or "approved with modified terms" to avoid erroneous notices and maintain accurate records.
+
+Next steps: (1) Confirm the $500 draw was from the new $17,500 account; if not, reassess. (2) Retain timestamped records of the electronic signature and draw as evidence of acceptance. (3) Verify the counteroffer was made within 30 days of the completed application. (4) Correct the internal system status. (5) If any doubt remains about acceptance, consult counsel before deciding whether to send a notice—missing a required notice could create liability.
+
+Materially unresolved fact: whether the $500 draw came from the new credit. Assume yes; if not, the acceptance analysis could change.

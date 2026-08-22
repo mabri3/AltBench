@@ -1,0 +1,9 @@
+No. The lender must not obtain the sibling’s consumer report now.
+
+Controlling roles: The business is the credit applicant. The sibling is only an emergency and business-continuity contact and the proposed report subject. The controlling branch is the permissible-purpose rule for consumer reports.
+
+Rule and application: Before a report is obtained, the lender must identify a current statutory permissible purpose for this report subject, transaction, and use. The sibling gave no written instructions and is not involved in a credit or consumer-initiated business transaction. The sibling also has no repayment or property role. The lender’s wish to test possible backup repayment does not create a permissible purpose. Section 1681b(f) therefore bars obtaining or using the report on these facts. A purpose certification under § 1681e cannot cure the missing purpose.
+
+Avoid: Do not treat the contact listing as consent, joint intent, a guarantee, or a repayment duty. Do not rely on the business-credit label, vendor approval, or a “soft pull” label. Do not analyze spouse, joint-credit, signature, property-access, or adverse-action branches because the facts do not trigger them.
+
+Controls and follow-up: Block the pull unless the system records the report subject, transaction role, exact permissible-purpose branch, supporting evidence, certification, and intended use before ordering. Preserve the application, contact-field text, role records, and blocked-pull log. Product owns the block and audit record. Counsel should review any later, voluntary change in the sibling’s role or written instructions before a pull.

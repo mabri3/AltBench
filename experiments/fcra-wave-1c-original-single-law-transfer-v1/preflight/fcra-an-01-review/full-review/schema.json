@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "repair_required"
+      ]
+    },
+    "answerable_now": {
+      "type": "boolean"
+    },
+    "source_complete": {
+      "type": "boolean"
+    },
+    "candidate_packet_conflict_free": {
+      "type": "boolean"
+    },
+    "candidate_evaluator_aligned": {
+      "type": "boolean"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "supported": {
+            "type": "boolean"
+          },
+          "authority": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "supported",
+          "authority",
+          "explanation"
+        ]
+      }
+    },
+    "guard_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "type": "integer"
+          },
+          "supported": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "index",
+          "supported",
+          "explanation"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "material",
+              "minor"
+            ]
+          },
+          "issue": {
+            "type": "string"
+          },
+          "required_change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "issue",
+          "required_change"
+        ]
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "answerable_now",
+    "source_complete",
+    "candidate_packet_conflict_free",
+    "candidate_evaluator_aligned",
+    "coverage",
+    "guard_coverage",
+    "findings",
+    "summary"
+  ]
+}

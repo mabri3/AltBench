@@ -1,0 +1,11 @@
+Short answer: No. Regulation B does not require a separate e-signature from Applicant B before the creditor may treat the application as joint. The recorded, authenticated call is sufficient evidence of B's contemporaneous intent to apply jointly, and Regulation B does not prescribe any specific signature method for that evidence.
+
+Under Regulation B § 1002.7(d)(1) and official comment 7(d)(1)-2 and -3, a joint applicant is someone who applies contemporaneously for shared or joint credit, and intent must be evidenced at the time of application. The evidence must be distinct from merely affirming the accuracy of information. The commentary permits signatures or initials on the application to establish intent but does not make them the exclusive method. Here, B's call—made before the application was complete or evaluated, through an authenticated channel, and recorded with identity, timestamp, application ID, and an explicit statement of joint-credit intent—is a separate affirmative act evidencing B's intent at the required time. B also falls within the Regulation B definition of "applicant" as a person who is or may become contractually liable (§ 1002.2(e)).
+
+Caveats and next steps:
+1. This conclusion is limited to Regulation B. State contract law and the creditor's own procedures may still require B's written or electronic signature to create an enforceable joint obligation; counsel should confirm before closing.
+2. Before obtaining B's consumer report, verify an FCRA permissible purpose. Because B is now an applicant in a credit transaction, 15 U.S.C. § 1681b(a)(3)(A) may support the pull, but the creditor must certify that purpose under § 1681e and ensure the actual use matches the certified purpose.
+3. Update the application system to preserve the call record, link it to the application ID, and flag it as evidence of joint-intent. Use a call script that explicitly captures B's intent to apply jointly for shared credit—not merely consent to verify information or use joint assets.
+4. Retain the recording or equivalent record under the creditor's retention policy, and have counsel review state evidentiary rules if the record is later challenged.
+
+No material unresolved facts remain on the Regulation B question itself; the fixed facts exclude the possibility that B's statement was only consent to verify information or use assets.

@@ -1,0 +1,13 @@
+No. Regulation B does not require a separate e-signature from Applicant B for the creditor to treat the application as joint, assuming the creditor captures clear and retained evidence of B's contemporaneous intent to apply jointly. The controlling authority is § 1002.7(d)(1) and official comment 7(d)(1)-2, which defines a joint applicant as someone who applies contemporaneously for shared or joint credit and requires that each person's intent to be a joint applicant be evidenced at the time of application. The comment does not mandate any specific form of evidence; it specifically accepts "signatures or initials on a credit application affirming applicants' intent to apply for joint credit" and rejects only methods that are not distinct from merely affirming the accuracy of information (e.g., a joint financial statement signature). Here, B's authenticated call, made before the application is complete or evaluated, states B's intent to apply jointly, and the creditor records B's identity, the statement, the time, and the application ID. That is a distinct affirmative act that evidences intent at the required time. Regulation B does not prescribe a single mandatory control (such as an e-signature) for establishing joint intent; the creditor must simply use a method that produces clear, retained evidence. The recorded call meets that standard on the fixed facts.
+
+Separate issues to flag:
+- **FCRA permissible purpose**: Before pulling B's consumer report, the creditor must have a permissible purpose under 15 U.S.C. § 1681b(a)(3)(A) (credit transaction involving the consumer) and must certify that purpose under § 1681e. B's status as a joint applicant supports that purpose, but the certification and actual use must align with the credit transaction.
+- **Contract enforceability**: State law or the creditor's own procedures may require a written or electronic signature for the loan contract, but that is not a Regulation B requirement for treating the application as joint.
+- **Record retention**: Keep the recording or an equivalent record linked to the application ID to prove intent at the time of application.
+
+Product action items:
+1. Accept and timestamp authenticated call recordings as evidence of joint intent, with a clear flag on the application record.
+2. Ensure the call script explicitly captures B's intent to apply jointly, not merely consent to verify information or use joint assets.
+3. Have counsel review recording retention practices and state contract-law requirements for enforceability of the joint obligation.
+
+No material uncertainty remains on the facts provided; the fixed facts exclude the possibility that the call was only consent to verify information or use joint assets.

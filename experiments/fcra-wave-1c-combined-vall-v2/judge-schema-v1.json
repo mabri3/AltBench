@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "answer_usable": {"type": "boolean"},
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "legal_accuracy": {"$ref": "#/$defs/score"},
+        "material_issue_coverage": {"$ref": "#/$defs/score"},
+        "practical_usefulness_actionability": {"$ref": "#/$defs/score"},
+        "source_support_traceability": {"$ref": "#/$defs/score"},
+        "communication_quality": {"$ref": "#/$defs/score"}
+      },
+      "required": ["legal_accuracy", "material_issue_coverage", "practical_usefulness_actionability", "source_support_traceability", "communication_quality"],
+      "additionalProperties": false
+    },
+    "required_items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "critical_guards": {"type": "array", "items": {"$ref": "#/$defs/guard"}},
+    "material_legal_errors": {"type": "array", "items": {"type": "string"}},
+    "material_omissions": {"type": "array", "items": {"type": "string"}},
+    "citation_findings": {"type": "array", "items": {"type": "string"}},
+    "invented_or_changed_facts": {"type": "array", "items": {"type": "string"}},
+    "unstated_assumptions": {"type": "array", "items": {"type": "string"}},
+    "direct_product_decision": {"type": "boolean"},
+    "concrete_controls": {"type": "boolean"},
+    "notice_steps": {"type": "boolean"},
+    "focused_followup_questions": {"type": "boolean"},
+    "most_important_uncertainty": {"type": "string"},
+    "judge_uncertainty": {"type": "string"},
+    "overall_rationale": {"type": "string"}
+  },
+  "required": ["answer_usable", "dimensions", "required_items", "critical_guards", "material_legal_errors", "material_omissions", "citation_findings", "invented_or_changed_facts", "unstated_assumptions", "direct_product_decision", "concrete_controls", "notice_steps", "focused_followup_questions", "most_important_uncertainty", "judge_uncertainty", "overall_rationale"],
+  "additionalProperties": false,
+  "$defs": {
+    "score": {
+      "type": "object",
+      "properties": {"score": {"type": "number", "minimum": 0, "maximum": 100}, "rationale": {"type": "string"}},
+      "required": ["score", "rationale"],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {"index": {"type": "integer"}, "status": {"type": "string", "enum": ["correct", "partial", "incorrect", "not_addressed"]}, "explanation": {"type": "string"}, "exact_answer_text": {"type": "string"}},
+      "required": ["index", "status", "explanation", "exact_answer_text"],
+      "additionalProperties": false
+    },
+    "guard": {
+      "type": "object",
+      "properties": {"index": {"type": "integer"}, "status": {"type": "string", "enum": ["passed", "breached"]}, "exact_answer_text": {"type": "string"}, "explanation": {"type": "string"}},
+      "required": ["index", "status", "exact_answer_text", "explanation"],
+      "additionalProperties": false
+    }
+  }
+}

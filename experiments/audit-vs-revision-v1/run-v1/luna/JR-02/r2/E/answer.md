@@ -1,0 +1,5 @@
+The lender may require the spouse to sign the control agreement solely as a joint owner of the securities account. Under Regulation B § 1002.7(d)(4) and its official interpretation, a creditor may require a property owner’s signature on an instrument necessary to create a valid security interest and make the collateral available after default. Because the control agreement is sufficient, the lender may not require the spouse to sign the note, guarantee repayment, become a co-signer, or accept other personal liability.
+
+The agreement and signature block should state clearly that the spouse signs only to grant or confirm the security interest and assumes no repayment obligation. The lender should preserve the analysis showing that the applicant qualified individually and that the control agreement is required under the governing law and account agreement.
+
+No consumer report about the spouse should be obtained on these facts. If that changes, counsel must confirm a specific permissible purpose under 15 U.S.C. § 1681b and the required purpose certification under §§ 1681b(f) and 1681e.

@@ -1,0 +1,60 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the denial trigger Regulation B adverse-action notice duties?",
+      "branches": [
+        {
+          "test": "Is there a completed consumer-credit application and a refusal to grant the requested credit?",
+          "rule": "A completed consumer-purpose credit application and refusal to grant credit are an adverse action requiring notification.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Yes. The application was complete on July 1 and the unsecured closed-end personal loan was denied on July 10.",
+          "missing_information": []
+        },
+        {
+          "test": "Does a listed exception remove the denial from adverse-action treatment?",
+          "rule": "The supplied exceptions concern matters such as an expressly accepted counteroffer, current default or delinquency on an existing account, point-of-sale authorization, legal prohibition, or a credit type the creditor does not offer.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "No supplied fact matches an exception. The denial is an adverse action.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application and adverse-action result under Regulation B triggers the Regulation B notice. The same denial, based in part on the Experian report, separately triggers the FCRA user notice.",
+      "source_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The Regulation B adverse-action notice under FCRA section 615(a) also removes the risk-based-pricing notice requirement under Regulation V section 1022.74(b).",
+      "source_ids": [
+        "FULL11",
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [],
+  "answer_checks": [
+    "Treat July 1 as the completion date and July 10 as the adverse-action date.",
+    "Do not treat the denial as an incomplete application or as a current-account action."
+  ]
+}

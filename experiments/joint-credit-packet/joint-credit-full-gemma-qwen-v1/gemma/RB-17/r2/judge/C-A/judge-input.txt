@@ -1,0 +1,143 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. State that a joint applicant applies contemporaneously for shared or joint credit.
+2. Require evidence of B's joint-credit intent at the time of application.
+3. Distinguish joint intent from A entering B's data, B authenticating, B uploading documents, confirming information accuracy, or later signing a note or security instrument.
+4. Conclude that the stated record does not establish B's joint-credit intent, subject to any other contemporaneous communication not yet supplied.
+5. Do not invent a rule requiring a particular e-signature technology. Give a usable control such as a separate affirmative joint-credit election with retained identity, time, and application-version evidence.
+6. Preserve application and audit records and correct role assignment before decision or closing.
+
+Frozen error guards:
+- Do not treat document upload as automatic joint intent.
+- Do not use a promissory-note signature to prove application intent.
+- Do not say both applicants must always sign the same application document.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Two consumers want a joint loan. Applicant A enters both applicants' data and completes the only e-signature. Is that enough evidence of Applicant B's intent to apply jointly?
+
+Fixed facts: Applicant B later authenticates to upload income documents, but the flow records no statement from B about joint credit before the decision.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- CFPB Regulation B § 1002.9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 15 U.S.C. § 1681a: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681a+edition:prelim)
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+- 15 U.S.C. § 1681g: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681g+edition:prelim)
+- 15 U.S.C. § 1681m: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681m+edition:prelim)
+- 12 C.F.R. § 1022.71: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.71
+- 12 C.F.R. § 1022.72: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.72
+- 12 C.F.R. § 1022.73: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.73
+- 12 C.F.R. § 1022.74: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.74
+- 12 C.F.R. § 1022.75: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.75
+- 15 U.S.C. § 7001: https://uscode.house.gov/view.xhtml?req=(title:15+section:7001+edition:prelim)
+
+Candidate A:
+Based on the provided authority, the current evidence is **insufficient** to establish Applicant B's intent to apply for joint credit.
+
+### Legal Analysis
+
+**1. Requirement for Contemporaneous Evidence of Intent**
+Under Regulation B, a "joint applicant" is someone who applies contemporaneously with the applicant for shared or joint credit (Source A2, Official Interpretation 7(d)(1)(2)). The regulation requires that a person's intent to be a joint applicant "must be evidenced at the time of application" (Source A2, Official Interpretation 7(d)(1)(3)).
+
+**2. Analysis of Current Evidence**
+*   **Applicant A's Actions:** Applicant A entering data for both parties and providing the sole e-signature establishes only Applicant A's intent. It does not evidence Applicant B's intent to apply.
+*   **Applicant B's Actions:** Applicant B's authentication to upload income documents is insufficient. Regulation B requires that the method used to establish intent be "distinct from the means used by individuals to affirm the accuracy of information" (Source A2, Official Interpretation 7(d)(1)(3)). Uploading financial documentation generally falls into the category of information accuracy/verification rather than an affirmative request for credit.
+*   **Absence of Statement:** The fixed facts explicitly state there was no statement from Applicant B about joint credit before the decision, meaning no contemporaneous evidence of joint intent exists.
+
+### Material Legal and Product Issues
+
+*   **Regulation B Compliance:** Treating Applicant B as a joint applicant without evidence of intent risks violating § 1002.7(d)(1). A creditor may not require the signature of another person (such as a spouse or joint owner) as a condition for granting credit if the primary applicant is individually creditworthy (Source A2, Official Interpretation 7(d)(1)).
+*   **FCRA Permissible Purpose:** To pull a consumer report on Applicant B, the creditor must have a statutory permissible purpose (Source A5). While a "credit transaction involving the consumer" is a permissible purpose (§ 1681b(a)(3)(A)), if Applicant B has not actually applied for credit, the existence of such a transaction is legally unsupported. This could lead to unauthorized consumer report pulls (Source T1-rules, Section 6).
+
+### Concrete Next Steps
+
+**Product Implementation:**
+*   **Distinct Affirmative Act:** Implement a mandatory step in the application flow where Applicant B must independently provide a signature or affirmative consent (e.g., a checkbox) explicitly stating their intent to apply for joint credit.
+*   **Timing Control:** Ensure this act is recorded *before* the application is treated as "complete" or a credit decision is made to satisfy the "at the time of application" requirement (Source A2).
+
+**Notices and Lawyer Review:**
+*   **Permissible Purpose Audit:** Lawyer review is required to confirm that the current certification provided to consumer reporting agencies under 15 U.S.C. § 1681e matches the actual transaction role of Applicant B before any reports are pulled.
+*   **Notice Separation:** If the application is denied, ensure the product does not rely on the Regulation B one-notice rule (§ 1002.9(f)) to avoid FCRA duties. FCRA adverse action notices must be provided to every consumer whose report was used in the decision (Source A3, T1-rules, Section 12).
+
+**Clarification:** Does the authentication flow B uses to upload documents include any prompts or agreements that reference the credit application or the intent to be contractually liable?
+
+Candidate B:
+Based on the provided authority, the current evidence is likely **insufficient** to establish Applicant B's intent to apply for joint credit. 
+
+### Legal Analysis
+
+**1. Requirement for Evidence of Intent**
+Under Regulation B, a "joint applicant" is someone who applies contemporaneously with the applicant for shared or joint credit. The official interpretation of § 1002.7(d)(1) explicitly states that a person's intent to be a joint applicant "must be evidenced at the time of application" (Source A2).
+
+**2. Insufficiency of Current Evidence**
+*   **Applicant A's Actions:** The fact that Applicant A entered data for both parties and signed the application speaks only to Applicant A's intent, not Applicant B's.
+*   **Applicant B's Authentication/Uploads:** Regulation B distinguishes between acts that establish intent to apply for credit and acts that merely "affirm the accuracy of information" (Source A2, Official Interpretation 7(d)(1)(3)). The provide facts state that Applicant B authenticated only to upload income documents. Under the provided guidance (Source T1-rules, Section 2), a separate affirmative act must be distinct from merely confirming supplied information or providing documentation to be considered evidence of joint application intent.
+*   **Lack of Direct Statement:** The fixed facts confirm there is "no statement from B about joint credit before the decision," creating a gap in the evidence required by § 1002.7(d)(1).
+
+### Material Issues
+*   **Regulatory Risk:** If the creditor treats B as a joint applicant without evidence of intent, it may be in violation of Regulation B's signature rules, particularly if B is not individually creditworthy and the creditor is using the joint application to bypass protections against requiring additional signatures (§ 1002.7(d)(1)).
+*   **Permissible Purpose:** Under the FCRA, the creditor must have a permissible purpose to pull a consumer report. Treating B as a joint applicant without clear intent may jeopardize the "credit transaction involving the consumer" purpose under 15 U.S.C. § 1681b(a)(3)(A) (Source A5, T1-rules Section 6).
+
+### Next Steps
+
+**For the Product Team:**
+*   **Implement Requirement:** Add a mandatory, distinct affirmative action (e.g., a checkbox or e-signature) for Applicant B that explicitly affirms their intent to apply for joint credit *before* the application is submitted or a credit decision is made.
+*   **Flow Adjustment:** Ensure this confirmation is captured and time-stamped to prove the intent existed "at the time of application."
+
+**For Notices & Lawyer Review:**
+*   **Lawyer Review:** Counsel should verify if B's authentication to upload documents could be interpreted as a "request for an extension of credit" under the specific product's documented procedures (§ 1002.2(f)).
+*   **Notice Audit:** Ensure that if the application is denied, adverse action notices are sent to both A and B if both are deemed applicants, noting that while Reg B § 1002.9(f) allows notice to one primary applicant, FCRA/Reg V duties to the individual consumer remain distinct (Source A3, T1-rules Section 12).
+
+**Clarification:** Does the product's current authentication flow for document uploads include any language (e.g., "I agree to the terms of this joint application") that B must click to proceed?
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

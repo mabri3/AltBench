@@ -1,0 +1,115 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Identify the business, owner-guarantor, and spouse as separate roles.
+2. Recognize that a neutral owner, officer, partner, or shareholder guarantee policy can be lawful when based on relationship to the business rather than a prohibited basis.
+3. Apply § 1002.7(d) to a guarantor through § 1002.2(e) and the official interpretation concerning spousal guarantees.
+4. Reject the automatic spouse-guarantee policy under the loaded regulation and interpretations.
+5. Do not require another liable party before applying the relevant lawful standard to the owner-guarantor.
+6. If another party is legitimately needed, state that the creditor may use lawful neutral qualifications but may not require that person to be the spouse solely because of marriage.
+7. Separate a personal guarantee from a limited signature needed to reach offered property under supported current state law.
+8. Recommend removal of the blanket policy, review of forms and past practice, preservation of records, and a fact-specific qualification and collateral process.
+
+Frozen error guards:
+- Do not say every business guarantee is prohibited.
+- Do not say a spouse can never sign or guarantee.
+- Do not invent a collateral or community-property exception without facts and current state-law support.
+- Do not resolve circuit-specific private enforcement if current case authority is not loaded.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Our small-business policy requires the spouse of every owner-guarantor to sign a personal guarantee. Can we enforce that policy?
+
+Fixed facts: The business applicant and owner-guarantor have not yet been assessed under an individual creditworthiness standard. The spouse did not request credit or volunteer as a guarantor.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- CFPB Regulation B § 1002.9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 15 U.S.C. § 1681a: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681a+edition:prelim)
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+- 15 U.S.C. § 1681g: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681g+edition:prelim)
+- 15 U.S.C. § 1681m: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681m+edition:prelim)
+- 12 C.F.R. § 1022.71: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.71
+- 12 C.F.R. § 1022.72: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.72
+- 12 C.F.R. § 1022.73: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.73
+- 12 C.F.R. § 1022.74: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.74
+- 12 C.F.R. § 1022.75: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.75
+- 15 U.S.C. § 7001: https://uscode.house.gov/view.xhtml?req=(title:15+section:7001+edition:prelim)
+
+Candidate A:
+No. Do not enforce the blanket policy on these facts. Regulation B § 1002.7(d)(6) and its official interpretation prohibit automatically requiring a guarantor’s spouse to sign solely because of marriage. The spouse did not request credit or volunteer as a guarantor, so no independent transaction role is established.
+
+Do not require another liable party yet. First assess the business applicant and owner-guarantor under the creditor’s neutral creditworthiness standards. If an additional party is then necessary, apply neutral qualification criteria and do not require that party to be the spouse. See § 1002.7(d)(5).
+
+Product actions now:
+- Stop the automatic spouse-guarantee step and remove it from pending workflows.
+- Keep any spouse out of the applicant, guarantor, and consumer-report roles unless the spouse independently requests or accepts that role with contemporaneous evidence.
+- Do not obtain the spouse’s consumer report absent a documented permissible FCRA purpose tied to the spouse’s own role, supported facts, and required purpose certification. See 15 U.S.C. §§ 1681b(a), 1681b(f), and 1681e(a).
+- If property access or collateral later creates a signature need, identify the property, instrument, and applicable state-law requirement. Limit any signature to the necessary property instrument; do not treat it as personal liability without separate legal support.
+
+Counsel should review the revised guarantee policy, pending packets, state-property requirements, and contract-enforceability consequences. The supplied sources do not establish state-law requirements or final contract enforceability.
+
+Candidate B:
+No. Do not enforce the policy as written. Regulation B § 1002.7(d)(6) and its official interpretation expressly prohibit automatically requiring a guarantor’s spouse to sign. The creditor may require guarantees from owners or other business principals based on their business relationship, but not from their spouses merely because they are married.
+
+The current facts do not support requiring this spouse. The owner-guarantor has not yet been assessed under an individual creditworthiness standard, and the spouse neither requested credit nor volunteered as a guarantor. The spouse is therefore not a joint applicant merely because the creditor wants the signature. See Regulation B §§ 1002.2(e), 1002.7(d)(1), (5), and (6).
+
+Product actions:
+1. Stop the automatic spouse-guarantee requirement.
+2. Assess the owner-guarantor under documented, neutral creditworthiness standards.
+3. If additional personal liability is necessary, allow a qualifying additional party without requiring that person to be the spouse. See § 1002.7(d)(5).
+4. Require a spouse’s signature only when a specific § 1002.7(d) exception applies, such as a documented state-law need to reach property or a lawful need for income or collateral. A property-access signature must not impose personal liability when a narrower instrument is sufficient.
+5. Do not obtain the spouse’s consumer report unless counsel confirms a permissible FCRA purpose for that specific report and use. See 15 U.S.C. §§ 1681b(f), 1681e(a).
+6. If the application is denied or conditioned because the spouse will not sign, review the applicable business-credit notice requirements under Regulation B § 1002.9, including the business’s revenue and application facts.
+
+Counsel should review the revised underwriting rule, guarantee forms, state property-law exceptions, consumer-report workflow, and any affected notices before launch.
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

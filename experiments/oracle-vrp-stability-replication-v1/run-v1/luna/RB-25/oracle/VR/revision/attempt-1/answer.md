@@ -1,0 +1,9 @@
+No. The creditor did not comply with Regulation B § 1002.9(c). The day-5 oral request was permitted, but the applicant did not respond. Under § 1002.9(c)(3) and its official interpretation, the creditor then had to send a required written notice within 30 days after receiving the application. The more-than-150-application fact also means the small-volume oral-notification exception in § 1002.9(d) is unavailable. The day-35 silent closure was too late and did not establish an express withdrawal by the applicant.
+
+Permitted notice paths within 30 days are:
+1. Take action on the application and notify the applicant under § 1002.9(a). This may be approval, counteroffer, or adverse action. An adverse-action notice must be written.
+2. Send a written incompleteness notice under § 1002.9(c)(1)(ii) and (c)(2). It must specify the information needed, give a reasonable period to provide it, and state that failure to provide it will result in no further consideration. If the applicant does not respond within that period, the creditor has no further obligation under § 1002.9.
+
+For an adverse-action notice, § 1002.9(a)(2) requires: the action taken; the creditor’s name and address; the required Section 701(a) statement; the name and address of the responsible Federal agency; and either specific reasons or the right to request reasons within 60 days, including the required contact information and related timing disclosures.
+
+Immediate product correction: stop silent closure of incomplete applications. Require a timely written incompleteness notice that lists every missing item, states the no-further-consideration consequence, and provides a reasonable response deadline. Delivery tracking, deadline alerts, and approval controls are prudent safeguards. Counsel should determine the appropriate treatment of this already-missed deadline; the supplied authority does not specify that remedy.

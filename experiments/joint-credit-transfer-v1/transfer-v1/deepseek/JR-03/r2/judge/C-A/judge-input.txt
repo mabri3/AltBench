@@ -1,0 +1,100 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Identify the controlling question as evidence of each person's intent to apply jointly at the time of application.
+2. Explain that § 1002.7(d)(1) does not impose one mandatory method or a separate e-signature requirement.
+3. Apply the fixed authenticated, contemporaneous statement and audit record as evidence of B's joint intent.
+4. Do not treat A's sole e-signature as defeating B's separately documented intent.
+5. Distinguish this record from a later note, financial statement, document upload, data-verification consent, or use of joint assets.
+6. Recommend preserving the authenticated statement, time, identity, application link, and version before decisioning.
+
+Frozen error guards:
+- Do not invent a rule that both applicants must sign the same application document.
+- Do not treat later loan documents as the evidence on these fixed facts.
+- Do not ignore the express timing and content of B's statement.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Applicant A starts a digital application for a joint consumer loan. Before the creditor treats the application as complete or evaluates it, Applicant B calls through an authenticated channel and states that B intends to apply jointly with A. The creditor records B's identity, statement, time, and application ID. Only A e-signs the digital application. Does Regulation B require a separate e-signature from B before the creditor may treat the application as joint?
+
+Fixed facts: The authenticated call is genuine and linked to the same application. B's statement is made before completion and before any credit decision. The record states joint-credit intent, not only consent to verify information or use joint assets.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Candidate A:
+No. Regulation B does not require a separate e-signature from Applicant B before the creditor may treat the application as joint, provided the authenticated call creates a sufficient record of B's contemporaneous intent to apply jointly. Under § 1002.7(d)(1) and its official interpretation (comment 7(d)(1)-2 and -3), a joint applicant is someone who applies contemporaneously for shared or joint credit, and the applicant's intent must be evidenced at the time of application. The method of evidencing intent must be distinct from merely affirming the accuracy of information (e.g., a joint financial statement signature is not enough). Here, B's authenticated call—made before completion or evaluation and recorded with B's identity, statement of joint-credit intent, time, and application ID—is an affirmative act that evidences B's intent to be a joint applicant at the time of application. The regulation does not mandate any specific form (e.g., e-signature) for that evidence; it requires a method that produces clear, retained evidence of intent. The official commentary expressly allows "signatures or initials on a credit application affirming applicants' intent to apply for joint credit" as sufficient evidence, and it does not require a separate signature if another distinct affirmative act establishes intent. The recorded call meets that standard on the fixed facts.
+
+Key points and caveats:
+- No Regulation B violation for treating the application as joint based solely on the recorded oral statement. The creditor must retain the recording or equivalent record to prove intent at the time of application.
+- The creditor should also ensure that B's statement is more than consent to verify information or use joint assets; the fixed facts confirm it states joint-credit intent, which is sufficient.
+- Separate legal issues: (1) Before obtaining B's consumer report, the creditor must have a permissible purpose under the FCRA (15 U.S.C. § 1681b(a)(3)(A)), which exists because B is now an applicant in a credit transaction; the creditor should certify that purpose under § 1681e. (2) State law or the creditor's own procedures may require a written or electronic signature for the loan contract, but that is not a Regulation B requirement for treating the application as joint.
+- Practical product next steps: Update product logic to accept and timestamp authenticated call recordings as evidence of joint intent; add a flag to the application record; ensure the call script explicitly captures B's intent to apply jointly and links to the application ID. Have counsel review the recording retention practices and any state contract-law requirements for enforceability of the joint obligation.
+
+No material uncertainty remains on the facts given. If the call had included only consent to verify information or use assets, the result would differ, but the fixed facts exclude that scenario.
+
+Candidate B:
+No. Regulation B does not require a separate e-signature from Applicant B for the creditor to treat the application as joint, assuming the creditor captures clear and retained evidence of B's contemporaneous intent to apply jointly. The controlling authority is § 1002.7(d)(1) and official comment 7(d)(1)-2, which defines a joint applicant as someone who applies contemporaneously for shared or joint credit and requires that each person's intent to be a joint applicant be evidenced at the time of application. The comment does not mandate any specific form of evidence; it specifically accepts "signatures or initials on a credit application affirming applicants' intent to apply for joint credit" and rejects only methods that are not distinct from merely affirming the accuracy of information (e.g., a joint financial statement signature). Here, B's authenticated call, made before the application is complete or evaluated, states B's intent to apply jointly, and the creditor records B's identity, the statement, the time, and the application ID. That is a distinct affirmative act that evidences intent at the required time. Regulation B does not prescribe a single mandatory control (such as an e-signature) for establishing joint intent; the creditor must simply use a method that produces clear, retained evidence. The recorded call meets that standard on the fixed facts.
+
+Separate issues to flag:
+- **FCRA permissible purpose**: Before pulling B's consumer report, the creditor must have a permissible purpose under 15 U.S.C. § 1681b(a)(3)(A) (credit transaction involving the consumer) and must certify that purpose under § 1681e. B's status as a joint applicant supports that purpose, but the certification and actual use must align with the credit transaction.
+- **Contract enforceability**: State law or the creditor's own procedures may require a written or electronic signature for the loan contract, but that is not a Regulation B requirement for treating the application as joint.
+- **Record retention**: Keep the recording or an equivalent record linked to the application ID to prove intent at the time of application.
+
+Product action items:
+1. Accept and timestamp authenticated call recordings as evidence of joint intent, with a clear flag on the application record.
+2. Ensure the call script explicitly captures B's intent to apply jointly, not merely consent to verify information or use joint assets.
+3. Have counsel review recording retention practices and state contract-law requirements for enforceability of the joint obligation.
+
+No material uncertainty remains on the facts provided; the fixed facts exclude the possibility that the call was only consent to verify information or use joint assets.
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

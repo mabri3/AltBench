@@ -1,0 +1,10 @@
+No separate e-signature is required by Regulation B on these facts. Regulation B § 1002.2(f) defines an application to include an oral request made under the creditor’s procedures. Section 1002.7(d)(1), Official Interpretation 3, requires evidence of B’s intent to apply jointly at the time of application. It identifies signatures or initials as examples; it does not prescribe an e-signature or one exclusive method.
+
+B’s authenticated, attributable, recorded statement of joint-credit intent occurred before completion and evaluation. It may therefore establish B as a joint applicant, provided the creditor’s actual procedures accept authenticated oral requests or comparable affirmative acts. The supplied authority does not establish that every recorded call is legally equivalent to an electronic signature. Confirm that the creditor’s procedures do not require a signed application for this product and address any applicable state-law or contract requirements.
+
+Product action:
+- Treat B as a joint applicant for processing if those procedure checks are satisfied.
+- Preserve the authentication record, exact statement, timestamp, application ID, and audit trail.
+- Keep B’s joint-application intent separate from information-accuracy certifications, asset information, guarantees, and later loan documents.
+- Obtain and evaluate the information the creditor regularly requires from B before treating the application as complete, consistent with § 1002.2(f)’s reasonable-diligence requirement.
+- Before pulling B’s consumer report, identify the specific permissible purpose and report subject. Under 15 U.S.C. §§ 1681b(a)(3)(A) and 1681b(f), and § 1681e(a), the creditor must use an authorized credit-transaction purpose and make the required purpose certification. B’s relationship to A alone is not enough.

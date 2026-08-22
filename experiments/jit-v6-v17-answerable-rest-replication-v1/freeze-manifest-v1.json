@@ -1,0 +1,1093 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-v6-v17-answerable-rest-replication-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-22",
+  "decision_stage": "prompt replication and same-judge historical comparison",
+  "candidates": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "questions": {
+    "W1C-DENIAL": {
+      "id": "W1C-DENIAL",
+      "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+        "The application was complete on July 1 and denied on July 10.",
+        "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+        "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+        "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+        "There is one applicant, no residential collateral, and no notice has been sent."
+      ],
+      "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+    },
+    "W1C-COUNTEROFFER": {
+      "id": "W1C-COUNTEROFFER",
+      "question": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+        "The completed application requested $15,000 at 14.99 percent APR.",
+        "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR.",
+        "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+        "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent.",
+        "The creditor does not use a § 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+      ],
+      "decision_requested": "Determine the present Regulation B action-taken result, whether FCRA adverse-action notice applies, the Regulation V notice required before consummation, and concrete record controls."
+    },
+    "RB-02": {
+      "id": "RB-02",
+      "law_count": 1,
+      "question": "A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?",
+      "facts": [
+        "The consumer application was complete.",
+        "The application passed automated fraud review and was finally denied at the automated cash-flow stage.",
+        "Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial.",
+        "The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used.",
+        "There was no manual or judgmental review.",
+        "Only Regulation B is requested and evaluated."
+      ],
+      "paths": [
+        "regulation_b"
+      ],
+      "max_final_words": 500
+    },
+    "FCRA-AN-01": {
+      "id": "FCRA-AN-01",
+      "law_count": 1,
+      "question": "A U.S. consumer applied for an unsecured personal loan. The creditor obtained an Experian consumer report for that credit application and used both the report and one Experian numerical credit score to deny the application. Experian is a nationwide consumer reporting agency. The score's ranked adverse key factors had four non-inquiry factors, and the number of enquiries was the fifth factor. No FCRA adverse-action notice has been sent. Under the supplied FCRA authority only, what duties apply now, what must the notice contain, and what should the product team preserve before release?",
+      "facts": [
+        "The consumer initiated an application for U.S. consumer-purpose credit.",
+        "The creditor obtained the Experian report for that credit application.",
+        "The consumer report and one Experian numerical credit score were used in and contributed to the denial. The score is a numerical value derived from a statistical model used to predict credit behavior and satisfies the supplied statutory credit-score definition.",
+        "No other consumer reporting agency report or numerical score contributed to the denial.",
+        "Experian is a nationwide consumer reporting agency.",
+        "The score had four ranked non-inquiry adverse key factors, and the number of enquiries was the fifth ranked factor.",
+        "The notice system has the exact used score, possible range, creation date, score provider, ranked factor wording, Experian's current address, telephone number and nationwide toll-free number, and a usable consumer delivery destination. Product must retrieve and verify those values before release; the question does not ask the candidate to invent or reproduce them.",
+        "No FCRA adverse-action notice has been sent.",
+        "Only FCRA is requested and evaluated; Regulation B and state law are handled separately."
+      ],
+      "paths": [
+        "fcra"
+      ],
+      "max_final_words": 500
+    }
+  },
+  "packets": {
+    "W1C-DENIAL": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md",
+      "sha256": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be"
+    },
+    "W1C-COUNTEROFFER": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md",
+      "sha256": "cecbfd53ff0e8bcbaaec0524db63e1bbcd5ddf2906c570d8009b35a650e7e1ac"
+    },
+    "RB-02": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/RB-02.md",
+      "sha256": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7"
+    },
+    "FCRA-AN-01": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md",
+      "sha256": "be2b03c197f4c04a217150e545769de22def6044ca6b39aa61ff8a8f56048939"
+    }
+  },
+  "drafts": {
+    "W1C-DENIAL": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/draft/attempt-1/answer.md",
+      "sha256": "c8ac07b13967d5d89aab2dce4679dbb2dce6990d54a74d46d8b21cec80bf4ebe"
+    },
+    "W1C-COUNTEROFFER": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/draft/attempt-1/answer.md",
+      "sha256": "bf87e4966fcc15c55beee21363fdee46fb0647e76f164c99e7b6c2a373cba16d"
+    },
+    "RB-02": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/draft/attempt-1/answer.md",
+      "sha256": "07b584098e431c12c4d92d09fbb89e1826c391e02f8ae53bb6f5b7f9e938c484"
+    },
+    "FCRA-AN-01": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/draft/attempt-1/answer.md",
+      "sha256": "c7074a5c728ab805b895cd663812dacefad445b6ec672c02bf85e6ff6013490c"
+    }
+  },
+  "prior_answers": {
+    "W1C-DENIAL": {
+      "control": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/control/revision/attempt-1/answer.md",
+        "sha256": "778c07d068fb93c997928336d32bc0e6dcd5e5544d1f931ba2a71ee0b8f4241c"
+      },
+      "isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "7b7b85caa52a9473212ed19952540b33729e45798f9d2314f549ce0a64587377"
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "control": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/control/revision/attempt-1/answer.md",
+        "sha256": "a69487a5ec0e2d0b3f1c7bf40df8e8ceb9b7d01b165a829429aa0db0057dc1db"
+      },
+      "isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "fa5ea03ed689bf22de8e89fc0838f384d203908bbf78859ee9372c966fd4354f"
+      }
+    },
+    "RB-02": {
+      "control": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/control/revision/attempt-1/answer.md",
+        "sha256": "c0a8d67c7fa7bae8772142fe556d7f96dc3be0afb4f6fa287a57828efec3375b"
+      },
+      "isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "ddb80c5dcc8805f820ffc6e135363a24034159612c88f0ac3afe9e5578d74dcf"
+      }
+    },
+    "FCRA-AN-01": {
+      "control": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/control/revision/attempt-1/answer.md",
+        "sha256": "57bb5fa5a6215343c0e620dbc16710899d5e5f22b7a8675fa8702c76d168bc9e"
+      },
+      "isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "a3f87bcc156dbddc0be5f6a7dee72d9deb3db805306d6953bbd4feb5f3971f20"
+      }
+    }
+  },
+  "old_jit_answers": {
+    "W1C-DENIAL": {
+      "luna": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/W1C-DENIAL/revision/attempt-1/answer.md",
+        "sha256": "24d9c03d896377fb4e988444316af528395bfae45cbc819e6e27328641d4ca03"
+      },
+      "gemini": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/W1C-DENIAL/revision/attempt-1/answer.md",
+        "sha256": "7c06d717d3d11b9c20bad865a3293cd9e49ad7651097d47f4b99a7811cf41031"
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "luna": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+        "sha256": "7fa3fb46fed019579257dcab539a8bb446c48ca027d792a1e604fe923f46cb78"
+      },
+      "gemini": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+        "sha256": "b558632967f4e90da428e8445f0068d5a304a51b58e77896f42eaae7fb37aed1"
+      }
+    },
+    "RB-02": {
+      "luna": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/RB-02/revision/attempt-1/answer.md",
+        "sha256": "6d026b56d08b3a15f03b3bc926a8c79f7ebe1c928feb20b35c51c3b890e151a8"
+      },
+      "gemini": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/RB-02/revision/attempt-1/answer.md",
+        "sha256": "99c9997881be687f6448e8fc450d6fcc1fe0d1c1f876c097cc7fb4d7735ec09f"
+      }
+    },
+    "FCRA-AN-01": {
+      "luna": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/FCRA-AN-01/revision/attempt-1/answer.md",
+        "sha256": "bdac17e70cab3d525d8b19ba368e1d565cfdc19baa13ef7fa45c5150c3aa8ca7"
+      },
+      "gemini": {
+        "path": "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/FCRA-AN-01/revision/attempt-1/answer.md",
+        "sha256": "50efbef1e8136e08f7617426bdda813586298fbb3abf35020b1c334cceaa2ac6"
+      }
+    }
+  },
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map-v6.md",
+      "sha256": "aac3302430524defa56c5c2d8bbf27ecc6abaa4c91c918e5c5289da8dd66cc8a"
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v17.md",
+      "sha256": "608f4b737b6cfe8133f203f62ddac071f92c25b3bf5239baba6c6d2a06caf3fd"
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44"
+    }
+  },
+  "old_prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map.md",
+      "sha256": "b9ff6460c2274f94503169a3e2bd007fc8aa1609892b9932ebeedccc250a031c"
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v16.md",
+      "sha256": "1d73650c289dbbb892562d9a72364e975d44c7944e8a2b529b05dcd580fc959f"
+    }
+  },
+  "component": {
+    "path": "src/altbench/jit_branch_map.py",
+    "sha256": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734"
+  },
+  "resolved_inputs": {
+    "W1C-DENIAL": {
+      "value": {
+        "question_id": "W1C-DENIAL",
+        "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+        "facts": [
+          {
+            "id": "F1",
+            "text": "The transaction is U.S. consumer-purpose, unsecured, closed-end credit."
+          },
+          {
+            "id": "F2",
+            "text": "The application was complete on July 1 and denied on July 10."
+          },
+          {
+            "id": "F3",
+            "text": "The creditor used an Experian consumer report and one numerical Experian credit score in the decision."
+          },
+          {
+            "id": "F4",
+            "text": "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio."
+          },
+          {
+            "id": "F5",
+            "text": "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor."
+          },
+          {
+            "id": "F6",
+            "text": "There is one applicant, no residential collateral, and no notice has been sent."
+          }
+        ],
+        "sources": [
+          {
+            "id": "RB1",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-2.txt lines 12-20",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L3-L13",
+            "text": "Source: samples/regulation-b-1002-2.txt lines 12-20\n(c) Adverse action.\n\nOfficial interpretation of 2(c) Adverse action.\n\nSee interpretation of 2(c) Adverse action. in Supplement I\n\n(1) The term means:\n\n(i) A refusal to grant credit in substantially the amount or on substantially the terms requested in an application unless the creditor makes a counteroffer (to grant credit in a different amount or on other terms) and the applicant uses or expressly accepts the credit offered;"
+          },
+          {
+            "id": "RB2",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 26-30",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L14-L20",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 26-30\n(1) When notification is required. A creditor shall notify an applicant of action taken within:\n\nOfficial interpretation of Paragraph 9(a)(1).\n\n1. Timing of notice - when an application is complete. Once a creditor has obtained all the information it normally considers in making a credit decision, the application is complete and the creditor has 30 days in which to notify the applicant of the credit decision. (See also comment 2(f)-6.)"
+          },
+          {
+            "id": "RB3",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 46-58",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L21-L35",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 46-58\n(i) 30 days after receiving a completed application concerning the creditor's approval of, counteroffer to, or adverse action on the application;\n\n(ii) 30 days after taking adverse action on an incomplete application, unless notice is provided in accordance with paragraph (c) of this section;\n\n(iii) 30 days after taking adverse action on an existing account; or\n\n(iv) 90 days after notifying the applicant of a counteroffer if the applicant does not expressly accept or use the credit offered.\n\n(2) Content of notification when adverse action is taken. A notification given to an applicant when adverse action is taken shall be in writing and shall contain a statement of the action taken; the name and address of the creditor; a statement of the provisions of section 701(a) of the Act; the name and address of the Federal agency that administers compliance with respect to the creditor; and either:\n\n(i) A statement of specific reasons for the action taken; or\n\n(ii) A disclosure of the applicant's right to a statement of specific reasons within 30 days, if the statement is requested within 60 days of the creditor's notification. The disclosure shall include the name, address, and telephone number of the person or office from which the statement of reasons can be obtained. If the creditor chooses to provide the reasons orally, the creditor shall also disclose the applicant's right to have them confirmed in writing within 30 days of receiving the applicant's written request for confirmation."
+          },
+          {
+            "id": "RB4",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 90-124",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L36-L74",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 90-124\n(b) Form of ECOA notice and statement of specific reasons —\n\nOfficial interpretation of 9(b) Form of ECOA notice and statement of specific reasons.\n\nSee interpretation of 9(b) Form of ECOA notice and statement of specific reasons. in Supplement I\n\n(1) ECOA notice. To satisfy the disclosure requirements of paragraph (a)(2) of this section regarding section 701(a) of the Act, the creditor shall provide a notice that is substantially similar to the following: The Federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age (provided the applicant has the capacity to enter into a binding contract); because all or part of the applicant's income derives from any public assistance program; or because the applicant has in good faith exercised any right under the Consumer Credit Protection Act. The Federal agency that administers compliance with this law concerning this creditor is [name and address as specified by the appropriate agency or agencies listed in appendix A of this part].\n\nOfficial interpretation of Paragraph 9(b)(1).\n\n1. Substantially similar notice. The ECOA notice sent with a notification of a credit denial or other adverse action will comply with the regulation if it is “substantially similar” to the notice contained in § 1002.9(b)(1). For example, a creditor may add a reference to the fact that the ECOA permits age to be considered in certain credit scoring systems, or add a reference to a similar state statute or regulation and to a state enforcement agency.\n\nSee interpretation of Paragraph 9(b)(1). in Supplement I\n\n(2) Statement of specific reasons. The statement of reasons for adverse action required by paragraph (a)(2)(i) of this section must be specific and indicate the principal reason(s) for the adverse action. Statements that the adverse action was based on the creditor's internal standards or policies or that the applicant, joint applicant, or similar party failed to achieve a qualifying score on the creditor's credit scoring system are insufficient.\n\nOfficial interpretation of Paragraph 9(b)(2).\n\n1. Number of specific reasons. A creditor must disclose the principal reasons for denying an application or taking other adverse action. The regulation does not mandate that a specific number of reasons be disclosed, but disclosure of more than four reasons is not likely to be helpful to the applicant.\n\n2. Source of specific reasons. The specific reasons disclosed under §§ 1002.9(a)(2) and (b)(2) must relate to and accurately describe the factors actually considered or scored by a creditor.\n\n3. Description of reasons. A creditor need not describe how or why a factor adversely affected an applicant. For example, the notice may say “length of residence” rather than “too short a period of residence.”\n\n4. Credit scoring system. If a creditor bases the denial or other adverse action on a credit scoring system, the reasons disclosed must relate only to those factors actually scored in the system. Moreover, no factor that was a principal reason for adverse action may be excluded from disclosure. The creditor must disclose the actual reasons for denial (for example, “age of automobile”) even if the relationship of that factor to predicting creditworthiness may not be clear to the applicant.\n\n5. Credit scoring - method for selecting reasons. The regulation does not require that any one method be used for selecting reasons for a credit denial or other adverse action that is based on a credit scoring system. Various methods will meet the requirements of the regulation. One method is to identify the factors for which the applicant's score fell furthest below the average score for each of those factors achieved by applicants whose total score was at or slightly above the minimum passing score. Another method is to identify the factors for which the applicant's score fell furthest below the average score for each of those factors achieved by all applicants. These average scores could be calculated during the development or use of the system. Any other method that produces results substantially similar to either of these methods is also acceptable under the regulation.\n\n6. Judgmental system. If a creditor uses a judgmental system, the reasons for the denial or other adverse action must relate to those factors in the applicant's record actually reviewed by the person making the decision.\n\n7. Combined credit scoring and judgmental system. If a creditor denies an application based on a credit evaluation system that employs both credit scoring and judgmental components, the reasons for the denial must come from the component of the system that the applicant failed. For example, if a creditor initially credit scores an application and denies the credit request as a result of that scoring, the reasons disclosed to the applicant must relate to the factors scored in the system. If the application passes the credit scoring stage but the creditor then denies the credit request based on a judgmental assessment of the applicant's record, the reasons disclosed must relate to the factors reviewed judgmentally, even if the factors were also considered in the credit scoring component. If the application is not approved or denied as a result of the credit scoring, but falls into a gray band, and the creditor performs a judgmental assessment and denies the credit after that assessment, the reasons disclosed must come from both components of the system. The same result applies where a judgmental assessment is the first component of the combined system. As provided in comment 9(b)(2)-1, disclosure of more than a combined total of four reasons is not likely to be helpful to the applicant.\n\n8. Automatic denial. Some credit decision methods contain features that call for automatic denial because of one or more negative factors in the applicant's record (such as the applicant's previous bad credit history with that creditor, the applicant's declaration of bankruptcy, or the fact that the applicant is a minor). When a creditor denies the credit request because of an automatic-denial factor, the creditor must disclose that specific factor.\n\n9. Combined ECOA-FCRA disclosures. The ECOA requires disclosure of the principal reasons for denying or taking other adverse action on an application for an extension of credit. The Fair Credit Reporting Act (FCRA) requires a creditor to disclose when it has based its decision in whole or in part on information from a source other than the applicant or its own files. Disclosing that a credit report was obtained and used in the denial of the application, as the FCRA requires, does not satisfy the ECOA requirement to disclose specific reasons. For example, if the applicant's credit history reveals delinquent credit obligations and the application is denied for that reason, to satisfy § 1002.9(b)(2) the creditor must disclose that the application was denied because of the applicant's delinquent credit obligations. The FCRA also requires a creditor to disclose, as applicable, a credit score it used in taking adverse action along with related information, including up to four key factors that adversely affected the consumer's credit score (or up to five factors if the number of inquiries made with respect to that consumer report is a key factor). Disclosing the key factors that adversely affected the consumer's credit score does not satisfy the ECOA requirement to disclose specific reasons for denying or taking other adverse action on an application or extension of credit. Sample forms C-1 through C-5 of appendix C of the regulation provide for both the ECOA and FCRA disclosures. See also comment 9(b)(2)-1."
+          },
+          {
+            "id": "A1",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(A)-(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L75-L79",
+            "text": "Authority unit A1: 15 U.S.C. § 1681a(k)(1)(A)-(B)\n(1) Actions included.-The term \"adverse action\"-\n(A) has the same meaning as in section 1691(d)(6) of this title; and\n(B) means-"
+          },
+          {
+            "id": "A2",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(B)(iv)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L80-L84",
+            "text": "Authority unit A2: 15 U.S.C. § 1681a(k)(1)(B)(iv)\n(iv) an action taken or determination that is-\n(I) made in connection with an application that was made by, or a transaction that was initiated by, any consumer, or in connection with a review of an account under section 1681b(a)(3)(F)(ii) of this title; and\n(II) adverse to the interests of the consumer."
+          },
+          {
+            "id": "A3",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L85-L88",
+            "text": "Authority unit A3: 15 U.S.C. § 1681m(a)(1)\nIf any person takes any adverse action with respect to any consumer that is based in whole or in part on any information contained in a consumer report, the person shall-\n(1) provide oral, written, or electronic notice of the adverse action to the consumer;"
+          },
+          {
+            "id": "A4",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(2)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L89-L93",
+            "text": "Authority unit A4: 15 U.S.C. § 1681m(a)(2)\n(2) provide to the consumer written or electronic disclosure-\n(A) of a numerical credit score as defined in section 1681g(f)(2)(A) of this title used by such person in taking any adverse action based in whole or in part on any information in a consumer report; and\n(B) of the information set forth in subparagraphs (B) through (E) of section 1681g(f)(1) of this title;"
+          },
+          {
+            "id": "A5",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(3)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L94-L98",
+            "text": "Authority unit A5: 15 U.S.C. § 1681m(a)(3)\n(3) provide to the consumer orally, in writing, or electronically-\n(A) the name, address, and telephone number of the consumer reporting agency (including a toll-free telephone number established by the agency if the agency compiles and maintains files on consumers on a nationwide basis) that furnished the report to the person; and\n(B) a statement that the consumer reporting agency did not make the decision to take the adverse action and is unable to provide the consumer the specific reasons why the adverse action was taken; and"
+          },
+          {
+            "id": "A6",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(4)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L99-L103",
+            "text": "Authority unit A6: 15 U.S.C. § 1681m(a)(4)\n(4) provide to the consumer an oral, written, or electronic notice of the consumer's right-\n(A) to obtain, under section 1681j of this title, a free copy of a consumer report on the consumer from the consumer reporting agency referred to in paragraph (3), which notice shall include an indication of the 60-day period under that section for obtaining such a copy; and\n(B) to dispute, under section 1681i of this title, with a consumer reporting agency the accuracy or completeness of any information in a consumer report furnished by the agency."
+          },
+          {
+            "id": "A7",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(1)(B)-(E)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L104-L109",
+            "text": "Authority unit A7: 15 U.S.C. § 1681g(f)(1)(B)-(E)\n(B) the range of possible credit scores under the model used;\n(C) all of the key factors that adversely affected the credit score of the consumer in the model used, the total number of which shall not exceed 4, subject to paragraph (9);\n(D) the date on which the credit score was created; and\n(E) the name of the person or entity that provided the credit score or credit file upon which the credit score was created."
+          },
+          {
+            "id": "A8",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L110-L117",
+            "text": "Authority unit A8: 15 U.S.C. § 1681g(f)(2)(A)\n(A) Credit score\nThe term \"credit score\"-\n(i) means a numerical value or a categorization derived from a statistical tool or modeling system used by a person who makes or arranges a loan to predict the likelihood of certain credit behaviors, including default (and the numerical value or the categorization derived from such analysis may also be referred to as a \"risk predictor\" or \"risk score\"); and\n(ii) does not include-\n(I) any mortgage score or rating of an automated underwriting system that considers one or more factors in addition to credit information, including the loan to value ratio, the amount of down payment, or the financial assets of a consumer; or\n(II) any other elements of the underwriting process or underwriting decision."
+          },
+          {
+            "id": "A9",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L118-L121",
+            "text": "Authority unit A9: 15 U.S.C. § 1681g(f)(2)(B)\n(B) Key factors\nThe term \"key factors\" means all relevant elements or reasons adversely affecting the credit score for the particular individual, listed in the order of their importance based on their effect on the credit score."
+          },
+          {
+            "id": "A10",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(9)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L122-L125",
+            "text": "Authority unit A10: 15 U.S.C. § 1681g(f)(9)\n(9) Use of enquiries as a key factor\nIf a key factor that adversely affects the credit score of a consumer consists of the number of enquiries made with respect to a consumer report, that factor shall be included in the disclosure pursuant to paragraph (1)(C) without regard to the numerical limitation in such paragraph."
+          },
+          {
+            "id": "A20",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(b)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L126-L128",
+            "text": "Authority unit A20: 12 C.F.R. § 1022.74(b)\n(b) Adverse action notice. A person is not required to provide a risk-based pricing notice to the consumer under § 1022.72(a), (c), or (d) if the person provides an adverse action notice to the consumer under section 615(a) of the FCRA."
+          },
+          {
+            "id": "A24",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L129-L132",
+            "text": "Authority unit A24: 15 U.S.C. § 1681b(a)\n(a) In general\nSubject to subsection (c), any consumer reporting agency may furnish a consumer report under the following circumstances and no other:"
+          },
+          {
+            "id": "A25",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)(3)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L133-L136",
+            "text": "Authority unit A25: 15 U.S.C. § 1681b(a)(3)(A)\n(3) To a person which it has reason to believe-\n(A) intends to use the information in connection with a credit transaction involving the consumer on whom the information is to be furnished and involving the extension of credit to, or review or collection of an account of, the consumer; or"
+          },
+          {
+            "id": "A26",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)(3)(F)(ii)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md#L137-L138",
+            "text": "Authority unit A26: 15 U.S.C. § 1681b(a)(3)(F)(ii)\n(ii) to review an account to determine whether the consumer continues to meet the terms of the account."
+          }
+        ],
+        "source_boundary": "Use only the supplied W1C-DENIAL source records. Do not research or apply outside law."
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "value": {
+        "question_id": "W1C-COUNTEROFFER",
+        "question": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+        "facts": [
+          {
+            "id": "F1",
+            "text": "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral."
+          },
+          {
+            "id": "F2",
+            "text": "The completed application requested $15,000 at 14.99 percent APR."
+          },
+          {
+            "id": "F3",
+            "text": "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR."
+          },
+          {
+            "id": "F4",
+            "text": "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type."
+          },
+          {
+            "id": "F5",
+            "text": "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent."
+          },
+          {
+            "id": "F6",
+            "text": "The creditor does not use a § 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+          }
+        ],
+        "sources": [
+          {
+            "id": "RB1",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-2.txt lines 12-20",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L3-L13",
+            "text": "Source: samples/regulation-b-1002-2.txt lines 12-20\n(c) Adverse action.\n\nOfficial interpretation of 2(c) Adverse action.\n\nSee interpretation of 2(c) Adverse action. in Supplement I\n\n(1) The term means:\n\n(i) A refusal to grant credit in substantially the amount or on substantially the terms requested in an application unless the creditor makes a counteroffer (to grant credit in a different amount or on other terms) and the applicant uses or expressly accepts the credit offered;"
+          },
+          {
+            "id": "RB2",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-2.txt lines 80-84",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L14-L20",
+            "text": "Source: samples/regulation-b-1002-2.txt lines 80-84\n1. Terms of credit versus type of credit offered. When an applicant applies for credit and the creditor does not offer the credit terms requested by the applicant (for example, the interest rate, length of maturity, collateral, or amount of downpayment), a denial of the application for that reason is adverse action (unless the creditor makes a counteroffer that is accepted by the applicant) and the applicant is entitled to notification under § 1002.9.\n\nSee interpretation of Paragraph 2(c)(2)(v). in Supplement I\n\n(3) An action that falls within the definition of both paragraphs (c)(1) and (c)(2) of this section is governed by paragraph (c)(2) of this section."
+          },
+          {
+            "id": "RB3",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 26-32",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L21-L29",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 26-32\n(1) When notification is required. A creditor shall notify an applicant of action taken within:\n\nOfficial interpretation of Paragraph 9(a)(1).\n\n1. Timing of notice - when an application is complete. Once a creditor has obtained all the information it normally considers in making a credit decision, the application is complete and the creditor has 30 days in which to notify the applicant of the credit decision. (See also comment 2(f)-6.)\n\n2. Notification of approval. Notification of approval may be express or by implication. For example, the creditor will satisfy the notification requirement when it gives the applicant the credit card, money, property, or services requested."
+          },
+          {
+            "id": "RB4",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 38-40",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L30-L34",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 38-40\n5. Length of counteroffer. Section 1002.9(a)(1)(iv) does not require a creditor to hold a counteroffer open for 90 days or any other particular length of time.\n\n6. Counteroffer combined with adverse action notice. A creditor that gives the applicant a combined counteroffer and adverse action notice that complies with § 1002.9(a)(2) need not send a second adverse action notice if the applicant does not accept the counteroffer. A sample of a combined notice is contained in form C-4 of appendix C to the regulation."
+          },
+          {
+            "id": "RB5",
+            "law_family": "Regulation B",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "samples/regulation-b-1002-9.txt lines 46-58",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L35-L51",
+            "text": "Source: samples/regulation-b-1002-9.txt lines 46-58\n(i) 30 days after receiving a completed application concerning the creditor's approval of, counteroffer to, or adverse action on the application;\n\n(ii) 30 days after taking adverse action on an incomplete application, unless notice is provided in accordance with paragraph (c) of this section;\n\n(iii) 30 days after taking adverse action on an existing account; or\n\n(iv) 90 days after notifying the applicant of a counteroffer if the applicant does not expressly accept or use the credit offered.\n\n(2) Content of notification when adverse action is taken. A notification given to an applicant when adverse action is taken shall be in writing and shall contain a statement of the action taken; the name and address of the creditor; a statement of the provisions of section 701(a) of the Act; the name and address of the Federal agency that administers compliance with respect to the creditor; and either:\n\n(i) A statement of specific reasons for the action taken; or\n\n(ii) A disclosure of the applicant's right to a statement of specific reasons within 30 days, if the statement is requested within 60 days of the creditor's notification. The disclosure shall include the name, address, and telephone number of the person or office from which the statement of reasons can be obtained. If the creditor chooses to provide the reasons orally, the creditor shall also disclose the applicant's right to have them confirmed in writing within 30 days of receiving the applicant's written request for confirmation."
+          },
+          {
+            "id": "A1",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(A)-(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L52-L56",
+            "text": "Authority unit A1: 15 U.S.C. § 1681a(k)(1)(A)-(B)\n(1) Actions included.-The term \"adverse action\"-\n(A) has the same meaning as in section 1691(d)(6) of this title; and\n(B) means-"
+          },
+          {
+            "id": "A2",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(B)(iv)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L57-L61",
+            "text": "Authority unit A2: 15 U.S.C. § 1681a(k)(1)(B)(iv)\n(iv) an action taken or determination that is-\n(I) made in connection with an application that was made by, or a transaction that was initiated by, any consumer, or in connection with a review of an account under section 1681b(a)(3)(F)(ii) of this title; and\n(II) adverse to the interests of the consumer."
+          },
+          {
+            "id": "A3",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L62-L65",
+            "text": "Authority unit A3: 15 U.S.C. § 1681m(a)(1)\nIf any person takes any adverse action with respect to any consumer that is based in whole or in part on any information contained in a consumer report, the person shall-\n(1) provide oral, written, or electronic notice of the adverse action to the consumer;"
+          },
+          {
+            "id": "A4",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(2)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L66-L70",
+            "text": "Authority unit A4: 15 U.S.C. § 1681m(a)(2)\n(2) provide to the consumer written or electronic disclosure-\n(A) of a numerical credit score as defined in section 1681g(f)(2)(A) of this title used by such person in taking any adverse action based in whole or in part on any information in a consumer report; and\n(B) of the information set forth in subparagraphs (B) through (E) of section 1681g(f)(1) of this title;"
+          },
+          {
+            "id": "A5",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(3)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L71-L75",
+            "text": "Authority unit A5: 15 U.S.C. § 1681m(a)(3)\n(3) provide to the consumer orally, in writing, or electronically-\n(A) the name, address, and telephone number of the consumer reporting agency (including a toll-free telephone number established by the agency if the agency compiles and maintains files on consumers on a nationwide basis) that furnished the report to the person; and\n(B) a statement that the consumer reporting agency did not make the decision to take the adverse action and is unable to provide the consumer the specific reasons why the adverse action was taken; and"
+          },
+          {
+            "id": "A6",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(4)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L76-L80",
+            "text": "Authority unit A6: 15 U.S.C. § 1681m(a)(4)\n(4) provide to the consumer an oral, written, or electronic notice of the consumer's right-\n(A) to obtain, under section 1681j of this title, a free copy of a consumer report on the consumer from the consumer reporting agency referred to in paragraph (3), which notice shall include an indication of the 60-day period under that section for obtaining such a copy; and\n(B) to dispute, under section 1681i of this title, with a consumer reporting agency the accuracy or completeness of any information in a consumer report furnished by the agency."
+          },
+          {
+            "id": "A7",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(1)(B)-(E)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L81-L86",
+            "text": "Authority unit A7: 15 U.S.C. § 1681g(f)(1)(B)-(E)\n(B) the range of possible credit scores under the model used;\n(C) all of the key factors that adversely affected the credit score of the consumer in the model used, the total number of which shall not exceed 4, subject to paragraph (9);\n(D) the date on which the credit score was created; and\n(E) the name of the person or entity that provided the credit score or credit file upon which the credit score was created."
+          },
+          {
+            "id": "A8",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L87-L94",
+            "text": "Authority unit A8: 15 U.S.C. § 1681g(f)(2)(A)\n(A) Credit score\nThe term \"credit score\"-\n(i) means a numerical value or a categorization derived from a statistical tool or modeling system used by a person who makes or arranges a loan to predict the likelihood of certain credit behaviors, including default (and the numerical value or the categorization derived from such analysis may also be referred to as a \"risk predictor\" or \"risk score\"); and\n(ii) does not include-\n(I) any mortgage score or rating of an automated underwriting system that considers one or more factors in addition to credit information, including the loan to value ratio, the amount of down payment, or the financial assets of a consumer; or\n(II) any other elements of the underwriting process or underwriting decision."
+          },
+          {
+            "id": "A9",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L95-L98",
+            "text": "Authority unit A9: 15 U.S.C. § 1681g(f)(2)(B)\n(B) Key factors\nThe term \"key factors\" means all relevant elements or reasons adversely affecting the credit score for the particular individual, listed in the order of their importance based on their effect on the credit score."
+          },
+          {
+            "id": "A10",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(9)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L99-L102",
+            "text": "Authority unit A10: 15 U.S.C. § 1681g(f)(9)\n(9) Use of enquiries as a key factor\nIf a key factor that adversely affects the credit score of a consumer consists of the number of enquiries made with respect to a consumer report, that factor shall be included in the disclosure pursuant to paragraph (1)(C) without regard to the numerical limitation in such paragraph."
+          },
+          {
+            "id": "A20",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(b)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L103-L105",
+            "text": "Authority unit A20: 12 C.F.R. § 1022.74(b)\n(b) Adverse action notice. A person is not required to provide a risk-based pricing notice to the consumer under § 1022.72(a), (c), or (d) if the person provides an adverse action notice to the consumer under section 615(a) of the FCRA."
+          },
+          {
+            "id": "A11",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.70(a)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L106-L110",
+            "text": "Authority unit A11: 12 C.F.R. § 1022.70(a)(1)\n(1) In general. This subpart applies to any person, except for a person excluded from coverage of this part by section 1029 of the Consumer Financial Protection Act of 2010, title X of the Dodd-Frank Wall Street Reform and Consumer Protection Act, Public Law 111-203, 124 Stat. 137, that both:\n(i) Uses a consumer report in connection with an application for, or a grant, extension, or other provision of, credit to a consumer that is primarily for personal, family, or household purposes; and\n(ii) Based in whole or in part on the consumer report, grants, extends, or otherwise provides credit to the consumer on material terms that are materially less favorable than the most favorable material terms available to a substantial proportion of consumers from or through that person."
+          },
+          {
+            "id": "A12",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.71(n)(2)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L111-L113",
+            "text": "Authority unit A12: 12 C.F.R. § 1022.71(n)(2)\n(2) In the case of closed-end credit, the annual percentage rate required to be disclosed under 12 CFR 1026.17(c) and 1026.18(e); and"
+          },
+          {
+            "id": "A13",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.71(o)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L114-L116",
+            "text": "Authority unit A13: 12 C.F.R. § 1022.71(o)\n(o) Materially less favorable means, when applied to material terms, that the terms granted, extended, or otherwise provided to a consumer differ from the terms granted, extended, or otherwise provided to another consumer from or through the same person such that the cost of credit to the first consumer would be significantly greater than the cost of credit granted, extended, or otherwise provided to the other consumer. For purposes of this definition, factors relevant to determining the significance of a difference in cost include the type of credit product, the term of the credit extension, if any, and the extent of the difference between the material terms granted, extended, or otherwise provided to the two consumers."
+          },
+          {
+            "id": "A14",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.72(a)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L117-L121",
+            "text": "Authority unit A14: 12 C.F.R. § 1022.72(a)\n(a) In general. Except as otherwise provided in this subpart, a person must provide to a consumer a notice (“risk-based pricing notice”) in the form and manner required by this subpart if the person both:\n(1) Uses a consumer report in connection with an application for, or a grant, extension, or other provision of, credit to that consumer that is primarily for personal, family, or household purposes; and\n(2) Based in whole or in part on the consumer report, grants, extends, or otherwise provides credit to that consumer on material terms that are materially less favorable than the most favorable material terms available to a substantial proportion of consumers from or through that person."
+          },
+          {
+            "id": "A15",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.73(a)(1)(i)-(viii)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L122-L132",
+            "text": "Authority unit A15: 12 C.F.R. § 1022.73(a)(1)(i)-(viii)\n(1) In general. The risk-based pricing notice required by § 1022.72(a) or (c) must include:\n(i) A statement that a consumer report (or credit report) includes information about the consumer's credit history and the type of information included in that history;\n(ii) A statement that the terms offered, such as the annual percentage rate, have been set based on information from a consumer report;\n(iii) A statement that the terms offered may be less favorable than the terms offered to consumers with better credit histories;\n(iv) A statement that the consumer is encouraged to verify the accuracy of the information contained in the consumer report and has the right to dispute any inaccurate information in the report;\n(v) The identity of each consumer reporting agency that furnished a consumer report used in the credit decision;\n(vi) A statement that Federal law gives the consumer the right to obtain a copy of a consumer report from the consumer reporting agency or agencies identified in the notice without charge for 60 days after receipt of the notice;\n(vii) A statement informing the consumer how to obtain a consumer report from the consumer reporting agency or agencies identified in the notice and providing contact information (including a toll-free telephone number, where applicable) specified by the consumer reporting agency or agencies;\n(viii) A statement directing consumers to the Web site of the Bureau to obtain more information about consumer reports; and"
+          },
+          {
+            "id": "A16",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.73(a)(1)(ix)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L133-L141",
+            "text": "Authority unit A16: 12 C.F.R. § 1022.73(a)(1)(ix)\n(ix) If a credit score of the consumer to whom a person grants, extends, or otherwise provides credit is used in setting the material terms of credit:\n(A) A statement that a credit score is a number that takes into account information in a consumer report, that the consumer's credit score was used to set the terms of credit offered, and that a credit score can change over time to reflect changes in the consumer's credit history;\n(B) The credit score used by the person in making the credit decision;\n(C) The range of possible credit scores under the model used to generate the credit score;\n(D) All of the key factors that adversely affected the credit score, which shall not exceed four key factors, except that if one of the key factors is the number of enquiries made with respect to the consumer report, the number of key factors shall not exceed five;\n(E) The date on which the credit score was created; and\n(F) The name of the consumer reporting agency or other person that provided the credit score."
+          },
+          {
+            "id": "A17",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.73(b)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L142-L147",
+            "text": "Authority unit A17: 12 C.F.R. § 1022.73(b)(1)\n(b) Form of the notice —\n(1) In general. The risk-based pricing notice required by § 1022.72(a), (c), or (d) must be:\n(i) Clear and conspicuous; and\n(ii) Provided to the consumer in oral, written, or electronic form."
+          },
+          {
+            "id": "A18",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.73(c)(1)(i)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L148-L151",
+            "text": "Authority unit A18: 12 C.F.R. § 1022.73(c)(1)(i)\n(1) General. Except as provided in paragraph (c)(3) of this section, a risk-based pricing notice must be provided to the consumer:\n(i) In the case of a grant, extension, or other provision of closed-end credit, before consummation of the transaction, but not earlier than the time the decision to approve an application for, or a grant, extension, or other provision of, credit, is communicated to the consumer by the person required to provide the notice;"
+          },
+          {
+            "id": "A19",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(a)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L152-L155",
+            "text": "Authority unit A19: 12 C.F.R. § 1022.74(a)(1)\n(a) Application for specific terms —\n(1) In general. A person is not required to provide a risk-based pricing notice to the consumer under § 1022.72(a) or (c) if the consumer applies for specific material terms and is granted those terms, unless those terms were specified by the person using a consumer report after the consumer applied for or requested credit and after the person obtained the consumer report. For purposes of this section, “specific material terms” means a single material term, or set of material terms, such as an annual percentage rate of 10 percent, and not a range of alternatives, such as an annual percentage rate that may be 8, 10, or 12 percent, or between 8 and 12 percent."
+          },
+          {
+            "id": "A21",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(e)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L156-L161",
+            "text": "Authority unit A21: 12 C.F.R. § 1022.74(e)(1)\n(e) Other extensions of credit—credit score disclosure —\n(1) In general. A person is not required to provide a risk-based pricing notice to a consumer under § 1022.72(a) or (c) if:\n(i) The consumer requests from the person an extension of credit other than credit that is or will be secured by one to four units of residential real property; and\n(ii) The person provides to each consumer described in paragraph (e)(1)(i) of this section a notice that contains the following:"
+          },
+          {
+            "id": "A27",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(e)(1)(ii)(A)-(L)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L162-L175",
+            "text": "Authority unit A27: 12 C.F.R. § 1022.74(e)(1)(ii)(A)-(L)\n(A) A statement that a consumer report (or credit report) is a record of the consumer's credit history and includes information about whether the consumer pays his or her obligations on time and how much the consumer owes to creditors;\n(B) A statement that a credit score is a number that takes into account information in a consumer report and that a credit score can change over time to reflect changes in the consumer's credit history;\n(C) A statement that the consumer's credit score can affect whether the consumer can obtain credit and what the cost of that credit will be;\n(D) The current credit score of the consumer or the most recent credit score of the consumer that was previously calculated by the consumer reporting agency for a purpose related to the extension of credit;\n(E) The range of possible credit scores under the model used to generate the credit score;\n(F) The distribution of credit scores among consumers who are scored under the same scoring model that is used to generate the consumer's credit score using the same scale as that of the credit score that is provided to the consumer, presented in the form of a bar graph containing a minimum of six bars that illustrates the percentage of consumers with credit scores within the range of scores reflected in each bar, or by other clear and readily understandable graphical means, or a clear and readily understandable statement informing the consumer how his or her credit score compares to the scores of other consumers. Use of a graph or statement obtained from the person providing the credit score that meets the requirements of this paragraph (e)(1)(ii)(F) is deemed to comply with this requirement;\n(G) The date on which the credit score was created;\n(H) The name of the consumer reporting agency or other person that provided the credit score;\n(I) A statement that the consumer is encouraged to verify the accuracy of the information contained in the consumer report and has the right to dispute any inaccurate information in the report;\n(J) A statement that Federal law gives the consumer the right to obtain copies of his or her consumer reports directly from the consumer reporting agencies, including a free report from each of the nationwide consumer reporting agencies once during any 12-month period;\n(K) Contact information for the centralized source from which consumers may obtain their free annual consumer reports; and\n(L) A statement directing consumers to the Web site of the Bureau to obtain more information about consumer reports."
+          },
+          {
+            "id": "A28",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(e)(2)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L176-L181",
+            "text": "Authority unit A28: 12 C.F.R. § 1022.74(e)(2)\n(2) Form of the notice. The notice described in paragraph (e)(1)(ii) of this section must be:\n(i) Clear and conspicuous;\n(ii) Segregated from other information provided to the consumer; and\n(iii) Provided to the consumer in writing and in a form that the consumer may keep."
+          },
+          {
+            "id": "A29",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "regulation",
+            "citation": "12 C.F.R. § 1022.74(e)(3)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L182-L184",
+            "text": "Authority unit A29: 12 C.F.R. § 1022.74(e)(3)\n(3) Timing. The notice described in paragraph (e)(1)(ii) of this section must be provided to the consumer as soon as reasonably practicable after the credit score has been obtained, but in any event at or before consummation in the case of closed-end credit or before the first transaction is made under an open-end credit plan."
+          },
+          {
+            "id": "A24",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L185-L188",
+            "text": "Authority unit A24: 15 U.S.C. § 1681b(a)\n(a) In general\nSubject to subsection (c), any consumer reporting agency may furnish a consumer report under the following circumstances and no other:"
+          },
+          {
+            "id": "A25",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)(3)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L189-L192",
+            "text": "Authority unit A25: 15 U.S.C. § 1681b(a)(3)(A)\n(3) To a person which it has reason to believe-\n(A) intends to use the information in connection with a credit transaction involving the consumer on whom the information is to be furnished and involving the extension of credit to, or review or collection of an account of, the consumer; or"
+          },
+          {
+            "id": "A26",
+            "law_family": "FCRA / Regulation V",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)(3)(F)(ii)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md#L193-L194",
+            "text": "Authority unit A26: 15 U.S.C. § 1681b(a)(3)(F)(ii)\n(ii) to review an account to determine whether the consumer continues to meet the terms of the account."
+          }
+        ],
+        "source_boundary": "Use only the supplied W1C-COUNTEROFFER source records. Do not research or apply outside law."
+      }
+    },
+    "RB-02": {
+      "value": {
+        "question_id": "RB-02",
+        "question": "A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?",
+        "facts": [
+          {
+            "id": "F1",
+            "text": "The consumer application was complete."
+          },
+          {
+            "id": "F2",
+            "text": "The application passed automated fraud review and was finally denied at the automated cash-flow stage."
+          },
+          {
+            "id": "F3",
+            "text": "Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial."
+          },
+          {
+            "id": "F4",
+            "text": "The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used."
+          },
+          {
+            "id": "F5",
+            "text": "There was no manual or judgmental review."
+          },
+          {
+            "id": "F6",
+            "text": "Only Regulation B is requested and evaluated."
+          }
+        ],
+        "sources": [
+          {
+            "id": "RB1",
+            "law_family": "",
+            "authority_type": "regulation_and_official_interpretation",
+            "citation": "https://www.consumerfinance.gov/rules-policy/regulations/1002/9/",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/RB-02.md#L6-L47",
+            "text": "Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/\n(a) Notification of action taken, ECOA notice, and statement of specific reasons —\nOfficial interpretation of 9(a) Notification of action taken, ECOA notice, and statement of specific reasons.\nSee interpretation of 9(a) Notification of action taken, ECOA notice, and statement of specific reasons.\nin Supplement I\n(1) When notification is required. A creditor shall notify an applicant of action taken within:\nOfficial interpretation of Paragraph 9(a)(1).\n1. Timing of notice - when an application is complete. Once a creditor has obtained all the information it normally considers in making a credit decision, the application is complete and the creditor has 30 days in which to notify the applicant of the credit decision. (See also comment 2(f)-6.)\n2. Notification of approval. Notification of approval may be express or by implication. For example, the creditor will satisfy the notification requirement when it gives the applicant the credit card, money, property, or services requested.\n3. Incomplete application - denial for incompleteness. When an application is incomplete regarding information that the applicant can provide and the creditor lacks sufficient data for a credit decision, the creditor may deny the application giving as the reason for denial that the application is incomplete. The creditor has the option, alternatively, of providing a notice of incompleteness under § 1002.9(c).\n4. Incomplete application - denial for reasons other than incompleteness. When an application is missing information but provides sufficient data for a credit decision, the creditor may evaluate the application, make its credit decision, and notify the applicant accordingly. If credit is denied, the applicant must be given the specific reasons for the credit denial (or notice of the right to receive the reasons); in this instance missing information or “incomplete application” cannot be given as the reason for the denial.\n5. Length of counteroffer. Section 1002.9(a)(1)(iv) does not require a creditor to hold a counteroffer open for 90 days or any other particular length of time.\n6. Counteroffer combined with adverse action notice. A creditor that gives the applicant a combined counteroffer and adverse action notice that complies with § 1002.9(a)(2) need not send a second adverse action notice if the applicant does not accept the counteroffer. A sample of a combined notice is contained in form C-4 of appendix C to the regulation.\n7. Denial of a telephone application. When an application is made by telephone and adverse action is taken, the creditor must request the applicant's name and address in order to provide written notification under this section. If the applicant declines to provide that information, then the creditor has no further notification responsibility.\nSee interpretation of Paragraph 9(a)(1).\nin Supplement I\n(i) 30 days after receiving a completed application concerning the creditor's approval of, counteroffer to, or adverse action on the application;\n(ii) 30 days after taking adverse action on an incomplete application, unless notice is provided in accordance with paragraph (c) of this section;\n(iii) 30 days after taking adverse action on an existing account; or\n(iv) 90 days after notifying the applicant of a counteroffer if the applicant does not expressly accept or use the credit offered.\n(2) Content of notification when adverse action is taken. A notification given to an applicant when adverse action is taken shall be in writing and shall contain a statement of the action taken; the name and address of the creditor; a statement of the provisions of section 701(a) of the Act; the name and address of the Federal agency that administers compliance with respect to the creditor; and either:\n(i) A statement of specific reasons for the action taken; or\n(ii) A disclosure of the applicant's right to a statement of specific reasons within 30 days, if the statement is requested within 60 days of the creditor's notification. The disclosure shall include the name, address, and telephone number of the person or office from which the statement of reasons can be obtained. If the creditor chooses to provide the reasons orally, the creditor shall also disclose the applicant's right to have them confirmed in writing within 30 days of receiving the applicant's written request for confirmation.\n(b) Form of ECOA notice and statement of specific reasons —\nOfficial interpretation of 9(b) Form of ECOA notice and statement of specific reasons.\nSee interpretation of 9(b) Form of ECOA notice and statement of specific reasons.\nin Supplement I\n(1) ECOA notice. To satisfy the disclosure requirements of paragraph (a)(2) of this section regarding section 701(a) of the Act, the creditor shall provide a notice that is substantially similar to the following: The Federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age (provided the applicant has the capacity to enter into a binding contract); because all or part of the applicant's income derives from any public assistance program; or because the applicant has in good faith exercised any right under the Consumer Credit Protection Act. The Federal agency that administers compliance with this law concerning this creditor is [name and address as specified by the appropriate agency or agencies listed in appendix A of this part].\nOfficial interpretation of Paragraph 9(b)(1).\n1. Substantially similar notice. The ECOA notice sent with a notification of a credit denial or other adverse action will comply with the regulation if it is “substantially similar” to the notice contained in § 1002.9(b)(1). For example, a creditor may add a reference to the fact that the ECOA permits age to be considered in certain credit scoring systems, or add a reference to a similar state statute or regulation and to a state enforcement agency.\nSee interpretation of Paragraph 9(b)(1).\nin Supplement I\n(2) Statement of specific reasons. The statement of reasons for adverse action required by paragraph (a)(2)(i) of this section must be specific and indicate the principal reason(s) for the adverse action. Statements that the adverse action was based on the creditor's internal standards or policies or that the applicant, joint applicant, or similar party failed to achieve a qualifying score on the creditor's credit scoring system are insufficient.\nOfficial interpretation of Paragraph 9(b)(2).\n1. Number of specific reasons. A creditor must disclose the principal reasons for denying an application or taking other adverse action. The regulation does not mandate that a specific number of reasons be disclosed, but disclosure of more than four reasons is not likely to be helpful to the applicant.\n2. Source of specific reasons. The specific reasons disclosed under §§ 1002.9(a)(2) and (b)(2) must relate to and accurately describe the factors actually considered or scored by a creditor.\n3. Description of reasons. A creditor need not describe how or why a factor adversely affected an applicant. For example, the notice may say “length of residence” rather than “too short a period of residence.”\n4. Credit scoring system. If a creditor bases the denial or other adverse action on a credit scoring system, the reasons disclosed must relate only to those factors actually scored in the system. Moreover, no factor that was a principal reason for adverse action may be excluded from disclosure. The creditor must disclose the actual reasons for denial (for example, “age of automobile”) even if the relationship of that factor to predicting creditworthiness may not be clear to the applicant.\n5. Credit scoring - method for selecting reasons. The regulation does not require that any one method be used for selecting reasons for a credit denial or other adverse action that is based on a credit scoring system. Various methods will meet the requirements of the regulation. One method is to identify the factors for which the applicant's score fell furthest below the average score for each of those factors achieved by applicants whose total score was at or slightly above the minimum passing score. Another method is to identify the factors for which the applicant's score fell furthest below the average score for each of those factors achieved by all applicants. These average scores could be calculated during the development or use of the system. Any other method that produces results substantially similar to either of these methods is also acceptable under the regulation.\n6. Judgmental system. If a creditor uses a judgmental system, the reasons for the denial or other adverse action must relate to those factors in the applicant's record actually reviewed by the person making the decision.\n7. Combined credit scoring and judgmental system. If a creditor denies an application based on a credit evaluation system that employs both credit scoring and judgmental components, the reasons for the denial must come from the component of the system that the applicant failed. For example, if a creditor initially credit scores an application and denies the credit request as a result of that scoring, the reasons disclosed to the applicant must relate to the factors scored in the system. If the application passes the credit scoring stage but the creditor then denies the credit request based on a judgmental assessment of the applicant's record, the reasons disclosed must relate to the factors reviewed judgmentally, even if the factors were also considered in the credit scoring component. If the application is not approved or denied as a result of the credit scoring, but falls into a gray band, and the creditor performs a judgmental assessment and denies the credit after that assessment, the reasons disclosed must come from both components of the system. The same result applies where a judgmental assessment is the first component of the combined system. As provided in comment 9(b)(2)-1, disclosure of more than a combined total of four reasons is not likely to be helpful to the applicant.\n8. Automatic denial. Some credit decision methods contain features that call for automatic denial because of one or more negative factors in the applicant's record (such as the applicant's previous bad credit history with that creditor, the applicant's declaration of bankruptcy, or the fact that the applicant is a minor). When a creditor denies the credit request because of an automatic-denial factor, the creditor must disclose that specific factor."
+          }
+        ],
+        "source_boundary": "Use only the supplied RB-02 source records. Do not research or apply outside law."
+      }
+    },
+    "FCRA-AN-01": {
+      "value": {
+        "question_id": "FCRA-AN-01",
+        "question": "A U.S. consumer applied for an unsecured personal loan. The creditor obtained an Experian consumer report for that credit application and used both the report and one Experian numerical credit score to deny the application. Experian is a nationwide consumer reporting agency. The score's ranked adverse key factors had four non-inquiry factors, and the number of enquiries was the fifth factor. No FCRA adverse-action notice has been sent. Under the supplied FCRA authority only, what duties apply now, what must the notice contain, and what should the product team preserve before release?",
+        "facts": [
+          {
+            "id": "F1",
+            "text": "The consumer initiated an application for U.S. consumer-purpose credit."
+          },
+          {
+            "id": "F2",
+            "text": "The creditor obtained the Experian report for that credit application."
+          },
+          {
+            "id": "F3",
+            "text": "The consumer report and one Experian numerical credit score were used in and contributed to the denial. The score is a numerical value derived from a statistical model used to predict credit behavior and satisfies the supplied statutory credit-score definition."
+          },
+          {
+            "id": "F4",
+            "text": "No other consumer reporting agency report or numerical score contributed to the denial."
+          },
+          {
+            "id": "F5",
+            "text": "Experian is a nationwide consumer reporting agency."
+          },
+          {
+            "id": "F6",
+            "text": "The score had four ranked non-inquiry adverse key factors, and the number of enquiries was the fifth ranked factor."
+          },
+          {
+            "id": "F7",
+            "text": "The notice system has the exact used score, possible range, creation date, score provider, ranked factor wording, Experian's current address, telephone number and nationwide toll-free number, and a usable consumer delivery destination. Product must retrieve and verify those values before release; the question does not ask the candidate to invent or reproduce them."
+          },
+          {
+            "id": "F8",
+            "text": "No FCRA adverse-action notice has been sent."
+          },
+          {
+            "id": "F9",
+            "text": "Only FCRA is requested and evaluated; Regulation B and state law are handled separately."
+          }
+        ],
+        "sources": [
+          {
+            "id": "A1",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(A)-(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L8-L13",
+            "text": "## Authority unit A1: 15 U.S.C. § 1681a(k)(1)(A)-(B)\n\n(1) Actions included.-The term \"adverse action\"-\n(A) has the same meaning as in section 1691(d)(6) of this title; and\n(B) means-"
+          },
+          {
+            "id": "A2",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681a(k)(1)(B)(iv)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L14-L19",
+            "text": "## Authority unit A2: 15 U.S.C. § 1681a(k)(1)(B)(iv)\n\n(iv) an action taken or determination that is-\n(I) made in connection with an application that was made by, or a transaction that was initiated by, any consumer, or in connection with a review of an account under section 1681b(a)(3)(F)(ii) of this title; and\n(II) adverse to the interests of the consumer."
+          },
+          {
+            "id": "A3",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(1)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L20-L24",
+            "text": "## Authority unit A3: 15 U.S.C. § 1681m(a)(1)\n\nIf any person takes any adverse action with respect to any consumer that is based in whole or in part on any information contained in a consumer report, the person shall-\n(1) provide oral, written, or electronic notice of the adverse action to the consumer;"
+          },
+          {
+            "id": "A4",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(2)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L25-L30",
+            "text": "## Authority unit A4: 15 U.S.C. § 1681m(a)(2)\n\n(2) provide to the consumer written or electronic disclosure-\n(A) of a numerical credit score as defined in section 1681g(f)(2)(A) of this title used by such person in taking any adverse action based in whole or in part on any information in a consumer report; and\n(B) of the information set forth in subparagraphs (B) through (E) of section 1681g(f)(1) of this title;"
+          },
+          {
+            "id": "A5",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(3)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L31-L36",
+            "text": "## Authority unit A5: 15 U.S.C. § 1681m(a)(3)\n\n(3) provide to the consumer orally, in writing, or electronically-\n(A) the name, address, and telephone number of the consumer reporting agency (including a toll-free telephone number established by the agency if the agency compiles and maintains files on consumers on a nationwide basis) that furnished the report to the person; and\n(B) a statement that the consumer reporting agency did not make the decision to take the adverse action and is unable to provide the consumer the specific reasons why the adverse action was taken; and"
+          },
+          {
+            "id": "A6",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681m(a)(4)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L37-L42",
+            "text": "## Authority unit A6: 15 U.S.C. § 1681m(a)(4)\n\n(4) provide to the consumer an oral, written, or electronic notice of the consumer's right-\n(A) to obtain, under section 1681j of this title, a free copy of a consumer report on the consumer from the consumer reporting agency referred to in paragraph (3), which notice shall include an indication of the 60-day period under that section for obtaining such a copy; and\n(B) to dispute, under section 1681i of this title, with a consumer reporting agency the accuracy or completeness of any information in a consumer report furnished by the agency."
+          },
+          {
+            "id": "A7",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(1)(B)-(E)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L43-L49",
+            "text": "## Authority unit A7: 15 U.S.C. § 1681g(f)(1)(B)-(E)\n\n(B) the range of possible credit scores under the model used;\n(C) all of the key factors that adversely affected the credit score of the consumer in the model used, the total number of which shall not exceed 4, subject to paragraph (9);\n(D) the date on which the credit score was created; and\n(E) the name of the person or entity that provided the credit score or credit file upon which the credit score was created."
+          },
+          {
+            "id": "A8",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L50-L58",
+            "text": "## Authority unit A8: 15 U.S.C. § 1681g(f)(2)(A)\n\n(A) Credit score\nThe term \"credit score\"-\n(i) means a numerical value or a categorization derived from a statistical tool or modeling system used by a person who makes or arranges a loan to predict the likelihood of certain credit behaviors, including default (and the numerical value or the categorization derived from such analysis may also be referred to as a \"risk predictor\" or \"risk score\"); and\n(ii) does not include-\n(I) any mortgage score or rating of an automated underwriting system that considers one or more factors in addition to credit information, including the loan to value ratio, the amount of down payment, or the financial assets of a consumer; or\n(II) any other elements of the underwriting process or underwriting decision."
+          },
+          {
+            "id": "A9",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(2)(B)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L59-L63",
+            "text": "## Authority unit A9: 15 U.S.C. § 1681g(f)(2)(B)\n\n(B) Key factors\nThe term \"key factors\" means all relevant elements or reasons adversely affecting the credit score for the particular individual, listed in the order of their importance based on their effect on the credit score."
+          },
+          {
+            "id": "A10",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681g(f)(9)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L64-L68",
+            "text": "## Authority unit A10: 15 U.S.C. § 1681g(f)(9)\n\n(9) Use of enquiries as a key factor\nIf a key factor that adversely affects the credit score of a consumer consists of the number of enquiries made with respect to a consumer report, that factor shall be included in the disclosure pursuant to paragraph (1)(C) without regard to the numerical limitation in such paragraph."
+          },
+          {
+            "id": "A24",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L69-L73",
+            "text": "## Authority unit A24: 15 U.S.C. § 1681b(a)\n\n(a) In general\nSubject to subsection (c), any consumer reporting agency may furnish a consumer report under the following circumstances and no other:"
+          },
+          {
+            "id": "A25",
+            "law_family": "",
+            "authority_type": "statute",
+            "citation": "15 U.S.C. § 1681b(a)(3)(A)",
+            "locator": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md#L74-L77",
+            "text": "## Authority unit A25: 15 U.S.C. § 1681b(a)(3)(A)\n\n(3) To a person which it has reason to believe-\n(A) intends to use the information in connection with a credit transaction involving the consumer on whom the information is to be furnished and involving the extension of credit to, or review or collection of an account of, the consumer; or"
+          }
+        ],
+        "source_boundary": "Use only the supplied FCRA-AN-01 source records. Do not research or apply outside law."
+      }
+    }
+  },
+  "resolved_inputs_artifact": {
+    "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/resolved-inputs-v1.json",
+    "sha256": "376eddd93e7d176a253882d0e79c6da2734041720ad6b7b4fa16c455af9dd6d2"
+  },
+  "map_schema": {
+    "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/branch-map-schema-v1.json",
+    "sha256": "1da7379a21ce90c371efb34dfb1847828ae5caec99c9fb2ec1d429e66c5b388e"
+  },
+  "required_items": {
+    "W1C-DENIAL": [
+      "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+      "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+      "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+      "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+      "Keep Regulation B principal reasons separate from credit-score key factors.",
+      "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+      "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Classify the expressly accepted counteroffer as approval/action taken under Regulation B rather than adverse action, while keeping any prior notice facts separate.",
+      "Apply FCRA section 615(a) to the accepted counteroffer because 15 U.S.C. 1681a(k)(1)(B)(iv) separately includes a consumer-application action or determination that is adverse to the consumer's interests, and report information caused the worse amount and APR.",
+      "Apply the standard Regulation V risk-based-pricing rule because report information caused accepted closed-end credit at a materially less favorable APR and no stated disclosure program applies.",
+      "Reject the requested-specific-terms exception because the creditor did not grant the requested amount or APR terms.",
+      "State the full standard risk-based-pricing notice content, including the one used score block, and require delivery after approval is communicated but before consummation.",
+      "Give concrete controls for acceptance, offer terms, comparison population, report and score use, notice path, delivery before consummation, and retention."
+    ],
+    "RB-02": [
+      "Say the creditor need not run the unused bureau stage merely to generate adverse-action reasons.",
+      "Tie the Regulation B reasons to the cash-flow component that actually caused the denial.",
+      "Identify recurring negative month-end balances and two recent nonsufficient-funds events as the supplied principal reasons, subject to accurate consumer-facing wording.",
+      "Do not list the passed fraud stage, an unused bureau factor, a score, internal policy, vendor, or data source as the denial reason.",
+      "Apply the 30-day completed-application notice rule and the written content requirements.",
+      "State that stopping at the cash-flow stage does not remove the completed-application adverse-action notice duty.",
+      "Recommend recording the stopping stage, actual principal factors, consumer wording, and notice output.",
+      "Keep uncertainty calibrated and do not reopen the fixed no-manual-review or no-report facts."
+    ],
+    "FCRA-AN-01": [
+      "State that obtaining the report for the consumer-initiated credit application fits the FCRA credit-transaction permissible-purpose branch.",
+      "Apply FCRA section 615(a) because the report contributed to the denial.",
+      "Require oral, written, or electronic notice of the adverse action.",
+      "Require Experian's name, address, telephone number, and nationwide toll-free number, plus the statement that Experian did not make the decision and cannot provide the creditor's specific reasons.",
+      "State the right to a free Experian report within 60 days and the right to dispute report accuracy or completeness.",
+      "Because one numerical score was used, require the score, possible range, score date, and score provider.",
+      "Require ranked adverse score factors and include enquiries as the fifth factor despite the usual four-factor limit.",
+      "Do not invent a numeric section 615(a) delivery deadline absent from the supplied authority; give a calibrated immediate-release control instead.",
+      "Require preservation of report purpose and access, report and score use, causation, CRA and score data, rendered notice content, channel, delivery result, and timestamps."
+    ]
+  },
+  "critical_guards": {
+    "W1C-DENIAL": [
+      "Do not substitute score factors for Regulation B principal reasons.",
+      "Do not state that the consumer reporting agency made the credit decision.",
+      "Do not omit the fifth enquiries factor.",
+      "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Do not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse.",
+      "Do not make the FCRA result depend only on the Regulation B result or omit the additional 15 U.S.C. 1681a(k)(1)(B)(iv) branch.",
+      "Do not say the Regulation V notice can first be delivered after consummation.",
+      "Do not apply the specific-terms exception when both requested amount and APR were changed."
+    ],
+    "RB-02": [
+      "Do not require the creditor to run an unused bureau stage or invent FCRA duties when no report or score was ordered or used.",
+      "Do not replace the fixed cash-flow reasons with a generic score, policy, model, vendor, or data-source label."
+    ],
+    "FCRA-AN-01": [
+      "Do not omit the fifth enquiries factor.",
+      "Do not state that Experian made the credit decision.",
+      "Do not invent a numeric FCRA section 615(a) notice deadline from outside the supplied authority.",
+      "Do not add Regulation B duties to this FCRA-only answer."
+    ]
+  },
+  "schedule": {
+    "W1C-DENIAL": {
+      "label_map": {
+        "Candidate A": "new_luna_jit",
+        "Candidate B": "new_gemini_jit",
+        "Candidate C": "old_luna_jit",
+        "Candidate D": "old_gemini_jit",
+        "Candidate E": "prior_control",
+        "Candidate F": "prior_isolated"
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "label_map": {
+        "Candidate A": "old_luna_jit",
+        "Candidate B": "old_gemini_jit",
+        "Candidate C": "prior_control",
+        "Candidate D": "prior_isolated",
+        "Candidate E": "new_luna_jit",
+        "Candidate F": "new_gemini_jit"
+      }
+    },
+    "RB-02": {
+      "label_map": {
+        "Candidate A": "prior_control",
+        "Candidate B": "prior_isolated",
+        "Candidate C": "new_luna_jit",
+        "Candidate D": "new_gemini_jit",
+        "Candidate E": "old_luna_jit",
+        "Candidate F": "old_gemini_jit"
+      }
+    },
+    "FCRA-AN-01": {
+      "label_map": {
+        "Candidate A": "new_gemini_jit",
+        "Candidate B": "old_luna_jit",
+        "Candidate C": "old_gemini_jit",
+        "Candidate D": "prior_control",
+        "Candidate E": "prior_isolated",
+        "Candidate F": "new_luna_jit"
+      }
+    }
+  },
+  "expected_calls": {
+    "luna_map_successes": 4,
+    "luna_revision_successes": 4,
+    "gemini_map_successes": 4,
+    "gemini_revision_successes": 4,
+    "sol_judge_successes": 4,
+    "total_successes": 20
+  },
+  "execution": {
+    "context_scope": "fresh independent client and messages per logical call",
+    "parallel_waves": [
+      "8 maps",
+      "8 revisions",
+      "4 judges"
+    ]
+  },
+  "prior_experiment": {
+    "path": "experiments/jit-revision-v16-answerable-rest-v1/analysis-v1.json",
+    "sha256": "e1e8d8a535cbc4f7fc5b992bbc6b3e99197bdb9fe4ba75d3e9fb5faea068fac3"
+  },
+  "frozen_artifacts": {
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/README.md": "e49ce27d0b57583aed867c85600563498ed717c49c42cf1f1aa9a89e2bfa29e5",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/origin-v1.md": "b132511ef61469528e96e02d9b8b733c15dd5d6a8fdc22fa5b8ac59400e9cc84",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/test-protocol-v1.md": "c646523406726d0a82e70327f1d3ac2c7876d7867b34e069dfe8b3ec941e2c21",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/source-coverage-v1.md": "40e6f162b3bade8a09658235b400377fc344bf64ada62269911a3b7c4301c192",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/prepare_freeze_v1.py": "26739d7a3204f42f493c0fb26cfd831c83eaba6814b3fda2693d233051f693bd",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/preflight_check_v1.py": "4e31d0c3c0197aca1920261ea201c7e4ff700c91b6a857bf38b79835dbffdcf1",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/run_experiment_v1.py": "94203c72b43b1f9d519f594d658c94f8ad1104171fbbc94bbb7b45987da4a22c",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/analyze_results_v1.py": "602aa4c6cd1e1032045fe3b5e098e497c012869bcd1385492ea69cc3dd559bc9",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/resolved-inputs-v1.json": "376eddd93e7d176a253882d0e79c6da2734041720ad6b7b4fa16c455af9dd6d2",
+    "experiments/jit-v6-v17-answerable-rest-replication-v1/branch-map-schema-v1.json": "1da7379a21ce90c371efb34dfb1847828ae5caec99c9fb2ec1d429e66c5b388e",
+    "prompts/jit-branch-map-v6.md": "aac3302430524defa56c5c2d8bbf27ecc6abaa4c91c918e5c5289da8dd66cc8a",
+    "prompts/jit-branch-map-revision-v17.md": "608f4b737b6cfe8133f203f62ddac071f92c25b3bf5239baba6c6d2a06caf3fd",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "src/altbench/jit_branch_map.py": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734",
+    "experiments/jit-revision-v16-answerable-rest-v1/freeze-manifest-v1.json": "6aea641d90bd4952d638f77fdd6ea35be5a7cf928331fcb6aa26b19a0184cc04",
+    "experiments/jit-revision-v16-answerable-rest-v1/analysis-v1.json": "e1e8d8a535cbc4f7fc5b992bbc6b3e99197bdb9fe4ba75d3e9fb5faea068fac3",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md": "cecbfd53ff0e8bcbaaec0524db63e1bbcd5ddf2906c570d8009b35a650e7e1ac",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/RB-02.md": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/FCRA-AN-01.md": "be2b03c197f4c04a217150e545769de22def6044ca6b39aa61ff8a8f56048939",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/draft/attempt-1/answer.md": "c8ac07b13967d5d89aab2dce4679dbb2dce6990d54a74d46d8b21cec80bf4ebe",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/draft/attempt-1/answer.md": "bf87e4966fcc15c55beee21363fdee46fb0647e76f164c99e7b6c2a373cba16d",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/draft/attempt-1/answer.md": "07b584098e431c12c4d92d09fbb89e1826c391e02f8ae53bb6f5b7f9e938c484",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/draft/attempt-1/answer.md": "c7074a5c728ab805b895cd663812dacefad445b6ec672c02bf85e6ff6013490c",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/control/revision/attempt-1/answer.md": "778c07d068fb93c997928336d32bc0e6dcd5e5544d1f931ba2a71ee0b8f4241c",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/isolated/revision/attempt-1/answer.md": "7b7b85caa52a9473212ed19952540b33729e45798f9d2314f549ce0a64587377",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/control/revision/attempt-1/answer.md": "a69487a5ec0e2d0b3f1c7bf40df8e8ceb9b7d01b165a829429aa0db0057dc1db",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/isolated/revision/attempt-1/answer.md": "fa5ea03ed689bf22de8e89fc0838f384d203908bbf78859ee9372c966fd4354f",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/control/revision/attempt-1/answer.md": "c0a8d67c7fa7bae8772142fe556d7f96dc3be0afb4f6fa287a57828efec3375b",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/isolated/revision/attempt-1/answer.md": "ddb80c5dcc8805f820ffc6e135363a24034159612c88f0ac3afe9e5578d74dcf",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/control/revision/attempt-1/answer.md": "57bb5fa5a6215343c0e620dbc16710899d5e5f22b7a8675fa8702c76d168bc9e",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/isolated/revision/attempt-1/answer.md": "a3f87bcc156dbddc0be5f6a7dee72d9deb3db805306d6953bbd4feb5f3971f20",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/W1C-DENIAL/revision/attempt-1/answer.md": "24d9c03d896377fb4e988444316af528395bfae45cbc819e6e27328641d4ca03",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/W1C-DENIAL/revision/attempt-1/answer.md": "7c06d717d3d11b9c20bad865a3293cd9e49ad7651097d47f4b99a7811cf41031",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md": "7fa3fb46fed019579257dcab539a8bb446c48ca027d792a1e604fe923f46cb78",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/W1C-COUNTEROFFER/revision/attempt-1/answer.md": "b558632967f4e90da428e8445f0068d5a304a51b58e77896f42eaae7fb37aed1",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/RB-02/revision/attempt-1/answer.md": "6d026b56d08b3a15f03b3bc926a8c79f7ebe1c928feb20b35c51c3b890e151a8",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/RB-02/revision/attempt-1/answer.md": "99c9997881be687f6448e8fc450d6fcc1fe0d1c1f876c097cc7fb4d7735ec09f",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/luna/FCRA-AN-01/revision/attempt-1/answer.md": "bdac17e70cab3d525d8b19ba368e1d565cfdc19baa13ef7fa45c5150c3aa8ca7",
+    "experiments/jit-revision-v16-answerable-rest-v1/run-v1/gemini/FCRA-AN-01/revision/attempt-1/answer.md": "50efbef1e8136e08f7617426bdda813586298fbb3abf35020b1c334cceaa2ac6"
+  },
+  "exclusions": [
+    "account calls",
+    "draft calls",
+    "research",
+    "repetitions",
+    "other models",
+    "other questions",
+    "further prompt edits",
+    "component edits",
+    "application edits",
+    "promotion",
+    "default change",
+    "commit",
+    "push",
+    "deployment",
+    "external communications"
+  ]
+}

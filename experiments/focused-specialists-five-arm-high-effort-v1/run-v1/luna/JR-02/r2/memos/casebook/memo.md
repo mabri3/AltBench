@@ -1,0 +1,7 @@
+Roles: The applicant is the sole credit applicant. The spouse is a joint collateral owner, not an applicant, co-signer, guarantor, or personally liable obligor. Controlling branch: secured-credit property-access.
+
+Rule/application: Because current governing law and the account agreement require both owners to sign a control agreement to create an enforceable lien, and that agreement alone makes the account available on default, the lender may require the spouse to sign only the control agreement in the spouse’s property-owner capacity. It may not require the spouse to sign the note or a repayment guarantee. The applicant qualifies independently, so the additional-party branch is not triggered.
+
+Avoid: treating marriage or joint ownership as joint-credit intent; labeling the spouse an applicant; demanding personal liability to protect collateral; applying the unqualified-applicant cosigner branch; or obtaining a consumer report without a supported permissible purpose. No spouse report should be ordered on these facts.
+
+Controls/follow-up: Use a separate control-agreement workflow. Clearly state the spouse’s limited signing capacity. Block automatic addition to the note or guarantee. Preserve the current-law and account-agreement basis for the signature requirement. Counsel should recheck those sources if the law, account terms, or collateral structure changes.

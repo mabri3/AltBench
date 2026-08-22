@@ -1,0 +1,347 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the changed loan amount and APR require a Regulation B adverse-action notice?",
+      "branches": [
+        {
+          "test": "The creditor refused the requested amount or terms but made a counteroffer that the applicant expressly accepted or used.",
+          "rule": "A refusal is not adverse action when the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit. A denial based on changed credit terms is also not adverse action when the counteroffer is accepted.",
+          "source_ids": [
+            "RB1",
+            "RB2"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The $10,000 loan at 28.99% APR differs from the requested $15,000 loan at 14.99% APR. The consumer expressly accepted the counteroffer. On the supplied authority, this is not adverse action under Regulation B.",
+          "missing_information": []
+        },
+        {
+          "test": "The counteroffer was not expressly accepted or used.",
+          "rule": "A denial of the requested credit terms is adverse action unless the creditor makes a counteroffer that the applicant accepts or uses.",
+          "source_ids": [
+            "RB1",
+            "RB2"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "This alternative is not present because the consumer expressly accepted the counteroffer.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor has taken action on a completed application.",
+          "rule": "The creditor must notify the applicant of the approval, counteroffer, or adverse action within 30 days after receiving the completed application.",
+          "source_ids": [
+            "RB3",
+            "RB5"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "A 30-day Regulation B notification period applies to the completed application. The supplied sources do not show whether the counteroffer or approval communication already satisfied this duty.",
+          "missing_information": [
+            "Date the completed application was received.",
+            "Whether the creditor communicated the counteroffer or approval, and the communication date and content."
+          ]
+        },
+        {
+          "test": "The consumer does not accept the counteroffer.",
+          "rule": "A combined counteroffer and adverse-action notice can avoid a second adverse-action notice if the counteroffer is not accepted.",
+          "source_ids": [
+            "RB4",
+            "RB5"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This alternative does not control because the consumer expressly accepted the counteroffer.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does FCRA section 615(a) require an adverse-action notice now?",
+      "branches": [
+        {
+          "test": "The creditor takes adverse action based in whole or in part on information in a consumer report.",
+          "rule": "The person must provide adverse-action notice, score information, consumer-reporting-agency information, and rights information.",
+          "source_ids": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The offer was based on a consumer report and one numerical score. The supplied Regulation B definition treats an expressly accepted counteroffer as outside adverse action. The supplied FCRA definition also incorporates the ECOA adverse-action meaning, but it separately describes action adverse to the consumer's interests. The sources do not expressly resolve whether an accepted, less favorable counteroffer triggers section 615(a).",
+          "missing_information": [
+            "Whether the creditor treats the accepted counteroffer as an adverse determination under its FCRA process.",
+            "Whether any other adverse action was taken apart from the accepted counteroffer."
+          ]
+        },
+        {
+          "test": "A section 615(a) adverse-action notice is required.",
+          "rule": "The notice must include oral, written, or electronic adverse-action notice; the numerical score used; the score range, key adverse factors, score date, and score provider; consumer-reporting-agency identity and nondecision statement; and free-report and dispute rights.",
+          "source_ids": [
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "If section 615(a) applies, the creditor has not sent the required notice and must provide all listed elements. The numerical score appears to fall within the supplied credit-score definition, subject to confirming that it was a statistical value used to predict credit behavior.",
+          "missing_information": [
+            "The score value, scoring model and possible range.",
+            "The score's key adverse factors, creation date, and provider.",
+            "The consumer-reporting agency's name, address, telephone number, and applicable toll-free number."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Must the creditor provide a Regulation V risk-based-pricing notice?",
+      "branches": [
+        {
+          "test": "The person uses a consumer report for primarily personal, family, or household credit and grants credit on materially less favorable terms than those available to a substantial proportion of consumers.",
+          "rule": "A risk-based-pricing notice is required when both conditions are met.",
+          "source_ids": [
+            "A11",
+            "A14"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The transaction is consumer-purpose credit. The creditor used a consumer report, and the offered APR is materially less favorable than the most favorable APR available to a substantial proportion of consumers for the same loan type. The covered conditions are met.",
+          "missing_information": []
+        },
+        {
+          "test": "The offered material term is the closed-end annual percentage rate.",
+          "rule": "For closed-end credit, the applicable annual percentage rate is the APR required to be disclosed under the cited closed-end-credit disclosure provisions.",
+          "source_ids": [
+            "A12",
+            "A13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The 28.99% offered APR is the identified materially less favorable term. The supplied facts do not provide the loan term or other cost details, but the stated APR comparison is sufficient on the supplied facts.",
+          "missing_information": [
+            "The loan term, if needed to assess the significance of the cost difference under the materially-less-favorable definition."
+          ]
+        },
+        {
+          "test": "The consumer applied for specific material terms and was granted those same terms.",
+          "rule": "No risk-based-pricing notice is required under the specific-terms exception when the consumer applies for specific material terms and is granted those terms, subject to the stated limitation.",
+          "source_ids": [
+            "A19"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The consumer requested $15,000 at 14.99% APR but was offered $10,000 at 28.99% APR. The requested specific terms were not granted. The exception does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses the credit-score disclosure exception for other extensions of credit.",
+          "rule": "The risk-based-pricing notice is not required if the creditor satisfies the specified credit-score disclosure program for non-residential credit.",
+          "source_ids": [
+            "A21",
+            "A27",
+            "A28",
+            "A29"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The unsecured, non-residential transaction could fit the type of credit described by the exception. However, the creditor does not use the stated exception program. The exception is unavailable.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor provides a valid FCRA section 615(a) adverse-action notice.",
+          "rule": "A person that provides an adverse-action notice under section 615(a) is not required to provide the risk-based-pricing notice.",
+          "source_ids": [
+            "A20"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "No FCRA adverse-action notice has been sent. Therefore, this alternative does not currently remove the risk-based-pricing duty.",
+          "missing_information": [
+            "Whether a section 615(a) notice will be determined to apply and sent before the transaction proceeds."
+          ]
+        },
+        {
+          "test": "The transaction is a grant or extension of closed-end credit and the risk-based-pricing notice is required.",
+          "rule": "The notice must be provided before consummation, but not earlier than when the approval decision is communicated.",
+          "source_ids": [
+            "A18"
+          ],
+          "fact_ids": [
+            "F1",
+            "F5"
+          ],
+          "assessment": "The loan is closed-end credit. Consummation is tomorrow, and the approval terms were communicated through the counteroffer. The creditor must provide the notice before consummation.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor provides the ordinary risk-based-pricing notice.",
+          "rule": "The notice must be clear and conspicuous and may be oral, written, or electronic. It must include the consumer-report statements, agency identity and access information, dispute information, Bureau website direction, and required score disclosures when a score was used to set material terms.",
+          "source_ids": [
+            "A15",
+            "A16",
+            "A17"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F6"
+          ],
+          "assessment": "Because the creditor used one numerical score to set the offered terms, the notice must include the score, range, key adverse factors, creation date, and provider, in addition to the ordinary risk-based-pricing content. No notice has been sent.",
+          "missing_information": [
+            "The score value, model range, key adverse factors, creation date, and provider.",
+            "Each consumer-reporting agency that furnished a report and its required contact information.",
+            "The exact notice delivery method and timing."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product team preserve for this decision and notice workflow?",
+      "branches": [
+        {
+          "test": "The team needs to demonstrate the facts supporting the applicable notice path.",
+          "rule": "The supplied sources require specific notice content and timing, but they do not state a general record-retention period or an express preservation duty.",
+          "source_ids": [
+            "RB3",
+            "RB5",
+            "A11",
+            "A14",
+            "A15",
+            "A16",
+            "A18",
+            "A20",
+            "A27",
+            "A28",
+            "A29"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "As an operational control, preserve the application, requested and offered terms, report and score inputs, decision logic, comparison supporting the less-favorable determination, acceptance record, consummation status, exception-program status, and all notices with delivery timestamps. This is a preservation recommendation, not a source-stated retention rule.",
+          "missing_information": [
+            "Any applicable record-retention authority or internal retention policy.",
+            "The report, score, model, decision, notice, and acceptance timestamps.",
+            "The final notice content and delivery evidence."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The accepted-counteroffer rule supports no Regulation B adverse-action notice, while the risk-based-pricing rule independently applies because credit was granted on materially less favorable terms.",
+      "source_ids": [
+        "RB1",
+        "RB2",
+        "A11",
+        "A14"
+      ]
+    },
+    {
+      "description": "A valid FCRA section 615(a) adverse-action notice would replace the risk-based-pricing notice, but no such notice has been sent.",
+      "source_ids": [
+        "A20",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "F6"
+      ]
+    },
+    {
+      "description": "The risk-based-pricing notice must be delivered before consummation, and the credit-score disclosure exception is unavailable because the creditor does not use that program.",
+      "source_ids": [
+        "A18",
+        "A21",
+        "A27",
+        "A28",
+        "A29"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA authorities do not expressly resolve whether an expressly accepted counteroffer that is adverse to the consumer's interests is an adverse action under section 615(a).",
+      "source_ids": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied Regulation B sources do not provide a complete standalone content rule for an accepted-counteroffer or approval notice.",
+      "source_ids": [
+        "RB3",
+        "RB5"
+      ],
+      "fact_ids": [
+        "F5"
+      ]
+    },
+    {
+      "description": "The sources do not provide a general record-retention period or express preservation mandate for this workflow.",
+      "source_ids": [],
+      "fact_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the accepted counteroffer is not adverse action under the supplied Regulation B counteroffer rule.",
+    "Separate the Regulation B 30-day action-notification duty from an adverse-action notice duty.",
+    "Address the unresolved FCRA section 615(a) characterization without inventing a conclusion beyond the supplied sources.",
+    "State that Regulation V risk-based-pricing coverage applies on the supplied facts.",
+    "State that no listed exception applies, including the absent credit-score-disclosure program.",
+    "Require the risk-based-pricing notice before consummation and include the score-specific disclosures.",
+    "Identify the missing score, model, key-factor, agency, timing, and delivery records.",
+    "Do not state a retention period not supplied by the sources."
+  ]
+}

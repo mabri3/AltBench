@@ -1,0 +1,10 @@
+Yes, on the stated facts, the lender may evaluate the spouse and obtain the spouse’s consumer report.
+
+- The company is the borrower. The 40% owner is a required guarantor under a neutral business relationship policy. The spouse is not a joint applicant or property owner on these facts. The spouse is a proposed additional guarantor.
+- The lender documented that the owner does not qualify alone. Therefore, Regulation B § 1002.7(d)(5) permits the lender to request an additional guarantor. The lender may not require that person to be the spouse, but the spouse may serve voluntarily. The neutral selection policy satisfies that condition on the stated facts.
+- Regulation B § 1002.2(e) includes a person who may become contractually liable regarding an extension of credit within “applicant.” The spouse’s affirmative agreement to be evaluated supports treating the spouse as the proposed guarantor applicant. This does not establish joint-credit intent, which is not required for this guarantor evaluation.
+- FCRA § 1681b(a)(2) permits a consumer reporting agency to furnish a report in accordance with the written instructions of the consumer to whom it relates. The spouse gave written instructions, and the stated use is limited to evaluating the spouse as guarantor. The lender must also certify the authorized purpose and use no other purpose under 15 U.S.C. §§ 1681b(f) and 1681e(a).
+
+Product may proceed only if it retains evidence of the owner’s failed individual guarantor evaluation, the need for one additional guarantor, the neutral eligibility standards, the spouse’s voluntary guarantor role, and the spouse’s written instructions before the report is ordered. Restrict report access and use to that evaluation.
+
+Counsel should confirm the authorization and certification workflow, any Regulation B notice obligations if the spouse is not approved or the credit is denied, and applicable state-law rules for the guarantee. A guarantee creates personal liability; it is separate from any instrument needed only to reach collateral.

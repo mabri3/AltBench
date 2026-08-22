@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "question_set": {
+    "path": "input/questions.json",
+    "sha256": "[REPLACE-WITH-QUESTION-SET-SHA256]"
+  },
+  "build_brief": {
+    "path": "input/build-brief.md",
+    "sha256": "[REPLACE-WITH-BUILD-BRIEF-SHA256]"
+  },
+  "context_budget": {
+    "max_rule_words": 450,
+    "max_example_words": 500,
+    "max_module_words": 350,
+    "max_guide_words": 700,
+    "max_packet_words": 4000
+  },
+  "legal_regimes": [
+    {
+      "id": "REGIME1",
+      "label": "[LEGAL-REGIME-NAME]",
+      "scope": "[QUESTION-BOUNDED-ROLE-OF-THIS-REGIME]"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "material_decisions": ["[DECISION-NEEDED-TO-ANSWER-Q1]"],
+      "controlling_facts": ["[STATED-OR-NEEDED-CONTROLLING-FACT]"],
+      "resolved_branch_facts": ["[FACT-OR-EXPLICIT-ASSUMPTION-THAT-CLOSES-AN-ALTERNATIVE-PATH]"],
+      "remaining_path_changing_unknowns": [],
+      "legal_regime_ids": ["REGIME1"],
+      "analysis_paths": [
+        {
+          "id": "PATH1",
+          "legal_regime_id": "REGIME1",
+          "decision": "[ONE-INDEPENDENT-LEGAL-DECISION]",
+          "rule_ids": ["R1"],
+          "packet_ids": ["PK1"]
+        }
+      ],
+      "cross_regime_interactions": [],
+      "rule_ids": ["R1"],
+      "casebook_example_ids": ["C1", "C2"],
+      "playbook_module_ids": ["P1"],
+      "packet_ids": ["PK1"],
+      "high_risk_boundaries": [
+        {
+          "id": "B1",
+          "boundary": "[ONE-CHANGED-FACT-THAT-CHANGES-Q1]",
+          "positive_example_id": "C1",
+          "negative_example_id": "C2"
+        }
+      ]
+    }
+  ],
+  "source_branch_inventory": [
+    {
+      "id": "SB1",
+      "question_ids": ["Q1"],
+      "citation": "[EXACT-CITATION]",
+      "branch": "[QUESTION-MATERIAL-RULE-OR-LIMIT]",
+      "materiality": "[HOW-THIS-BRANCH-CHANGES-OR-QUALIFIES-THE-ANSWER]",
+      "disposition": "covered",
+      "authority_unit_ids": ["A1"],
+      "rule_ids": ["R1"]
+    },
+    {
+      "id": "SB2",
+      "question_ids": ["Q1"],
+      "citation": "[MISSING-CITATION-OR-CROSS-REFERENCE]",
+      "branch": "[QUESTION-MATERIAL-ISSUE-NOT-SUPPORTED-BY-THE-POOL]",
+      "materiality": "[HOW-THE-MISSING-SOURCE-AFFECTS-Q1]",
+      "disposition": "missing_source",
+      "authority_unit_ids": [],
+      "rule_ids": [],
+      "missing_authority": "[SOURCE-TO-OBTAIN]",
+      "escalation": "[SUPPORTED-BOUNDARY-AND-NEXT-REVIEW-ACTION]"
+    }
+  ],
+  "authority_dispositions": [
+    {
+      "authority_unit_id": "A1",
+      "question_ids": ["Q1"],
+      "disposition": "covered",
+      "reason": "[WHY-THIS-UNIT-IS-NEEDED-FOR-THE-QUESTION]",
+      "rule_ids": ["R1"]
+    }
+  ]
+}

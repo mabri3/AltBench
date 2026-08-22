@@ -1,0 +1,18 @@
+No, the lender may not obtain the sibling's consumer report now. The fixed facts place the sibling outside every FCRA permissible-purpose branch and outside any role that would make her an applicant or additional party under Regulation B. A consumer reporting agency may furnish a report only under § 1681b(a)'s enumerated circumstances (§ 1681b(a), A5). None applies.
+
+- Not § 1681b(a)(2): the sibling gave no written instructions.
+- Not § 1681b(a)(3)(A): no credit transaction involves the sibling—she did not apply, request, or receive credit, and has no actual or potential contractual liability (contrast § 1002.2(e) and (i), A1, 15 U.S.C. § 1681b(a)(3)(A), A5).
+- Not § 1681b(a)(3)(F)(i): the sibling did not initiate the business transaction (15 U.S.C. § 1681b(a)(3)(F)(i), A5).
+- § 1681b(c) is inapplicable because this is not a firm offer of credit or insurance and the consumer has not authorized it (15 U.S.C. § 1681b(c), A5).
+
+The lender's desire to evaluate whether the sibling could provide backup repayment in the future is not a current permissible purpose. A relationship alone—here, family relationship or emergency contact listing—does not supply a purpose (roles-rules §6, T1-rules). Because § 1681b(f) separately prohibits obtaining a report unless the purpose is authorized and certified under § 1681e, and the certification must match the actual purpose (15 U.S.C. § 1681b(f), A5; 15 U.S.C. § 1681e(a), A6; roles-rules §6, T1-rules), a vendor's generic certification cannot cure the absence of a statutory purpose.
+
+Under Regulation B, the sibling is not an applicant: she did not request credit and is not or may not become contractually liable (12 CFR § 1002.2(e) and (i), A1). The contact field creates no repayment obligation, so it does not make her a proposed additional party. Before requesting any additional party's signature, the lender must first determine whether the business applicant alone qualifies; an additional party may be requested only if the applicant does not qualify and the personal liability of an additional party is necessary (12 CFR § 1002.7(d)(1) and (d)(5), A2; roles-rules §3, T1-rules). That sequence has not occurred, and even then the sibling would have to apply or agree to be a guarantor—not merely be listed as a contact.
+
+**Product actions now:**
+1. Stop any flow that would pull a consumer report on any contact listed in the emergency/continuity field.
+2. If the lender later wants to rely on the sibling as backup repayor, restructure: after the applicant is evaluated, if an additional party is needed, invite the sibling to voluntarily apply as a guarantor, obtain her signed application (or equivalent affirmative intent to be legally bound), and obtain her written authorization for the consumer report—which serves as the § 1681b(a)(2) written-instructions purpose as well as the certification under § 1681e. Do not use the contact field for credit decisions.
+3. Update application and underwriting materials to state that the contact field is for notifications only, creates no repayment obligation, and that no consumer report will be obtained on a contact.
+4. Have counsel review the certification the lender gives to the consumer reporting agency; it must identify the sibling as the report subject and the purpose as guarantor evaluation, consistent with § 1681e(a).
+
+**Unresolved facts that could change the answer:** None under the fixed facts. If the sibling later applies as a guarantor or provides written instructions, the analysis changes. No report exists yet, so no FCRA adverse-action or notice duties are triggered now.

@@ -1,0 +1,7 @@
+The applicant is the individually qualified borrower. The spouse is a joint collateral owner, not a joint applicant, guarantor, or personally liable party. This is the secured-credit branch of Regulation B § 1002.7(d)(4), not the additional-party branch.
+
+Because current law and the account agreement require both owners to create an enforceable lien, the lender may require the spouse to sign the control agreement, limited to granting control or a security interest in the jointly owned securities account. The lender may not require the spouse to sign the note, guarantee repayment, or accept other personal liability. The fixed facts do not support requiring any additional credit signature.
+
+The agreement and workflow should clearly state that the spouse signs only to make the account available as collateral and does not become liable for the debt. Avoid an integrated note/security instrument unless it clearly separates that limited capacity. Do not treat joint ownership or a required collateral signature as evidence of joint credit intent. Do not require a spouse guarantee merely because of marriage.
+
+No spouse consumer report should be ordered. Product controls should restrict the spouse’s signature request to the necessary control agreement, preserve the legal basis and account-agreement requirement, and prevent note or guarantee execution. Counsel should confirm the current governing law and document the reasonable-belief basis for the control signature.

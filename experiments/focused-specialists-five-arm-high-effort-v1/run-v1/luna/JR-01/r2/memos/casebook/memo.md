@@ -1,0 +1,7 @@
+Controlling roles and branch: The owner is a required business guarantor. The spouse is a proposed additional guarantor, not an applicant merely because of marriage. The controlling branch is the additional-party rule after the owner fails the neutral qualification standard.
+
+Rule and application: The lender may evaluate the spouse under the same neutral guarantor standards. The spouse’s affirmative agreement to be evaluated and written report instructions support a stated permissible purpose for obtaining the spouse’s consumer report. The report must be obtained and used only for that guarantor evaluation.
+
+Avoid: Do not require or select the spouse because of marital status. Do not treat marriage, shared property, or collected financial information as joint-credit intent. Do not rely on a vendor label or broad certification. Do not assume approval before evaluation.
+
+Controls and follow-up: Record the owner’s failed qualification, the owner’s selection, the spouse’s guarantor election, proposed terms, authorization, identity, timestamp, and application version before the pull. Certify the precise purpose and restrict downstream use. Counsel should confirm the authorization language and any required adverse-action notice if the report affects a decision about the spouse.

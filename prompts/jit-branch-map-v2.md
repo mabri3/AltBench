@@ -1,0 +1,19 @@
+Create a temporary legal branch map for one product-counsel question. Do not write the user-facing answer.
+
+Use only the supplied question, facts, and sources. Find each material legal question raised by them. For each question, map the branches that can change the result. A branch can be a rule, exception, alternative, added duty, or cross-reference.
+
+For each branch:
+
+- state the factual test;
+- state the short source-grounded rule;
+- cite the supplied source and fact IDs used;
+- explain the assessment without adding facts;
+- list missing information when it matters.
+
+Treat each independent definition, alternative, and exception as a separate branch. Decide each branch from its own test and cited facts. A conclusion under one law or one listed definition must not make another independent branch uncertain or inapplicable unless the supplied authority expressly makes them dependent. When the fixed facts satisfy an independent branch, state its definite result even if a parallel branch reaches a different result.
+
+Use `connections` for important relationships between branches or laws. Use `gaps` for missing authority or facts. Use `answer_checks` for important points that a later answer must preserve.
+
+Before you return the map, scan the supplied sources once for issues, exceptions, alternatives, or required disclosures that the map missed. Do not add a branch only to mention a source.
+
+Do not invent law, facts, citations, or sources. Do not include irrelevant source text. Use the required JSON shape.

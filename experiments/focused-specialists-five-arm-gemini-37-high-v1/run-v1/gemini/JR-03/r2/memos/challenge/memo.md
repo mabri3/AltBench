@@ -1,0 +1,5 @@
+1. Likely wrong branch: Conflating joint applicant intent under Regulation B with a mandatory e-signature requirement, or improperly invoking spousal/guarantor signature rules (§ 1002.7(d)).
+2. Facts not to invent: That Applicant B is a spouse or guarantor, that B only consented to information/asset verification, or that state law mandates a specific electronic signature format.
+3. Irrelevant branch to exclude: Spousal signature prohibitions, guarantor rules (Sections 3–4), and property-access/security instrument rules (Section 5).
+4. Material omission: Failing to specify the operational requirement to retain clear, contemporaneous evidence of B's identity and affirmative statement of joint intent, or omitting evidentiary sufficiency caveats under the source boundary.
+5. Safest concrete correction: Regulation B does not prescribe a mandatory electronic signature control; an affirmative act distinct from information verification establishes joint intent if the creditor produces and retains clear evidence of each person's intent at the time of application.

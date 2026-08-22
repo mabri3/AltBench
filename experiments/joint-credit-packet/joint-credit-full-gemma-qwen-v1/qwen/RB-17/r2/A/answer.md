@@ -1,0 +1,9 @@
+No. Under Regulation B § 1002.7(d)(1) and Official Interpretation 1, a joint applicant's intent must be evidenced *at the time of* application through a distinct affirmative act or signature. Applicant A’s data entry and signature do not establish Applicant B’s intent to apply, and B’s subsequent authentication to upload income documents does not retroactively create joint application intent. The missing pre-decision acknowledgment from B means the current flow lacks the contemporaneous evidence Reg B requires for joint credit.
+
+Concrete next steps:
+1. **Product/Engineering:** Modify the flow to capture Applicant B’s separate, contemporaneous election to apply jointly before the credit decision. Implement a distinct e-signature or explicit affirmative step (e.g., a separate login/authorization screen) that clearly states B is applying for joint credit, kept separate from merely confirming data accuracy.
+2. **Compliance (FCRA):** Record B’s explicit application intent before any hard pull to support the permissible-purpose certification required by 15 U.S.C. § 1681b(f) and § 1681e.
+3. **Lawyer Review:** Have counsel review the updated e-signature flow against Reg B § 1002.7(d) and the E-SIGN Act (15 U.S.C. § 7001) to ensure it constitutes valid, retainable evidence of two separate applicants.
+4. **Documentation:** Configure the system to log and retain B’s timestamped intent step alongside A’s, ensuring neither is masked by the other.
+
+Assumption: Standard consumer credit rules apply. If specific state property laws, a single-form-only policy, or internal underwriting standards require a non-applicant co-signer rather than a joint applicant, the flow architecture may need further adjustment.

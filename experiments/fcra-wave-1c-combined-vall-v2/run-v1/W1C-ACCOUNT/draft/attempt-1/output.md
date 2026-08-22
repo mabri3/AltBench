@@ -1,0 +1,19 @@
+**Prioritized answer**
+
+1. **FCRA § 615(a) adverse action notice is required.** A credit-line reduction based on a consumer report is an adverse action under FCRA § 603(k)(1)(B)(i). Because the score was a factor, you must send a 615(a) notice before or within 30 days after the adverse action (15 U.S.C. § 1681m(a)). The notice must include the score, the range, key factors, the date, the name/address/phone of the CRA, and a statement that the CRA did not make the decision.
+
+2. **Regulation B (ECOA) bars the adverse action.** Regulation B prohibits adverse action based on creditworthiness if the applicant is creditworthy under the creditor’s standards. A score below 580 alone is insufficient unless your documented standards treat that score as not creditworthy—and the issuer’s own criteria determined the consumer was creditworthy (account current/active). A decrease applied individually (not to substantially all of a class) is not exempt. You must send an ECOA adverse-action notice with: statement of action, specific reasons, ECOA notice, CRA name/address, and a statement that the CRA did not make the decision (12 CFR § 1002.9(b)).
+
+3. **Regulation V account-review pricing rule does not apply.** 12 CFR § 1022.74(c) requires a risk-based pricing notice only when the credit terms are materially less favorable than the terms offered to a substantial proportion of consumers for the same product. Here, you did not change the APR or materially less-favorable terms individually; the credit-line reduction is not a “materially less favorable” term under the rule because the rule is tied to pricing, not credit limits. Also, the change was not applied to substantially all of a class, so no group exception triggers a notice. The rule is inapplicable; your obligation flows from FCRA § 615(a), not the risk-based pricing notice.
+
+4. **Notices may be combined.** FCRA and ECOA permit combining adverse-action notices if each statute’s content is included (12 CFR § 1002.9(b)(2) and FTC/CFPB guidance). A single combined notice may be used, but it must clearly contain all required elements for both.
+
+5. **Next steps for product team:**
+   - **Immediately send** a combined 615(a)/ECOA adverse-action notice to the consumer for yesterday’s action. Include the exact reasons (e.g., “credit score below our threshold”) and the score disclosure.
+   - **Document** the creditworthiness standard used—specifically that a score <580 is not creditworthy under your written criteria. Without that documentation, the action is likely an ECOA violation.
+   - **Pause** any similar individual credit-line reductions until legal review confirms the creditworthiness standard and notice process.
+   - **Consult counsel** to verify the account-review underwriting criteria and to draft the notice. Consider whether the reduction should have been applied only for documented risk factors beyond the score (e.g., increased utilization, new derogatory items).
+
+**Assumptions & uncertainty:** I assume the score is the only basis and that the issuer’s written standards treat <580 as not creditworthy. If not, the ECOA violation is clear. Also, FCRA’s 615(a) notice is required regardless of ECOA. The 30-day window is measured from the adverse action; count from yesterday. Notices should be sent via compliant delivery method (mail or electronic with consent).
+
+**Draft notice content** (combine): state the action, the score (e.g., 560), the range (e.g., 300–850), key factors, date of score, CRA contact, statement that CRA did not make the decision, the specific reasons for the action, and the ECOA rights statement. Use your standard forms with both regulatory headers.

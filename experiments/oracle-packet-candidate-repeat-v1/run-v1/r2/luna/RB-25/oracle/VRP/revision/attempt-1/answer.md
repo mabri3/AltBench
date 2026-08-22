@@ -1,0 +1,9 @@
+No. The creditor did not comply with Regulation B § 1002.9(c). The application was incomplete because the creditor lacked information the applicant could provide and lacked sufficient information for a decision. The day-5 oral request was permitted, but it did not replace the required written notice when the applicant did not respond. The day-35 silent closure was too late and was not an express withdrawal by the applicant.
+
+Within 30 days after receiving the application, the creditor had two supplied paths:
+1. Take action and provide the notice required by § 1002.9(a); or
+2. Send a notice of incompleteness under § 1002.9(c)(2).
+
+The incomplete-application notice must be written here because the creditor received more than 150 applications in the preceding calendar year. It must specify the information needed, designate a reasonable period for providing it, and state that failure to provide the information within that period will result in no further consideration of the application. If the creditor instead takes adverse action, the written notice must contain the action taken, creditor name and address, the § 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the required reasons-request disclosure under § 1002.9(a)(2).
+
+Immediate correction: stop silent “withdrawn” closures. Build a workflow that sends and records the required written incompleteness notice within 30 days, identifies each missing item, and sets a reasonable response period. Treat proof of delivery and automated deadline blocks as prudent controls. Review affected late files with counsel; a late notice does not make the earlier process timely.

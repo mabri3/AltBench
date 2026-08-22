@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-revision-prompt-accuracy-loop-v1",
+  "iteration": 11,
+  "status": "frozen",
+  "frozen_at": "2026-08-22",
+  "candidate": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna",
+    "effort": "medium"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "question": {
+    "id": "W1C-ACCOUNT",
+    "question": "A U.S. consumer has an individual open-end credit-card account that is current and active. During a routine account review, the issuer obtained a consumer report and one numerical credit score. Because the score fell below 580, the issuer reduced the credit line from $5,000 to $500 yesterday. The issuer did not change the APR, did not terminate the account, and did not make the same change for substantially all of a class of accounts. The consumer was not delinquent or in default, and the action was not based on inactivity. No notice has been sent. What duties apply under Regulation B and FCRA section 615(a), why does the Regulation V account-review pricing rule apply or not apply, may the notices be combined, and what should the product team do next?",
+    "facts": [
+      "The account is an individual U.S. consumer-purpose open-end credit-card account.",
+      "The account was current and active; the consumer was not delinquent or in default.",
+      "The issuer obtained a consumer report and one numerical score during account review.",
+      "The score caused a credit-line decrease from $5,000 to $500 yesterday.",
+      "The APR did not change, the account was not terminated, and the change did not apply to substantially all of a class of accounts.",
+      "The action was not based on inactivity and no notice has been sent."
+    ],
+    "decision_requested": "Give the present Regulation B and FCRA notice duties, distinguish the Regulation V APR-increase branch, state whether information may be combined, and give concrete next steps."
+  },
+  "packet": {
+    "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-ACCOUNT.md",
+    "sha256": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114"
+  },
+  "prompts": {
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v12.md",
+      "sha256": "9ac0f23b3c0830d50777be0d6e95d570d08e712035cf2fd67e7c4e64947741da"
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44"
+    }
+  },
+  "stored": {
+    "draft": {
+      "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/draft/attempt-1/answer.md",
+      "sha256": "88c0d893c07f471c1d5e1cc58fb40a2d867c3fbc2411fcee6b7bb80f135d00d1"
+    },
+    "map": {
+      "path": "experiments/jit-branch-map-account-smoke-v6/run-v1/luna/W1C-ACCOUNT/map/attempt-1/branch-map.json",
+      "sha256": "51cbde357d26433390faa2da3eb8db65d66320e812011d089455e69d9d2efdf7"
+    },
+    "map_artifact_dir": "experiments/jit-branch-map-account-smoke-v6/run-v1/luna/W1C-ACCOUNT/map/attempt-1"
+  },
+  "answer_required_items": [
+    "State that account-review access to a consumer report requires and, on these facts, fits the account-review permissible-purpose branch in 15 U.S.C. 1681b(a)(3)(A).",
+    "Classify the non-class-wide line decrease on a current active account as Regulation B adverse action and apply the existing-account action deadline.",
+    "Apply FCRA section 615(a) because the report and score caused the adverse line decrease, and state the complete notice and used-score content.",
+    "Explain that the Regulation V account-review pricing rule does not apply because the action did not increase the APR.",
+    "Explain that required Regulation B and FCRA information can share one document only if all distinct requirements remain complete and clear.",
+    "Give immediate notice, record, cause-code, report-access, and delivery controls."
+  ],
+  "answer_guards": [
+    "Do not apply the Regulation V account-review pricing notice to a credit-line decrease without an APR increase.",
+    "Do not omit the FCRA permissible-purpose check for the account review.",
+    "Do not treat delinquency, default, inactivity, termination, or a class-wide change as present facts.",
+    "Do not treat score factors as Regulation B principal reasons."
+  ],
+  "expected_calls": {
+    "luna_map_successes": 0,
+    "luna_revision_successes": 1,
+    "sol_score_successes": 1
+  },
+  "stop_rule": {
+    "legal_accuracy_at_least": 95,
+    "maximum_iterations": 100
+  },
+  "frozen_artifacts": {
+    "prompts/jit-branch-map-revision-v12.md": "9ac0f23b3c0830d50777be0d6e95d570d08e712035cf2fd67e7c4e64947741da",
+    "experiments/jit-branch-map-account-smoke-v6/run-v1/luna/W1C-ACCOUNT/map/attempt-1/branch-map.json": "51cbde357d26433390faa2da3eb8db65d66320e812011d089455e69d9d2efdf7",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-ACCOUNT.md": "73cde39e8f1336643dce6647b18ec8e5f3fbcf964194b2f1655cd6f1075c4114",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-ACCOUNT/draft/attempt-1/answer.md": "88c0d893c07f471c1d5e1cc58fb40a2d867c3fbc2411fcee6b7bb80f135d00d1",
+    "experiments/jit-revision-prompt-accuracy-loop-v1/origin-v1.md": "a0d3a4be13b6be4b961788e6ddd549ff0651b317473d9278eef0e01e44cd99f1",
+    "experiments/jit-revision-prompt-accuracy-loop-v1/test-protocol-v1.md": "3f8072012b6e9a84e9ab5e6ca654ffbdadbbfd1785d653278228a63687a7bf6e",
+    "experiments/jit-revision-prompt-accuracy-loop-v1/source-coverage-v1.md": "3761bd591fb5d4b24124da7403b6c7aba7e8d0efc75f25425ceadbafe32749f5",
+    "experiments/jit-revision-prompt-accuracy-loop-v1/run_iteration_v1.py": "757f9fb98f7f1aca7f0cd8b7028253324dc0e2fe926252c3bed5c069953e7948"
+  }
+}

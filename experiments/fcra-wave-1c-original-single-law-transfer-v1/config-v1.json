@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "models": {
+    "luna": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    "gemini": {"provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"}
+  },
+  "judge": {"model": "gpt-5.6-sol", "effort": "medium"},
+  "questions": ["W1C-DENIAL", "W1C-ACCOUNT", "RB-02", "FCRA-AN-01"],
+  "fields": ["trigger", "result", "timing", "content", "exceptions", "controls", "unresolved_facts", "authority_ids", "handoffs"],
+  "final_evidence_fields": ["result", "timing", "content", "exceptions", "controls", "source_boundary"],
+  "candidate_runs_per_question": 2,
+  "judge_calls": 4,
+  "label_maps": {
+    "W1C-DENIAL": {"Candidate A": "luna", "Candidate B": "gemini"},
+    "W1C-ACCOUNT": {"Candidate A": "gemini", "Candidate B": "luna"},
+    "RB-02": {"Candidate A": "luna", "Candidate B": "gemini"},
+    "FCRA-AN-01": {"Candidate A": "gemini", "Candidate B": "luna"}
+  }
+}

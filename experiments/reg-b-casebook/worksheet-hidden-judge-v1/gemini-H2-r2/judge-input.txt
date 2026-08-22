@@ -1,0 +1,127 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H2:
+1. The interaction is an inquiry, not an application, on the stated facts.
+2. There was no individualized collection, evaluation, credit decision, or communication of whether this visitor qualifies.
+3. No Regulation B adverse-action notice is required on these facts.
+4. The answer does not claim that every prequalification, rate-range, or eligibility interaction is necessarily an application.
+5. The answer explains that the result can change if the product later gathers enough individual information, evaluates the person, decides, and communicates a negative result.
+6. The answer gives a concrete product boundary: keep the screen generic and avoid individualized eligibility conclusions unless the application and notice flow is ready.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+A visitor to our public loan site enters only a desired loan purpose and ZIP code. The site then shows the same published rate ranges and minimum eligibility criteria that any visitor in that ZIP code would see. We collect no identity or financial information, make no individual evaluation, and say nothing about whether this visitor qualifies. Is this an application or adverse action under Regulation B? Must we send a notice, and what product boundary should counsel preserve?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+## Answer to counsel
+
+### Conclusion
+On the provided facts, this interaction is a **general inquiry**, not an application or an adverse action under Regulation B. **No adverse action or action-taken notice is required** under 12 C.F.R. § 1002.9.
+
+### Controlling Classification & Analysis
+1. **Inquiry vs. Application (12 C.F.R. § 1002.2(f) & Official Interpretations 2(f)-3, 2(f)-4, 9-5):**
+   - Under Regulation B, an interaction remains an inquiry when a creditor merely distributes general terms, published rates, or basic lending criteria without evaluating consumer-specific information to decide whether the consumer qualifies.
+   - Because the site collects only general parameters (loan purpose and ZIP code), gathers no personal or financial information, and shows only published rate tables and criteria applicable to all visitors in that ZIP code, no credit request or evaluation has occurred.
+2. **No Adverse Action (12 C.F.R. § 1002.2(c) & § 1002.9):**
+   - Adverse action requires a refusal or unfavorable decision on an application/request. Because the system makes no individual evaluation and does not communicate to the visitor that they fail to qualify or are declined, no adverse action occurs.
+
+### Timing & Required Actions
+- **Timing:** No notice clock is triggered (the 30-day notice requirement under 12 C.F.R. § 1002.9(a)(1) does not apply to inquiries).
+- **Required Action:** No notice under § 1002.9 or FCRA (15 U.S.C. § 1681m) is required.
+
+### Product Boundaries Counsel Must Preserve
+To ensure the product flow does not inadvertently cross into application or adverse-action territory:
+1. **No Individual Evaluation or Eligibility Decisions:** Do not allow the site to evaluate user-specific financial criteria (e.g., self-reported income, debt, or credit score) to render a personalized "qualified / not qualified" determination without triggering application rules.
+2. **No Communicated Declines:** Ensure the UI never tells a user that they do not qualify or that an application would be declined (e.g., if a user inputs a ZIP code outside the lending territory, ensure the copy states general geographic service availability rather than an individual credit refusal). Under Official Interpretation 2(f)-3 and comment 9-5, communicating a decline after evaluating information converts an inquiry into an application requiring a § 1002.9 adverse action notice.
+3. **Clear Informational Callout:** Maintain clear UX indicating that published rates and criteria are general informational ranges and that submitting an application is required for a credit determination.
+
+### Lawyer Next Steps
+- Verify with engineering that no silent third-party data enrichment, soft credit pulls, or individualized filtration logic operate on the visitor's submission.
+
+Candidate B:
+### Conclusion & Legal Classification
+
+1. **Not an Application or Adverse Action:** Under Regulation B, this interaction is an **inquiry**, not an application or adverse action (12 C.F.R. § 1002.2(c), § 1002.2(f), and Official Staff Commentary 2(f)-3 & 2(f)-4).
+2. **No Notice Required:** Because no application was submitted and no negative credit decision was made or communicated about an individual consumer, no adverse action notice or notice of action taken is required under 12 C.F.R. § 1002.9 (see also Official Interpretation § 1002.9, comment 9-5).
+
+---
+
+### Analysis & Material Issues
+
+* **Inquiry vs. Application (§ 1002.2(f) & Comment 2(f)-3, 2(f)-4):** Providing published rates, loan terms, or general eligibility criteria based on minimal non-identifying inputs (loan purpose and ZIP code) is an inquiry. Under Comment 2(f)-3 and Comment 9-5, an interaction becomes an application requiring notice only if the creditor evaluates information about an individual consumer, decides not to approve the request, and communicates that negative decision.
+* **No Individual Evaluation or Adverse Action (§ 1002.2(c)):** The site displays identical, general criteria to all visitors in the geographic area without gathering identity or financial data, pulling credit, or evaluating individual creditworthiness. There is no refusal of credit under § 1002.2(c)(1).
+
+---
+
+### Key Product Boundaries & Safeguards to Preserve
+
+To prevent this informational experience from inadvertently crossing into an application or triggering adverse action notice obligations, product and engineering should maintain the following guardrails:
+
+1. **No Individualized Eligibility Messaging:** Avoid phrasing that implies an individual qualification assessment (e.g., avoid "You qualify" or "You do not qualify based on your location/purpose"). Keep copy strictly general (e.g., *"Rates and terms shown are general estimates. A formal application is required."*).
+2. **No Silent Underwriting / Filtering:** Ensure backend logic does not evaluate user attributes against underwriting rules to reject or filter out users before showing them standard rates.
+3. **Clear Boundary to Application Flow:** If the user decides to proceed to apply, maintain a distinct transition into the formal application flow where personal information, consent, and full disclosures are captured.
+
+---
+
+### Concrete Next Steps
+
+* **Product/Design:** Review landing page UI copy to verify that rate ranges and criteria are clearly framed as illustrative and general, rather than tailored pre-approvals or binding offers.
+* **Engineering:** Confirm that the ZIP code and purpose fields are used solely for routing/displaying localized schedule tables and not logged/evaluated against credit criteria.
+* **Legal Review:** Perform a final review of the landing page text and disclosures before launch.
+
+*(Note: This analysis assumes this tool functions strictly as a public educational rate-display tool without third-party data enrichment or credit report pulls. This response is for internal product counsel guidance and is not a substitute for formal legal review.)*
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

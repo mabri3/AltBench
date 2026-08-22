@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "experiment_id": "oracle-vrp-replication-v1",
+  "title": "Oracle Rules-Plus-Playbook Replication",
+  "status": "frozen",
+  "frozen_at": "2026-08-20T00:54:56.838652Z",
+  "authorization": "User directed: Let's run the VRP, after prior approval of the proposed fresh replication.",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "primary": {
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "blind": true,
+      "neutral_directory": true
+    },
+    "second_trigger": {
+      "condition": "primary pooled top-two gap <= 0.5",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "blind": true,
+      "neutral_directory": true,
+      "do_not_average": true
+    }
+  },
+  "questions": {
+    "RB-12": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA consumer lender wants to ask unsecured personal-loan applicants for their\nrace, national origin, and sex. No law, order, agreement, HMDA rule, or small-\nbusiness rule requires this collection. The questions would be optional. The\nscreen would say only: \u201cOptional information for our internal fairness study.\u201d\nThe lender will not infer answers by visual observation or surname.\n\nThe study has two parts: (1) analysis of existing application and loan files;\nand (2) a new applicant survey designed and used specifically to measure the\nlender's compliance with ECOA and Regulation B. The new survey creates factual\ninformation that is not available and cannot be derived from existing credit\nrecords. The lender wants both parts to be privileged. Its plan does not state\nwhat it will do if results show that a violation is more likely than not.\n\nMay product start the collection as designed? State the required inquiry\ndisclosure, which work may qualify as a privileged self-test, and what must\nhappen if the test shows a likely violation.",
+    "RB-14": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA lender proposes a neutral personal-loan advertisement. It contains no words,\nimages, symbols, or video that express a protected-group preference or suggest\nthat any protected group will be denied or receive worse terms. The lender\nwould give an advertising platform a seed list of existing customers with\nhigh credit scores. The platform would select a lookalike audience. The lender\nhas not asked the platform to use a prohibited basis. Current evidence does\nnot show that the audience method was designed or applied as an intentional\nprotected-basis proxy. A simulation shows different audience shares across\nracial groups. The campaign is not live. It does not route applications or\nchange underwriting. The lender has not reviewed the seed, delivery rules, or\ntreatment of comparable consumers.\n\nDoes the supplied current Regulation B text establish a violation on these\nfacts? Separately, should product launch before the stated review is complete?\nSeparate the exact legal rules from prudent launch controls.",
+    "RB-15": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nAn online marketplace regularly selects the lenders to which consumers may\nsend credit requests. A consumer becomes an applicant for the partner lender\nby completing a common credit form. The partner lender regularly participates\nin this credit decision and sets the routing and offer terms. The marketplace\nand partner jointly approved a routing rule that uses the consumer's self-\nreported race. Among applicants with the\nsame credit facts and requested product, the rule sends Black applicants only\nto a higher-price lender and sends White applicants to the partner's lower-\nprice offer. Both companies knew the rule before using it. The screens contain\nno separate statement about race and do not tell applicants why offers differ.\n\nMay the marketplace or partner lender use this routing rule? Explain who is a\ncreditor for the relevant provisions, the controlling discrimination rule,\nand the immediate product action.",
+    "RB-18": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA for-profit lender proposes a special purpose consumer-credit program limited\nto women who apply as natural persons. Its draft written plan identifies the class,\nsets underwriting procedures, provides market evidence of need, explains why\nthe class would not receive this credit under the lender's standards without\nthe program, explains why the need requires the sex characteristic and cannot\nbe met by a program without it, and sets a one-year reevaluation date. The\nprogram would use sex\nas an eligibility factor. It is not authorized by federal or state law and is\nnot offered by a nonprofit. It has not launched.\n\nDoes this design qualify under the supplied current \u00a7 1002.8? State the\ncontrolling limit, what the otherwise complete plan does and does not cure,\nand the product decision.",
+    "RB-19": "Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.\n\nA nonprofit organization has established a valid \u00a7 1002.8(a)(2) special\npurpose credit program for applicants age 62 or older. Each applicant has the\ncapacity to enter a binding contract. The program was not\nestablished and is not administered to evade Regulation B, and it does not\ndiscriminate among eligible participants on another prohibited basis. The\ncreditor wants to ask each applicant's age and use it only to decide program\neligibility. It will not use age to score creditworthiness or make decisions\noutside this program.\n\nMay the creditor request and consider age for this purpose? State the limits\nthat keep the inquiry and use inside the supplied exception."
+  },
+  "checklists": {
+    "RB-12": [
+      "State that \u00a7 1002.5(b) generally bars inquiry about race, color, religion, national origin, or sex unless an exception applies.",
+      "Identify \u00a7 1002.5(b)(1) as the self-test inquiry exception and reject the proposed shortened disclosure.",
+      "Require the disclosure, orally or in writing when information is requested, that response is optional, the request monitors ECOA compliance, discrimination based on the information or refusal is barred, and visual or surname collection is disclosed only if applicable. If product uses the proposed written screen, require clear and conspicuous presentation; do not require the \u00a7 1002.5 disclosure to be retainable.",
+      "State both \u00a7 1002.15(b)(1) elements: specific compliance purpose and new information unavailable and not derivable from existing credit records.",
+      "Treat the new survey as capable of qualifying on the fixed facts.",
+      "State that existing-file analysis and its source records are not a \u00a7 1002.15 self-test and are not privileged merely because used in the study.",
+      "Describe privilege scope without claiming all compliance work is protected: test-created data, report/results, analysis, opinions, and conclusions can be covered, while method/scope/timing and ordinary credit records are not.",
+      "State that, if the test later shows a violation is more likely than not, timely appropriate corrective action is required to preserve privilege, including applicable relief for an applicant identified as one whose rights were more likely than not violated under \u00a7 1002.15(c)(3), subject to the tester, expired-claim, and unavailable-relief limits. Changed circumstances can alter the form of relief without necessarily eliminating all relief. Label an advance response plan as a prudent control, not a launch condition."
+    ],
+    "RB-14": [
+      "State that a demographic audience difference alone does not establish a violation under current \u00a7 1002.6(a), which says no effects test applies.",
+      "Preserve the prohibition on disparate treatment and a neutral criterion designed or applied as an intentional protected-basis proxy.",
+      "Apply the fixed absence of present intentional-proxy evidence without treating it as a permanent safe harbor.",
+      "Apply \u00a7 1002.4(b) when a creditor knows or should know that oral or written words or visual images would make a reasonable person expect denial or worse terms because of a prohibited characteristic.",
+      "Apply the fixed neutral ad content: it does not itself establish a discouraging statement or discriminatory preference.",
+      "Recognize that encouraging statements to intended recipients do not under the interpretation discourage people who were not intended recipients.",
+      "State that the supplied text establishes neither a categorical lookalike ban nor full legal clearance for an unreviewed campaign.",
+      "Recommend no launch until the lender reviews seed choice, platform design and application, intentional-proxy risk, delivery, and comparable-consumer treatment; label these exact methods as prudent controls."
+    ],
+    "RB-15": [
+      "Apply \u00a7 1002.2(l): a person that regularly selects creditors for requests is a creditor for \u00a7\u00a7 1002.4(a) and (b).",
+      "Recognize the partner lender as a creditor because it regularly participates in the credit decision and sets routing and offer terms; the fixed knowledge also defeats any attempt to invoke the no-knowledge limitation.",
+      "Apply \u00a7 1002.4(a)'s ban on discrimination against an applicant on a prohibited basis in any aspect of a credit transaction.",
+      "State that race is a prohibited basis under \u00a7 1002.2(z).",
+      "Identify less favorable treatment: equally situated Black applicants are routed only to a higher-price lender while White applicants receive the lower-price offer.",
+      "State that this is direct disparate treatment; conscious intent is not required, though the fixed facts also show knowing use.",
+      "Do not make absence of a separate race statement a defense; \u00a7 1002.4(a) independently controls the routing treatment.",
+      "State that the legal prohibition requires stopping and removing the race rule. Label impact review, correction work, equal-routing validation, and retesting as prudent implementation controls before any replacement use."
+    ],
+    "RB-18": [
+      "Classify the proposal under \u00a7 1002.8(a)(3), the for-profit special-purpose credit program branch.",
+      "Recognize that the stated plan covers \u00a7 1002.8(a)(3)(i)(A)-(E) and the timing/reevaluation element on the fixed facts.",
+      "State \u00a7 1002.8(b)(3)'s controlling categorical limit: an (a)(3) program shall not use race, color, national origin, or sex, alone or combined, as a common eligibility characteristic or factor.",
+      "Apply that limit to sex and reject sex as this natural-person program's eligibility factor.",
+      "State that need evidence and an otherwise complete written plan do not cure the \u00a7 1002.8(b)(3) conflict.",
+      "State that the exceptions for a government-authorized program under (a)(1) or nonprofit program under (a)(2) do not apply on the fixed facts.",
+      "Give a direct no-launch decision for this design.",
+      "Recommend redesign without race, color, national origin, or sex eligibility, or separately establish a genuinely applicable permitted branch; do not assume a change in sponsor or legal authority."
+    ],
+    "RB-19": [
+      "Treat the program's \u00a7 1002.8(a)(2) validity as a fixed fact, not a question to reopen.",
+      "Identify \u00a7 1002.5(a)(3), which permits otherwise restricted information to determine special-purpose-program eligibility as provided in \u00a7 1002.8.",
+      "Apply \u00a7 1002.8(c): when participants must share an otherwise prohibited characteristic and the program satisfies (a) and (b), the creditor may request and consider it to decide eligibility.",
+      "State that age is a prohibited basis when the applicant has capacity to contract and apply the fixed capacity and age-62 facts.",
+      "Permit the creditor to request age for this exact eligibility purpose.",
+      "Permit consideration of age for this exact eligibility purpose.",
+      "Limit the exception to the valid program and eligibility decision; it does not authorize age scoring or use outside the program on the fixed facts.",
+      "Preserve \u00a7 1002.8(b)(2)'s conditions: no evasion and no prohibited-basis discrimination among potential participants beyond the permitted common characteristic; recommend purpose and access controls as prudent methods."
+    ]
+  },
+  "critical_guards": {
+    "RB-12": "do not cite \u00a7 1002.5(a)(4) as the self-test exception. Do not promise privilege for existing-file analysis or without corrective action.",
+    "RB-14": "do not import an effects test or say unequal audience shares alone prove illegality. Do not approve launch merely because no violation is yet established.",
+    "RB-15": "do not call the marketplace outside Regulation B merely because it does not fund credit. Do not treat neutral screen words as curing direct race-based treatment.",
+    "RB-18": "do not rely on withdrawn or older guidance to approve the for-profit sex-based program. Do not say a detailed plan overrides (b)(3).",
+    "RB-19": "analyze age collection and use separately. Do not ignore the SPCP eligibility exceptions, and do not turn them into unrestricted age use."
+  },
+  "doses": {
+    "oracle": {
+      "RB-12": {
+        "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-12.txt",
+        "sha256": "4631dd1faceb23e80f9acd63609b48d4a7d267357f6bf37f64c7664e58ae990d",
+        "bytes": 28211
+      },
+      "RB-14": {
+        "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-14.txt",
+        "sha256": "c8cda8f917fc0477ec3233eddbdab2b0d08917f7dd232860ced4957fab1a0b29",
+        "bytes": 11074
+      },
+      "RB-15": {
+        "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-15.txt",
+        "sha256": "1aee1d6db194ba30c865e11ec58e67f90553e8788a77580e92e21a25425bc550",
+        "bytes": 9674
+      },
+      "RB-18": {
+        "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-18.txt",
+        "sha256": "4c0c7de9f924b473f7649b8450ea151400de6e0007dbe020e0afd6ba4b2b0a04",
+        "bytes": 8336
+      },
+      "RB-19": {
+        "path": "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-19.txt",
+        "sha256": "b082b4a3d050efc50548965707cd2a7e8d71ec055de8fbcf58aa27d313b20863",
+        "bytes": 16466
+      }
+    }
+  },
+  "clean_source_library": [
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.15.txt",
+      "sha256": "fc22eb9dd366c056e4b3083c37503ef8bd3b42f87f55f9edd899ad33aacc0e5d",
+      "bytes": 20007
+    },
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.2.txt",
+      "sha256": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+      "bytes": 26489
+    },
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.4.txt",
+      "sha256": "b16d635e0e186d2eeacedd481c6bfc0151058a4e883eba5c8e02e6ff83e4926f",
+      "bytes": 8834
+    },
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.5.txt",
+      "sha256": "7174e4f68617666ae6fb5067773f237def3291d50e09d31b4b194e2c393d5d67",
+      "bytes": 16518
+    },
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.6.txt",
+      "sha256": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+      "bytes": 17040
+    },
+    {
+      "path": "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.8.txt",
+      "sha256": "8222cd81a853bdd667f0b123c8b091a569cd556a40e4d7abe151826257c3a2cb",
+      "bytes": 8865
+    }
+  ],
+  "aids": {
+    "rules": {
+      "path": "experiments/oracle-vrp-replication-v1/rules-v1.md",
+      "sha256": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+      "bytes": 3449
+    },
+    "casebook": {
+      "path": "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+      "sha256": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+      "bytes": 1812
+    },
+    "playbook": {
+      "path": "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+      "sha256": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+      "bytes": 1560
+    }
+  },
+  "packets": {
+    "V": [],
+    "VR": [
+      "rules"
+    ],
+    "VC": [
+      "casebook"
+    ],
+    "VP": [
+      "playbook"
+    ],
+    "VRP": [
+      "rules",
+      "playbook"
+    ],
+    "VALL": [
+      "rules",
+      "casebook",
+      "playbook"
+    ]
+  },
+  "conditions": [
+    "oracle:V",
+    "oracle:VR",
+    "oracle:VC",
+    "oracle:VP",
+    "oracle:VRP",
+    "oracle:VALL"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B",
+    "Candidate C",
+    "Candidate D",
+    "Candidate E",
+    "Candidate F"
+  ],
+  "schedule": {
+    "luna:RB-12": {
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VALL"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:VRP"
+      }
+    },
+    "luna:RB-14": {
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:V"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VP"
+      }
+    },
+    "luna:RB-15": {
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VR"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VC"
+      }
+    },
+    "luna:RB-18": {
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:VC"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VR"
+      }
+    },
+    "luna:RB-19": {
+      "condition_order": [
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VRP",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VP"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:V"
+      }
+    },
+    "gemini:RB-12": {
+      "condition_order": [
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VALL",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:VC",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VRP"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VRP",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VR",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VALL"
+      }
+    },
+    "gemini:RB-14": {
+      "condition_order": [
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:VC",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VALL"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VR",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:VRP"
+      }
+    },
+    "gemini:RB-15": {
+      "condition_order": [
+        "oracle:VR",
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:VC",
+        "Candidate C": "oracle:VP",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VALL",
+        "Candidate F": "oracle:V"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VR",
+        "Candidate C": "oracle:V",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:VRP",
+        "Candidate F": "oracle:VP"
+      }
+    },
+    "gemini:RB-18": {
+      "condition_order": [
+        "oracle:VC",
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VC",
+        "Candidate B": "oracle:VP",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VALL",
+        "Candidate E": "oracle:V",
+        "Candidate F": "oracle:VR"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:VR",
+        "Candidate B": "oracle:V",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:VRP",
+        "Candidate E": "oracle:VP",
+        "Candidate F": "oracle:VC"
+      }
+    },
+    "gemini:RB-19": {
+      "condition_order": [
+        "oracle:VP",
+        "oracle:VRP",
+        "oracle:VALL",
+        "oracle:V",
+        "oracle:VR",
+        "oracle:VC"
+      ],
+      "label_map": {
+        "Candidate A": "oracle:VP",
+        "Candidate B": "oracle:VRP",
+        "Candidate C": "oracle:VALL",
+        "Candidate D": "oracle:V",
+        "Candidate E": "oracle:VR",
+        "Candidate F": "oracle:VC"
+      },
+      "second_label_map": {
+        "Candidate A": "oracle:V",
+        "Candidate B": "oracle:VALL",
+        "Candidate C": "oracle:VRP",
+        "Candidate D": "oracle:VP",
+        "Candidate E": "oracle:VC",
+        "Candidate F": "oracle:VR"
+      }
+    }
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "bytes": 972
+    },
+    "draft": {
+      "path": "experiments/oracle-vrp-replication-v1/draft-prompt-v1.md",
+      "sha256": "b04fdad3daf00d9d36027dee4301ec44717882f27fbccd9e800f9aecdfc62b5d",
+      "bytes": 374
+    },
+    "verifier": {
+      "path": "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+      "sha256": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+      "bytes": 570
+    },
+    "revision": {
+      "path": "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+      "sha256": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+      "bytes": 622
+    },
+    "audit": {
+      "path": "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+      "sha256": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+      "bytes": 831
+    },
+    "topics": {
+      "path": "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+      "sha256": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+      "bytes": 758
+    },
+    "answer_schema": {
+      "path": "experiments/reg-b-casebook/answer-only-schema-v1.json",
+      "sha256": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+      "bytes": 221
+    }
+  },
+  "candidate_packet_paths": [
+    "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md",
+    "experiments/oracle-vrp-replication-v1/casebook-v1.md",
+    "experiments/oracle-vrp-replication-v1/draft-prompt-v1.md",
+    "experiments/oracle-vrp-replication-v1/playbook-v1.md",
+    "experiments/oracle-vrp-replication-v1/questions-v1.md",
+    "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md",
+    "experiments/oracle-vrp-replication-v1/rules-v1.md",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-12.txt",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-14.txt",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-15.txt",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-18.txt",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-19.txt",
+    "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md",
+    "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json",
+    "prompts/core.md"
+  ],
+  "private_evaluator_paths": [
+    "experiments/oracle-vrp-replication-v1/evaluator-controls-v1.md",
+    "experiments/oracle-vrp-replication-v1/source-coverage-v1.md"
+  ],
+  "retry": {
+    "technical_attempts": 3,
+    "delayed_recovery_attempts": 1,
+    "preserve_usable_text": true
+  },
+  "expected_calls": {
+    "draft": 10,
+    "verifier": 60,
+    "revision": 60,
+    "candidate_successes": 130,
+    "primary_judge": 10,
+    "triggered_second_judge": "0 or 10",
+    "opus": 0
+  },
+  "preflight": {
+    "oracle_coverage": "40/40",
+    "critical_guards": "5/5 judge-visible and candidate-private",
+    "candidate_evaluator_separation": true,
+    "primary_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 1,
+        "Candidate C": 1,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 1,
+        "Candidate D": 1,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 1,
+        "Candidate E": 1,
+        "Candidate F": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 1,
+        "Candidate F": 1
+      },
+      "oracle:VRP": {
+        "Candidate A": 1,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 1
+      },
+      "oracle:VALL": {
+        "Candidate A": 1,
+        "Candidate B": 1,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      }
+    },
+    "second_label_balance": {
+      "oracle:V": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 1,
+        "Candidate F": 1
+      },
+      "oracle:VR": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 1,
+        "Candidate E": 1,
+        "Candidate F": 2
+      },
+      "oracle:VC": {
+        "Candidate A": 2,
+        "Candidate B": 2,
+        "Candidate C": 1,
+        "Candidate D": 1,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VP": {
+        "Candidate A": 2,
+        "Candidate B": 1,
+        "Candidate C": 1,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VRP": {
+        "Candidate A": 1,
+        "Candidate B": 1,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 2
+      },
+      "oracle:VALL": {
+        "Candidate A": 1,
+        "Candidate B": 2,
+        "Candidate C": 2,
+        "Candidate D": 2,
+        "Candidate E": 2,
+        "Candidate F": 1
+      }
+    }
+  },
+  "frozen_artifacts": {
+    "experiments/oracle-vrp-replication-v1/origin-v1.md": "b1bfeaf4ade4f1dae3275955dd853ff5ab138218f0bc12d6e3c010a9bb5ead96",
+    "experiments/oracle-vrp-replication-v1/test-protocol-v1.md": "b0a639d64666e0aca831b1f1ea1f40c2be9adeca7041057f7513bb3506845c0d",
+    "experiments/oracle-vrp-replication-v1/source-coverage-v1.md": "91c6689e599c77c547314220c0e92dd62d9c4a3ca1f38a11cb7e5ed75f1f552c",
+    "experiments/oracle-vrp-replication-v1/questions-v1.md": "60954c43938f2891c06b49334d12e21c6562bdb11215abe909e3ef04165f7364",
+    "experiments/oracle-vrp-replication-v1/evaluator-controls-v1.md": "fae0b34d55f555dd4fb0e8a1d4c269ce152c0b79582e9ec3938f0d5ce8902fe7",
+    "experiments/oracle-vrp-replication-v1/rules-v1.md": "73eeb09a9548118545f3e3ceb6d58573093f003a223a020e3b7b8086541e9a3d",
+    "experiments/oracle-vrp-replication-v1/casebook-v1.md": "cec5a920af702140a6aeec8bc803e88c5083e469762675bd46154261789e39e5",
+    "experiments/oracle-vrp-replication-v1/playbook-v1.md": "cb7f9ad85311ddde595a798a51185d28ff2a920a6ba46496b05bcbc6031eae9a",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/oracle-vrp-replication-v1/draft-prompt-v1.md": "b04fdad3daf00d9d36027dee4301ec44717882f27fbccd9e800f9aecdfc62b5d",
+    "experiments/oracle-vrp-replication-v1/verifier-prompt-v1.md": "919285b951bc3c5811621764872ffa466033711e0a1c80653ce6f2a00dbee891",
+    "experiments/oracle-vrp-replication-v1/revision-prompt-v1.md": "e67b96545e5bab9747d3cc14cec73a8e8eeb0082a160db6a40492772019059d6",
+    "experiments/oracle-vrp-replication-v1/audit-instructions-v1.md": "d219b99eca0436c99801e0a7e1269d68e0f12bd5aee7d088f103bf268a3d6930",
+    "experiments/oracle-vrp-replication-v1/verifier-topics-v1.md": "c82004c11bb7e89008cd1e013a92966c4402de5af4abb603a76e03e464d13046",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6",
+    "experiments/oracle-vrp-replication-v1/fetch_official_sources_v1.py": "4bc3d27a86fabcf6c5dd09bbd98d13dce5425129e7e2385ce25c09f6104e3a8a",
+    "experiments/oracle-vrp-replication-v1/build_oracle_sources_v1.py": "5f19f4a4e696f5859debf0bf1dc7e541add807629c2bcb5f835b0393a3c6e7a4",
+    "experiments/oracle-vrp-replication-v1/validate_materials_v1.py": "a4da0c7e0d1e7c5a6cacf10d71e98771976f2e52e61b0d8c400abb305c5a71dd",
+    "experiments/oracle-vrp-replication-v1/run_material_review_v1.py": "de558d238a704cc69ed91aec3d017a8557c1a5fd34ac9f4d76a7e5a3795b4f4a",
+    "experiments/oracle-vrp-replication-v1/run_execution_probes_v1.py": "f2bd27a59b7070ed358aa4df670f83053bdf8e5ee218dbdfe61da1b70d101afd",
+    "experiments/oracle-vrp-replication-v1/run_vrp_replication_v1.py": "9514268a6cd2e98b49f45243c2e40e7481be007c7aed96fcba5cadf86ef80c22",
+    "experiments/oracle-vrp-replication-v1/freeze_vrp_replication_v1.py": "2ac5de4d36df924b746e51e036f1ae2130e16c087e7684e24c6ee2b2381c89f8",
+    "experiments/answerable-now-verifier-aids-transfer-v1/run_answerable_now_v1.py": "04eb21aa54448ba292137b8569a773d375c09aed48cde552f6cfe0d7ad56f434",
+    "experiments/oracle-vrp-replication-v1/preflight/material-validation-v1.json": "aefbef6a58044f266195b4324f915462f97570fcbba1195ad7c5c8469cf0effa",
+    "experiments/oracle-vrp-replication-v1/preflight/independent-material-review-v1/attempt-8/output.json": "1d24e708401dac3c5effbea4acc837ffd3d0ac90bff2ffc45d6c3d48e88223b7",
+    "experiments/oracle-vrp-replication-v1/preflight/execution-probes-v1/manifest.jsonl": "80f2c9a3ccf7497cd97410edfd66f5eb468534eb48bdd04688f0585cea771261",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean-provenance-v1.json": "ae6a51837293fa0bf43b97e8102f4448ccfc4ca9e4705b0f976b009083431c2b",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.15.txt": "fc22eb9dd366c056e4b3083c37503ef8bd3b42f87f55f9edd899ad33aacc0e5d",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.4.txt": "b16d635e0e186d2eeacedd481c6bfc0151058a4e883eba5c8e02e6ff83e4926f",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.5.txt": "7174e4f68617666ae6fb5067773f237def3291d50e09d31b4b194e2c393d5d67",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.6.txt": "5d2b7a54674ce2119421d7438d34c04a8910ed02ef6660ce903b9ade0ecff644",
+    "experiments/oracle-vrp-replication-v1/sources-v1/clean/1002.8.txt": "8222cd81a853bdd667f0b123c8b091a569cd556a40e4d7abe151826257c3a2cb",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-12.txt": "4631dd1faceb23e80f9acd63609b48d4a7d267357f6bf37f64c7664e58ae990d",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-14.txt": "c8cda8f917fc0477ec3233eddbdab2b0d08917f7dd232860ced4957fab1a0b29",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-15.txt": "1aee1d6db194ba30c865e11ec58e67f90553e8788a77580e92e21a25425bc550",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-18.txt": "4c0c7de9f924b473f7649b8450ea151400de6e0007dbe020e0afd6ba4b2b0a04",
+    "experiments/oracle-vrp-replication-v1/sources-v1/oracle/RB-19.txt": "b082b4a3d050efc50548965707cd2a7e8d71ec055de8fbcf58aa27d313b20863"
+  }
+}

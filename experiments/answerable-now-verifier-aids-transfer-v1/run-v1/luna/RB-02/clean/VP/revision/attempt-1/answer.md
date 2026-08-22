@@ -1,0 +1,11 @@
+No. On the fixed facts, Regulation B does not require the product to run the unused bureau stage. Do not order or use a bureau report only to support the notice. Under § 1002.9(b)(2) and its official interpretation, reasons must accurately describe factors actually considered or scored and must include the principal reasons for the action.
+
+Send an adverse-action notice within 30 days after receiving the completed application. The notice must state the denial, creditor name and address, ECOA notice, applicable Federal enforcement agency, and either:
+- Specific principal reasons; or
+- The compliant process for requesting specific reasons.
+
+The specific reasons should accurately state the actual cash-flow factors, such as “recurring negative month-end balances” and “two recent nonsufficient-funds events,” if both were principal factors. Do not list the passed fraud stage, unused bureau stage, bureau information, credit score, or “failed internal criteria.” Section 1002.9(b)(2) rejects generic internal-policy or qualifying-score explanations. Do not describe the cash-flow process as a credit-score system unless that classification is independently established.
+
+Record and retain, at minimum, the completed application, receipt and completion dates, cash-flow inputs used, decision outcome and timestamps, the rule or model version, the actual principal factors, reason-code mapping, notice, and delivery evidence. Also record the passed fraud stage, unreached bureau stage, absence of a bureau order or use, and absence of manual review as decision-trace controls. The official interpretation of § 1002.12(b) permits retention of information actually entered in a computerized decision; it does not expressly require every listed control field.
+
+For consumer credit, retain the application, evaluation records, action notice, and specific-reasons record for 25 months after notice under § 1002.12(b)(1). Counsel should validate the reason mapping, notice timing and complete content, and whether “recent” and “recurring” have clear definitions that match the data and decision logic.

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-bridge-repairs-v1",
+  "title": "Wave 1C bounded prompt and material bridge repairs",
+  "created_on": "2026-08-21",
+  "frozen_at": "2026-08-21T21:37:24.379060Z",
+  "status": "frozen",
+  "authorization": "User directed both repairs be run separately and approved reuse and same-call rescoring of the prior control.",
+  "prior_experiment": "experiments/fcra-wave-1c-ir-only-clean-replication-v1",
+  "prior_freeze_sha256": "b9104b948d12e954edde22f5550750a4feaff1665d58d239b70a32c90edcdfa3",
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "arms": [
+    "bounded_prompt",
+    "material_bridge"
+  ],
+  "expected_calls": {
+    "candidate_logical": 48,
+    "candidate_by_model": 24,
+    "candidate_by_arm_and_model": 12,
+    "new_final_answers": 12,
+    "reused_control_answers": 6,
+    "judge_logical": 4,
+    "judge_by_comparison_and_model": 1
+  },
+  "blind_label_maps": {
+    "bounded_prompt": {
+      "luna": {
+        "Candidate A": "bounded_prompt_r2",
+        "Candidate B": "control_r1",
+        "Candidate C": "bounded_prompt_r3",
+        "Candidate D": "control_r2",
+        "Candidate E": "bounded_prompt_r1",
+        "Candidate F": "control_r3"
+      },
+      "gemini": {
+        "Candidate A": "control_r2",
+        "Candidate B": "bounded_prompt_r3",
+        "Candidate C": "control_r1",
+        "Candidate D": "bounded_prompt_r1",
+        "Candidate E": "control_r3",
+        "Candidate F": "bounded_prompt_r2"
+      }
+    },
+    "material_bridge": {
+      "luna": {
+        "Candidate A": "control_r2",
+        "Candidate B": "material_bridge_r3",
+        "Candidate C": "control_r1",
+        "Candidate D": "material_bridge_r1",
+        "Candidate E": "control_r3",
+        "Candidate F": "material_bridge_r2"
+      },
+      "gemini": {
+        "Candidate A": "material_bridge_r2",
+        "Candidate B": "control_r1",
+        "Candidate C": "material_bridge_r3",
+        "Candidate D": "control_r2",
+        "Candidate E": "material_bridge_r1",
+        "Candidate F": "control_r3"
+      }
+    }
+  },
+  "reused_artifacts": {
+    "luna:r1:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R1/rep-1/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "5e05b3680ec2c31e60f94abc822513c65a6d3417e2102f9e1926227d76f412f9",
+      "words": 490
+    },
+    "luna:r1:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R1/rep-1/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "2b9beb69fbeafa29483ebc0badf09dfa33bdf9fdf8b31708ac28831271762455",
+      "words": 561
+    },
+    "luna:r1:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/rep-1/control/final/answer.md",
+      "sha256": "4cba6af1168d7959be44ecd23da73c9f03e72cf00dbd033e7f14aabec926e75a",
+      "words": 544
+    },
+    "luna:r2:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R2/rep-2/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "eb252f91b9c397dd55d048d3a3923ae54ee4ee7b263756f48b37bb6ba9c46256",
+      "words": 609
+    },
+    "luna:r2:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R2/rep-2/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "f9661ca7032aa0ec26235c90d3ca998e97b7a43d41fe5f8f5d15465cd5e56cc9",
+      "words": 521
+    },
+    "luna:r2:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/rep-2/control/final/answer.md",
+      "sha256": "c1a216c213c115b85b25dd20fc53a987ba7c7af044e2ce26541aadbb54ac4cee",
+      "words": 545
+    },
+    "luna:r3:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R3/rep-3/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "ae30d545c04692e8bbf3d836230ba6ec37eccdafbb230da529278885d28654f9",
+      "words": 583
+    },
+    "luna:r3:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/W1C-DENIAL-R3/rep-3/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "d2c71f7dc44077c81f152ab37595bdce89c0d929e30cc27151f13e6668c6b8c6",
+      "words": 612
+    },
+    "luna:r3:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/luna/rep-3/control/final/answer.md",
+      "sha256": "d7bea3ccacf102fd02b3b4a942edd939e2e4602e98aa98055e24469f0932cb2d",
+      "words": 553
+    },
+    "gemini:r1:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R1/rep-1/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "8232584dbfab71430ddfc7c4fd7f66ba747d4735c0b4fb0a71f0064ef94124df",
+      "words": 619
+    },
+    "gemini:r1:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R1/rep-1/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "ac731eb75bcefa873f5fb11e3e84ff23ea2fbba90c546a68513edcd5bd41e4c6",
+      "words": 904
+    },
+    "gemini:r1:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/rep-1/control/final/answer.md",
+      "sha256": "8ccf7a4ab3fbfc9466d4bc23c64b27342a5aeccea251860d7a9f6b0756bca0bb",
+      "words": 667
+    },
+    "gemini:r2:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R2/rep-2/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "263450cc59de34eb6c842f43d5e127391898d74fcfc35c4fcacc556e0045365f",
+      "words": 627
+    },
+    "gemini:r2:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R2/rep-2/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "37d077c8c00107c8779cc7f9ec343078aa11b701db9f8be94020d14e653377fc",
+      "words": 824
+    },
+    "gemini:r2:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/rep-2/control/final/answer.md",
+      "sha256": "a708a3f24e5f9776fe6a189e6db514cf93858d21d016ee45e0bd1fad3b32bf4a",
+      "words": 738
+    },
+    "gemini:r3:regulation_b": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R3/rep-3/shared/regulation_b/verification/attempt-1/answer.md",
+      "sha256": "14a6d5203fa624e7595da40fc5bc23c6537f759c6c6fcbca7400c15b5108c281",
+      "words": 619
+    },
+    "gemini:r3:fcra": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/W1C-DENIAL-R3/rep-3/shared/fcra/verification/attempt-1/answer.md",
+      "sha256": "d841c2811cea7a8c538f80248870156ae8632ffc2219bdf43861adb63e9b91fd",
+      "words": 932
+    },
+    "gemini:r3:control": {
+      "path": "experiments/fcra-wave-1c-ir-only-clean-replication-v1/run-v1/gemini/rep-3/control/final/answer.md",
+      "sha256": "f3e88131c47c4a3fa71ac52ce0aa28ebbed6058ffa97a2165efa54a8a301cc0b",
+      "words": 693
+    }
+  },
+  "frozen_artifacts": {
+    "experiments/fcra-wave-1c-bridge-repairs-v1/README.md": "4f5d9d637e148052bf1812df10b87205078426cb90784c1588d8adc724c4e278",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/origin-v1.md": "56403914c98c36327ee7a5f40b180bcb2820156878427fb45ee0dc92ac0d601c",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/test-protocol-v1.md": "a30f1b5fa9bc101186a3ec8730a23ef71f14688c97d67d75c8ff71ebc9674dd0",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/source-coverage-v1.md": "3522bcbd17dfb0c1e54489f3a0d4e574f1db7a1ae69a744aa85a2474d992f6ef",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/config-v1.json": "1375da8846436a386162451651075bc02e51ffc82cd49c266f76a1fe7d7c1ef2",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/stage-instructions-v1.json": "672a1877058cf0873dc092e1b0da73e17c88e66ec055479dc01d2e63414f1ae3",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/interaction-material-bridge-v1.md": "25d87b3b24c1413ee6e1d59ccab83d2c084d05f1b4d6c9bed7142f6dd0c86751",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/run_bridge_repairs_v1.py": "9c355096c21b77966784bb3280677d31cac07d4aba0e21ee4ac0d99cfb89043b",
+    "experiments/fcra-wave-1c-bridge-repairs-v1/preflight_check_v1.py": "9e1d91dbc65c41c750305a1f3aa27125d7426f07e8de7ca13c6d672e996ab682",
+    "experiments/fcra-wave-1c-ir-only-clean-replication-v1/freeze-manifest-v1.json": "b9104b948d12e954edde22f5550750a4feaff1665d58d239b70a32c90edcdfa3",
+    "prompts/core-v2.md": "8a6e23880bf38eb4491b65a16582c8a1ad04dc02486aaf7d47fe4eb342fcebef",
+    "experiments/reg-b-casebook/answer-only-schema-v1.json": "cde81d8b50cc1b75d60939851c52be053d28c526d9268874d0876a53a455f8c6"
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "focused_material_delta_reviewed": true,
+    "candidate_evaluator_separation_passed": true,
+    "stage_time_source_limits_recorded": true,
+    "models_inherited_from_same_day_valid_run": true,
+    "candidate_schema_inherited_and_verified": true,
+    "six_answer_judge_schema_inherited_and_verified": true,
+    "blind_maps_balanced": true,
+    "stored_controls_and_upstream_hashes_verified": true,
+    "counts_verified": true
+  }
+}

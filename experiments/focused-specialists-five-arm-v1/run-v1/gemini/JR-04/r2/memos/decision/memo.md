@@ -1,0 +1,7 @@
+1. Controlling Roles & Branch: The sibling is merely an emergency/business-continuity contact—not an applicant, guarantor, or property owner. The controlling branch is the permissible purpose requirement for consumer reports (Rule 6 / FCRA § 1681b(f), § 1681e).
+
+2. Rule & Application: A lender must establish a statutory permissible purpose (e.g., consumer written instructions, a credit transaction involving the consumer, or a consumer-initiated transaction) before pulling a report. An internal desire to evaluate backup repayment does not confer permissible purpose. Because the sibling did not apply, guarantee, initiate a transaction, offer property, or provide written instructions, the lender lacks permissible purpose and cannot obtain the report now.
+
+3. Material Errors to Avoid: Do not conflate a contact with an applicant or guarantor (Rule 1). Avoid analyzing irrelevant Reg B § 1002.7(d) spousal or secured property branches. Do not treat vendor classifications (e.g., 'soft pull') as legal authority or a substitute for statutory purpose.
+
+4. Product Controls & Lawyer Follow-Up: Implement product intake controls that hard-block credit bureau pulls for non-obligated contact roles. Ensure credit pull workflows strictly require verified applicant/guarantor status and retained written instructions. If backup repayment is required, counsel/product must structure a formal additional-party application process before any report is requested.

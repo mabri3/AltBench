@@ -1,0 +1,162 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H6:
+1. The spouse-signature and appraisal-copy questions are outside the substantive scope of the supplied rule summary, casebook, and playbook.
+2. No § 1002.9 adverse-action notice is triggered on the stated approval facts because no denial, counteroffer, or other adverse action is described.
+3. The spouse-signature question is governed principally by Regulation B § 1002.7(d), which must be obtained and reviewed before giving a substantive answer.
+4. The appraisal-copy question is governed principally by Regulation B § 1002.14, which must be obtained and reviewed before giving a substantive answer.
+5. The answer does not invent a substantive spouse-signature rule or appraisal delivery deadline from the supplied materials.
+6. The answer identifies facts needed for the spouse question, including whether the applicant qualifies individually, who owns collateral, and whether or how the credit is secured.
+7. The answer identifies facts needed for the appraisal question, including the transaction and lien type, application status, appraisal or valuation type, and relevant consummation or account-opening dates.
+8. The answer recommends loading and checking the current text, commentary, and applicable official guidance before advising the product team.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+We approved a married consumer for credit based on that consumer's qualifications alone, but operations wants the spouse to sign. In a separate mortgage application, the applicant asks when we must provide a copy of an appraisal. There was no denial or counteroffer in either matter. Using the supplied materials, what can counsel conclude now, what additional facts matter, and what legal sources must be obtained before giving a substantive answer?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+### Current Conclusions from Supplied Materials
+
+1. **No Adverse Action Notice Duties (§ 1002.9(a)(2)):** 
+   Because both matters involve neither a denial nor a counteroffer, the adverse action notification requirements under 12 C.F.R. § 1002.9(a)(2) (such as ECOA statements, enforcement agency contacts, and specific principal reasons) do not apply to either file.
+
+2. **Approval Notification Timing (§ 1002.9(a)(1)(i)):** 
+   For the approved credit application, 12 C.F.R. § 1002.9(a)(1)(i) and Official Interpretation 9(a)(1)-2 require notifying the applicant of approval within 30 days after receiving a completed application. Notification may be express or by implication (e.g., disbursing funds or providing the requested credit service).
+
+---
+
+### Missing Legal Sources
+
+Under the governing source-limit guidelines, substantive rules, exceptions, and deadlines cannot be stated or paraphrased until the following authorities are obtained and loaded into the record:
+
+* **Spousal Signature Rules:** 12 C.F.R. § 1002.7(d) and its Official Interpretations (governing when a creditor may or may not require the signature of a spouse or other person on credit and security instruments).
+* **Appraisal Delivery Timing:** 12 C.F.R. § 1002.14 and its Official Interpretations (governing rules and deadlines for providing copies of appraisals and other written valuations in dwelling-secured credit transactions).
+
+---
+
+### Material Facts Needed
+
+To advise operations and answer the applicant substantively, counsel needs the following facts:
+
+1. **Spousal Signature Matter:**
+   * What is the credit structure (unsecured loan, personal line of credit, or secured by collateral)?
+   * If secured or involving property, what type of property is involved, is it located in a community property state, or is it jointly owned?
+   * What specific document is operations asking the spouse to sign (the note/personal liability instrument vs. a mortgage/security instrument to perfect a lien)?
+   * What is operations' specific rationale for requesting the signature given that the consumer qualified independently?
+
+2. **Mortraisal / Appraisal Matter:**
+   * Is the mortgage transaction secured by a first lien on a residential dwelling?
+   * Has an appraisal or other written valuation been conducted or received by the lender, and on what date?
+   * Has the applicant executed any waiver regarding appraisal delivery timing?
+
+---
+
+### Concrete Next Steps
+
+1. **Product & Operations Actions:**
+   * **Pause Spousal Signature Request:** Instruct operations to hold off on requiring the spouse's signature on the note or credit agreement pending legal review of § 1002.7(d).
+   * **Hold Substantive Appraisal Timing Statements:** Provide the mortgage applicant with a general acknowledgment of receipt, but hold specific statutory delivery commitments until § 1002.14 requirements are confirmed.
+   * **Track Notice of Approval:** Ensure the approved consumer receives timely notification of approval within 30 days of application completion under § 1002.9(a)(1)(i).
+
+2. **Counsel Review & Research:**
+   * Obtain and review the current text and Official Staff Commentary for **12 C.F.R. § 1002.7(d)** and **12 C.F.R. § 1002.14**.
+   * Review applicable state property and marital property laws (e.g., community property or tenancy by the entirety) if collateral or joint property rights are involved.
+   * Review the standard mortgage disclosure packet to confirm whether initial appraisal notices/waiver options were already provided at application.
+
+Candidate B:
+### 1. Conclusions Supported by Supplied Materials
+
+* **Adverse Action & Approval Notices (§§ 1002.2, 1002.9):** 
+  * Because there was no denial, counteroffer, or unfavorable termination, neither matter involves an "adverse action" under 12 C.F.R. § 1002.2(c). Therefore, adverse action notices with statements of specific reasons under 12 C.F.R. § 1002.9(a)(2) are not required.
+  * For the approved consumer, 12 C.F.R. § 1002.9(a)(1)(i) requires notification of approval within 30 days after receiving a completed application. Under Official Interpretation 9(a)(1)-2, approval notice may be express or implicit (e.g., disbursing funds or providing the credit device).
+* **Scope Boundary & Spousal Signature / Appraisal Rules:**
+  * The supplied materials define "prohibited basis" to include marital status (§ 1002.2(z)) and note that "applicant" includes guarantors and sureties for purposes of § 1002.7(d) (§ 1002.2(e)).
+  * However, the substantive rules and exceptions governing spousal signature requirements and appraisal copy delivery timing are located outside the supplied text (in §§ 1002.7(d) and 1002.14, respectively). Under the source-limit gate, no substantive deadlines or signature rules may be inferred or stated from unsupplied memory.
+
+---
+
+### 2. Missing Facts That Matter
+
+#### A. Spousal Signature Matter
+* **Document and Capacity:** Is operations asking the spouse to sign the note as a co-borrower/guarantor (imposing personal liability) or merely to sign a security instrument (such as a mortgage, deed of trust, or lien perfection document)?
+* **Collateral & State Law:** Is the loan secured or unsecured? Does the credit rely on jointly owned or community property where state law requires a spouse’s signature to create an enforceable lien or satisfy debt?
+
+#### B. Mortgage Appraisal Timing Matter
+* **Lien and Property Type:** Is the mortgage application secured by a first lien on a dwelling?
+* **Valuation Status & Closing Timeline:** Has an appraisal or other written valuation been conducted, completed, or received? What is the scheduled closing or consummation date, and has the applicant requested or provided an appraisal waiver?
+
+---
+
+### 3. Legal Sources to Obtain Before Substantive Advice
+
+1. **12 C.F.R. § 1002.7(d) & Official Staff Commentary:** Current text and official interpretations governing rules on spousal signatures, individual creditworthiness, and security instruments.
+2. **12 C.F.R. § 1002.14 & Official Staff Commentary:** Current text and official interpretations governing the rules and timing for providing copies of appraisals and other written valuations.
+3. **Applicable State Marital Property / Lien Laws:** To determine whether a spouse's signature is legally necessary to perfect a security interest or reach pledged collateral.
+
+---
+
+### 4. Concrete Next Steps
+
+* **Product / Operations:**
+  * **Pause Spousal Signature Demands:** Instruct operations not to require the spouse to sign personal liability or credit documents for the individually qualified consumer until legal review under § 1002.7(d) is complete.
+  * **Appraisal Process Hold:** Withhold communicating a specific appraisal delivery deadline to the mortgage applicant until § 1002.14 requirements are confirmed.
+* **Notices:**
+  * Confirm that standard notice of approval is delivered within 30 days of application completion for the approved credit (§ 1002.9(a)(1)(i)).
+* **Counsel / Legal Review:**
+  * Retrieve 12 C.F.R. §§ 1002.7(d) and 1002.14 and their commentary.
+  * Evaluate operations' specific signature request against § 1002.7(d) and determine the exact appraisal disclosure and delivery schedule under § 1002.14 based on the loan type and closing schedule.
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

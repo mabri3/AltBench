@@ -1,0 +1,112 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage before denying the completed application?",
+      "branches": [
+        {
+          "test": "Whether the creditor has received all information it normally obtains and considers in making the credit decision, while exercising reasonable diligence to obtain needed information.",
+          "rule": "A creditor may establish its own application process and information requirements. It must exercise reasonable diligence to collect information needed to complete an application. The interpretation states that a creditor should request a third-party credit report promptly when needed.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The application is expressly complete, and the creditor made a final denial using the cash-flow stage before the planned bureau stage. The supplied source does not state that a creditor must run every planned stage after it has sufficient information for a credit decision. It does state a diligence expectation if the bureau information was needed to complete the application.",
+          "missing_information": [
+            "Whether the creditor normally obtains and considers a bureau report for this credit product before making a final decision.",
+            "Whether the bureau report was needed to complete the application or was only a planned later-stage input."
+          ]
+        },
+        {
+          "test": "Whether the creditor's actual procedures treat the application as complete before the bureau stage and permit a final automated cash-flow denial.",
+          "rule": "The creditor has latitude to establish its own application process; “procedures” include both stated procedures and actual practices.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4"
+          ],
+          "assessment": "The fixed facts establish a completed application and a final denial at the cash-flow stage. On those facts, the unused bureau stage is not shown to be a required step under Regulation B.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application status triggers the action-notice timing rule, while the causal cash-flow factors control the specific-reasons content.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The absence of a report or score means the supplied Regulation B source does not support adding a bureau-report or score disclosure to the notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "The records rule separately requires preservation of the application, information used in evaluation, action notice, and specific reasons.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B materials do not expressly resolve whether a particular creditor's planned bureau stage is operationally necessary when the creditor's established process permits an earlier final denial.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "description": "The facts do not identify whether the automated cash-flow stage is an empirically derived credit scoring system or another mechanical evaluation system.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The facts do not provide the date of denial or whether the required notice was delivered within 30 days after the completed application.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F1"
+      ]
+    },
+    {
+      "description": "The facts do not identify the creditor name, address, enforcing Federal agency, or notice-delivery method needed to complete the notice.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "Do not state that Regulation B requires running the unused bureau stage on these facts.",
+    "Distinguish the diligence expectation to obtain information needed to complete an application from a requirement to run every planned underwriting stage.",
+    "Treat the application as complete based on F1.",
+    "Treat the denial as adverse action based on the refusal to grant the requested credit.",
+    "State that the notice is due within 30 days after receiving the completed application.",
+    "State the principal reasons as recurring negative month-end balances and two recent nonsufficient-funds events, or accurate equivalent descriptions of those actual factors.",
+    "Do not list the unused bureau stage, a bureau report, a credit score, bureau inquiries, or credit-history reasons as denial reasons.",
+    "Do not use “internal standards,” “policy,” or failure to achieve a qualifying score as the specific reason.",
+    "Include the required written action statement, creditor identity, ECOA notice, enforcing Federal agency, and either specific reasons or the right-to-request-reasons disclosure.",
+    "Record the application, information actually entered and used, stage results, denial decision, causal factors, notice, and specific reasons for at least 25 months after notice, subject to the supplied enforcement-proceeding exception."
+  ]
+}

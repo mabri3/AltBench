@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1b-question-first-v5",
+  "title": "Wave 1B v5: Three-family question-first legal-aids build",
+  "created_on": "2026-08-20",
+  "status": "frozen",
+  "protocol_sha256": "dbbd05f6db467abb2477b859b435c2013ab27056223c4af93f7fcb685be1585b",
+  "origin_sha256": "2002de2c6c32732d91675643a9571a6eaad6cbbe2468cc7727911db9c778ad31",
+  "source_coverage_sha256": "8691c56b27ccb42ad12f7a1db7c97e7a59b55bd26e6f6f8a0cefd461b93849b4",
+  "models": [],
+  "prompts": [],
+  "inputs": [
+    {"path":"experiments/fcra-wave-1b-question-first-v5/questions-v1.json","sha256":"d6c90df70d8a5881cefabc926bc6b190a7e07627fefdd8c9629351e975ab85a0"},
+    {"path":"experiments/fcra-wave-1b-question-first-v5/build-brief-v1.md","sha256":"8103952d39f28531d69c79ad0ea6b322979512e116080ed9961a8afc51bd6650"},
+    {"path":"experiments/fcra-wave-1b-corpus-skill-v1/sources-v1/source-manifest-v1.json","sha256":"c112cdfdb78c8e847c41171a030630c8d352ed453fc5be1164a443bb32f82728"},
+    {"path":".agents/skills/build-legal-aids/SKILL.md","sha256":"6f9f7e9bce85da97350c4e7dbf935d83c5bf2fc9eca27237e335bda13af7367d"},
+    {"path":".agents/skills/build-legal-aids/references/artifact-contract.md","sha256":"693303718aaabffed040474f6fdd984668e1acb63ade08739aebb88e5c8dadbb"},
+    {"path":".agents/skills/build-legal-aids/references/reg-b-quality-standard.md","sha256":"71d810f69a32c833847dd6f94626a7858c181fc054d01f87fc70f024b48cba23"}
+  ],
+  "schedules": [
+    {"step":1,"role":"fresh_builder","input_class":"public_only","output":"forward-run-v1/"},
+    {"step":2,"role":"machine_validation","validators":["public_structural","authored_aids"]},
+    {"step":3,"role":"independent_reviewer","sequence":"fresh issue map before coverage plan"},
+    {"step":4,"role":"focused_correction_and_rereview","condition":"only if review findings are correctable within frozen inputs"}
+  ],
+  "expected_calls": {"candidate":0,"judge":0},
+  "blind_label_balance": {"status":"not_applicable"},
+  "preflight": {
+    "source_coverage_passed": false,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

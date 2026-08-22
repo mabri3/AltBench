@@ -1,0 +1,9 @@
+On the fixed facts, this is a general inquiry, not an application or adverse action under Regulation B. The site provides uniform, published information for the ZIP code. It does not collect or evaluate applicant-specific information and does not communicate an approval, denial, or qualification decision. This is consistent with § 1002.2(f) and Official Interpretation 2(f)-4, which describes general explanations of loan terms as inquiries. No Regulation B application, adverse-action, or incompleteness notice is required.
+
+Counsel should preserve this product boundary:
+- Use the purpose and ZIP code only to display the same published rate ranges and minimum criteria available to similarly situated visitors.
+- Do not use them, or hidden data, to make an individual credit decision.
+- Do not communicate that the visitor qualifies, does not qualify, is denied, or would receive a particular rate, amount, or term.
+- Keep the experience clearly informational and retain records showing the uniform display logic.
+
+If the product later collects applicant-specific information, evaluates it, and communicates that the person would not qualify, the request may become an application under § 1002.2(f), based on how the creditor responds—not the product label. A denial would then require notice under § 1002.9(a), generally within 30 days after the completed application or after adverse action on an incomplete application. If the application is incomplete, the creditor may instead send the § 1002.9(c) notice identifying the missing information, a reasonable response period, and the consequence of no response. These branches require a new review of the actual workflow.

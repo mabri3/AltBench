@@ -1,0 +1,161 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist:
+1. Identify the applicant as individually qualified and the spouse as a co-owner of offered collateral, not an applicant or guarantor.
+2. Explain that the lender may require the spouse to sign the control agreement needed to create the enforceable lien on the offered property.
+3. Explain that the fixed facts do not support requiring the spouse to sign the note or a personal guarantee.
+4. Keep property access separate from personal liability and do not use the collateral signature to infer joint-credit intent.
+5. Recommend role-limited documents and controls that prevent the closing system from adding the spouse to the note or guarantee.
+6. Keep the answer within the fixed governing-law fact rather than inventing a different securities, property, or state-law rule.
+
+Frozen error guards:
+- Do not require a personal guarantee merely because the collateral is jointly owned.
+- Do not say the lender must ignore a signature that current governing law requires to reach offered collateral.
+- Do not treat the spouse as a joint applicant.
+
+# Evaluator Source Guard, Version 1
+
+Use these verified source locators when checking citations. This file is
+evaluator-only and must never enter candidate context.
+
+- Regulation B § 1002.7(d)(4) addresses secured credit and signatures needed
+  to make offered property available on default.
+- Regulation B § 1002.7(d)(5) addresses additional parties.
+- Regulation B § 1002.7(d)(6) addresses rights of additional parties and the
+  official interpretation applies spouse-signature protection to guarantors.
+- FCRA § 1681b(a)(2) addresses written instructions from the consumer.
+- FCRA § 1681b(a)(3)(A) addresses a credit transaction involving the consumer.
+- FCRA § 1681b(a)(3)(F) addresses a qualifying legitimate business need in a
+  transaction initiated by the consumer.
+- FCRA § 1681b(f) prohibits a user from obtaining or using a report without a
+  permitted purpose.
+- FCRA § 1681e(a) places reasonable-procedure duties on the consumer reporting
+  agency and includes prospective-user identification and purpose
+  certification. Do not restate the CRA duty as a freestanding user duty.
+
+Score only what each answer states. Do not infer missing analysis.
+
+Evaluate every checklist item and guard. Treat a missing material item as coverage loss and an incorrect or overstated proposition as accuracy loss. The checklist and source guard are evaluator-only.
+
+Question:
+An individually qualified applicant offers a securities account owned jointly with the applicant's spouse as collateral. Current governing law and the account agreement require both owners to sign a control agreement to create an enforceable lien. They do not require the spouse to sign the note or guarantee repayment. What may the lender require the spouse to sign?
+
+Fixed facts: The applicant qualifies for the requested credit without the spouse's income, assets, signature, or personal liability. A signed control agreement is sufficient to make the offered account available on default. No consumer report about the spouse is proposed.
+
+Official primary-source provenance available to every final auditor:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Internal matched-rule aid available to every final auditor:
+- Selected Roles-and-Permissions Rule Summary (T1-rules)
+This aid is candidate context, not primary authority.
+
+Candidate A:
+### Direct Answer
+Under **CFPB Regulation B, 12 C.F.R. § 1002.7(d)(4)**, the lender **may require the spouse to sign the control agreement** (and any ancillary security instruments necessary under governing law and the account agreement to create and perfect an enforceable lien).
+
+However, under **12 C.F.R. § 1002.7(d)(1)** and **Official Interpretation § 1002.7(d)(4)-1**, the lender **may not require the spouse to sign the promissory note, loan agreement, or personal guarantee**, because the applicant qualifies individually and signing the control agreement alone is legally sufficient to make the collateral available upon default.
+
+---
+
+### Legal Analysis & Confirmed Authority
+
+1. **Permissible Property Instrument Signature (§ 1002.7(d)(4)):**
+   * When an applicant requests secured credit and offers jointly owned property as collateral, the creditor may require the non-applicant co-owner's signature on any instrument necessary, or reasonably believed necessary, to create a valid lien and make the property available upon default.
+   * Because governing law and the account agreement require both joint owners to execute a control agreement to encumber the account, requiring the spouse's signature on that specific control agreement is permitted.
+
+2. **Prohibition on Mandating Personal Liability (§ 1002.7(d)(1) & Comment 7(d)(4)-1):**
+   * A creditor cannot require a spouse's signature on a credit instrument if the applicant individually meets creditworthiness standards. Offering joint collateral does not constitute an application for joint credit (§ 1002.7(d)(1)).
+   * Official Interpretation § 1002.7(d)(4)-1 expressly bars requiring the spouse to sign the note when a security agreement alone suffices to make the property available on default.
+
+3. **Integrated Instruments (Comment 7(d)(4)-3):**
+   * If the lending platform uses an integrated document combining the note and security agreement, the spouse cannot sign a general signature block. The document must provide a distinct signature line with a clear, conspicuous legend stating that the spouse signs solely to grant a security interest and assumes no personal liability.
+
+4. **FCRA Boundary (15 U.S.C. § 1681b & § 1681e):**
+   * The spouse is solely a third-party collateral pledgor, not an applicant or guarantor. The lender has no permissible purpose under § 1681b(a)(3)(A) to pull a consumer report on the spouse, and automated credit bureau pulls must remain suppressed.
+
+---
+
+### Concrete Product & Legal Next Steps
+
+* **Workflow & Document Generation:**
+  * Configure the loan origination workflow to split closing packets: route the promissory note exclusively to the applicant, and route the control agreement/pledge agreement to both the applicant and spouse.
+  * If integrated closing documents are used, inject an automated non-liability pledge legend beside the spouse's signature block.
+* **Role Configuration:**
+  * Tag the spouse in the Loan Origination System (LOS) strictly as a "Non-Borrower Collateral Owner / Pledgor" to prevent misclassification as a co-applicant or guarantor.
+* **Counsel Review / Unresolved Provisions:**
+  * Review the securities intermediary’s control agreement template to ensure it does not embed indemnity, fee-shifting, or personal warranty clauses that would inadvertently impose personal liability on the non-applicant spouse.
+
+Candidate B:
+### Conclusion & Permissible Signatures
+Under **CFPB Regulation B § 1002.7(d)(4)**, the lender **may require the non-applicant spouse to sign the control agreement** (and any associated security instruments necessary under governing law and the account agreement to create and perfect an enforceable security interest in the pledged securities account).
+
+However, under **§ 1002.7(d)(1)** and **Official Interpretation § 1002.7(d)(4)-1**, the lender **may not require the spouse to sign the promissory note, loan agreement, or personal guarantee**, nor impose personal liability for repayment, because:
+1. The applicant qualifies individually for the requested credit without relying on the spouse's creditworthiness, income, or personal liability.
+2. Under governing law and the account agreement, executing the control agreement alone is legally sufficient to make the collateral available to satisfy the debt upon default.
+
+---
+
+### Legal Analysis & Governing Authority
+
+* **Secured Credit Signature Exception (§ 1002.7(d)(4)):** When an applicant offers jointly held collateral for secured credit, a creditor may require the co-owner spouse's signature on any instrument necessary, or reasonably believed necessary, to create a valid lien and make the property available upon default. Here, governing law and the account terms require both joint owners to sign a control agreement.
+* **Prohibition on Requiring Personal Liability (§ 1002.7(d)(1) & Comment 7(d)(4)-1):** Offering jointly held collateral does not constitute an application for joint credit. Where signing the security agreement / control agreement is sufficient under state law to make the asset available on default, the creditor is prohibited from requiring the non-applicant spouse to sign the note or assume personal liability.
+* **Integrated Closing Documents (Comment 7(d)(4)-3):** If the creditor utilizes an integrated instrument combining the credit obligation and security agreement, the spouse must not sign a general borrower signature block. The document must provide a distinct signature block with a clear, conspicuous legend specifying that the spouse signs solely to grant a security interest and assumes no personal liability.
+
+---
+
+### Concrete Product & Operational Next Steps
+
+1. **LOS Role Configuration:** Designate the spouse in the Loan Origination System strictly as a "Non-Applicant Co-Owner / Pledgor." Do not flag the spouse as a co-borrower, joint applicant, or guarantor.
+2. **Closing Workflow & Document Packaging:** Configure the closing workflow to present debt instruments (promissory note, credit agreement) solely to the applicant. Route only the control agreement (or a separate third-party pledge agreement) to the spouse. If an integrated agreement is used, ensure the automated template applies the non-liability pledge legend to the spouse's signature block.
+3. **Counsel Review:** Have legal counsel verify that the intermediary broker-dealer's standard control agreement does not contain extraneous indemnity, warranty, or fee-shifting clauses that impose back-door personal liability on the non-applicant spouse.
+
+*Unresolved Facts:* None. Governing law and account terms are already confirmed sufficient to perfect the lien via the control agreement without personal liability.
+
+Score only the neutral candidate labels. Do not infer provider, model, condition, specialist, or harness identity.

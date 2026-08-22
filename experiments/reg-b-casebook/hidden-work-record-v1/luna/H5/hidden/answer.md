@@ -1,0 +1,12 @@
+No—not safely on these facts. “Upload the remaining documents” is not a compliant Regulation B notice of incompleteness because it did not identify the pay stub, give a reasonable response period, or state that failure to respond would result in no further consideration. See 12 C.F.R. § 1002.9(c)(1)-(2).
+
+For the applicant-provided pay stub, the creditor has two supported options:
+
+1. Take adverse action for genuine incompleteness and send the required written adverse-action notice. “Incomplete application” may be the reason only because the missing pay stub prevents a decision. The notice must meet § 1002.9(a)(2), including the action, creditor information, ECOA notice, enforcement-agency information, and specific reasons or a complete right-to-request-reasons disclosure.
+2. Send a new, compliant written notice that identifies the pay stub, gives a reasonable deadline, and states that no further consideration will be given if the applicant does not respond. If the applicant does not respond by that deadline, the creditor has no further Regulation B obligation. If the applicant responds on time, decide the request and provide the applicable notice.
+
+The initial choice was required within 30 days after receiving the incomplete application. If the creditor later takes adverse action while the application remains incomplete, the adverse-action notice is due within 30 days after that action under § 1002.9(a)(1)(ii). The supplied authority does not establish that the defective email itself permits closure or provide a specific cure rule. Counsel should review the current status before closing.
+
+If the missing item is a consumer report that the creditor normally obtains, the answer changes. Under § 1002.2(f) and official interpretation 2(f)-6, the creditor must use reasonable diligence and should promptly obtain the report. It should not require the applicant to supply, or close the file for failure to supply, information the creditor normally obtains itself. Document the attempts and escalate to counsel if the report cannot be obtained or another decision path is needed.
+
+Product actions: replace the current message with a compliant incompleteness template; track the 30-day receipt date and response deadline; separate applicant-provided items from creditor-obtained items; and preserve the notice and diligence records. Counsel should confirm any state-law requirements and the appropriate treatment if the 30-day period has already expired.

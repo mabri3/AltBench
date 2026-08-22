@@ -1,0 +1,23 @@
+No. Under your stated facts, do not treat the owner's spouse as a guarantor, pull the spouse's consumer report, or decline the application based on that report. That end-to-end workflow would violate Regulation B (ECOA) and the FCRA.
+
+**1. Regulation B prohibits requiring the spouse's signature or guarantee.**
+- The owner requested individual credit and has not been found unqualified. Under 12 CFR § 1002.7(d)(1) and official comment 7(d)-1, a creditor may not require the signature of the applicant's spouse or any other person if the applicant qualifies under the creditor's standards for the requested amount and terms. Because the owner has not been found unqualified, no additional party—including the spouse—may be required.
+- Even if the owner did not qualify, § 1002.7(d)(5) would allow you to require a cosigner, guarantor, endorser, or similar additional party, but you could not require that the additional party be the spouse. Official comment 7(d)(6)-2 separately bars requiring the spouse of an owner or guarantor to sign a guarantee solely because of marriage.
+
+**2. There is no permissible FCRA purpose to pull the spouse's consumer report.**
+- The spouse did not apply, guarantee, or provide written instructions. Under 15 U.S.C. § 1681b(a)(2), a report may be furnished only in accordance with the consumer's written instructions, which do not exist here.
+- Section 1681b(a)(3)(A) permits a report only in connection with a credit transaction "involving the consumer on whom the information is to be furnished." The spouse is not a party to any credit transaction; the owner's application alone does not involve the spouse.
+- Section 1681b(a)(3)(F)(i) (consumer-initiated business transaction) also fails because the spouse did not initiate, agree to, or participate in the transaction.
+- Section 1681b(f) separately prohibits using or obtaining a consumer report unless it is obtained for a purpose authorized by § 1681b and the purpose is certified under § 1681e. No lawful purpose or certification exists for the spouse here. A vendor label or broad certification cannot cure the absence of a statutory purpose.
+
+**3. Declining based on the spouse's report would be independently unlawful.**
+- Even if the report had been lawfully pulled (it could not be), using the spouse's credit history to deny the owner's individual application would be an action based on a report obtained without a permissible purpose and would impermissibly consider marital status in a decision on the owner's application.
+- Evaluate the owner's application only on the owner's own creditworthiness. The spouse's report has no lawful role in that decision.
+
+**4. Next steps**
+- **Product changes (immediate):** Remove any automatic "spouse as guarantor" logic, pre-populated spouse fields, and any report pulls for non-applicant spouses. Do not add a spouse as a guarantor without the spouse's own affirmative election and written authorization.
+- **Correct workflow:** (1) Evaluate the owner alone; if the owner qualifies, approve without any additional party. (2) If the owner does not qualify, you may ask whether the owner can provide a qualified additional party under neutral, documented standards—never requiring the spouse. (3) Only after a person voluntarily agrees to be a guarantor and provides written authorization may you pull that person's report, and you must still certify the permissible purpose.
+- **Notices if a guarantor is later denied:** If you ever deny a voluntary guarantor based on that guarantor's report, provide the guarantor the FCRA § 615(a) adverse-action notice (15 U.S.C. § 1681m(a)) and the Regulation B notice to that guarantor as an applicant (§ 1002.9(a)). For this sole-proprietor business loan, determine the correct Regulation B notice branch using the business's asserted preceding-fiscal-year gross revenues and the credit type (§ 1002.9(a)(3)).
+- **Lawyer review:** Confirm the applicable business-credit notice branch (revenue threshold and credit type) and review any neutral additional-party eligibility criteria for compliance with § 1002.7(d)(5).
+- **Record preservation:** Preserve records showing the owner's application, the owner's individual qualification (or documented failure), and any voluntary guarantor election and written authorization.
+- **Ownership:** Product to implement the workflow change, counsel to approve the neutral criteria and authorization form, and compliance to test that no report is pulled without a recorded permissible purpose.

@@ -1,0 +1,201 @@
+{
+  "answer_checks": [
+    "Verify that the notification deadline is calculated as 30 days from July 1 (completed application date), making the notice due on or before July 31 under 12 C.F.R. § 1002.9(a)(1)(i).",
+    "Confirm that the notice may be provided as a single combined written document containing both Regulation B and FCRA disclosures under Comment 9(b)(2)-9 and Model Form C-1.",
+    "Ensure that the two actual denial reasons (four overdrafts in six months, 48% DTI) are clearly separated from the credit score key factors on the notice.",
+    "Ensure that 5 credit score key factors are disclosed under 15 U.S.C. § 1681g(f)(9) because the number of enquiries was the fifth key factor.",
+    "Verify that the product team records the credit score, score date, score range, score model/provider, all 5 score key factors, CRA contact info, specific principal denial reasons, and delivery timestamp before release."
+  ],
+  "connections": [
+    {
+      "description": "FCRA adverse action definition under 15 U.S.C. § 1681a(k)(1)(A) directly incorporates the ECOA adverse action definition under section 701(d)(6) / 12 C.F.R. § 1002.2(c).",
+      "source_ids": [
+        "RB1",
+        "A1"
+      ]
+    },
+    {
+      "description": "Comment 9(b)(2)-9 to Regulation B explicitly coordinates combined ECOA and FCRA disclosures on sample forms C-1 through C-5 while mandating that FCRA score key factors and ECOA principal denial reasons remain legally separate disclosures.",
+      "source_ids": [
+        "RB4",
+        "A3",
+        "A4",
+        "A7",
+        "A10"
+      ]
+    },
+    {
+      "description": "Under 12 C.F.R. § 1022.74(b), satisfying FCRA § 615(a) adverse action notice obligations exempts the creditor from providing separate risk-based pricing notices.",
+      "source_ids": [
+        "A3",
+        "A20"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The exact credit score number, score date, score range, provider entity details, and the descriptions of the top 4 score key factors are not provided in the fixed facts.",
+      "fact_ids": [
+        "F3",
+        "F5"
+      ],
+      "source_ids": [
+        "A4",
+        "A7",
+        "A8",
+        "A9"
+      ]
+    },
+    {
+      "description": "The exact name and contact details of the creditor and the appropriate federal administrative enforcement agency are not provided in the fixed facts.",
+      "fact_ids": [
+        "F1",
+        "F6"
+      ],
+      "source_ids": [
+        "RB3",
+        "RB4"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "branches": [
+        {
+          "assessment": "The creditor denied the completed consumer personal loan application on July 10 after receiving it completed on July 1. This constitutes adverse action under § 1002.2(c)(1)(i), triggering the written adverse action notice requirement under § 1002.9(a)(1)(i) and (a)(2).",
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "missing_information": [],
+          "rule": "Adverse action includes a refusal to grant credit in substantially the amount or terms requested in an application under 12 C.F.R. § 1002.2(c)(1)(i). Upon adverse action on a completed application, a creditor must notify the applicant in writing within 30 days after receiving the completed application under 12 C.F.R. § 1002.9(a)(1)(i) and (a)(2).",
+          "source_ids": [
+            "RB1",
+            "RB2",
+            "RB3"
+          ],
+          "test": "Whether the creditor took adverse action on a completed application for credit under Regulation B."
+        }
+      ],
+      "legal_question": "Is the creditor required to provide an adverse action notice under Regulation B and ECOA?"
+    },
+    {
+      "branches": [
+        {
+          "assessment": "The creditor's actual denial reasons were internal deposit-account data showing 4 overdrafts in 6 months and a verified debt-to-income ratio of 48%. These two specific principal reasons must be disclosed to satisfy ECOA/Reg B; disclosing credit score key factors or credit report usage does not satisfy this requirement under Comment 9(b)(2)-9.",
+          "fact_ids": [
+            "F4"
+          ],
+          "missing_information": [
+            "Creditor name and address",
+            "Applicable federal compliance administration agency name and address"
+          ],
+          "rule": "The written notice must include a statement of action taken, creditor name and address, the ECOA anti-discrimination notice (§ 1002.9(b)(1)), the administering federal agency's name and address, and either a statement of specific principal reasons (up to four) or notice of the right to request them within 60 days (12 C.F.R. § 1002.9(a)(2), (b)(1), (b)(2)). Reasons must relate to factors actually considered or reviewed (Comment 9(b)(2)-2, 9(b)(2)-6).",
+          "source_ids": [
+            "RB3",
+            "RB4"
+          ],
+          "test": "Whether the Regulation B notification provides required statutory notices and specific principal reasons actually considered."
+        }
+      ],
+      "legal_question": "What content and statement of reasons must be included in the Regulation B notice, and how must they be structured?"
+    },
+    {
+      "branches": [
+        {
+          "assessment": "The creditor obtained and used an Experian consumer report and one numerical Experian credit score in the credit decision. The creditor must provide the FCRA § 615(a) disclosures including Experian's name, address, and toll-free telephone number, 60-day free report disclosure, dispute rights disclosure, the numerical score, score range, score creation date, score entity name, and 5 key factors (since the 5th factor is enquiries, which must be disclosed under § 1681g(f)(9)).",
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "missing_information": [
+            "Numerical credit score value",
+            "Range of possible credit scores under the model used",
+            "Date on which the credit score was created",
+            "Names/descriptions of the top 4 score key factors",
+            "Experian address and toll-free telephone number"
+          ],
+          "rule": "Under 15 U.S.C. § 1681m(a), taking adverse action based in whole or in part on a consumer report requires notice containing CRA contact details, statements that CRA did not make the decision, notice of the right to obtain a free report within 60 days, and dispute rights. Under § 1681m(a)(2) and § 1681g(f)(1), if a numerical credit score was used, the person must disclose the score, score range, date created, provider name, and key factors (up to 4, plus enquiries if a key factor under § 1681g(f)(9)).",
+          "source_ids": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10"
+          ],
+          "test": "Whether the creditor took adverse action based in whole or in part on information in a consumer report and used a numerical credit score."
+        }
+      ],
+      "legal_question": "Is the creditor required to provide FCRA adverse action disclosures and credit score disclosures?"
+    },
+    {
+      "branches": [
+        {
+          "assessment": "The application was completed on July 1. The 30-day deadline from July 1 falls on July 31. Because no notice has been sent as of denial on July 10, the creditor must send the notification on or before July 31.",
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "missing_information": [],
+          "rule": "Under 12 C.F.R. § 1002.9(a)(1)(i), notification must be provided within 30 days after receiving a completed application.",
+          "source_ids": [
+            "RB2",
+            "RB3"
+          ],
+          "test": "Calculation of the statutory deadline for sending adverse action notification following a completed application."
+        }
+      ],
+      "legal_question": "When are the required notices due?"
+    },
+    {
+      "branches": [
+        {
+          "assessment": "The creditor may combine the ECOA and FCRA disclosures into a single written notice (e.g., using the structure of Model Form C-1). The two actual principal denial reasons (4 overdrafts in 6 months; 48% DTI) must be listed in the ECOA principal denial reasons section, while the Experian credit score and its 5 key factors (including enquiries as the 5th factor) must be listed separately in the FCRA credit score disclosure section.",
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "missing_information": [],
+          "rule": "Under 12 C.F.R. § 1002.9 Official Interpretation Comment 9(b)(2)-9 and Appendix C (Sample forms C-1 through C-5), ECOA and FCRA disclosures may be combined in a single adverse action notice. However, ECOA principal reasons and FCRA score key factors are legally distinct; disclosing score key factors does not satisfy the ECOA requirement to disclose the actual reasons for denial, so they must be presented as distinct disclosures on the form.",
+          "source_ids": [
+            "RB4",
+            "A4",
+            "A7",
+            "A9",
+            "A10"
+          ],
+          "test": "Whether joint ECOA and FCRA disclosures are permitted on a single form while maintaining separation between ECOA principal denial reasons and FCRA score key factors."
+        }
+      ],
+      "legal_question": "May Regulation B and FCRA disclosures be combined in a single document, and how must denial reasons and score factors be separated?"
+    },
+    {
+      "branches": [
+        {
+          "assessment": "Because the creditor is issuing an FCRA § 615(a) adverse action notice containing the required consumer report and credit score disclosures, no risk-based pricing notice is required under 12 C.F.R. § 1022.74(b).",
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "missing_information": [],
+          "rule": "Under 12 C.F.R. § 1022.74(b), a person is not required to provide a risk-based pricing notice under § 1022.72 if the person provides an adverse action notice to the consumer under section 615(a) of the FCRA.",
+          "source_ids": [
+            "A3",
+            "A20"
+          ],
+          "test": "Whether providing an FCRA section 615(a) adverse action notice exempts the creditor from risk-based pricing notice requirements."
+        }
+      ],
+      "legal_question": "Is a separate Risk-Based Pricing notice required?"
+    }
+  ],
+  "schema_version": "jit_branch_map.v3"
+}

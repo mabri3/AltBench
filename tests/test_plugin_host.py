@@ -111,6 +111,16 @@ def _run(client: TestClient, prompts: dict[str, str]) -> tuple[dict, Path]:
     return _wait(client, run_id), Path(run_id)
 
 
+def test_default_harness_enables_text_pdf_source_loading() -> None:
+    from altbench.harness import parse_harness_toml
+
+    config = parse_harness_toml(
+        (REPOSITORY / "config" / "harness.toml").read_text(encoding="utf-8")
+    )
+
+    assert "plugin:document-ingestion" in config.source_loaders
+
+
 def test_running_app_hot_discovers_activates_traces_and_deactivates_plugins(tmp_path: Path) -> None:
     _project(tmp_path)
     app = create_app(

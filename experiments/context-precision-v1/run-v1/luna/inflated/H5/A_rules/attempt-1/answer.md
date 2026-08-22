@@ -1,0 +1,11 @@
+No—not safely on these facts. The email did not satisfy 12 C.F.R. § 1002.9(c)(2): it did not identify the pay stub, set a reasonable response period, or state that failure to respond would end further consideration. Therefore, do not close the file as abandoned based only on that email.
+
+Compliant options:
+1. Send a corrected written notice promptly. Identify the recent pay stub, give a reasonable deadline, and state that failure to provide it will result in no further consideration. If the applicant does not respond by that deadline, the creditor has no further Regulation B notice duty and may close the file. If the applicant responds, make and communicate the decision within 30 days after the application becomes complete. Because the original notice was defective and late correction may not fully cure the issue, counsel should review remediation.
+2. Take adverse action for incompleteness. Send the required written adverse-action notice within 30 days after taking that action. The notice must include the action, creditor information, ECOA notice, applicable agency information, and the required specific-reasons or right-to-request-reasons disclosure. See §§ 1002.9(a)(1)(ii), (a)(2), and official interpretation 9(a)(1)-3.
+
+The creditor may not use “incomplete application” if it already has enough information and actually denies for another reason. It must state the actual principal reasons. See § 1002.9(a) and official interpretation 9(b)(2).
+
+If the missing item is a consumer report that the creditor normally obtains, the answer changes. Under § 1002.2(f) and official interpretation 2(f)-6, the creditor must exercise reasonable diligence and promptly obtain information it normally obtains itself. It should not require the applicant to supply that report or treat the applicant as failing to provide it. Document the attempts to obtain the report and complete the application when the creditor has the information it normally considers.
+
+Assumption: the email was legally deliverable electronically under applicable E-SIGN consent rules. Product should replace the generic message with a controlled incompleteness notice, track the deadline and delivery, and route this case to counsel for review of the defective notice and any required remediation.

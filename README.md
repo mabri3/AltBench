@@ -19,6 +19,11 @@ npm --prefix web run dev
 
 If port 5173 is already used by another local app, run `uv run altbench --web-port 5174`.
 
+AltBench reads model-provider credentials from
+`/Users/bharris/Programs/PlayMaker/.env`. To use Polaris, add a
+`POLARIS_API_KEY` value there. Polaris appears as provider `polaris`, model
+`polaris-advisor`, with `default` effort. AltBench does not copy or log the key.
+
 ## Regulation B starter demo
 
 The app opens with this editable starter question:
@@ -30,7 +35,7 @@ It also preloads these editable CFPB sources:
 - <https://www.consumerfinance.gov/rules-policy/regulations/1002/9/>
 - <https://www.consumerfinance.gov/rules-policy/regulations/1002/2/>
 
-You can change the question, remove either source, add URLs, or add local UTF-8 `.txt`/`.md` text. When the disabled document-ingestion plugin is enabled, the same picker also accepts `.pdf` and `.docx`. **Clear** resets only the question and selected sources; it keeps the provider, model, effort, prompts, and harness settings.
+You can change the question, remove either source, add URLs, or add local UTF-8 `.txt`/`.md` text. The same picker accepts text-based `.pdf` files. Scanned image-only and encrypted PDFs are rejected with a visible source diagnostic. **Clear** resets only the question and selected sources; it keeps the provider, model, effort, prompts, and harness settings.
 
 Choose a provider, model, effort, and Staged memory strategy, then run both panels. Raw makes one answer call. Staged uses the configured `analyze`, `research`, and `answer` stages and may request bounded source reads or focused CFPB/Federal Register discovery. Follow-up messages are sent verbatim to both isolated conversations. The compact run strip preserves the run ID and frozen model, memory, and research-selection condition beside the answers and evaluation.
 
@@ -81,11 +86,11 @@ The two optional pass instructions apply only to the matching Staged Workspace c
 
 ## Experimental plugins
 
-AltBench discovers manifests only from `plugins/<plugin-id>/plugin.toml` at the start of each new run. Delivered plugins are experimental and disabled by default. Enable a ready plugin by adding its `plugin:` reference and settings to Harness TOML; disable it by removing that reference. The running host does not need a rebuild or restart.
+AltBench discovers manifests only from `plugins/<plugin-id>/plugin.toml` at the start of each new run. The checked-in Harness enables `plugin:document-ingestion` for text-based PDF sources. Other delivered plugins remain experimental and disabled by default. Enable or disable a ready plugin by adding or removing its `plugin:` reference in Harness TOML. The running host does not need a rebuild or restart.
 
 The host supports prompt stages plus isolated JSONL command plugins in the `source_loader`, `research_transport`, `retriever`, and `reranker` slots. It validates readiness, protocol/host compatibility, slot use, declared settings, paths, provenance, timeouts, cancellation, and output bounds. Every active manifest and file hash is frozen in `plugins.json`, and process operations and diagnostics are appended to the run trace. Plugin-local dependencies live in each plugin's locked environment and never enter AltBench's root environment.
 
-The checked-in `config/harness.toml` uses only built-ins. Each plugin README includes a copyable opt-in TOML example.
+Each plugin README includes a copyable TOML example.
 
 Replay recorded queries without model or judge calls:
 

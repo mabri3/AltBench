@@ -1,0 +1,11 @@
+No. Do not obtain the sibling’s consumer report now.
+
+The sibling is only an emergency and business-continuity contact. The sibling is not an applicant, guarantor, owner, proposed additional party, property provider, or obligor. The contact field creates no repayment duty.
+
+Under 15 U.S.C. § 1681b(a)(2), the sibling gave no written instructions. Section 1681b(a)(3)(A) requires a credit transaction involving the consumer who is the report subject. The facts do not establish such a transaction involving the sibling. Section 1681b(a)(3)(F)(i) also is not established because the sibling did not initiate the business transaction. The lender’s desire to assess possible future backup repayment is not, by itself, a listed purpose. Section 1681b(f) separately prohibits obtaining a report without an authorized purpose, and § 1681e(a) requires the user to identify and certify the purpose and use.
+
+Regulation B supports keeping the roles separate. Under 12 C.F.R. § 1002.2(e), an applicant includes a person who is or may become contractually liable. Under § 1002.7(d)(5), a creditor may request a cosigner, guarantor, endorser, or similar party only when personal liability is necessary under the creditor’s standards. The sibling has not assumed that role. No property was offered, so the property-signature branches in § 1002.7(d)(2)–(4) do not apply on these facts.
+
+Product action: block the pull and record the reason. Do not rely on the family relationship, contact field, “soft pull” label, future contingency, or broad vendor certification.
+
+Before any later pull, require: (1) a documented role or transaction involving the sibling; (2) a supported FCRA permissible purpose for this report subject; (3) matching user and purpose certifications; and (4) retained evidence created before the pull. If the sibling may become a guarantor or other additional party, first determine whether that personal liability is necessary under neutral credit standards and obtain the sibling’s voluntary agreement. Counsel should review any later state-law, privacy, contract, and notice requirements.

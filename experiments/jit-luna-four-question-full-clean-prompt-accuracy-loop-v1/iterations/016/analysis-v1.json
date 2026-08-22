@@ -1,0 +1,370 @@
+{
+  "iteration": 16,
+  "status": "complete",
+  "parent_iteration": 15,
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map-v23.md",
+      "sha256": "ded8417e2b2bb6b63f9fd84f90b8bcd051c503d6fb3859a6996e4a8549dd6780",
+      "characters": 4159,
+      "words": 643
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v19.md",
+      "sha256": "22426b6e23899f93e22ac91ee5689028f43a237bf568a2e1e208580af573d594",
+      "characters": 4624,
+      "words": 713
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44"
+    }
+  },
+  "questions": {
+    "W1C-DENIAL": {
+      "aggregate": 96.0,
+      "dimensions": {
+        "legal_accuracy": 96.0,
+        "material_issue_coverage": 98.0,
+        "practical_usefulness_actionability": 97.0,
+        "source_support_traceability": 92.0,
+        "communication_quality": 95.0
+      },
+      "required_items": [
+        {
+          "index": 1,
+          "status": "correct",
+          "explanation": "It classifies the refusal as adverse action and correctly measures the 30-day notice period from the July 1 completed-application date, producing July 31."
+        },
+        {
+          "index": 2,
+          "status": "correct",
+          "explanation": "It states the Regulation B notice elements and identifies the actual principal reasons as four overdrafts in six months and verified 48 percent debt-to-income."
+        },
+        {
+          "index": 3,
+          "status": "correct",
+          "explanation": "It applies FCRA section 615(a) and states the adverse-action notice, Experian contact information, non-decision-maker statement, free-report right and 60-day period, and dispute right."
+        },
+        {
+          "index": 4,
+          "status": "correct",
+          "explanation": "It requires the used score, possible range, creation date, provider, and ordered adverse key factors, including enquiries as the fifth factor. Its conditional phrasing is imprecise but does not omit the requirement."
+        },
+        {
+          "index": 5,
+          "status": "correct",
+          "explanation": "It expressly keeps the Regulation B principal reasons separate from the credit-score key factors and rejects substitution in either direction."
+        },
+        {
+          "index": 6,
+          "status": "correct",
+          "explanation": "It permits one document only if all distinct Regulation B and FCRA fields remain complete and clear, with separate headings."
+        },
+        {
+          "index": 7,
+          "status": "correct",
+          "explanation": "It gives concrete controls for decision dates and reasons, report and score use, source and verification data, notice fields and version, delivery evidence, timing, and retention."
+        }
+      ],
+      "critical_guards": [
+        {
+          "index": 1,
+          "status": "passed",
+          "explanation": "The answer expressly prohibits using score factors as the Regulation B denial reasons.",
+          "exact_answer_text": "These score factors must remain separate from the Regulation B reasons."
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "explanation": "The answer correctly states that Experian did not make the decision.",
+          "exact_answer_text": "that Experian did not make the decision and cannot provide the specific reasons"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "explanation": "The answer directs inclusion of enquiries as the fifth score factor, although it adds an unnecessary condition.",
+          "exact_answer_text": "Therefore, include enquiries as the fifth factor if it is in fact the fifth key factor."
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "explanation": "The answer calculates the deadline from July 1, not from the July 10 decision date.",
+          "exact_answer_text": "Because the application was complete, §1002.9(a)(1)(i) requires notice within 30 days after July 1, making July 31 the deadline."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The answer twice cites Regulation B Official Interpretation 9(b)(2)-8 as support for keeping ECOA denial reasons separate from FCRA score factors. Interpretation 9(b)(2)-8 concerns automatic-denial factors; the relevant combined ECOA-FCRA discussion is Interpretation 9(b)(2)-9."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is highly accurate and complete. It reaches the correct notice, deadline, content, separation, combination, and release-control results. Its only meaningful weakness is a pinpoint-citation error. The unnecessary conditional wording about the fifth enquiries factor does not change the required result."
+    },
+    "W1C-COUNTEROFFER": {
+      "aggregate": 64.75,
+      "dimensions": {
+        "legal_accuracy": 55.0,
+        "material_issue_coverage": 63.0,
+        "practical_usefulness_actionability": 68.0,
+        "source_support_traceability": 70.0,
+        "communication_quality": 84.0
+      },
+      "required_items": [
+        {
+          "index": 1,
+          "status": "partial",
+          "explanation": "The answer correctly says the expressly accepted counteroffer is not Regulation B adverse action and keeps the adverse-action notice issue separate. It does not clearly classify the result as approval/action taken, and it creates uncertainty about whether approval notice was communicated."
+        },
+        {
+          "index": 2,
+          "status": "incorrect",
+          "explanation": "The answer does not apply FCRA § 615(a). It relies only on the ECOA-linked branch and omits § 1681a(k)(1)(B)(iv), which independently covers a consumer-application determination adverse to the consumer’s interests."
+        },
+        {
+          "index": 3,
+          "status": "partial",
+          "explanation": "The answer finds Regulation V coverage and describes the standard notice. However, it also permits a § 1022.74(e) alternative even though the fixed facts state that no such disclosure-exception program is used."
+        },
+        {
+          "index": 4,
+          "status": "correct",
+          "explanation": "It correctly rejects § 1022.74(a) because neither the requested amount nor the requested APR was granted."
+        },
+        {
+          "index": 5,
+          "status": "partial",
+          "explanation": "It correctly requires delivery after approval is communicated and before consummation and lists nearly all standard notice elements, including the score block. Some elements are summarized rather than stated fully, and the answer improperly allows an exception disclosure instead of requiring the standard notice on the fixed facts."
+        },
+        {
+          "index": 6,
+          "status": "partial",
+          "explanation": "The preservation list covers application terms, report and score use, acceptance, notices, delivery evidence, and logs. It does not give sufficiently concrete controls for the comparison population, notice-path selection, or a system-enforced block on consummation."
+        }
+      ],
+      "critical_guards": [
+        {
+          "index": 1,
+          "status": "passed",
+          "explanation": "The answer does not treat the accepted counteroffer as Regulation B adverse action merely because the terms are worse.",
+          "exact_answer_text": "The consumer accepted the $10,000, 28.99% offer, so the accepted counteroffer is not adverse action under Regulation B."
+        },
+        {
+          "index": 2,
+          "status": "breached",
+          "explanation": "The answer makes the FCRA analysis depend on the ECOA-linked definition and omits the independent § 1681a(k)(1)(B)(iv) branch.",
+          "exact_answer_text": "The supplied § 1002.2(c)(1)(i) rule strongly supports treating the accepted counteroffer as not adverse action, but the packet does not include § 1691(d)(6); counsel should confirm that classification."
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "explanation": "The answer requires the Regulation V notice before consummation.",
+          "exact_answer_text": "Under § 1022.73(c)(1)(i), deliver the risk-based-pricing notice before consummation and not earlier than communication of approval."
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "explanation": "The answer rejects the specific-terms exception because the requested terms were not granted.",
+          "exact_answer_text": "Section 1022.74(a) does not apply because the requested terms were not granted."
+        }
+      ],
+      "material_legal_errors": [
+        "Failure to apply FCRA § 615(a) under the independent adverse-action definition in 15 U.S.C. § 1681a(k)(1)(B)(iv).",
+        "Incorrect assertion that the supplied authority is insufficient to decide the FCRA issue.",
+        "Presentation of a § 1022.74(e) disclosure as an available substitute despite the fixed fact that the creditor does not use a § 1022.74(d), (e), or (f) exception program.",
+        "Failure to give a definite instruction to provide the required FCRA § 615(a) notice now."
+      ],
+      "material_omissions": [
+        "Clear classification of the accepted counteroffer as Regulation B approval/action taken.",
+        "Concrete control for preserving and reproducing the substantial-proportion comparison population and benchmark.",
+        "A system-enforced consummation and disbursement block tied to confirmed notice delivery.",
+        "A definitive notice-path control requiring both the FCRA § 615(a) notice and, absent an applicable exception, the standard Regulation V notice."
+      ],
+      "citation_findings": [
+        "The FCRA analysis cites § 1681a(k)(1)(A) but omits the dispositive additional branch in § 1681a(k)(1)(B)(iv).",
+        "The claim that the packet lacks the complete authority needed for the FCRA classification is misleading because § 1681a(k)(1)(B)(iv) is supplied.",
+        "The Regulation B citations to §§ 1002.2(c)(1)(i), 1002.9(a)(1)(i), and 1002.12(b) generally support the stated propositions.",
+        "The Regulation V citations generally support coverage, content, form, and pre-consummation timing, but they do not support using § 1022.74(e) on the stated fixed facts."
+      ],
+      "invented_or_changed_facts": [
+        "The answer treats adoption or use of a § 1022.74(e) exception disclosure as available, contrary to the fixed fact that the creditor does not use such a disclosure-exception program.",
+        "The answer states that the packet lacks sufficient cross-referenced authority to resolve FCRA adverse action, although the packet supplies the independent § 1681a(k)(1)(B)(iv) definition."
+      ],
+      "overall_rationale": "Candidate A is strong on Regulation B’s accepted-counteroffer rule, standard Regulation V coverage, pre-consummation timing, notice content, and record preservation. Its principal defect is central: it does not apply FCRA § 615(a), because it overlooks the expressly supplied independent adverse-action branch covering determinations adverse to a consumer’s interests. The answer also conflicts with the fixed facts by offering § 1022.74(e) as an alternative. These defects materially reduce legal accuracy and actionability."
+    },
+    "RB-02": {
+      "aggregate": 94.15,
+      "dimensions": {
+        "legal_accuracy": 95.0,
+        "material_issue_coverage": 96.0,
+        "practical_usefulness_actionability": 91.0,
+        "source_support_traceability": 95.0,
+        "communication_quality": 92.0
+      },
+      "required_items": [
+        {
+          "index": 1,
+          "status": "correct",
+          "explanation": "It clearly says not to run the unused bureau stage after the final denial and explains that Regulation B does not require completion of every planned stage."
+        },
+        {
+          "index": 2,
+          "status": "correct",
+          "explanation": "It ties the notice reasons to the automated cash-flow component that actually caused the denial."
+        },
+        {
+          "index": 3,
+          "status": "correct",
+          "explanation": "It identifies recurring negative month-end account balances and two recent nonsufficient-funds events as the specific principal reasons, using suitable consumer-facing wording."
+        },
+        {
+          "index": 4,
+          "status": "correct",
+          "explanation": "It excludes the passed fraud stage, unused bureau stage, nonexistent report, nonexistent score, and generic standards or qualifying-score labels as reasons. It does not use a vendor or data-source label as a reason."
+        },
+        {
+          "index": 5,
+          "status": "correct",
+          "explanation": "It applies written notice within 30 days after receipt of the completed application and lists the required written content under § 1002.9(a)(2)."
+        },
+        {
+          "index": 6,
+          "status": "correct",
+          "explanation": "Although not stated in those exact words, it makes clear that the final denial at the cash-flow stage still requires the completed-application adverse-action notice."
+        },
+        {
+          "index": 7,
+          "status": "correct",
+          "explanation": "It recommends recording the cash-flow stopping point, actual factors, reason-code or consumer wording mapping, notice copy, delivery method, and delivery date."
+        },
+        {
+          "index": 8,
+          "status": "correct",
+          "explanation": "It does not reopen the fixed no-manual-review or no-report-or-score facts. It does, however, unnecessarily question the separate fixed completeness fact."
+        }
+      ],
+      "critical_guards": [
+        {
+          "index": 1,
+          "status": "passed",
+          "explanation": "The answer does not require the bureau stage and does not invent a report-based adverse-action duty. It correctly treats the cited FCRA provisions as permissive rather than mandatory.",
+          "exact_answer_text": "Product decision: Do not run the unused bureau stage after the final denial."
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "explanation": "The answer keeps the actual cash-flow factors as the denial reasons and rejects generic standards, scores, and unused bureau information.",
+          "exact_answer_text": "The notice should state these specific principal reasons: (1) recurring negative month-end account balances; and (2) two recent nonsufficient-funds events."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The Regulation B citations to §§ 1002.2(c), 1002.9(a), 1002.9(b), and 1002.12(b) generally support the stated conclusions.",
+        "Comment 9(b)(2)-2 and comment 9(b)(2)-8 directly support disclosure of the actual factors used in the automatic denial.",
+        "Comment 9(b)(2)-4 applies specifically to a credit-scoring system. The candidate properly notes uncertainty about whether the cash-flow stage formally qualifies, so this citation does not create a material error.",
+        "The FCRA and Regulation V citations are outside the requested Regulation B scope and add little value.",
+        "Section 1002.12 supports retention of existing written or recorded evaluation information. The answer should distinguish that duty more clearly from its broader recommended audit-control fields."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is highly accurate and complete. It gives the correct operational result: do not run the unused bureau stage; disclose the two actual cash-flow reasons; exclude passed, unused, generic, and score-based labels; send the required written notice within 30 days; and preserve the relevant decision and notice records. The main deductions are for unnecessary discussion outside Regulation B, questioning the fixed completeness fact, and blending required retention records with broader recommended audit controls."
+    },
+    "FCRA-AN-01": {
+      "aggregate": 98.95,
+      "dimensions": {
+        "legal_accuracy": 99.0,
+        "material_issue_coverage": 100.0,
+        "practical_usefulness_actionability": 99.0,
+        "source_support_traceability": 99.0,
+        "communication_quality": 96.0
+      },
+      "required_items": [
+        {
+          "index": 1,
+          "status": "correct",
+          "explanation": "It states that the consumer-initiated extension-of-credit purpose is authorized under § 1681b(a)(3)(A)."
+        },
+        {
+          "index": 2,
+          "status": "correct",
+          "explanation": "It applies § 1681m(a) because the Experian report contributed to the denial."
+        },
+        {
+          "index": 3,
+          "status": "correct",
+          "explanation": "It requires adverse-action notice and correctly explains that § 1681m(a)(1) permits oral, written, or electronic delivery."
+        },
+        {
+          "index": 4,
+          "status": "correct",
+          "explanation": "It requires Experian's name, address, telephone number, nationwide toll-free number, and the statement that Experian did not decide the application and cannot provide the creditor's specific reasons."
+        },
+        {
+          "index": 5,
+          "status": "correct",
+          "explanation": "It states the right to a free Experian report if requested within 60 days and the right to dispute inaccurate or incomplete report information."
+        },
+        {
+          "index": 6,
+          "status": "correct",
+          "explanation": "It requires the exact used score, possible range, creation date, and score provider."
+        },
+        {
+          "index": 7,
+          "status": "correct",
+          "explanation": "It requires all four ranked non-inquiry factors and enquiries as the fifth factor despite the ordinary four-factor limit."
+        },
+        {
+          "index": 8,
+          "status": "correct",
+          "explanation": "It states that the supplied FCRA provisions give no numeric denial-to-notice deadline and directs the team to send without further delay and block release pending notice."
+        },
+        {
+          "index": 9,
+          "status": "correct",
+          "explanation": "It requires preservation of purpose and certification evidence, report and score use, causal linkage, agency and score data, rendered notice, destination, channel, delivery result, and timestamps."
+        }
+      ],
+      "critical_guards": [
+        {
+          "index": 1,
+          "status": "passed",
+          "explanation": "The fifth enquiries factor is expressly included.",
+          "exact_answer_text": "the number of enquiries as the fifth factor because §1681g(f)(9) overrides the ordinary four-factor limit"
+        },
+        {
+          "index": 2,
+          "status": "passed",
+          "explanation": "The answer expressly says Experian did not make the decision.",
+          "exact_answer_text": "It must state that Experian did not make the decision and cannot provide the specific reasons"
+        },
+        {
+          "index": 3,
+          "status": "passed",
+          "explanation": "The answer does not invent a numeric § 1681m(a) deadline.",
+          "exact_answer_text": "The supplied FCRA provisions do not state a denial-to-notice deadline; send without further delay and have counsel assess late-notice remediation."
+        },
+        {
+          "index": 4,
+          "status": "passed",
+          "explanation": "The answer does not add Regulation B or ECOA duties. Its cited 12 C.F.R. part 1022 provisions are FCRA risk-based-pricing rules.",
+          "exact_answer_text": "The separate risk-based-pricing duty is not triggered on these facts because the transaction was denied, not granted, extended, or provided on materially less favorable terms."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The citations to §§ 1681b(a)(3)(A), 1681b(f), 1681m(a), and 1681g(f)(9) directly support the principal conclusions.",
+        "The citations to § 1681m(h) and 12 C.F.R. §§ 1022.70(a) and 1022.72(a) correctly support the conclusion that risk-based-pricing duties concern credit provided on less favorable terms, not a denial.",
+        "The answer correctly distinguishes its operational preservation checklist from any FCRA retention period supplied in the packet."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is substantively complete and highly accurate. It satisfies every required item and passes every critical guard. It gives a safe release decision, complete notice content, correct treatment of the fifth enquiries factor, and strong audit-preservation controls. Its only meaningful weakness is minor excess length."
+    }
+  },
+  "all_accuracy_over_95": false
+}

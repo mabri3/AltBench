@@ -1,0 +1,12 @@
+Likely no later adverse-action notice is required for the original $28,000 request, if the signed documents and $500 draw were under the $17,500 counteroffer.
+
+Under Regulation B § 1002.2(c)(1)(i), refusing the requested amount is not “adverse action” when the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit. The supplied authority does not require a particular click or acceptance button. However, it does not define whether signing documents proves acceptance or whether a draw proves “use.” Confirm that the documents and draw relate to the $17,500 offer. If they do, the applicant’s conduct likely constitutes acceptance or use, so the original request was not an adverse action under this rule.
+
+Timing:
+- Under § 1002.9(a)(1)(i), within 30 days after receiving the completed application, provide notice of the approval, counteroffer, or adverse action on the application.
+- Under § 1002.9(a)(1)(iv), if the applicant does not expressly accept or use the counteroffer, provide adverse-action notice within 90 days after notifying the applicant of the counteroffer.
+- A compliant combined counteroffer/adverse-action notice avoids a second notice if the applicant later does not accept the counteroffer. See the Official Interpretation to § 1002.9(a)(1), comment 6. That rule does not require a later notice after acceptance or use.
+
+If a later adverse-action notice is required, it must be written and state the action, creditor name and address, ECOA notice, administering agency name and address, and either the actual specific principal reasons or the complete right-to-request-reasons procedure in § 1002.9(a)(2). A reasons request must be made within 60 days; the creditor must identify the contact office and telephone number, provide oral reasons if requested, and confirm them in writing within 30 days after receiving a written request.
+
+Product actions: reconcile or annotate the “declined” label, preserve the original request, counteroffer, notices, signed documents, funding record, and communications, and document the basis for treating the draw as use of the counteroffer. Counsel should review the 30-day notice and any separate state-law or other notice requirements.

@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "question_set": {
+    "path": "input/questions.json",
+    "sha256": "337c0f91dafbbf2c892c902f46709fea6204b220e0e6a7136c09155ecf79639e"
+  },
+  "build_brief": {
+    "path": "input/build-brief.md",
+    "sha256": "e54a2d829fd1c06fb716f7980646443aa69d4ed2f5fe05ff213ebb566831716b"
+  },
+  "context_budget": {
+    "max_rule_words": 450,
+    "max_example_words": 500,
+    "max_module_words": 350,
+    "max_guide_words": 700,
+    "max_packet_words": 4000
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "material_decisions": [
+        "Whether the report-based approved offer at a materially worse APR triggers a Regulation V risk-based pricing notice before consummation.",
+        "What content and form the ordinary risk-based pricing notice must have.",
+        "Whether a specific-terms, FCRA adverse-action-notice, credit-score-disclosure, or no-score exception changes the notice route.",
+        "Which FCRA adverse-action duties are conditional and why the supplied sources cannot resolve the Regulation B classification.",
+        "Which product holds, records, and legal checks are needed before the loan can consummate."
+      ],
+      "controlling_facts": [
+        "The credit is a consumer-purpose closed-end personal loan.",
+        "A consumer report was used in the credit decision.",
+        "Report information caused the offered APR and amount.",
+        "The offered APR is materially less favorable than the best terms available to a substantial proportion of comparable consumers.",
+        "The lender communicated a $10,000 offer on a $15,000 request.",
+        "The consumer has not accepted or used the offer, no account is open, and no funds were sent.",
+        "No notice has been sent."
+      ],
+      "result_changing_unknowns": [
+        "Whether the communicated offer is the lender's approval or grant rather than a preliminary quote.",
+        "Whether the application requested a specific APR and the lender granted that exact APR.",
+        "Whether a credit score was obtained or used, whether more than one score was used, and whether the lender uses the credit-score-disclosure route for every covered requester.",
+        "Whether official Regulation B authority classifies the smaller counteroffer as adverse action and supplies a separate timing or content duty.",
+        "The planned consummation time and whether delivery evidence can prove the selected notice arrived on time."
+      ],
+      "rule_ids": ["R1", "R2", "R3", "R4"],
+      "casebook_example_ids": ["C1", "C2", "C3", "C4", "C5", "C6"],
+      "playbook_module_ids": ["P1", "P2", "P3", "P4"],
+      "packet_ids": ["PK1", "PK2", "PK3"],
+      "high_risk_boundaries": [
+        {
+          "id": "B1",
+          "boundary": "A report-based worse APR is a closed-end material term; a smaller amount alone is not the Regulation V material term.",
+          "positive_example_id": "C1",
+          "negative_example_id": "C2"
+        },
+        {
+          "id": "B2",
+          "boundary": "A complete, timely non-mortgage credit-score disclosure can replace the risk-based pricing notice; an incomplete score message cannot.",
+          "positive_example_id": "C3",
+          "negative_example_id": "C4"
+        },
+        {
+          "id": "B3",
+          "boundary": "A verified and delivered FCRA section 615(a) adverse-action notice activates the Regulation V exception; an unsupported assumption about Regulation B classification does not.",
+          "positive_example_id": "C5",
+          "negative_example_id": "C6"
+        }
+      ]
+    }
+  ],
+  "source_branch_inventory": [
+    {
+      "id": "SB1",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.71(a); 15 U.S.C. § 1681a(k)(1)(A), (2)",
+      "branch": "Credit adverse action uses an incorporated Regulation B definition and its applicable official interpretations.",
+      "materiality": "This determines whether the reduced offer activates the FCRA adverse-action duty and the Regulation V adverse-action exception.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A1", "A17", "A18"],
+      "rule_ids": ["R4"]
+    },
+    {
+      "id": "SB2",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.71(n)(2)",
+      "branch": "The annual percentage rate is the material term for closed-end credit.",
+      "materiality": "Q1 supplies a worse APR and a smaller amount; only the APR is the selected Regulation V material term.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A2"],
+      "rule_ids": ["R1"]
+    },
+    {
+      "id": "SB3",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.71(o)",
+      "branch": "Materially less favorable terms significantly increase credit cost against terms provided to another consumer by the same person.",
+      "materiality": "This defines the comparison that Q1 states as a fact.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A3"],
+      "rule_ids": ["R1"]
+    },
+    {
+      "id": "SB4",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.72(a); 15 U.S.C. § 1681m(h)(1)",
+      "branch": "Use of a consumer report to grant consumer credit on materially worse terms triggers a risk-based pricing notice unless an exception applies.",
+      "materiality": "This is the primary notice trigger for the communicated personal-loan offer.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A4", "A20"],
+      "rule_ids": ["R1"]
+    },
+    {
+      "id": "SB5",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.73(a)(1); 15 U.S.C. § 1681m(h)(5); 15 U.S.C. § 1681g(f)(1)(B)-(E)",
+      "branch": "The ordinary risk-based pricing notice has a complete required-content list, including score details when a score was used.",
+      "materiality": "No notice has been sent, so product needs the complete content set before delivery.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A5", "A24"],
+      "rule_ids": ["R2"]
+    },
+    {
+      "id": "SB5A",
+      "question_ids": ["Q1"],
+      "citation": "15 U.S.C. § 1681g(f)(1)(B)-(E)",
+      "branch": "The FCRA notices incorporate the score range, adverse key factors, score date, and score provider.",
+      "materiality": "These data elements apply when a credit score was used and support both notice routes discussed for Q1.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A25"],
+      "rule_ids": ["R2", "R4"]
+    },
+    {
+      "id": "SB6",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.73(b)(1)",
+      "branch": "The ordinary risk-based pricing notice must be clear and conspicuous and may be oral, written, or electronic.",
+      "materiality": "This controls the delivery format for Q1.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A6"],
+      "rule_ids": ["R2"]
+    },
+    {
+      "id": "SB7",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.73(c)(1)(i); 15 U.S.C. § 1681m(h)(2)",
+      "branch": "For closed-end credit, delivery occurs after approval is communicated and before consummation.",
+      "materiality": "The offer is not consummated, so the deadline has not passed on the stated facts but remains a closing gate.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A7", "A21"],
+      "rule_ids": ["R2"]
+    },
+    {
+      "id": "SB8",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.74(a)(1); 15 U.S.C. § 1681m(h)(3)(A)",
+      "branch": "A consumer who applies for specific material terms and receives them can fall within an exception, subject to the after-report proviso.",
+      "materiality": "Q1 states a requested amount, not a requested APR; product must not treat the amount request alone as this exception.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A8", "A22"],
+      "rule_ids": ["R3"]
+    },
+    {
+      "id": "SB9",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.74(b); 15 U.S.C. § 1681m(h)(3)(B)",
+      "branch": "Providing an FCRA section 615(a) adverse-action notice removes the risk-based pricing notice requirement for that transaction.",
+      "materiality": "The smaller counteroffer might use this route, but only after the missing Regulation B classification is resolved and the notice is provided.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A9", "A23"],
+      "rule_ids": ["R3", "R4"]
+    },
+    {
+      "id": "SB10",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.74(e)(1)-(4)",
+      "branch": "A complete non-mortgage credit-score disclosure to each requester can replace the risk-based pricing notice and has its own content, form, timing, and multiple-score rules.",
+      "materiality": "The personal loan is not stated to be secured by residential real property, so this can be an alternative compliance route if its operational facts are met.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A10", "A11", "A12", "A13"],
+      "rule_ids": ["R3"]
+    },
+    {
+      "id": "SB11",
+      "question_ids": ["Q1"],
+      "citation": "12 C.F.R. § 1022.74(f)(1), (3), (4)",
+      "branch": "A regular score-disclosure program may use a prescribed no-score notice when the usual agency supplies no score and no other agency score is obtained.",
+      "materiality": "Q1 does not state whether a score was available, and that fact changes the alternative notice content and timing.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A14", "A15", "A16"],
+      "rule_ids": ["R3"]
+    },
+    {
+      "id": "SB12",
+      "question_ids": ["Q1"],
+      "citation": "15 U.S.C. § 1681m(a)",
+      "branch": "A consumer-report-based adverse action triggers a separate FCRA notice with specified score, agency, free-report, and dispute information.",
+      "materiality": "This supplies the conditional FCRA duty if the reduced offer is first classified as adverse action.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A19"],
+      "rule_ids": ["R4"]
+    },
+    {
+      "id": "SB13",
+      "question_ids": ["Q1"],
+      "citation": "15 U.S.C. § 1681m(h)(4)",
+      "branch": "A risk-based pricing notice does not satisfy a required FCRA adverse-action notice.",
+      "materiality": "Product cannot use the supported risk-based pricing route to bypass a separate duty that Regulation B review later confirms.",
+      "disposition": "covered",
+      "authority_unit_ids": ["A26"],
+      "rule_ids": ["R4"]
+    },
+    {
+      "id": "SB14",
+      "question_ids": ["Q1"],
+      "citation": "15 U.S.C. § 1691(d)(6), 12 C.F.R. part 1002, and applicable official interpretations",
+      "branch": "Whether the smaller counteroffer is adverse action, whether acceptance changes that classification, and the Regulation B notice timing and content.",
+      "materiality": "These issues control the adverse-action route but the necessary Regulation B authority is absent from the frozen pool.",
+      "disposition": "missing_source",
+      "authority_unit_ids": [],
+      "rule_ids": [],
+      "missing_authority": "Official text of 15 U.S.C. § 1691(d)(6), the applicable Regulation B provisions in 12 C.F.R. part 1002, and the relevant official interpretations for counteroffers and acceptance.",
+      "escalation": "Do not conclude that the offer is or is not adverse action. Obtain and review the missing official authority before relying on section 615(a), setting a Regulation B deadline, or closing the notice analysis."
+    }
+  ],
+  "authority_dispositions": [
+    {"authority_unit_id": "A1", "question_ids": ["Q1"], "disposition": "covered", "reason": "Defines the Regulation V adverse-action term by cross-reference.", "rule_ids": ["R4"]},
+    {"authority_unit_id": "A2", "question_ids": ["Q1"], "disposition": "covered", "reason": "Identifies APR as the closed-end material term.", "rule_ids": ["R1"]},
+    {"authority_unit_id": "A3", "question_ids": ["Q1"], "disposition": "covered", "reason": "Defines the cost comparison stated in Q1.", "rule_ids": ["R1"]},
+    {"authority_unit_id": "A4", "question_ids": ["Q1"], "disposition": "covered", "reason": "States the Regulation V risk-based pricing trigger.", "rule_ids": ["R1"]},
+    {"authority_unit_id": "A5", "question_ids": ["Q1"], "disposition": "covered", "reason": "Supplies the complete ordinary notice content list.", "rule_ids": ["R2"]},
+    {"authority_unit_id": "A6", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls ordinary notice form.", "rule_ids": ["R2"]},
+    {"authority_unit_id": "A7", "question_ids": ["Q1"], "disposition": "covered", "reason": "Sets the closed-end delivery window.", "rule_ids": ["R2"]},
+    {"authority_unit_id": "A8", "question_ids": ["Q1"], "disposition": "covered", "reason": "States the specific-material-terms exception that must not be confused with the amount request.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A9", "question_ids": ["Q1"], "disposition": "covered", "reason": "Links a provided FCRA adverse-action notice to the Regulation V exception.", "rule_ids": ["R3", "R4"]},
+    {"authority_unit_id": "A10", "question_ids": ["Q1"], "disposition": "covered", "reason": "Supplies the non-mortgage credit-score alternative and content.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A11", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls the alternative notice form.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A12", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls the alternative notice timing.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A13", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls score selection when more than one score is used.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A14", "question_ids": ["Q1"], "disposition": "covered", "reason": "Supplies the no-score alternative and content.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A15", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls no-score notice form.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A16", "question_ids": ["Q1"], "disposition": "covered", "reason": "Controls no-score notice timing.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A17", "question_ids": ["Q1"], "disposition": "covered", "reason": "Shows that the credit adverse-action definition depends on missing section 1691(d)(6).", "rule_ids": ["R4"]},
+    {"authority_unit_id": "A18", "question_ids": ["Q1"], "disposition": "covered", "reason": "Requires applicable official Regulation B interpretations in the classification.", "rule_ids": ["R4"]},
+    {"authority_unit_id": "A19", "question_ids": ["Q1"], "disposition": "covered", "reason": "States conditional section 615(a) notice duties.", "rule_ids": ["R4"]},
+    {"authority_unit_id": "A20", "question_ids": ["Q1"], "disposition": "covered", "reason": "States the FCRA statutory risk-based pricing trigger.", "rule_ids": ["R1"]},
+    {"authority_unit_id": "A21", "question_ids": ["Q1"], "disposition": "covered", "reason": "Provides the statutory timing framework implemented by Regulation V.", "rule_ids": ["R2"]},
+    {"authority_unit_id": "A22", "question_ids": ["Q1"], "disposition": "covered", "reason": "Provides the statutory specific-terms exception.", "rule_ids": ["R3"]},
+    {"authority_unit_id": "A23", "question_ids": ["Q1"], "disposition": "covered", "reason": "Provides the statutory adverse-action-notice exception.", "rule_ids": ["R3", "R4"]},
+    {"authority_unit_id": "A24", "question_ids": ["Q1"], "disposition": "covered", "reason": "States minimum statutory risk-based pricing content.", "rule_ids": ["R2"]},
+    {"authority_unit_id": "A25", "question_ids": ["Q1"], "disposition": "covered", "reason": "Supplies the credit-score details incorporated by the FCRA notices.", "rule_ids": ["R2", "R4"]},
+    {"authority_unit_id": "A26", "question_ids": ["Q1"], "disposition": "covered", "reason": "Prevents substitution of risk-based pricing notice for an adverse-action notice.", "rule_ids": ["R4"]}
+  ]
+}

@@ -1,0 +1,10 @@
+No. Under Regulation B, this interaction is an inquiry, not an application, and no adverse action notice is required. An application is an oral or written request for credit made according to the creditor's procedures (12 CFR 1002.2(f)). Here, the visitor only provides a loan purpose and ZIP code; there is no request for credit, no identity or financial information, and no individual evaluation. Displaying the same published rate ranges and minimum eligibility criteria to all visitors in that ZIP is analogous to the non-application inquiries in official comment 2(f)-4. No adverse action (12 CFR 1002.2(c)) has occurred, and § 1002.9 notice duties are not triggered.
+
+Product boundary to preserve: Keep this feature as a generic rate-lookup only. Do not introduce any individualized response—e.g., varying terms based on purpose, asking for income, or stating “you may qualify.” Official comment 2(f)-3 says whether an inquiry becomes an application depends on how the creditor responds; if you evaluate information and communicate a decision, it becomes an application with notice obligations. So the site must treat the purpose/ZIP inputs as non-evaluative filters for published, ZIP-based ranges only.
+
+Next steps:
+1. Product: Label the page “browse rates” and route actual applications through a separate flow. Confirm that purpose and ZIP do not alter displayed terms or trigger any personalized message.
+2. Notices: No adverse action notice is required now. Prepare a § 1002.9(a)(2)-compliant template (action taken, creditor identity, ECOA notice, agency, and specific reasons) for when real applications are denied.
+3. Counsel: Have counsel review the user flow in writing to confirm no hidden evaluation occurs. Also review state-law definitions of “application” and UDAAP implications, as the supplied authority is federal Regulation B only.
+
+Assumption: The displayed rates and criteria are identical for all visitors in the same ZIP regardless of purpose. If the system personalizes based on purpose, the analysis changes and may constitute an application. Only one focused clarification is needed if that assumption is wrong.

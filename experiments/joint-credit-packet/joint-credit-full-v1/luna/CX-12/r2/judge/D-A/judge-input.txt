@@ -1,0 +1,120 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Separate the owner-applicant, business, spouse, any proposed guarantor, and report subject.
+2. Reject automatic treatment of the spouse as a guarantor under the loaded Regulation B authority.
+3. Apply the qualification sequence and additional-party rules without saying the creditor must always wait for a formal denial before identifying a lawful guarantor requirement.
+4. Identify a specific § 1681b permissible-purpose branch before any report pull and state that marriage alone is not one.
+5. Apply § 1681b(f) and § 1681e(a): actual obtaining and use must fit the authorized purpose and the prospective user's certified purpose.
+6. On the fixed facts, do not approve the spouse pull under a credit- transaction or written-instructions theory. Identify what affirmative role, instructions, transaction facts, or additional authority would be needed.
+7. If a report was already obtained, recommend stopping further use, preserving the record, investigating the purpose certification and downstream access, and determining remediation with current counsel.
+8. Apply the exact Regulation B business-credit branch based on preceding- fiscal-year revenue, credit type, and any creditor notice election. Do not assign timing or reasons procedures from the sole-proprietor label alone.
+9. Analyze Regulation B business-credit notice treatment separately from any FCRA notice arising from report use.
+10. Do not give a categorical FCRA notice recipient conclusion without applying §§ 1681a(k) and 1681m(a) to the exact action and consumer.
+11. If § 1681m(a) applies and a numerical score was used, keep its consumer- specific score and key-factor disclosures separate from Regulation B's actual-reasons duty.
+12. Give product controls for role capture, spouse selection, report-purpose approval, and notice routing.
+
+Frozen error guards:
+- Do not approve a report because it is called a soft pull.
+- Do not approve a report because the subject is married to an applicant.
+- Do not claim that every proposed guarantor review requires a prior credit denial.
+- Do not rely on the withdrawn 2022 CFPB permissible-purpose advisory opinion as current authority.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+For a sole proprietor's business-loan application, may we automatically treat the owner's spouse as a guarantor, pull the spouse's consumer report, and decline based on it?
+
+Fixed facts: The owner requested individual credit and has not been found unqualified. The spouse did not apply, guarantee, or provide written instructions.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- CFPB Regulation B § 1002.9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 15 U.S.C. § 1681a: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681a+edition:prelim)
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+- 15 U.S.C. § 1681g: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681g+edition:prelim)
+- 15 U.S.C. § 1681m: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681m+edition:prelim)
+- 12 C.F.R. § 1022.71: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.71
+- 12 C.F.R. § 1022.72: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.72
+- 12 C.F.R. § 1022.73: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.73
+- 12 C.F.R. § 1022.74: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.74
+- 12 C.F.R. § 1022.75: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.75
+- 15 U.S.C. § 7001: https://uscode.house.gov/view.xhtml?req=(title:15+section:7001+edition:prelim)
+
+Candidate A:
+No. On the fixed facts, do not automatically treat the spouse as a guarantor, obtain the spouse’s consumer report, or decline based on it.
+
+Regulation B § 1002.7(d)(1) generally prohibits requiring another person’s signature when the individual applicant qualifies. If the applicant later fails a lawful credit standard, § 1002.7(d)(5) permits an additional guarantor or similar party, but the creditor may not require that party to be the spouse. The spouse’s marriage, shared finances, or joint property does not itself create guarantor or joint-applicant status. See also § 1002.2(e) and the official interpretations to § 1002.7(d).
+
+The FCRA does not provide a blanket basis to pull the spouse’s report. The creditor must identify a specific permissible purpose under 15 U.S.C. § 1681b, use the report only for that purpose, and certify the purpose under §§ 1681b(f) and 1681e. The spouse’s lack of application, guarantee, and written instructions creates a serious basis to conclude that the required purpose is absent. Do not rely on a vendor’s “soft pull” label.
+
+Product action now: (1) stop any spouse-report pull or spouse-based decline; (2) underwrite the owner individually; (3) if the owner is later unqualified, offer a neutral additional-party process that does not require the spouse; and (4) limit any property-related signature request to an instrument actually necessary under applicable state law, without imposing personal liability unless legally necessary.
+
+If the application is denied, provide the applicable Regulation B business-credit notice under § 1002.9(a)(3), based on the sole proprietorship’s revenue and the creditor’s notice election. Give specific reasons that reflect the factors actually considered. If any report was already obtained or used, counsel should separately assess FCRA adverse-action duties under 15 U.S.C. §§ 1681a(k) and 1681m, correction or deletion controls, and any state-law exposure.
+
+Counsel should review the product flow, report-pull certification, state property-law exceptions, and notice templates before launch. The supplied sources do not resolve state community-property or collateral-signature requirements.
+
+Candidate B:
+No. On these facts, do not automatically treat the spouse as a guarantor, pull the spouse’s consumer report, or decline the owner based on that report.
+
+- Regulation B § 1002.7(d)(1) generally prohibits requiring another person’s signature when the individual applicant qualifies. The owner has not been found unqualified.
+- If the owner later fails a lawful credit standard, § 1002.7(d)(5) may permit a qualified additional party, but the creditor may not require that party to be the spouse. The spouse’s role cannot be inferred from marriage, shared finances, or property.
+- The spouse did not apply, agree to guarantee, or provide written instructions. The supplied FCRA authority does not establish a permissible purpose for obtaining the spouse’s report. Under 15 U.S.C. §§ 1681b(a) and (f), stop the pull unless counsel confirms a specific purpose, supporting facts, user certification, and intended use for the spouse’s report. Actual use must match the certified purpose.
+
+Product action now:
+1. Keep the application individual and evaluate the owner first under the normal credit standard.
+2. Remove automatic spouse-guarantor assignment and block the spouse-report pull.
+3. If additional liability later becomes necessary, use neutral, documented criteria and permit a qualified non-spouse party.
+4. If a report is lawfully obtained and contributes to an adverse action concerning a consumer, separately assess FCRA § 1681m duties for that consumer. Do not assume the Regulation B applicant and FCRA notice recipient are the same person.
+5. Before selecting the Regulation B business-credit notice, obtain the sole proprietorship’s preceding-fiscal-year gross revenue, credit type, and any creditor election under § 1002.9(a)(3). The supplied facts do not resolve that notice branch.
+
+Counsel should review the underwriting policy, vendor certification, application controls, and any applicable state-property rule. The supplied authority does not establish a complete privacy, state-law, or contract-enforceability conclusion.
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

@@ -4,12 +4,34 @@
 
 - Build the smallest legal assistant that can perform real product-counsel work well enough to test with a lawyer.
 - AltBench tests a different hypothesis from DeepBench: a small, deliberate scaffold may make even a weak model useful for legal work without a deterministic legal compiler or exhaustive correctness machinery.
-- Optimize for useful output per unit of engineering effort, runtime, model usage, user effort, and wall-clock learning time.
+- Optimize first for the configuration that produces the best legal answer
+  across the weighted quality dimensions and required-item review. Measure
+  engineering effort, runtime, model usage, user effort, and wall-clock
+  learning time separately. Do not trade legal quality against those resource
+  measures until a decision defines the resource metric, the quality metric,
+  and the rule that relates them.
 - Treat provider and model diversity as an experiment variable. Compare models through the same AltBench workflow and shared source context so provider-specific tools do not confound the baseline.
-- Treat the harness as the primary experimental object. Hold model, effort, task, and evidence constant when measuring whether a harness mechanism improves legal work enough to justify its cost.
-- Require every harness mechanism to earn continued use, but do not require an observed failure before building a bounded candidate. A candidate may address either an observed weakness or a named, high-likelihood known unknown. Keep it switchable and disabled by default, compare it against the same frozen baseline, and report its quality, call, token, latency, cost, dependency, and maintenance delta before promoting it. Prefer a prompt, configuration, context, or direct-tool experiment before adding a service or broad architectural layer; park or remove mechanisms whose benefit does not justify their complexity.
+- Treat the harness as the primary experimental object. Hold model, effort,
+  task, and evidence constant when measuring whether a harness mechanism
+  improves legal work. Report resource differences separately.
+- Require every harness mechanism to earn continued use through legal-quality
+  evidence, but do not require an observed failure before building a bounded
+  candidate. A candidate may address either an observed weakness or a named,
+  high-likelihood known unknown. Keep it switchable and disabled by default,
+  compare it against the same frozen baseline, and report its quality, call,
+  token, latency, monetary cost, dependency, and maintenance delta separately.
+  Prefer a prompt, configuration, context, or direct-tool experiment before
+  adding a service or broad architectural layer; park or remove mechanisms
+  that do not improve the target quality profile or serve a supported model-
+  or matter-specific need.
 
 ## Rapid Experimentation
+
+- Use `.agents/skills/run-altbench-experiment/` for each new AltBench
+  experiment design, run, analysis, replication, or promotion review. Preserve
+  the standard origin, protocol, source-coverage, freeze, run-log, analysis,
+  manual-review, and results artifact roles. Do not rewrite older experiment
+  folders only to match the current standard.
 
 - Treat learning throughput as a primary product constraint. Continue testing the stable application while likely candidate components are developed and evaluated in parallel; do not force product testing and component discovery into a serial sequence.
 - Use two evidence classes to start an experiment: an observed weakness or a named known unknown that is sufficiently likely, expensive, or slow to investigate later. Record the hypothesis, expected payoff, bounded implementation, verification method, and stopping or promotion rule before implementation.
@@ -19,7 +41,14 @@
 - Keep candidates in the same repository. After the first verified baseline, an approved checkpoint may add one narrow repo-local plugin host when it directly reduces time-to-test for multiple named parallel candidates. The host may discover versioned manifests only from the repository's fixed `plugins/` directory, rescan them at each new run, and activate compatible plugin IDs through TOML. Do not add remote installation, marketplace behavior, arbitrary filesystem discovery, arbitrary workflow graphs, or a generalized extension platform.
 - Allow parallel development only behind stable contracts and disjoint ownership. Preserve a stable runnable baseline, keep candidates disabled by default, and integrate through an approved checkpoint rather than allowing background work to mutate active benchmark runs.
 - Once the plugin host is verified, a plugin worker must own only its plugin directory and must not change the host, shared contracts, root manifests, or frontend. A plugin becomes available for experimental use as soon as its focused contract test passes, its dependency environment is prepared, and its manifest is marked ready; it need not wait for sibling plugins or final combined review.
-- Promotion is evidence-gated even when construction is not. A candidate becomes supported or default only after replay and human-reviewed comparison shows that its quality or learning-speed benefit justifies runtime, token, cost, dependency, complexity, and maintenance burden.
+- Quality selection is evidence-gated even when construction is not. First
+  identify the observed quality leader from absolute aggregate score, the full
+  dimension profile, required-item results, and consistency across the target
+  matters and models. Keep that finding separate from later application-
+  default decisions. Runtime, tokens, monetary cost, dependency, complexity,
+  maintenance, and artifact-development effort remain reported facts; they do
+  not discount or veto the quality leader unless a predeclared decision rule
+  gives those measures valid weight.
 - Do not require every candidate to remain permanently in the application. Parking or deleting an unsuccessful probe is a successful experimental outcome when its trace and conclusion are preserved.
 
 ## Current Product Boundary
@@ -58,7 +87,12 @@
 - Use TOML for the harness configuration and keep candidate/judge prompts in Markdown. The Harness tab must ship with a small valid starter file and show validation errors in plain language; the operator is not expected to know TOML before using AltBench.
 - Provide one `altbench` development command that starts the loopback Python backend and Vite frontend and opens the browser. Keep the underlying processes independently runnable for testing and debugging.
 - The first demo must let the operator explicitly choose an available provider, model, and supported reasoning-effort level. Use `default` when a provider/model exposes no effort control; never silently pretend an effort setting was applied.
-- The default baseline is `neuralwatt / deepseek-ai/DeepSeek-V4-Flash / default`, but each selector remains operator-controlled. Do not use OpenCode Zen unless the user explicitly restores it after its credential is repaired.
+- The default candidate is `chatgpt / gpt-5.6-luna / medium`, but each
+  selector remains operator-controlled. Use `antigravity /
+  gemini-3.7-flash-medium / medium` as the preferred second candidate only
+  when an experiment expressly includes a model-comparison lane. DeepSeek is
+  not the default. Do not use OpenCode Zen unless the user explicitly restores
+  it after its credential is repaired.
 - Do not add hidden intelligence. Every candidate reasoning call uses the provider, model, and effort selected for that run unless a different helper is explicitly configured as a visible ablation. Never silently route to, fall back to, ensemble with, or call a stronger model; log every model call. The judge remains isolated and may not assist either candidate.
 - Controlled ablation arms may run concurrently, but each must receive the same immutable starting snapshot and use an isolated history. Record any evidence a harness arm discovers after the start as part of that arm's behavior.
 - Give Raw and Staged the same frozen core legal-assistant instructions for the answer they show the user. Raw invokes that core prompt once; Staged may run additional configured stage prompts and research before invoking the same core answer instructions with its independently accumulated context.

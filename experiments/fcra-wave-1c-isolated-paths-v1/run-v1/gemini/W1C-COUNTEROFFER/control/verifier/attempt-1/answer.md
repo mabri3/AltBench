@@ -1,0 +1,18 @@
+# ISSUE LEDGER: AUDIT OF STORED DRAFT
+
+### 1. Material Legal & Statutory Classification Errors
+* **Erroneous Exclusion of FCRA § 615(a) Adverse Action:** The draft incorrectly concludes that no FCRA adverse action notice is required because the consumer accepted the counteroffer. Under 15 U.S.C. § 1681a(k)(1)(B)(iv) (Authority A2), adverse action includes any determination made in connection with an application that is adverse to the consumer's interests. Unlike Regulation B (12 C.F.R. § 1002.2(c)(1)(i)), consumer acceptance does not extinguish an FCRA adverse action caused in whole or in part by a consumer report (15 U.S.C. § 1681m(a) [A3]; see also Aids R1, C5).
+* **Failure to Apply Regulation V Adverse Action Exception (12 C.F.R. § 1022.74(b)):** The draft treats the standard Risk-Based Pricing (RBP) notice under 12 C.F.R. § 1022.72 as mandatory. However, under 12 C.F.R. § 1022.74(b) (Authority A20), providing an FCRA § 615(a) adverse action notice exempts the creditor from providing a separate RBP notice. Delivering the required FCRA notice before consummation satisfies notice duties without requiring a redundant RBP notice (Aid C19, P2).
+* **Incorrect Citation for Credit Score Disclosure:** The draft cites "12 C.F.R. § 1022.73(a)(2)" for RBP credit score disclosures. Under Regulation V, credit score disclosures are governed by 12 C.F.R. § 1022.73(a)(1)(ix) (Authority A16), and under the FCRA by 15 U.S.C. § 1681m(a)(2) and § 1681g(f)(1) (Authorities A4, A7).
+* **Miscalibrated Exception Program Recommendation:** In Section 4, the draft recommends evaluating the exception under 12 C.F.R. § 1022.74(d). Section 1022.74(d) applies exclusively to credit secured by 1–4 units of residential real property. For this unsecured personal loan product, the relevant credit score disclosure exception is 12 C.F.R. § 1022.74(e) (Authorities A21, A27–A29; Aid C8).
+
+### 2. Timing & Notice-Content Errors
+* **Incorrect Notice Trigger & Gating:** Section 2 directs the product team to deliver an RBP notice before consummation under § 1022.73(c)(1)(i). Because the report-caused reduction in amount and higher APR triggers FCRA § 615(a), the primary pre-consummation delivery requirement is the FCRA adverse action notice (containing § 1681m(a)(2) credit score details), which concurrently invokes the § 1022.74(b) exception.
+* **Key Factor Count Limits:** The draft vaguely cites "top 4–5 key negative factors." Under 15 U.S.C. § 1681g(f)(1)(C), (f)(9) (Authorities A7, A10) and 12 C.F.R. § 1022.73(a)(1)(ix)(D) (Authority A16), key factors are strictly capped at four, unless the number of inquiries is a key factor, in which case it may be included as a fifth factor.
+
+### 3. Product-Control & Evidence Preservation Gaps
+* **Omission of Permissible Purpose Audit Trail:** The draft fails to include preservation of permissible purpose documentation under 15 U.S.C. § 1681b(a)(3)(A) (Authorities A24, A25; Aids R8, P5), which requires establishing and recording the specific extension-of-credit purpose before report retrieval.
+* **Notice Delivery Evidence Misalignment:** Product gating in Section 4 is configured to track RBP delivery rather than FCRA § 615(a) adverse action notice delivery and score payload verification.
+
+### 4. Unsupported Assertions / Outside-Packet Authority
+* **Unsupplied Citations:** The draft cites 12 C.F.R. § 1002.12(b) (Reg B 25-month record retention), Truth in Lending Act / Regulation Z closed-end disclosure timing, and specific Model Forms (Form H-6 / H-1), none of which are contained in or verified by the supplied authority packet.

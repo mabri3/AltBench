@@ -1,0 +1,11 @@
+Required notice: The creditor must send a written adverse-action notice because the consumer did not expressly accept or use the counteroffer. See 12 C.F.R. § 1002.9(a)(1)(iv). The June 1 message was not a compliant combined counteroffer/adverse-action notice because it omitted the required adverse-action content.
+
+Deadlines:
+- The completed application was received May 10. The initial action-notification deadline was June 9, 2026, under § 1002.9(a)(1)(i). The June 1 counteroffer was timely, but its content was incomplete.
+- Because the counteroffer was not accepted or used, the outside deadline for the adverse-action notice was August 30, 2026—90 days after the June 1 notification. The period runs from the counteroffer notification date, not the June 15 expiration date. See § 1002.9(a)(1)(iv).
+
+The written notice must state the action taken; identify the creditor by name and address; include the required ECOA notice; and either state the specific principal reasons or explain the right to request those reasons within 60 days. If the notice uses the request-reasons option, it must provide the contact name, address, and telephone number, and the creditor must provide the reasons within 30 days after a timely request. See § 1002.9(a)(2), (b)(1)-(2). The reason should accurately state the factor actually considered, such as that the requested payment was too high relative to verified income. Do not use a generic policy or score reason unless it was actually considered.
+
+The offer did not have to remain open for 90 days. The official interpretation of § 1002.9(a)(1), comment 5, says no particular counteroffer period is required. The June 15 expiration was therefore not prohibited by the supplied Regulation B authority.
+
+Product and operations should send the compliant notice as soon as possible and no later than August 30; preserve the application, underwriting, counteroffer, expiration, delivery, and notice records; and review similar counteroffers. Retain the relevant records for at least 25 months after notification under § 1002.12(b)(1). Counsel should confirm the notice wording and the corrective-notice treatment.

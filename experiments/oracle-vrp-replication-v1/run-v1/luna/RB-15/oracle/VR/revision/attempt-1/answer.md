@@ -1,0 +1,10 @@
+Neither company may use the routing rule. The partner lender is a creditor under 12 C.F.R. § 1002.2(l) because it regularly participates in credit decisions and sets credit terms. The marketplace is also a creditor for § 1002.4(a) because it regularly selects lenders to which credit requests may be made. Both companies knew and approved the rule before use, so the stated knowledge limitation in § 1002.2(l) does not protect the marketplace.
+
+Section 1002.4(a) prohibits a creditor from discriminating against an applicant on a prohibited basis in any aspect of a credit transaction. Race is a prohibited basis under § 1002.2(z), and discrimination means treating an applicant less favorably under § 1002.2(n). The rule gives similarly situated Black applicants only a higher-price lender while giving White applicants a lower-price offer. This is direct race-based disparate treatment in routing and pricing. The official interpretation of § 1002.4(a) confirms that such treatment is unlawful, including when it occurs through application procedures or other credit practices. The silent screens and lack of explanation do not cure the conduct. The supplied facts do not establish a separate § 1002.4(b) statement violation because that provision concerns oral or written statements and visual images.
+
+Immediate product action:
+1. Disable the rule and related configurations or experiments.
+2. Stop direct use of race. Avoid indirect use as a prudent control unless counsel approves a lawful purpose.
+3. Preserve the rule, approvals, logs, applicant data, and offer records.
+4. Identify affected applicants and transactions for counsel’s remediation review.
+5. Have counsel assess any notice duties; the supplied excerpts do not resolve them. Do not relaunch replacement logic until counsel reviews it. These last controls are prudent recommendations, not specific requirements stated in the supplied authority.

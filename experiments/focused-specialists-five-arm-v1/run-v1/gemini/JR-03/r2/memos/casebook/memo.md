@@ -1,0 +1,7 @@
+1. Controlling Roles & Branch: Joint applicants (Applicant A and Applicant B). Controlling branch is establishing joint intent at the time of application under Regulation B (§ 1002.7(d)).
+
+2. Rule & Application: Regulation B requires retained, contemporaneous evidence of each party's intent to apply jointly at application. It does not mandate a specific electronic signature or single electronic control; a distinct affirmative act suffices. Applicant B's authenticated verbal election of joint intent—recorded with identity, statement, timestamp, and application ID prior to evaluation or decision—satisfies the joint-intent requirement without requiring a separate e-signature.
+
+3. Material Errors & Irrelevant Branches to Avoid: Do not state that Regulation B mandates an e-signature. Do not confuse joint-intent affirmation with data-accuracy verification or joint-asset ownership. Avoid inapplicable branches regarding individual applicant qualification, spousal guarantor requirements, or property-access security instruments.
+
+4. Concrete Product Controls & Lawyer Follow-Up: Product must preserve the authenticated call record, timestamp, identity verification, and joint-intent audit trail in the permanent loan file. Counsel must verify state-law evidentiary sufficiency and confirm documented permissible purpose prior to pulling consumer reports on B.

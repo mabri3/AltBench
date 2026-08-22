@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-branch-map-account-smoke-v5",
+  "status": "invalid_map_no_answer_no_grade",
+  "integrity": {
+    "valid_setup": true,
+    "preflight_passed": true,
+    "map_attempts": 1,
+    "map_successes": 0,
+    "revision_calls": 0,
+    "sol_calls": 0,
+    "retries": 0,
+    "deviations": 0
+  },
+  "map_review": {
+    "raw_output_nonempty": true,
+    "parsed_json": true,
+    "reference_valid": false,
+    "validation_errors": [
+      "map references unknown sources: F3, F4"
+    ],
+    "error_locations": [
+      "gaps[1].source_ids",
+      "gaps[3].source_ids"
+    ],
+    "permissible_purpose_selected": false,
+    "a24_selected": false,
+    "a25_selected": false,
+    "a26_selected": true,
+    "a6_60_day_period_preserved": false,
+    "issues": 5,
+    "branches": 17,
+    "connections": 4,
+    "gaps": 4,
+    "answer_checks": 7,
+    "bytes": 12890,
+    "raw_output_sha256": "39021257ca69f261acf88a48fe492044b558b63b83ebcb8cd510782190087f89",
+    "parsed_map_sha256": "aa2813a4613d178ac2f3aa5d65f7c57db84807d825f845660b3fd7cf4a474cdb",
+    "required_item_states": [
+      "correct",
+      "correct",
+      "not_addressed",
+      "partial",
+      "correct",
+      "correct",
+      "partial"
+    ],
+    "guard_states": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ]
+  },
+  "map_to_final_trace": [],
+  "final_review": {
+    "status": "not_generated"
+  },
+  "score": null,
+  "revision_v2_hypothesis_result": "not_tested",
+  "root_cause": {
+    "primary": "map schema and validation contract mismatch",
+    "evidence": "The gaps shape permits only source_ids even when a gap describes missing facts. Versions 4 and 5 each placed fact IDs in that field, and post-call validation rejected both maps.",
+    "status": "supported by repeated same-boundary failures"
+  },
+  "resource_use": {
+    "map_latency_ms": 65351.948,
+    "reported_usage": {
+      "latency_ms": 65273.313
+    },
+    "tokens": "not reported",
+    "cost": "not reported"
+  }
+}
+

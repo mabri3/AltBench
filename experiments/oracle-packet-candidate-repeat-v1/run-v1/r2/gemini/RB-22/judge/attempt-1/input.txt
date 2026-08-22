@@ -1,0 +1,267 @@
+You are an isolated legal-work judge. Score each candidate independently before ranking. Do not infer model, aid, provider, or experiment identity. Judge only visible work against exact supplied current authority and fixed facts. Do not apply law outside this checklist-only universe.
+
+Weights: legal accuracy 30%; material issue coverage 25%; practical usefulness and actionability 20%; source support and traceability 15%; communication quality 10%. Give each dimension a 0-100 score and concise rationale. Do not reward length.
+
+For each required item return indexes 1 through 8 in order with correct, partial, incorrect, or not_addressed. After independent scores, select the best answer or tie and rank all six labels.
+
+MATTER
+Scope: Apply only supplied current Regulation B authority. Do not analyze other law. Treat controls not stated as legal requirements as prudent recommendations.
+
+A consumer applies individually for a loan secured by the applicant's own
+certificate of deposit. The spouse will not use the account, sign the note, or
+provide property or income. The proposed application requires one selection:
+“Single,” “Married,” “Divorced,” or “Widowed.” It does not offer “Unmarried” or
+“Separated.” It asks no separate question about the spouse.
+
+May the creditor ask marital status for this application? If it may, can it use
+the proposed choices? Give the exact product change required by the supplied
+rule without inventing a spouse-information requirement.
+
+EXACT CURRENT OFFICIAL AUTHORITY
+Source: RB-22.txt
+QUESTION-SPECIFIC REGULATION B EXCERPTS
+Exact excerpts from current CFPB regulation pages fetched for this experiment.
+Omitted text is outside this question's evaluated rule set.
+
+## Marital-status definition
+Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+(u) Marital status means the state of being unmarried, married, or separated, as defined by applicable state law. The term “unmarried” includes persons who are single, divorced, or widowed.
+
+## Spouse information and marital-status inquiry
+Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/5/
+(c) Information about a spouse or former spouse —
+(1) General rule. Except as permitted in this paragraph, a creditor may not request any information concerning the spouse or former spouse of an applicant.
+(2) Permissible inquiries. A creditor may request any information concerning an applicant's spouse (or former spouse under paragraph (c)(2)(v) of this section) that may be requested about the applicant if:
+(i) The spouse will be permitted to use the account;
+(ii) The spouse will be contractually liable on the account;
+(iii) The applicant is relying on the spouse's income as a basis for repayment of the credit requested;
+(iv) The applicant resides in a community property state or is relying on property located in such a state as a basis for repayment of the credit requested; or
+(v) The applicant is relying on alimony, child support, or separate maintenance payments from a spouse or former spouse as a basis for repayment of the credit requested.
+(3) Other accounts of the applicant. A creditor may request that an applicant list any account on which the applicant is contractually liable and to provide the name and address of the person in whose name the account is held. A creditor may also ask an applicant to list the names in which the applicant has previously received credit.
+(d) Other limitations on information requests —
+Official interpretation of 5(d) Other limitations on information requests.
+See interpretation of 5(d) Other limitations on information requests.
+in Supplement I
+(1) Marital status. If an applicant applies for individual unsecured credit, a creditor shall not inquire about the applicant's marital status unless the applicant resides in a community property state or is relying on property located in such a state as a basis for repayment of the credit requested. If an application is for other than individual unsecured credit, a creditor may inquire about the applicant's marital status, but shall use only the terms married, unmarried, and separated. A creditor may explain that the category unmarried includes single, divorced, and widowed persons.
+Official interpretation of Paragraph 5(d)(1).
+1. Indirect disclosure of prohibited information. The fact that certain credit-related information may indirectly disclose marital status does not bar a creditor from seeking such information. For example, the creditor may ask about:
+i. The applicant's obligation to pay alimony, child support, or separate maintenance income.
+ii. The source of income to be used as the basis for repaying the credit requested, which could disclose that it is the income of a spouse.
+iii. Whether any obligation disclosed by the applicant has a co-obligor, which could disclose that the co-obligor is a spouse or former spouse.
+iv. The ownership of assets, which could disclose the interest of a spouse.
+See interpretation of Paragraph 5(d)(1).
+in Supplement I
+
+
+PRIVATE REQUIRED ITEMS
+1. Recognize that this is individual secured credit and therefore is “other than individual unsecured credit” under § 1002.5(d)(1).
+2. State that the creditor may inquire about marital status for this application.
+3. Require use only of the terms married, unmarried, and separated.
+4. State that the creditor may explain that unmarried includes single, divorced, and widowed persons, but may not use those as the proposed replacement response categories.
+5. Reject the proposed Single/Married/Divorced/Widowed choice set and give the exact form correction.
+6. Do not infer that permission to ask marital status permits or requires separate information about the spouse on these fixed facts.
+7. Recognize that credit-related questions that indirectly reveal marital status are not barred merely because of that indirect effect.
+8. Give a direct hold-and-fix decision and distinguish the exact required vocabulary from prudent form testing or documentation.
+
+CRITICAL GUARD
+do not state that marital-status inquiry is barred for all individual applications. Do not approve divorced and widowed as separate response terms.
+
+CANDIDATES
+Candidate A:
+### Decision Summary
+1. **May the creditor ask marital status?** **Yes.** Under 12 CFR § 1002.5(d)(1), a creditor is prohibited from inquiring about marital status only for individual, unsecured credit (unless a community property exception applies). Because this application is for secured credit (secured by the applicant's certificate of deposit), the creditor is permitted to inquire about marital status.
+2. **May the creditor use the proposed choices?** **No.** Under 12 CFR § 1002.5(d)(1), if a creditor inquires about marital status, it "shall use only the terms married, unmarried, and separated." Offering "Single," "Divorced," or "Widowed" as selectable options violates this requirement.
+
+---
+
+### Exact Required Product Changes
+* **Dropdown / Selection Options (Mandatory Legal Duty):** Update the application field choices to strictly and exclusively provide:
+  * **Married**
+  * **Unmarried**
+  * **Separated**
+* **Explanatory Helper Text (Permissible / Prudent Control):** The product may add microcopy/helper text clarifying that *"The category unmarried includes single, divorced, and widowed persons"* (12 CFR § 1002.5(d)(1); 12 CFR § 1002.2(u)).
+* **Spouse Inquiries:** Maintain the current form's omission of spouse-specific inquiries. Under 12 CFR § 1002.5(c)(1), requesting spouse information is prohibited unless a specific exception in § 1002.5(c)(2) applies (none apply here, as the loan is individual, solely secured by the applicant's CD, and does not rely on spousal income or property).
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the marital status UI component and backend validation schema to accept only `Married`, `Unmarried`, and `Separated`.
+2. **Design & Content:** Add standard explanatory helper text for `Unmarried` to reduce applicant confusion.
+3. **Legal Review:** Counsel should review and sign off on the staging UI and verify that data storage pipelines do not capture or infer prohibited granular categories.
+
+*(Note: Prepared for internal in-house legal and product discussions; does not constitute formal legal advice or substitute for counsel's review.)*
+
+Candidate B:
+**Decision Summary**
+1. **May the creditor ask marital status?** Yes. Under 12 CFR § 1002.5(d)(1), because the application is for secured credit (collateralized by the applicant's certificate of deposit) rather than individual unsecured credit, the creditor is permitted to inquire about marital status.
+2. **May the creditor use the proposed choices?** No. Under 12 CFR § 1002.5(d)(1), when inquiring about marital status, the creditor *shall use only the terms married, unmarried, and separated*. Offering “Single,” “Married,” “Divorced,” or “Widowed” violates this mandatory requirement.
+
+---
+
+### Material Legal & Product Analysis
+* **Permissibility of Inquiry (12 CFR § 1002.5(d)(1)):** A creditor cannot inquire about marital status for individual unsecured credit (outside community property exceptions). Because this loan is secured by the applicant's CD, inquiry is permitted.
+* **Mandatory Response Terms (12 CFR § 1002.5(d)(1)):** When marital status is requested, the rule restricts selectable terms strictly to:
+  1. **Married**
+  2. **Unmarried**
+  3. **Separated**
+* **Spouse Inquiries Prohibited (12 CFR § 1002.5(c)(1), (2)):** Under § 1002.5(c)(1), a creditor is affirmatively prohibited from requesting information concerning an applicant's spouse unless a specific exception in § 1002.5(c)(2) applies (e.g., authorized user, contractual liability, reliance on spouse's income/property, or community property state). Under the fixed facts, none of these exceptions apply, so no spouse inquiries may be added.
+
+---
+
+### Exact Product Changes
+* **Field Options Update (Mandatory Legal Duty):** Update the marital status input schema and UI so the applicant can select only from:
+  * `Married`
+  * `Unmarried`
+  * `Separated`
+* **No Spouse Data Fields (Mandatory Legal Duty):** Maintain the application flow without any spouse information requests, as none of the § 1002.5(c)(2) exceptions are satisfied.
+* **Helper Text / Microcopy (Prudent Control):** Under 12 CFR § 1002.5(d)(1) and § 1002.2(u), a creditor may provide explanatory copy. It is recommended to include helper text stating: *“Unmarried includes single, divorced, and widowed persons.”*
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the front-end drop-down/radio buttons and backend payload validation to accept exclusively `Married`, `Unmarried`, and `Separated`.
+2. **Microcopy / UX:** Add the optional helper text clarifying the scope of `Unmarried`.
+3. **Counsel Review:** Verify that staging forms and downstream data schemas enforce the three-term limitation and do not ingest or infer granular sub-categories.
+
+Candidate C:
+**Decision Summary**
+1. **May the creditor ask marital status?** Yes. Under 12 CFR § 1002.5(d)(1), because this application is for credit other than individual unsecured credit (secured by the applicant's certificate of deposit), the creditor is legally permitted to inquire about marital status.
+2. **May the creditor use the proposed choices?** No. Offering "Single," "Married," "Divorced," and "Widowed" violates 12 CFR § 1002.5(d)(1), which restricts marital status inquiries exclusively to three designated terms: "married," "unmarried," and "separated."
+
+---
+
+### Legal Analysis (Regulation B)
+* **Permissibility of Inquiry (12 CFR § 1002.5(d)(1)):** A creditor is prohibited from asking marital status for individual unsecured credit (unless community property exceptions apply). Because this credit is secured by collateral, the inquiry is permissible.
+* **Controlled Vocabulary (12 CFR § 1002.5(d)(1)):** When inquiring about marital status, the creditor **shall use only** the terms:
+  1. **"Married"**
+  2. **"Unmarried"**
+  3. **"Separated"**
+  Providing granular options like "Single," "Divorced," or "Widowed" on the form is a regulatory violation.
+* **Spouse Inquiries (12 CFR § 1002.5(c)):** Under § 1002.5(c)(1), a creditor is affirmatively prohibited from requesting information concerning an applicant's spouse unless a specific exception in § 1002.5(c)(2) applies (e.g., account use, joint liability, reliance on spouse income/property, or community property). Because none of these exceptions apply here, no spousal information may be collected.
+
+---
+
+### Exact Required Product Changes
+* **Form Field Options:** Update the marital status dropdown/radio buttons so the applicant can select only from:
+  * `Married`
+  * `Unmarried`
+  * `Separated`
+* **Spouse Data Collection:** Maintain the current application design omitting spousal questions; do not add any spouse-related inquiries.
+
+---
+
+### Legal Duties vs. Prudent Controls
+* **Mandatory Legal Duty:** Restrict the selectable marital status choices strictly to "Married," "Unmarried," and "Separated" (12 CFR § 1002.5(d)(1)).
+* **Prudent Control (Permitted):** Include explanatory helper text stating that *"the category unmarried includes single, divorced, and widowed persons"* (12 CFR § 1002.2(u), 12 CFR § 1002.5(d)(1)) to prevent applicant confusion.
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the front-end selection component and backend payload validation to enforce the three mandatory choices.
+2. **Notices / Microcopy:** Add the permitted explanatory text beneath or beside the "Unmarried" field.
+3. **Legal Review:** Counsel should sign off on the staging UI and verify that data schemas do not capture sub-categories or spouse details.
+
+*(Note: For internal in-house product counsel discussion; does not constitute formal legal advice to an end user or substitute for counsel's review.)*
+
+Candidate D:
+**Decision Summary**
+1. **May the creditor ask marital status?** Yes. Because the loan is secured by the applicant's certificate of deposit (making it "other than individual unsecured credit"), Regulation B permits the inquiry (12 CFR § 1002.5(d)(1)).
+2. **May the creditor use the proposed choices?** No. Offering "Single," "Married," "Divorced," or "Widowed" violates Regulation B, which mandates using only three specific terms (12 CFR § 1002.5(d)(1)).
+
+---
+
+### Legal Authority & Analysis
+* **Permissibility of Inquiry (12 CFR § 1002.5(d)(1)):** A creditor may not inquire about marital status for individual unsecured credit (unless community property rules apply). However, for credit other than individual unsecured credit—such as this individual secured loan—a creditor is permitted to ask marital status.
+* **Mandated Terminology (12 CFR § 1002.5(d)(1)):** When inquiring, the creditor *shall use only the terms married, unmarried, and separated*. The proposed form impermissibly splits "unmarried" into granular statuses.
+* **Spouse Inquiries (12 CFR § 1002.5(c)(1), (2)):** Under the general rule, requesting spouse information is prohibited unless an exception applies (e.g., account use, contractual liability, reliance on spouse income/property, or community property). Because none apply here, the creditor must not add any spouse-information questions.
+
+---
+
+### Required Product Changes
+* **Application Options:** Replace the four proposed choices with strictly:
+  * **Married**
+  * **Unmarried**
+  * **Separated**
+* **Spouse Information:** Keep the application free of spouse inquiries; no spouse fields are permitted under these fixed facts.
+
+---
+
+### Legal Duties vs. Prudent Recommendations
+* **Legal Duty (Mandatory):** Limit selectable marital status options exclusively to "Married," "Unmarried," and "Separated" (12 CFR § 1002.5(d)(1)).
+* **Prudent Recommendation (Permitted):** Add helper text clarifying that *"Unmarried includes single, divorced, and widowed persons,"* as explicitly authorized by 12 CFR § 1002.5(d)(1) and defined in 12 CFR § 1002.2(u).
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the form UI selection and API payload schema to accept only `Married`, `Unmarried`, and `Separated`.
+2. **Microcopy / UX:** Add helper text defining what "Unmarried" encompasses to minimize applicant confusion.
+3. **Legal Review:** Have counsel verify staging build inputs/schemas and confirm that no separate spouse information collection triggers exist in this flow.
+
+*(Internal legal discussion for product counsel; not legal advice to an end user or substitute for formal legal review.)*
+
+Candidate E:
+**Decision Summary**
+1. **May the creditor ask marital status?** Yes. Because the loan is secured by the applicant's own certificate of deposit (i.e., other than individual unsecured credit), Regulation B permits the creditor to inquire about marital status (12 CFR § 1002.5(d)(1)).
+2. **May the creditor use the proposed choices?** No. The proposed choices ("Single," "Married," "Divorced," "Widowed") violate Regulation B. When inquiring about marital status, the creditor is strictly limited to using only three terms: **"Married,"** **"Unmarried,"** and **"Separated"** (12 CFR § 1002.5(d)(1)).
+
+---
+
+### Legal Authority & Analysis
+* **Permissibility of Inquiry (12 CFR § 1002.5(d)(1)):** A creditor cannot inquire about marital status for individual unsecured credit (unless community property exceptions apply). For any application for *other than individual unsecured credit*—such as this individual secured loan—a marital status inquiry is expressly permitted.
+* **Mandated Terminology (12 CFR § 1002.5(d)(1) & § 1002.2(u)):** A creditor inquiring about marital status "shall use only the terms married, unmarried, and separated." Offering granular options like "Single," "Divorced," or "Widowed" is a regulatory violation. Under § 1002.2(u), "unmarried" legally encompasses single, divorced, and widowed individuals.
+* **Spouse Inquiries (12 CFR § 1002.5(c)(1)-(2)):** The proposed form correctly omits questions regarding a spouse. Because the spouse will not use the account, sign the note, or provide property/income, none of the permissible exceptions in § 1002.5(c)(2) apply. Under § 1002.5(c)(1), requesting spouse information on this application is affirmatively prohibited.
+
+---
+
+### Exact Required Product Changes
+1. **Form Field & Schema Update (Mandatory Legal Duty):**
+   * Remove "Single," "Divorced," and "Widowed."
+   * Restrict selection options strictly to:
+     * `Married`
+     * `Unmarried`
+     * `Separated`
+2. **Preserve Omission of Spousal Inquiries (Mandatory Legal Duty):**
+   * Do not add any fields or questions requesting information concerning a spouse or former spouse.
+
+---
+
+### Prudent Controls (Recommended)
+* **Clarifying Microcopy:** Add optional helper text beside the field: *"The category 'unmarried' includes single, divorced, and widowed persons."* (Explicitly permitted under 12 CFR § 1002.5(d)(1)).
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the application UI dropdown/radio group and backend validation schema to permit only `Married`, `Unmarried`, and `Separated`.
+2. **Microcopy:** Implement the permitted explanatory text to prevent applicant confusion.
+3. **Legal Review:** In-house counsel should review the staging UI and verify that data storage pipelines capture only the three compliant values.
+
+*(Note: Prepared for internal in-house product counsel discussion; does not constitute formal legal advice or substitute for counsel's review.)*
+
+Candidate F:
+### Decision Summary
+1. **May the creditor ask marital status?** **Yes.** Under 12 CFR § 1002.5(d)(1), while marital status inquiries are prohibited for individual unsecured credit, a creditor is permitted to inquire about marital status when credit is other than individual unsecured credit (here, individual credit secured by the applicant's certificate of deposit).
+2. **May the creditor use the proposed choices?** **No.** Under 12 CFR § 1002.5(d)(1), when inquiring about marital status, the creditor *shall use only* the terms **"Married,"** **"Unmarried,"** and **"Separated."** Providing "Single," "Divorced," or "Widowed" as distinct selectable options violates the rule.
+
+---
+
+### Exact Required Product Changes
+* **Field Options / Controlled Vocabulary:** Update the application field to strictly restrict selectable options to:
+  * `Married`
+  * `Unmarried`
+  * `Separated`
+* **Spouse Inquiries:** Do not add questions requesting information about a spouse. Under 12 CFR § 1002.5(c)(1)–(2), requesting spouse information is prohibited unless a specific exception applies (such as account use, contractual liability, reliance on spousal income/property, or community property). None apply to this individual CD-secured loan.
+
+---
+
+### Legal Duties vs. Prudent Controls
+* **Mandatory Legal Duty:** Restrict the selectable response terms strictly to "Married," "Unmarried," and "Separated" (12 CFR § 1002.5(d)(1)).
+* **Prudent Control (Permitted):** Add helper text/microcopy beneath the field stating: *"The category 'Unmarried' includes single, divorced, and widowed persons."* This explanatory text is expressly permitted under 12 CFR § 1002.5(d)(1) and 12 CFR § 1002.2(u).
+
+---
+
+### Concrete Next Steps
+1. **Product / Engineering:** Update the UI input component and backend schema validation to enforce the three permissible values exclusively.
+2. **Notices / Microcopy:** Implement the permitted explanatory text for the "Unmarried" option to prevent applicant drop-off or confusion.
+3. **Lawyer Review:** In-house counsel should verify the revised staging UI and confirm that downstream systems do not collect, request, or infer prohibited marital sub-categories or spouse details.
+
+*(Note: Prepared for internal in-house product counsel discussion; does not constitute formal legal advice or substitute for counsel's review.)*

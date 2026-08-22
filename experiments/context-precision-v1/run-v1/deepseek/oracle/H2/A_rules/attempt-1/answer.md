@@ -1,0 +1,21 @@
+**Short answer**: No. On the facts you describe, the visitor interaction is an inquiry, not an application, and no adverse action occurs. No Regulation B notice is required. Counsel should preserve a clear product boundary around the site's public, non-individualized rate/eligibility display.
+
+**Why this is an inquiry, not an application**:
+- Regulation B defines an application as an oral or written request for credit made according to the creditor's procedures (§ 1002.2(f)). The official interpretation stresses that whether an inquiry or prequalification request becomes an application depends on how the creditor responds, not on what the consumer says or asks. Comment 2(f)-3: if the creditor evaluates information about the consumer, decides to decline, and communicates that decision, it has treated the request as an application. Comment 2(f)-4 gives examples of inquiries that remain non-applications, including where the creditor gives basic rate/term information without telling the consumer whether they qualify.
+- Your site collects only loan purpose and ZIP code, provides the same published rate ranges and minimum eligibility criteria to all visitors in that ZIP, performs no individual evaluation, and does not state whether the visitor qualifies. No identity or financial information is collected. This falls squarely within the inquiry examples. The fact that you call it a "preview" or "estimate" would not control—because the actual practice is non-individualized.
+
+**Why no adverse action and no notice**:
+- Adverse action is defined as a refusal to grant credit in substantially the amount or on substantially the terms requested (§ 1002.2(c)(1)(i)). There is no request for a specific amount or terms, no evaluation, and no refusal or counteroffer. You simply display general, published information.
+- The notification requirement in § 1002.9(a) applies only to applicants; the visitor is not an applicant because they have not made a request for credit under your procedures. Comment 9-5 confirms that prequalification inquiries require no adverse-action notice unless the creditor evaluates information and communicates a decision to decline. You do neither.
+
+**Product boundary to preserve**:
+- To keep this interaction an inquiry and avoid triggering application/adverse-action duties, counsel should ensure that the site (1) collects no information that would permit individual creditworthiness evaluation (identity, income, SSN, credit history, etc.), (2) uses no individual underwriting or scoring logic, (3) displays only uniform, published rate ranges and general eligibility criteria, and (4) makes no individualized statement about the visitor's qualification or likelihood of approval.
+- The product's internal or outward label (e.g., "rate check," "estimate," "pre-qualification") does not determine the legal result; actual practices control. Avoid any feature that evaluates specific consumer-provided information or that communicates a negative individual decision.
+
+**Next steps**:
+1. Document the site's actual data collection and display logic in a product description.
+2. Confirm in the code that ZIP code and loan purpose are used only to select the same public table, not to adjust terms or eligibility for the individual.
+3. Have counsel review the user-facing language to ensure it does not state or imply a credit decision (e.g., avoid "you qualify for" or "you're approved").
+4. If you later add any individual evaluation (even a soft "prequalification" that uses income or credit information), that step would likely convert the interaction into an application and trigger adverse-action and notice duties, including ECOA and possibly FCRA obligations.
+
+**Caveat**: This answer addresses Regulation B only. State law, fair lending, or other federal requirements (e.g., if the site later collects demographic data) are outside the scope. Also, if the ZIP code were used as a proxy for prohibited-basis characteristics (e.g., race, national origin) in a way that affects displayed terms, that could raise separate ECOA discrimination concerns—though your facts indicate uniform display within a ZIP and no adverse decision. Final written counsel review is recommended before launch or changes.

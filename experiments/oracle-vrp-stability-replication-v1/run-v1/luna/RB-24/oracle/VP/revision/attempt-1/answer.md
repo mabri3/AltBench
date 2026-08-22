@@ -1,0 +1,7 @@
+Not compliant. The creditor must deliver the AVM report promptly upon completion and, in all events, no later than three business days before the open-end account opening—here, the seventeenth business day, assuming no intervening nonbusiness days. Delivery at account opening is too late.
+
+The report is covered by Regulation B § 1002.14(a)(1). It was developed for this application, concerns credit secured by a first lien on a dwelling, and estimates the dwelling’s value. Under § 1002.14(b)(3) and Official Interpretation 14(b)(3)-1(iv), an AVM report is a “valuation.” It became complete on the fifth business day because the creditor received, reviewed, accepted, and made no revisions to it. See Official Interpretation 14(a)(1)-4(iii).
+
+Practical correction: send the unchanged report promptly after the fifth-business-day completion. Use a method and timing that result in delivery by the seventeenth business day. “Provide” means deliver; mailing alone may not satisfy the deadline. Electronic delivery must comply with the E-Sign Act under § 1002.14(a)(5). The second-business-day notice satisfies § 1002.14(a)(2), and no waiver is available on the stated facts.
+
+Do not charge for copying, postage, or delivery. Any valuation-cost reimbursement must comply with § 1002.14(a)(3). Retaining delivery, version, and completion records is a prudent product control, not a stated requirement in the supplied excerpts.

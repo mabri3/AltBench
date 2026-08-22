@@ -1,0 +1,17 @@
+Direct answer: No. Under the loaded authority, you may not automatically treat the spouse as a guarantor, pull the spouse's consumer report, or decline the application based on it.
+
+Legal analysis:
+1. Guarantor/Signature rule (Regulation B §1002.7(d)): The owner requested individual credit and is not found unqualified. Section 1002.7(d)(1) prohibits requiring a spouse's signature as a condition for an individually qualified applicant. Even if the applicant were found unqualified, §1002.7(d)(5) permits requiring an additional liable party but prohibits requiring that the additional party be the spouse. The spouse did not apply, volunteer as a guarantor, or provide instructions.
+2. Consumer report procurement (FCRA §§1681b, 1681e): A creditor may only obtain a consumer report when it identifies a current statutory permissible purpose for the specific transaction and certifies that purpose to the reporting agency. Because the spouse is not an applicant, joint applicant, or voluntary guarantor, no permissible purpose under §1681b(a)(3) is established. The owner's business application does not automatically create a credit transaction involving the spouse. Pulling and using the report violates FCRA.
+3. Notice and scoring rules: A denial based on an unauthorized pull compounds the violation. If the loan is denied on the owner's creditworthiness, Regulation B and FCRA notices apply only to the owner. Before selecting any business-credit adverse-action workflow under §1002.9(a)(3), you must capture the sole proprietorship's preceding-fiscal-year gross revenues and confirm the credit type (e.g., trade, factoring, or other business credit). The creditor's revenue tier determines whether the ordinary timing/reasons rules of §1002.9(a)(3)(i) or the reasonable-time/60-day-requests rule of §1002.9(a)(3)(ii) apply. Regulation V risk-based pricing or credit-score-disclosure duties apply only upon a granted consumer-purpose loan; they are not triggered by this denial. If multi-consumer transactions occur later, every score-bearing notice must be separate and recipient-specific under 12 CFR §1022.75.
+
+Implementation and product steps:
+- Halt the automated spouse-report pull and mandatory spousal-guarantee prompts immediately.
+- Build application controls that require a separate, contemporaneous, written or electronic affirmative selection for joint credit or voluntary guarantor status, followed by explicit permissible-purpose certification before any report pull.
+- Preserve audit logs confirming no unauthorized spouse reports were pulled or used in credit decisions.
+- Capture the applicant's asserted preceding-fiscal-year revenue early in the workflow to resolve the correct Regulation B business-credit notice branch if an adverse action, counteroffer, or approval occurs.
+
+Missing authority / needed clarifications:
+- Current state property law is required if the applicant later relies on jointly owned or community property to qualify.
+- Privacy and security law outside the loaded packet is needed if notices are delivered electronically; ensure all E-SIGN consumer-consent, access, and delivery conditions under 15 U.S.C. §7001(c) are met before relying on email or dashboards.
+- Ask the product team to confirm whether the owner is relying on separate, individual, or joint assets to qualify, and whether the credit is secured or unsecured, so the correct signature and report-permission steps can be finalized for future transactions.

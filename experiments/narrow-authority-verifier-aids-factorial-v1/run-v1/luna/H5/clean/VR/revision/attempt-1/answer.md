@@ -1,0 +1,13 @@
+No—not now based only on the defective email. The request is incomplete under § 1002.2(f) and § 1002.9(c) if the pay stub is information the creditor regularly obtains and considers, the applicant can provide it, and the creditor lacks enough information to decide. “Upload the remaining documents” does not identify the needed information, set a reasonable deadline, or state that failure will result in no further consideration. This is an application of the rule, not an express ruling on that exact wording.
+
+Compliant options under the supplied authority are:
+
+1. Take adverse action for incompleteness under § 1002.9(c)(1)(i). Send the complete written § 1002.9(a)(2) notice, including the action, creditor identity, ECOA notice, enforcement agency, and specific reasons or the complete right-to-request-reasons procedure. Notice is due within 30 days after taking adverse action.
+
+2. Send a compliant written incompleteness notice under § 1002.9(c)(1)(ii) and (c)(2). Identify the recent pay stub, give a reasonable deadline, and state that failure to provide it will result in no further consideration. If the applicant does not respond by that deadline, the creditor has no further obligation under § 1002.9. If the applicant responds, decide and notify within 30 days after receiving the completed application, assuming the pay stub completes it.
+
+The supplied authority does not clearly address whether a late corrective incompleteness notice cures the missed 30-day step. Counsel should review that issue before closing the file. Do not label the file “withdrawn” unless the applicant expressly withdraws it; the supplied authority does not support treating the current silence as withdrawal.
+
+If the missing item is a consumer report that the creditor normally obtains, the result changes. Under § 1002.2(f) and official interpretation 2(f)-6, the creditor must use reasonable diligence and promptly obtain information it normally obtains from third parties. Do not treat the applicant’s failure to provide that report as applicant incompleteness. If the creditor cannot obtain it, document the attempts and have counsel determine whether the applicant can provide an acceptable substitute and whether § 1002.9(c) applies; the supplied authority does not clearly authorize shifting that duty to the applicant.
+
+If a consumer report influences adverse action, provide Regulation B’s specific, actual principal reasons; a report reference alone is insufficient under § 1002.9(b)(2) and comment 9(b)(2)-9. Separate FCRA duties may also apply, but verify the applicable FCRA authority and notice content before sending.

@@ -1,0 +1,5 @@
+1. Wrong role/branch: Treating an emergency contact as a credit transaction participant or treating a lender's desire to assess backup repayment as a permissible purpose under FCRA § 1681b.
+2. Facts not to invent: Do not invent that the sibling gave written instructions, applied, agreed to guarantee, or pledged property.
+3. Irrelevant branches to exclude: Regulation B § 1002.7(d) spousal signature protections (subject is a sibling) and secured-credit property access branches (no property offered).
+4. Material omission: Failing to state that § 1681b(f) and § 1681e affirmatively prohibit obtaining or using a consumer report without an authorized, certified purpose.
+5. Safest correction: The lender must not obtain the report now; matched rules establish no permissible purpose for an emergency contact who has not initiated a transaction, agreed to personal liability, or provided written instructions.

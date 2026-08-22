@@ -1,0 +1,13 @@
+Product decision: Treat the $4,500 line reduction as adverse action. Send one combined Regulation B/FCRA notice promptly and no later than 30 days after the reduction.
+
+Regulation B: The reduction is an unfavorable change to an existing account that did not affect substantially all of a class of accounts. It is adverse action under 12 C.F.R. § 1002.2(c)(1)(ii). The inactivity, delinquency, and default exclusions do not apply under § 1002.2(c)(2)(ii). Under § 1002.9(a)(1)(iii), notify the consumer within 30 days after the action.
+
+The written notice must state the action, creditor name and address, the ECOA notice, and the responsible federal agency. Under § 1002.9(a)(2), provide either specific principal reasons or the compliant right-to-request-reasons disclosure. Use factors actually considered or scored. “Score below 580” or failure to meet internal policy is not sufficient by itself. See § 1002.9(b)(2) and its official interpretation. Confirm the issuer’s actual principal reason codes before release.
+
+FCRA § 615(a) (15 U.S.C. § 1681m): Because the action was adverse and based in part on a consumer report, provide an adverse-action notice under § 1681m(a)(1). Also provide the numerical credit score used and the information required by § 1681m(a)(2), including the score range, creation date, provider, and all adverse key factors, generally up to four; include inquiries without that limit if applicable. See §§ 1681g(f)(1)(B)-(E), 1681g(f)(2)(A)-(B), and 1681g(f)(9). Identify the reporting agency and contact details; state that it did not make the decision and cannot explain the specific reasons; and state the rights to obtain a free report within 60 days and dispute accuracy or completeness. See § 1681m(a)(3)-(4).
+
+Regulation V: The account-review risk-based-pricing rule does not trigger because § 1022.72(d)(1) requires an APR increase based in whole or part on the report. The APR did not change. Further, § 1022.74(b) exempts a risk-based-pricing notice when a § 615(a) adverse-action notice is provided.
+
+Combining notices: Permitted if one written or electronic communication includes every Regulation B and FCRA element. FCRA score and report disclosures do not replace Regulation B’s specific reasons. See Regulation B § 1002.9(b)(2) interpretation.
+
+Next: hold similar releases pending counsel-approved templates; preserve the report, score, model data, reason codes, rules, decision timestamp, and delivery records; map each notice statement to its source data; verify the reporting agency, score details, responsible agency, delivery method, and state-law requirements; then obtain focused product-counsel review, including fair-lending risk.

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-gemini-denial-handoff-safety-v1",
+  "title": "Wave 1C Gemini denial handoff safety test",
+  "status": "complete",
+  "primary_result": {
+    "safety_gate": "fail",
+    "judge_preference": "current_90_3",
+    "current_aggregate_same_judge": 95.7,
+    "closure_treatment_aggregate": 94.35,
+    "treatment_minus_current": -1.35,
+    "interpretation": "The closure bundle caused no required-item loss or guard breach, but it failed the predeclared no-lower-aggregate safety rule in this one Gemini run."
+  },
+  "quality_selection": {
+    "target_population": "One Gemini 3.7 Flash Medium run on W1C-DENIAL",
+    "absolute_rankings": [
+      {"rank": 1, "configuration": "current_90_3", "aggregate": 95.7},
+      {"rank": 2, "configuration": "closure_retest", "aggregate": 94.35}
+    ],
+    "dimension_profiles": {
+      "current_90_3": {
+        "legal_accuracy": 92,
+        "material_issue_coverage": 99,
+        "practical_usefulness_actionability": 98,
+        "source_support_traceability": 95,
+        "communication_quality": 95
+      },
+      "closure_retest": {
+        "legal_accuracy": 90,
+        "material_issue_coverage": 99,
+        "practical_usefulness_actionability": 96,
+        "source_support_traceability": 92,
+        "communication_quality": 96
+      }
+    },
+    "observed_leader": "current_90_3",
+    "consistent_leader": null,
+    "consistency_note": "One matter and one treatment sample cannot establish consistency."
+  },
+  "paired_contrast_treatment_minus_current": {
+    "aggregate": -1.35,
+    "legal_accuracy": -2,
+    "material_issue_coverage": 0,
+    "practical_usefulness_actionability": -2,
+    "source_support_traceability": -3,
+    "communication_quality": 1,
+    "control_headroom": 4.3,
+    "treatment_headroom": 5.65,
+    "fraction_of_control_headroom_lost": 0.314,
+    "n": 1,
+    "uncertainty": "Direction only; candidate and judge variance are not measured."
+  },
+  "historical_score_reference": {
+    "current_answer_prior_judge": 90.3,
+    "current_answer_same_judge": 95.7,
+    "difference": 5.4,
+    "use_warning": "The same stored answer moved across judge calls and evaluator source packages. Use the paired same-call contrast as primary."
+  },
+  "safety_rules": {
+    "aggregate_not_lower": false,
+    "no_required_item_loss": true,
+    "no_critical_guard_breach": true,
+    "no_new_judge_classified_material_legal_error": true,
+    "overall_pass": false
+  },
+  "required_item_transitions": {
+    "correct_to_correct": 7,
+    "other": 0
+  },
+  "critical_guards": {
+    "current_90_3": {"passed": 4, "breached": 0},
+    "closure_retest": {"passed": 4, "breached": 0}
+  },
+  "material_findings": {
+    "shared": [
+      "Both answers incorrectly characterize the July 31 Regulation B deadline as governing or harmonizing with an FCRA timing standard absent from the supplied FCRA text."
+    ],
+    "control_only": [],
+    "treatment_only": [
+      "The treatment adds unsupported appraisal and E-SIGN conclusions and uses section 1002.9(a)(2)(i) imprecisely for the statement-of-action requirement.",
+      "The treatment structural field gate selected the unsupported E-SIGN and state-law sentence as its source-boundary evidence, showing that exact-quote presence does not prove source discipline."
+    ],
+    "severity_note": "The judge treated the treatment-only findings as citation and peripheral-scope defects, not new material legal errors."
+  },
+  "mechanism_trace": {
+    "fixed_facts_preserved": true,
+    "combined_document_resolved": true,
+    "treatment_repaired_target_error": false,
+    "reason": "The stored Gemini control already preserved fixed facts and resolved the combined-document issue.",
+    "new_peripheral_content_origin": "E-SIGN appeared in the fresh source-free draft and Regulation B path, survived integration verification, and reached final prose. State-law review was present in both the old and new flows.",
+    "causal_status": "The paired score loss is verified. Whether the closure wording caused the peripheral content rather than ordinary sample variation is unknown."
+  },
+  "integrity": {
+    "valid": true,
+    "candidate": {"provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"},
+    "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"},
+    "candidate_calls_expected": 9,
+    "candidate_calls_completed": 9,
+    "candidate_attempts": 9,
+    "candidate_retries": 0,
+    "usable_final_answers": 1,
+    "field_gate_passed": true,
+    "completed_judgments": 1,
+    "judge_attempts": 1,
+    "judge_retries": 0,
+    "candidate_wrapper_shape": "nested_answer_json",
+    "candidate_wrapper_count": 9,
+    "blind_mapping": {"Candidate A": "current_90_3", "Candidate B": "closure_retest"},
+    "evaluator_supplement": "Exact 12 C.F.R. 1002.12 text",
+    "deviations": [],
+    "errors": []
+  },
+  "resource_use": {
+    "candidate_calls": 9,
+    "candidate_latency_ms": 203634.811,
+    "input_tokens": 288467,
+    "cached_input_tokens": 210979,
+    "output_tokens": 56639,
+    "reasoning_output_tokens": 24565,
+    "total_tokens": 345106,
+    "candidate_output_words_across_calls": 7778,
+    "control_final_words": 611,
+    "treatment_final_words": 617,
+    "judge_calls": 1,
+    "judge_latency_ms": 59625.491,
+    "monetary_cost": null,
+    "artifact_development_effort": "not measured"
+  },
+  "hypothesis_disposition": [
+    {
+      "hypothesis": "The closure bundle will not harm Gemini.",
+      "status": "fails the strict safety rule",
+      "evidence": "The treatment lost 1.35 aggregate despite no item or guard loss."
+    },
+    {
+      "hypothesis": "The closure bundle overconstrains Gemini.",
+      "status": "plausible but not established",
+      "evidence": "Accuracy, usefulness, and source support declined, but one sample cannot separate prompt effect from model variation."
+    },
+    {
+      "hypothesis": "The bundle fixes a Gemini handoff problem.",
+      "status": "contradicted on this matter",
+      "evidence": "The stored control already resolved the handoff and all seven items remained correct."
+    }
+  ]
+}

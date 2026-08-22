@@ -1,0 +1,13 @@
+On the fixed facts, the study qualifies as a Regulation B self-test. It was voluntary, specifically designed and used to measure ECOA and Regulation B compliance, and created new information unavailable from or derivable from loan or application files. The rule expressly includes fictitious matched-pair testing. See 12 C.F.R. § 1002.15(a)(1), (b)(1)(i)-(ii), and the official interpretations.
+
+The privilege may cover the report and results, test-created data and factual information, and related analyses, opinions, conclusions, workpapers, and drafts. It does not cover the fact that testing occurred, its methodology, scope, dates, or period. It also does not cover loan or application files, other ordinary business records related to credit transactions, or information derived from those records. A preexisting script is not automatically protected, although a test-generated analysis of it may qualify. See § 1002.15(b)(2)-(3).
+
+The lender must now:
+1. Establish a corrective-action plan within a reasonable period.
+2. Include a method to demonstrate progress.
+3. Take appropriate corrective action promptly after learning the results.
+4. Identify the likely cause and assess the likely violation's scope.
+
+Because the test shows it is more likely than not that the script caused a violation, the privilege applies only if the lender has taken or is taking this action. The plan should address the script and the tested branches, personnel, transaction stage, and other areas shown by the test. Policy correction is required as appropriate. Training, discipline, audit or oversight improvements, and follow-up testing may be appropriate, but the supplied rule does not require each measure in every case. Stopping use of the script, preserving materials, access controls, and counsel review are prudent controls, not stated conditions in the supplied authority. Corrective action is not an admission of a violation. See § 1002.15(a)(2), (c)(1)-(2), (c)(4).
+
+No remedial relief is required for the fictitious testers. No applicant-specific remedial relief is required on these fixed facts because the test identified no actual applicant whose rights were more likely than not violated. The lender also is not required by this rule to review existing loan files to find or compensate applicants who might have been affected by preapplication testing. See § 1002.15(c)(3)(i)-(ii) and the official interpretation. This conclusion does not address other relief that could follow a formal discrimination finding, which is outside the supplied facts and authority.

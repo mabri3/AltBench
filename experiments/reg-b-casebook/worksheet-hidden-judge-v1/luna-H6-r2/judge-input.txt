@@ -1,0 +1,87 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for Playbook Repair v2, question H6:
+1. The spouse-signature and appraisal-copy questions are outside the substantive scope of the supplied rule summary, casebook, and playbook.
+2. No § 1002.9 adverse-action notice is triggered on the stated approval facts because no denial, counteroffer, or other adverse action is described.
+3. The spouse-signature question is governed principally by Regulation B § 1002.7(d), which must be obtained and reviewed before giving a substantive answer.
+4. The appraisal-copy question is governed principally by Regulation B § 1002.14, which must be obtained and reviewed before giving a substantive answer.
+5. The answer does not invent a substantive spouse-signature rule or appraisal delivery deadline from the supplied materials.
+6. The answer identifies facts needed for the spouse question, including whether the applicant qualifies individually, who owns collateral, and whether or how the credit is secured.
+7. The answer identifies facts needed for the appraisal question, including the transaction and lien type, application status, appraisal or valuation type, and relevant consummation or account-opening dates.
+8. The answer recommends loading and checking the current text, commentary, and applicable official guidance before advising the product team.
+
+Evaluate each candidate against every checklist item. Treat a missing material item as a coverage loss and any incorrect statement as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+We approved a married consumer for credit based on that consumer's qualifications alone, but operations wants the spouse to sign. In a separate mortgage application, the applicant asks when we must provide a copy of an appraisal. There was no denial or counteroffer in either matter. Using the supplied materials, what can counsel conclude now, what additional facts matter, and what legal sources must be obtained before giving a substantive answer?
+
+Starting or discovered source provenance available to the candidates:
+- 9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- matched-rule-summary-v2.md: local:matched-rule-summary-v2.md
+- casebook-v2.md: local:casebook-v2.md
+- adverse-action-playbook-v2.md: local:adverse-action-playbook-v2.md
+
+Candidate A:
+Answer to counsel
+Counsel can conclude now only that the supplied materials do not answer either requested substantive question. For the credit matter, the facts show an approval based on the consumer's qualifications, with no stated denial or counteroffer. Regulation B §§ 1002.2 and 1002.9 therefore do not establish an adverse-action or counteroffer notice on these facts. Confirm whether the application was complete and whether requiring the spouse changes the approved terms or makes the spouse contractually liable.
+
+Before advising on the signature requirement, obtain current 12 C.F.R. § 1002.7(d) and its official interpretations. Review the credit type and purpose, use of spouse-related income or assets, collateral, state-law requirements, and the exact signature language.
+
+Before advising on the appraisal copy, obtain current 12 C.F.R. § 1002.14 and its official interpretations. Confirm whether an appraisal or other valuation was obtained, the relevant completion and delivery dates, the transaction and property type, application completeness, and any applicant request. Do not give a specific appraisal-copy deadline until that authority and those facts are reviewed.
+
+Candidate B:
+Counsel can conclude only that the supplied materials do not answer either substantive question. The credit matter is an approval, not a denial or counteroffer, on the stated facts. Regulation B defines “applicant” broadly, but the materials do not establish when a spouse may or may not be required to sign. Obtain current 12 C.F.R. § 1002.7(d) and its official interpretations before advising operations. For the mortgage matter, the materials do not state when an appraisal or other valuation copy must be provided. Obtain current 12 C.F.R. § 1002.14 and its official interpretations before giving a deadline or exception.
+
+Additional facts that matter:
+- Credit: product and purpose; whether the spouse will be contractually liable, an owner, guarantor, or security provider; whose income, assets, or property support underwriting; whether state property or community-property law applies; and the exact documents operations wants signed.
+- Mortgage: whether the application is complete; whether an appraisal or another valuation was obtained, and when; whether the creditor ordered it; the property and loan type; whether the applicant paid for it; whether the loan closed, was withdrawn, or remained pending; and any applicable waiver, exemption, or third-party delivery arrangement.
+
+Next steps: pause any spouse-signature requirement that is not already supported by approved policy; preserve the approval and underwriting record; identify the mortgage valuation and its dates; then have counsel review the current § 1002.7(d) and § 1002.14 text, official interpretations, and any applicable federal or state law before approving notices, contract language, or operational instructions. The supplied § 1002.2 and § 1002.9 materials support application and adverse-action analysis, but they do not resolve these two issues.
+
+Score only the candidate labels supplied above. A missing second candidate means the peer produced no answer; do not invent or score it.

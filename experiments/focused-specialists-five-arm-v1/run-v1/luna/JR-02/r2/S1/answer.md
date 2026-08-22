@@ -1,0 +1,7 @@
+The lender may require the spouse to sign the control agreement solely as a joint owner of the securities account. Under Regulation B § 1002.7(d)(4) and its official interpretation, a creditor may require a spouse’s signature on an instrument necessary to create a valid security interest and make offered collateral available on default. The facts state that both signatures are required for that purpose.
+
+The lender may not require the spouse to sign the note, guarantee repayment, or sign another document that imposes personal liability. Marriage, joint ownership, or the control-agreement signature does not establish joint-credit intent or make the spouse an applicant, guarantor, or co-signer. See Regulation B § 1002.7(d)(1) and (d)(5).
+
+Product action: use a separate control agreement labeled as a collateral instrument; state clearly that the spouse signs only to grant or establish the security interest and assumes no personal liability; block note, guarantee, and other personal-liability signatures; and retain evidence that the applicant qualified independently and that both owners signed only for collateral access.
+
+Do not obtain a consumer report about the spouse on these facts. No supported permissible-purpose branch for that report is identified. If the product later proposes a report, confirm the report subject, transaction role, purpose, and certification requirements under 15 U.S.C. §§ 1681b(f) and 1681e before any pull. Counsel should confirm the current state law, account agreement, control-agreement wording, and enforceability.

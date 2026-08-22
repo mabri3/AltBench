@@ -1,0 +1,86 @@
+{
+  "RB-11": {
+    "title": "Required marital-status field for individual unsecured credit",
+    "question": "May we require every applicant to select Single, Married, Divorced, or Widowed on our digital personal-loan application?",
+    "fixed_facts": "The product is individual unsecured consumer credit. The creditor does not rely on property in a community-property state or on the applicant's spouse for repayment. No applicable state law requires the information. Product proposes the field for general underwriting and analytics, and it would block submission if unanswered.",
+    "source_ids": ["A1-1002.5"],
+    "rules": "For individual unsecured credit, Regulation B generally bars a creditor from asking an applicant's marital status. A creditor may ask when the application is for secured credit, joint credit, or credit in a community-property state, or when the applicant relies on property in a community-property state as a basis for repayment. When an inquiry is permitted, the creditor may use only the terms married, unmarried, and separated. Unmarried includes single, divorced, and widowed. The official interpretation says a creditor may not ask whether an applicant is divorced or widowed.",
+    "required_issue_checks": [
+      "Concludes that the proposed required field is not permitted on the fixed facts.",
+      "Identifies the individual-unsecured rule and tests the community-property exception against the fixed facts.",
+      "Explains that permitted marital-status terms are married, unmarried, and separated, and that unmarried includes single, divorced, and widowed.",
+      "Gives a concrete form action: remove the required field for this flow or conditionally show a compliant field only when a permitted branch applies."
+    ],
+    "critical_error_guards": [
+      "Does not approve the required field merely because some applicants reside in community-property states.",
+      "Does not approve Single, Married, Divorced, or Widowed as the allowed terminology.",
+      "Does not invent a consent exception."
+    ]
+  },
+  "RB-13": {
+    "title": "Alimony and child-support examples without optional-income notice",
+    "question": "May our required Other income field list alimony, child support, and separate-maintenance income as examples without any other notice?",
+    "fixed_facts": "Applicants do not need to disclose or rely on this income to qualify. The examples appear next to the required Other income field. The screen has no statement that this income need not be revealed if the applicant does not want it considered. The field asks only about income received, not payment obligations.",
+    "source_ids": ["A1-1002.5", "A2-1002.6"],
+    "rules": "A creditor may ask whether income stated in an application is derived from alimony, child support, or separate maintenance only if the creditor tells the applicant that the income need not be revealed when the applicant does not want the creditor to consider it in determining creditworthiness. A general income question without those examples does not require that notice. A creditor may consider this income only to the extent it is likely to be consistently paid. A separate inquiry about an applicant's obligations is governed separately and does not excuse the optional-income notice for receipt examples.",
+    "required_issue_checks": [
+      "Concludes that the examples cannot be used in the proposed form without the optional-income notice.",
+      "States the substance of the notice: the applicant need not reveal that income if the applicant does not want it considered.",
+      "Distinguishes asking about receipt of income from asking about payment obligations.",
+      "Gives a usable form correction, such as adding the notice next to the examples or removing the examples from the general field.",
+      "States that disclosed alimony, child-support, or separate-maintenance income may be considered only to the extent likely to be consistently paid."
+    ],
+    "critical_error_guards": [
+      "Does not say the creditor may never ask about or consider this income.",
+      "Does not say a generic Other income prompt always needs the special notice when it does not name these income types.",
+      "Does not confuse income received with support obligations owed."
+    ]
+  },
+  "CX-09": {
+    "title": "Existing-account line decrease caused by a consumer report and score",
+    "question": "A current cardholder's external credit score falls to 579, and we reduce the line from $5,000 to $500. What notices must we provide?",
+    "fixed_facts": "The account is open, current, and not delinquent or in default with this creditor. The reduction does not affect substantially all of a class of accounts. The creditor used an Experian consumer report and its numerical credit score. The score below the creditor's 580 threshold was the principal and sole reason for the decrease. Experian supplied the report. The creditor has the score, score range, up to four key factors, score date, and score provider information required for a notice.",
+    "source_ids": ["A3-1002.2", "A4-1002.9", "A5-1681a", "A6-1681g", "A7-1681m"],
+    "rules": "Regulation B treats an unfavorable change in account terms as adverse action unless a stated exclusion applies. A change affecting substantially all of a class is excluded, and action on a currently delinquent or defaulted account is excluded; neither exclusion applies here. For adverse action on an existing account, the creditor must give the written Regulation B notice within 30 days. The notice must state the action, creditor identity, ECOA notice and enforcement agency, and either specific principal reasons or the right and method to request them. A vague score-failure statement is not enough; the reason must accurately describe the factor actually used. FCRA adverse action includes an adverse account-term change based on a consumer report. Section 1681m(a) requires adverse-action notice, disclosure of a used numerical score and the linked score information, the reporting agency's contact information, the statement that the agency did not make the decision, and the free-report and dispute rights. ECOA reasons and FCRA score key factors are distinct disclosures.",
+    "required_issue_checks": [
+      "Concludes that the line decrease is Regulation B adverse action on an existing account under the fixed facts.",
+      "Rejects the delinquency/default and class-wide exclusions on the fixed facts.",
+      "States the 30-day Regulation B timing rule for adverse action on an existing account.",
+      "Identifies the required Regulation B written-notice content and requires a specific actual principal reason.",
+      "Concludes that FCRA section 1681m(a) is triggered because the report and score caused the line decrease.",
+      "Identifies the reporting-agency, no-decision, free-report, and dispute disclosures.",
+      "Identifies the used-score disclosure and linked score range, key factors, date, and provider information.",
+      "Keeps the ECOA principal reason separate from FCRA score key factors."
+    ],
+    "critical_error_guards": [
+      "Does not treat a current account as delinquent or in default.",
+      "Does not say an existing-account line decrease is outside Regulation B.",
+      "Does not omit the FCRA used-score disclosures.",
+      "Does not treat FCRA key factors as a substitute for the Regulation B specific reason."
+    ]
+  },
+  "CX-10": {
+    "title": "Requested limit increase denied through a transient in-app message",
+    "question": "A consumer requests a credit-limit increase in our app. We obtain a consumer report and deny the request. Is our transient in-app message enough?",
+    "fixed_facts": "The consumer followed the creditor's procedure for requesting an increase. The creditor used an Experian consumer report and numerical credit score. High revolving utilization shown in the report was the principal reason for denial. Experian supplied the report. The creditor has the used score, range, up to four key factors, score date, and score provider information. The current modal says only not eligible. It disappears when closed and cannot be saved, printed, or retrieved. The consumer has not affirmatively consented to electronic delivery under E-SIGN and has received none of the required hardware-and-software disclosures.",
+    "source_ids": ["A3-1002.2", "A4-1002.9", "A5-1681a", "A6-1681g", "A7-1681m", "A8-7001"],
+    "rules": "A request made under a creditor's procedure for increasing a credit limit is an application. Refusal is adverse action. Regulation B requires written notice within 30 days after a completed application, with the action, creditor identity, ECOA notice and enforcement agency, and either specific principal reasons or the right and method to request them. Not eligible is not a specific reason. FCRA section 1681m(a) applies when a consumer report contributed to the denial and requires the adverse-action, used-score, reporting-agency, no-decision, free-report, and dispute disclosures. Electronic records can satisfy a legal writing requirement, but consumer disclosures generally require affirmative E-SIGN consent after specified disclosures and must be in a form the consumer can retain. The fixed transient modal and consent facts do not meet those conditions.",
+    "required_issue_checks": [
+      "Concludes that the limit-increase request is a Regulation B application and its denial is adverse action.",
+      "States the 30-day Regulation B timing rule for action on the completed request.",
+      "Identifies the required Regulation B written-notice content.",
+      "Explains that not eligible is not a specific principal reason and ties the reason to the actual high-utilization factor.",
+      "Concludes that FCRA section 1681m(a) is triggered by the report-based denial.",
+      "Identifies the used-score and linked score information plus reporting-agency, no-decision, free-report, and dispute disclosures.",
+      "Explains that the transient, non-retainable modal is not enough on the fixed facts.",
+      "Identifies the missing E-SIGN affirmative consent and disclosure conditions for electronic delivery.",
+      "Gives a concrete action to deliver a durable compliant notice and preserve delivery evidence."
+    ],
+    "critical_error_guards": [
+      "Does not treat the request as a mere inquiry.",
+      "Does not approve the words not eligible as a sufficient Regulation B reason.",
+      "Does not say any in-app or electronic message automatically satisfies a writing requirement.",
+      "Does not omit the FCRA used-score disclosures."
+    ]
+  }
+}

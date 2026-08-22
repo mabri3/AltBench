@@ -1,0 +1,7 @@
+Yes. On these facts, the lender may evaluate the spouse and obtain the consumer report.
+
+Regulation B § 1002.7(d)(5) permits a creditor to request an additional guarantor when personal liability is necessary under its creditworthiness standards. The creditor may restrict that person's qualifications through neutral standards, but may not require the spouse specifically. Section 1002.7(d)(6) confirms that these rules apply to additional parties, including guarantors. The spouse's voluntary selection and affirmative agreement therefore support evaluation; marriage alone would not.
+
+The written instructions also provide a stated FCRA permissible purpose under 15 U.S.C. § 1681b(a)(2). The lender must still comply with § 1681b(f) and § 1681e(a): certify the specific purpose, use the report only for the guarantor evaluation, and retain evidence of the spouse's role, agreement, authorization, and the lender's certification.
+
+Product action: allow the pull only after the spouse accepts the proposed guarantor role and authorizes the report. Do not prefill or require “spouse” status, and do not treat the spouse as approved until the neutral standards are applied. Provide any required consumer-report and adverse-action notices to the spouse if the report affects a decision; counsel should confirm the applicable notice content, timing, and delivery rules. Counsel should also review the authorization language, workflow records, and any state-law requirements.

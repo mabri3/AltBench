@@ -1,0 +1,7 @@
+Roles: applicant is an individually qualified borrower; spouse is a joint collateral owner, not an applicant, guarantor, or obligor. The applicable branch is secured credit and access to jointly owned property, not the additional-party or personal-liability branch.
+
+Because the control agreement is necessary to create an enforceable lien and make the account available on default, the lender may require the spouse to sign that control agreement only. It may not require the spouse to sign the note, guarantee repayment, or otherwise assume personal liability. Joint ownership does not change this result.
+
+The lender should not treat the spouse’s signature as evidence of joint application intent. It should document that the applicant qualified independently and that the spouse’s signature is limited to the property-access instrument. The agreement and workflow should clearly separate collateral consent from debt liability and prevent note or guarantee requirements.
+
+No spouse consumer report should be obtained on these facts. Product should preserve the governing-law and account-agreement basis for the control signature, the qualification analysis, the spouse’s limited role, and the signed agreement. Counsel should confirm current state-law requirements, enforceability, and any channel-specific evidence rules because the summary does not establish those issues.

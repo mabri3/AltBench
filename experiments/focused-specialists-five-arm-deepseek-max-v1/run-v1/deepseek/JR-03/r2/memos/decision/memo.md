@@ -1,0 +1,9 @@
+Controlling role: B is a joint applicant, not a guarantor/spouse/property owner. Controlling branch: Regulation B §1002.7(d) signature rules and official interpretation requiring evidence of each person's joint-credit intent at the time of application; Reg B does not mandate one electronic control.
+
+Rule: A signature or separate affirmative act establishes joint intent if distinct from merely confirming accuracy. The creditor must retain clear evidence of each person's intent at the required time.
+
+Application: B's authenticated call, made before completion/evaluation, with recorded identity, statement of joint-credit intent, time, and linked application ID, is a separate affirmative act and clear retained evidence. Therefore Reg B does not require a separate e-signature from B before treating the application as joint; the creditor may treat it as joint on that record.
+
+Material errors to avoid: Do not treat B as a non-applicant spouse or invoke spouse/guarantor signature restrictions. Do not import FCRA permissible-purpose analysis—no consumer report issue. Do not require e-signature as a Reg B mandate or reject the call as insufficient solely because not signed. Do not rely on later note signature or joint assets to create intent.
+
+Product controls/follow-up: Preserve the authenticated call recording/audit log tied to application ID and timestamp. Confirm the statement explicitly says joint credit, not only consent to verify information/use assets. If product wants e-signature for all applicants, label as creditor policy, not Reg B. Counsel should confirm state E-Sign/contract law for enforceability of B's oral electronic statement.

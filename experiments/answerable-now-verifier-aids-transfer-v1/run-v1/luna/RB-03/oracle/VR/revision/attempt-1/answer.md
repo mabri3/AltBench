@@ -1,0 +1,11 @@
+Two Regulation B notices are relevant:
+
+1. **Initial action notice:** The completed application was received May 10, 2026. Under 12 C.F.R. § 1002.9(a)(1)(i), the creditor had 30 days—through **June 9, 2026**—to notify the consumer of approval, a counteroffer, or adverse action. The June 1 counteroffer was within that deadline.
+
+2. **Adverse-action notice:** The creditor refused the requested $10,000 amount and the consumer did not expressly accept or use the $3,000 counteroffer. Under §§ 1002.2(c)(1)(i) and 1002.9(a)(1)(iv), the creditor had to send an adverse-action notice no later than **August 30, 2026**, 90 days after notifying the consumer of the counteroffer. The period runs from June 1, not from the June 15 expiration date.
+
+The June 1 message was not a compliant combined counteroffer/adverse-action notice because it lacked the written content required by § 1002.9(a)(2). The later written notice must state the action taken, the creditor’s name and address, the ECOA nondiscrimination notice, the responsible federal agency, and either the specific principal reasons or the complete right-to-request-reasons procedure. If using the request procedure, it must include the 60-day request period, contact name/address/telephone number, 30-day response period, and written-confirmation right for orally provided reasons. See §§ 1002.9(a)(2), (b)(1)-(2).
+
+The reason should accurately state the actual principal factor, such as that the requested payment was too high relative to verified income, if that was the factor actually considered or scored. Do not use only a policy, score, or generic reason.
+
+The offer did **not** have to remain open for 90 days. The official interpretation of § 1002.9(a)(1), comment 5, says no particular counteroffer period is required. Product should send the compliant notice promptly and no later than August 30, review similar counteroffers, preserve relevant records as an operational control, and have counsel confirm the wording and remediation process.

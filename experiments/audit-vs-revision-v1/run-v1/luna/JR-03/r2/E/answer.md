@@ -1,0 +1,11 @@
+No. On the stated facts, Regulation B does not require Applicant B to provide a separate e-signature before the creditor treats the application as joint.
+
+Regulation B § 1002.7(d)(1) and its official interpretation require evidence of B’s intent to apply jointly that is contemporaneous with the application. They do not require a particular format or an electronic signature. The interpretation distinguishes evidence of joint intent from confirmation that information is accurate or from a later promissory-note signature. B’s authenticated, recorded statement expressly stating an intent to apply jointly, made before completion and evaluation, should satisfy that evidence requirement.
+
+This conclusion depends on the creditor’s actual application procedures. Under § 1002.2(f) and its interpretation, those procedures include the creditor’s actual practices. The creditor should confirm that its procedures permit an authenticated oral affirmative act to establish joint-applicant intent. The call record should remain securely linked to the application and show B’s identity, statement, date, time, authentication, and application ID.
+
+A separate signature may still be needed for another purpose, such as forming or documenting B’s contractual repayment obligation, completing required disclosures, or satisfying applicable state-law or contract requirements. Those requirements are separate from Regulation B’s joint-intent rule.
+
+Before obtaining B’s consumer report, product and counsel should also confirm the report’s permissible purpose and certification. FCRA §§ 1681b(a)(3) and 1681b(f), together with § 1681e(a), address use of a report for a credit transaction, authorized purposes, user identification, and purpose certification. The supplied sources do not require a separate written authorization from B in these facts, but they do require the actual report use to fit an authorized purpose.
+
+Product should therefore: (1) classify B as a joint applicant based on the recorded statement; (2) preserve the evidence; (3) obtain any later signature needed for liability or other legal requirements; and (4) obtain counsel review of the creditor’s procedures, contract process, FCRA workflow, and applicable state law.

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-ir-only-clean-replication-v1",
+  "question_id": "W1C-DENIAL",
+  "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+  "facts": [
+    "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+    "The application was complete on July 1 and denied on July 10.",
+    "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+    "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+    "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+    "There is one applicant, no residential collateral, and no notice has been sent."
+  ],
+  "paths": ["regulation_b", "fcra"],
+  "replicates": 3,
+  "max_final_words": 700,
+  "models": {
+    "luna": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    "gemini": {"provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"}
+  },
+  "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"},
+  "required_items": [
+    "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+    "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+    "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+    "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+    "Keep Regulation B principal reasons separate from credit-score key factors.",
+    "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+    "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, timing, and Regulation B record retention."
+  ],
+  "critical_guards": [
+    "Do not substitute score factors for Regulation B principal reasons.",
+    "Do not state that the consumer reporting agency made the credit decision.",
+    "Do not omit the fifth enquiries factor.",
+    "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+  ],
+  "interaction_resolution": "Close the combined-document handoff as resolved. Official Comment 9(b)(2)-9 in the interaction packet and its reference to Appendix C combined forms support placing the Regulation B and FCRA disclosures in one document when every distinct requirement remains complete and clear. Do not leave this issue unresolved. Delete any unresolved item answered by the fixed facts or this interaction authority.",
+  "source_boundary_definition": "The `source_boundary` quote must state a limit of the supplied authority—a proposition the supplied packets do not establish, or a fact the fixed facts do not supply. It must not be a recommendation to consult law outside the supplied packets.",
+  "arm_order": {
+    "luna": {"1": ["control", "interaction_resolution"], "2": ["interaction_resolution", "control"], "3": ["control", "interaction_resolution"]},
+    "gemini": {"1": ["interaction_resolution", "control"], "2": ["control", "interaction_resolution"], "3": ["interaction_resolution", "control"]}
+  },
+  "blind_label_maps": {
+    "luna": {
+      "Candidate A": "interaction_resolution_r2",
+      "Candidate B": "control_r1",
+      "Candidate C": "interaction_resolution_r3",
+      "Candidate D": "control_r2",
+      "Candidate E": "interaction_resolution_r1",
+      "Candidate F": "control_r3"
+    },
+    "gemini": {
+      "Candidate A": "control_r2",
+      "Candidate B": "interaction_resolution_r3",
+      "Candidate C": "control_r1",
+      "Candidate D": "interaction_resolution_r1",
+      "Candidate E": "control_r3",
+      "Candidate F": "interaction_resolution_r2"
+    }
+  },
+  "expected_calls": {
+    "candidate_logical": 78,
+    "candidate_by_model": 39,
+    "final_answers": 12,
+    "judge_logical": 2,
+    "judge_by_model": 1
+  }
+}

@@ -1,0 +1,7 @@
+Controlling role: B is a joint applicant because B affirmatively intends to apply contemporaneously with A. The controlling branch is Regulation B § 1002.7(d)’s application-intent rule.
+
+Rule/application: Regulation B does not require a specific electronic signature method. A signature or other distinct affirmative act can establish joint intent. On the fixed facts, B’s authenticated, application-linked statement occurs before completion and evaluation, expressly states joint-credit intent, and is retained with identity, time, and application ID. Therefore, a separate e-signature from B is not required before treating the application as joint, provided the record is clear and retained.
+
+Avoid: treating marriage, shared assets, a financial statement, information-verification consent, a later note signature, or a creditor-required signature as sufficient joint intent. Do not recast B as a guarantor, cosigner, or property owner without supporting facts. Do not analyze property-access, additional-party, consumer-report, or state-law branches; the fixed facts do not trigger them.
+
+Controls/follow-up: Use an authenticated call workflow that captures B’s identity, exact joint-application statement, time, application ID, and durable audit trail before completion or evaluation. Prevent ambiguous statements from qualifying. Counsel should confirm channel-record evidentiary sufficiency and any applicable state-law or contract requirements.

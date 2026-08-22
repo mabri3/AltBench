@@ -1,0 +1,347 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the FCRA adverse-action duty apply to the denial?",
+      "branches": [
+        {
+          "test": "The creditor takes an action adverse to a consumer's interests in connection with a consumer-initiated application or transaction.",
+          "rule": "Adverse action includes an action taken in connection with a consumer's application that is adverse to the consumer's interests.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F8"
+          ],
+          "assessment": "The denial is an adverse action under the supplied FCRA definition. The FCRA adverse-action duty is triggered.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "A person taking adverse action on that basis must provide the notices specified in 15 U.S.C. 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The Experian report contributed to the denial. Section 1681m(a) applies.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer report was obtained for a permissible credit purpose, and the purpose was certified as required.",
+          "rule": "A CRA may furnish a report for a credit transaction involving the consumer when the user intends to extend credit. A person may not use or obtain a report unless the purpose is authorized and certified.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The consumer-initiated credit application satisfies the supplied credit-purpose test. The supplied facts do not establish whether the creditor made the required certification. The product must verify and preserve that certification before release.",
+          "missing_information": [
+            "Whether the creditor certified the permissible purpose under 15 U.S.C. 1681e."
+          ]
+        },
+        {
+          "test": "The creditor obtained or used separate information from a person other than a CRA that contributed to the denial and that information bears on the consumer's creditworthiness or related characteristics.",
+          "rule": "If credit for personal, family, or household purposes is denied because of such non-CRA information, the user must disclose the nature of the information upon a timely written request and must disclose that right when the adverse action is communicated.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "No supplied fact establishes that non-CRA third-party information contributed. This duty is therefore unresolved as a possible additional duty. The fact that no other CRA report or score contributed does not answer the separate non-CRA-source test.",
+          "missing_information": [
+            "Whether any information from a non-CRA third party contributed to the denial."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the FCRA adverse-action notice contain?",
+      "branches": [
+        {
+          "test": "The notice communicates the adverse action based in whole or in part on the consumer report.",
+          "rule": "The creditor must provide oral, written, or electronic notice of the adverse action.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "Because no notice has been sent, the adverse-action notice duty remains outstanding. The supplied FCRA text does not provide a specific deadline for this notice.",
+          "missing_information": [
+            "The date on which the denial was communicated, if needed for operational timing analysis."
+          ]
+        },
+        {
+          "test": "The adverse action was based in whole or in part on the Experian report.",
+          "rule": "The notice must identify the CRA by name, address, and telephone number, including its nationwide toll-free number when applicable, and state that the CRA did not make the decision and cannot provide the specific reasons.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5",
+            "F7"
+          ],
+          "assessment": "The notice must identify Experian and include its current address, telephone number, and nationwide toll-free number. It must include the required statement that Experian did not make the denial decision and cannot provide the specific reasons.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor used a numerical credit score meeting the supplied credit-score definition in taking the adverse action.",
+          "rule": "The notice must disclose the numerical credit score used and the information specified in 15 U.S.C. 1681g(f)(1)(B) through (E): score range, adverse key factors, creation date, and score or file provider.",
+          "source_ids": [
+            "FULL05",
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "The supplied score satisfies the statutory definition and was used in the denial. The notice must include the exact used score, possible score range, score creation date, score provider, and adverse key factors.",
+          "missing_information": []
+        },
+        {
+          "test": "The number of enquiries is a key factor adversely affecting the score.",
+          "rule": "The number of enquiries must be included among the adverse key factors without regard to the four-factor numerical limit.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The notice must include all four ranked non-inquiry factors and the fifth ranked factor concerning the number of enquiries. The result is five factors, not four.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based on the consumer report and the consumer must receive the CRA-rights disclosures.",
+          "rule": "The notice must state the consumer's right to obtain a free copy of the CRA report within 60 days and the right to dispute the report's accuracy or completeness.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "Both disclosures are required. The notice must identify the applicable 60-day period and the dispute right.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice is delivered in an allowed form and includes the required disclosure content.",
+          "rule": "The FCRA permits the adverse-action and related disclosures in oral, written, or electronic form as specified in section 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "The system has a usable delivery destination, but release must verify that the selected delivery method produces the required notice and preserves the disclosed values accurately.",
+          "missing_information": [
+            "The selected delivery channel and evidence that delivery occurred."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product team preserve before release?",
+      "branches": [
+        {
+          "test": "The system must support accurate disclosure of every value required by section 1681m(a).",
+          "rule": "The FCRA requires disclosure of the used score, score information, CRA identity and contact information, adverse-action statement, free-report right, and dispute right.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "assessment": "Preserve the exact report and score used for the denial; score range, creation date, provider, and ranked factor wording; Experian's verified identity and contact values; the generated notice content; and the delivery record. This preserves the evidence needed to reproduce the required disclosure.",
+          "missing_information": []
+        },
+        {
+          "test": "The person seeks the section 1681m(c) protection for reasonable compliance procedures.",
+          "rule": "A person is not liable under section 1681m if it proves that it maintained reasonable procedures to assure compliance at the time of the alleged violation.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "Before release, preserve the notice template and version, input-to-output mapping, verification checks, delivery process, and audit evidence showing that the procedures operated. The supplied source does not state a separate FCRA retention period for these materials.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must support the required permissible-purpose use of the report.",
+          "rule": "Use or obtaining of a consumer reports requires an authorized purpose and certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F7"
+          ],
+          "assessment": "Preserve the application-to-report-use link and the permissible-purpose certification or equivalent compliance record. The supplied facts establish the credit application purpose but do not establish that certification was recorded.",
+          "missing_information": [
+            "The certification record and its retention method."
+          ]
+        },
+        {
+          "test": "The notice values are retrieved and verified before release.",
+          "rule": "The supplied fixed facts require retrieval and verification of the exact score, score range, creation date, provider, factor wording, CRA contact values, and delivery destination before release.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Release should be blocked until each required value is retrieved, verified, and bound to the denial event. The product should preserve the verified values and the verification result.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the supplied risk-based-pricing notice regime create an additional duty for this denial?",
+      "branches": [
+        {
+          "test": "The person grants, extends, or otherwise provides credit on materially less favorable terms based in whole or in part on a consumer report.",
+          "rule": "The Regulation V risk-based-pricing regime applies to credit that is provided on materially less favorable terms, with an exception when an FCRA adverse-action notice is provided.",
+          "source_ids": [
+            "FULL09",
+            "FULL10",
+            "FULL11",
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F8"
+          ],
+          "assessment": "The fixed facts state a denial, not a grant, extension, or provision of credit on less favorable terms. This alternative notice regime is not currently satisfied and does not replace the FCRA adverse-action notice. Regulation V is outside the requested FCRA-only analysis.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Which legal content must the later answer keep separate?",
+      "branches": [
+        {
+          "test": "The notice requirement is evaluated under the supplied FCRA authority only.",
+          "rule": "Section 1681m(a) supplies the FCRA adverse-action disclosures. The supplied Regulation B materials contain separate ECOA notice and specific-reason requirements, but those are outside this requested analysis.",
+          "source_ids": [
+            "FULL08",
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F9"
+          ],
+          "assessment": "The FCRA notice must not be treated as satisfying or requiring the separate Regulation B notice or specific-reason analysis. No Regulation B content should be added to the FCRA-only result.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The denial triggers section 1681m(a) because the consumer initiated the credit transaction and the Experian report contributed to the adverse action.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score disclosure incorporates the score-definition and score-information rules in section 1681g(f), while section 1681m(a)(2) makes those disclosures duties of the report user after adverse action.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The enquiries factor is an independent exception to the four-factor limit, so the four non-inquiry factors and the enquiries factor must all be preserved and disclosed.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The FCRA adverse-action notice is distinct from the Regulation B ECOA notice and specific-reason requirement.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a specific deadline for the section 1681m(a) notice, and the facts do not state when the denial was communicated.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied facts do not establish whether the creditor made and recorded the required permissible-purpose certification.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied facts do not establish whether separate non-CRA third-party information contributed to the denial.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "description": "The supplied FCRA sources do not provide a separate record-retention period for the product evidence listed in the preservation branch.",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the FCRA adverse-action duty is triggered now and that no notice has yet been sent.",
+    "Require the CRA identity, address, telephone number, nationwide toll-free number, non-decision statement, 60-day free-report right, and dispute right.",
+    "Disclose the exact used numerical score, score range, creation date, score provider, and all five ranked adverse factors because enquiries are the fifth factor.",
+    "Do not reduce the score factors to four.",
+    "Do not add Regulation B, Regulation V, state-law, or invented creditor-specific notice requirements to the FCRA-only result.",
+    "Treat preservation of exact inputs, notice output, verification evidence, delivery evidence, and reasonable-procedure evidence as product controls, while not asserting an unsupported statutory retention period."
+  ]
+}

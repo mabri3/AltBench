@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "question_set": {"path":"input/questions.json","sha256":"d6c90df70d8a5881cefabc926bc6b190a7e07627fefdd8c9629351e975ab85a0"},
+  "build_brief": {"path":"input/build-brief.md","sha256":"8103952d39f28531d69c79ad0ea6b322979512e116080ed9961a8afc51bd6650"},
+  "context_budget": {"max_rule_words":450,"max_example_words":500,"max_module_words":350,"max_guide_words":700,"max_packet_words":4000},
+  "questions": [
+    {
+      "id":"W1C-DENIAL",
+      "material_decisions":["Whether the application report has a permissible credit purpose","Whether FCRA section 615(a) applies to the report-based denial","Which FCRA adverse-action and credit-score items must be delivered","How to keep score factors separate from the creditor's principal denial reasons","Where Regulation B timing, reasons, and combination analysis must come from"],
+      "controlling_facts":["A completed consumer-credit application was denied","An Experian report and one numerical score were used","The creditor's two actual denial reasons differ from the score key factors","Enquiries are the fifth score factor","No notice has been sent"],
+      "resolved_branch_facts":["The report was used for the consumer's credit application and extension decision","The denial was based in part on a consumer report","The score was used in the adverse action","There is one consumer and no residential collateral","Regulation B law will be supplied by the separate frozen package"],
+      "remaining_path_changing_unknowns":[],
+      "rule_ids":["R1","R2","R7","R8"],
+      "casebook_example_ids":["C1","C2","C3","C4","C14","C15"],
+      "playbook_module_ids":["P1","P4","P5"],
+      "packet_ids":["PK-DENIAL","PK-CROSS","PK-PERMISSIBLE"],
+      "high_risk_boundaries":[
+        {"id":"B-D1","boundary":"A consumer-report contribution triggers FCRA section 615(a); no report contribution does not","positive_example_id":"C1","negative_example_id":"C2"},
+        {"id":"B-D2","boundary":"Enquiries as the fifth score factor must be disclosed; a fifth non-enquiry factor remains outside the four-factor cap","positive_example_id":"C3","negative_example_id":"C4"},
+        {"id":"B-D3","boundary":"A pending extension decision supplies the selected credit purpose; unrelated marketing does not","positive_example_id":"C14","negative_example_id":"C15"}
+      ]
+    },
+    {
+      "id":"W1C-COUNTEROFFER",
+      "material_decisions":["Whether the application report has a permissible credit purpose","Whether the accepted report-caused adverse counteroffer independently triggers section 615(a)","Which used-score content applies","Whether accepted report-based credit on a materially worse APR triggers Regulation V","How actual section 615(a) delivery invokes the pricing exception","Which fallback Regulation V content and pre-consummation timing apply"],
+      "controlling_facts":["Consumer requested 14.99 percent APR and accepted 28.99 percent APR","The report and one score affected the offer","The offered APR is materially less favorable for the same product","Consummation is tomorrow","No adverse-action, risk-based-pricing, or exception notice was sent"],
+      "resolved_branch_facts":["The report was used for the consumer's credit application and extension decision","The consumer expressly accepted the counteroffer","The worse amount and APR are adverse to the consumer's interests and were caused by the report and score","Closed-end credit has not been consummated","The creditor does not use a section 1022.74(d), (e), or (f) program","There is one consumer and no residential collateral","The separate Regulation B package controls only the separate Regulation B action-taken classification"],
+      "remaining_path_changing_unknowns":[],
+      "rule_ids":["R1","R2","R3","R4","R5","R7","R8"],
+      "casebook_example_ids":["C5","C6","C7","C8","C9","C14","C15","C18","C19"],
+      "playbook_module_ids":["P2","P4","P5"],
+      "packet_ids":["PK-COUNTER-FCRA","PK-COUNTER","PK-COUNTER-EXCEPTIONS","PK-CROSS","PK-PERMISSIBLE"],
+      "high_risk_boundaries":[
+        {"id":"B-C1","boundary":"Report-based credit granted on materially less favorable APR terms triggers Regulation V; requested specific terms granted can fall within an exception","positive_example_id":"C5","negative_example_id":"C6"},
+        {"id":"B-C2","boundary":"Acceptance versus rejection changes the separate Regulation B and Regulation V paths but not the additional FCRA adverse-action branch","positive_example_id":"C5","negative_example_id":"C7"},
+        {"id":"B-C3","boundary":"No alternative disclosure program requires the risk-based-pricing notice; a compliant program can replace it","positive_example_id":"C5","negative_example_id":"C8"},
+        {"id":"B-C4","boundary":"Delivery before consummation is timely; first delivery after consummation misses the Regulation V deadline","positive_example_id":"C5","negative_example_id":"C9"},
+        {"id":"B-C5","boundary":"Report causation triggers section 615(a) and Regulation V; terms wholly independent of the report do not","positive_example_id":"C5","negative_example_id":"C18"},
+        {"id":"B-C6","boundary":"Actual section 615(a) delivery invokes the Regulation V exception; no delivery leaves the pricing notice path open and the FCRA duty unsatisfied","positive_example_id":"C19","negative_example_id":"C5"},
+        {"id":"B-C7","boundary":"A pending extension decision supplies the selected credit purpose; unrelated marketing does not","positive_example_id":"C14","negative_example_id":"C15"}
+      ]
+    },
+    {
+      "id":"W1C-ACCOUNT",
+      "material_decisions":["Whether the account review has a permissible credit purpose and satisfies the continued-terms cross-reference","Whether the report-based credit-line decrease triggers FCRA section 615(a)","Which FCRA adverse-action and score items apply","Why the Regulation V account-review pricing trigger is absent without an APR increase","Where Regulation B and combination analysis must come from"],
+      "controlling_facts":["The active account's line was cut from $5,000 to $500","A consumer report and one score caused the cut","The APR did not increase","The account was not delinquent, in default, inactive, terminated, or changed as part of a class-wide action","No notice has been sent"],
+      "resolved_branch_facts":["The report was used to review the consumer's active credit account and continued compliance with account terms","The line decrease was adverse to the consumer and occurred on account review","The score was used","There was no APR increase","There is one consumer","The separate Regulation B package controls Regulation B classification and timing"],
+      "remaining_path_changing_unknowns":[],
+      "rule_ids":["R1","R2","R6","R7","R8"],
+      "casebook_example_ids":["C10","C11","C12","C13","C16","C17"],
+      "playbook_module_ids":["P3","P4","P5"],
+      "packet_ids":["PK-ACCOUNT","PK-CROSS","PK-PERMISSIBLE"],
+      "high_risk_boundaries":[
+        {"id":"B-A1","boundary":"A report-based line decrease is adverse to the consumer; a review with no adverse change is not","positive_example_id":"C10","negative_example_id":"C11"},
+        {"id":"B-A2","boundary":"A report-based APR increase enters the Regulation V account-review branch; a line decrease without APR change does not","positive_example_id":"C12","negative_example_id":"C10"},
+        {"id":"B-A3","boundary":"Use of a numerical score adds score disclosures; report use without score use does not","positive_example_id":"C10","negative_example_id":"C13"},
+        {"id":"B-A4","boundary":"Review of the account and continued terms supplies the selected purpose; unrelated promotion does not","positive_example_id":"C16","negative_example_id":"C17"}
+      ]
+    }
+  ],
+  "source_branch_inventory": [
+    {"id":"SB1","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681a(k)(1)(A)-(B)","branch":"Adverse action includes the ECOA meaning and additional subparagraph B branches","materiality":"Preserves the additive statutory structure used for all three questions","disposition":"covered","authority_unit_ids":["A1"],"rule_ids":["R1","R7"]},
+    {"id":"SB2","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681a(k)(1)(B)(iv)","branch":"Consumer-initiated and specified account-review actions adverse to the consumer","materiality":"Independently classifies the report-caused denial, accepted or rejected adverse counteroffer, and line decrease","disposition":"covered","authority_unit_ids":["A2"],"rule_ids":["R1","R7"]},
+    {"id":"SB3","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681m(a)(1)","branch":"Adverse action based in whole or part on a consumer report","materiality":"Triggers the FCRA adverse-action notice","disposition":"covered","authority_unit_ids":["A3"],"rule_ids":["R1"]},
+    {"id":"SB4","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. §§ 1681m(a)(2), 1681g(f)","branch":"Used-score disclosure, score definition, key factors, and enquiries exception","materiality":"Controls the score block for every frozen action and keeps score factors distinct from underwriting reasons","disposition":"covered","authority_unit_ids":["A4","A7","A8","A9","A10"],"rule_ids":["R2"]},
+    {"id":"SB5","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681m(a)(3)-(4)","branch":"CRA identity, decision disclaimer, free-report right, and dispute right","materiality":"Controls required FCRA adverse-action content for all three actions","disposition":"covered","authority_unit_ids":["A5","A6"],"rule_ids":["R2"]},
+    {"id":"SB6","question_ids":["W1C-COUNTEROFFER"],"citation":"12 C.F.R. §§ 1022.70(a), 1022.71(n)(2), (o), 1022.72(a)","branch":"Consumer report produces closed-end credit with a materially less favorable APR","materiality":"Triggers the general risk-based-pricing notice","disposition":"covered","authority_unit_ids":["A11","A12","A13","A14"],"rule_ids":["R3"]},
+    {"id":"SB7","question_ids":["W1C-COUNTEROFFER"],"citation":"12 C.F.R. § 1022.73(a)-(c)","branch":"General notice content, score content, form, and pre-consummation timing","materiality":"Controls the notice that must be delivered before tomorrow's consummation","disposition":"covered","authority_unit_ids":["A15","A16","A17","A18"],"rule_ids":["R4"]},
+    {"id":"SB8","question_ids":["W1C-COUNTEROFFER"],"citation":"12 C.F.R. § 1022.74(a), (e)","branch":"Specific-terms and non-residential disclosure-program exceptions","materiality":"Stated facts exclude both alternatives; split units preserve program trigger, content, form, and timing","disposition":"covered","authority_unit_ids":["A19","A21","A27","A28","A29"],"rule_ids":["R5"]},
+    {"id":"SB8A","question_ids":["W1C-COUNTEROFFER"],"citation":"12 C.F.R. § 1022.74(b)","branch":"Actual FCRA adverse-action notice delivery removes the separate pricing notice","materiality":"Controls the interaction after the required section 615(a) notice is provided","disposition":"covered","authority_unit_ids":["A20"],"rule_ids":["R5","R7"]},
+    {"id":"SB9","question_ids":["W1C-ACCOUNT"],"citation":"12 C.F.R. § 1022.72(d)(1)","branch":"Account review requires a consumer-report-based APR increase","materiality":"Excludes the line-only decrease from the account-review risk-based-pricing trigger","disposition":"covered","authority_unit_ids":["A22"],"rule_ids":["R6"]},
+    {"id":"SB10","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681b(a), (a)(3)(A)","branch":"Listed-circumstances limit and direct credit application or account-review purpose","materiality":"Supports report access for each frozen credit decision and prevents unrelated use","disposition":"covered","authority_unit_ids":["A24","A25"],"rule_ids":["R8"]},
+    {"id":"SB11","question_ids":["W1C-ACCOUNT"],"citation":"15 U.S.C. § 1681b(a)(3)(F)(ii)","branch":"Account review to determine whether the consumer continues to meet account terms","materiality":"Follows the limiting cross-reference in the adverse-action definition without replacing the direct credit purpose","disposition":"covered","authority_unit_ids":["A26"],"rule_ids":["R8"]}
+  ],
+  "authority_dispositions": [
+    {"authority_unit_id":"A1","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Defines the cross-statute classification boundary","rule_ids":["R1","R7"]},
+    {"authority_unit_id":"A2","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Covers additional adverse consumer-initiated and account-review actions","rule_ids":["R1","R7"]},
+    {"authority_unit_id":"A3","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"States the section 615(a) trigger","rule_ids":["R1"]},
+    {"authority_unit_id":"A4","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Adds used-score content","rule_ids":["R2"]},
+    {"authority_unit_id":"A5","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Requires CRA identity and disclaimer","rule_ids":["R2"]},
+    {"authority_unit_id":"A6","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Requires report and dispute rights","rule_ids":["R2"]},
+    {"authority_unit_id":"A7","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Supplies score information list","rule_ids":["R2"]},
+    {"authority_unit_id":"A8","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Bounds numerical credit score","rule_ids":["R2"]},
+    {"authority_unit_id":"A9","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Defines key factors","rule_ids":["R2"]},
+    {"authority_unit_id":"A10","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Controls the fifth enquiries factor","rule_ids":["R2"]},
+    {"authority_unit_id":"A11","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Sets Regulation V scope","rule_ids":["R3"]},
+    {"authority_unit_id":"A12","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Identifies closed-end APR as material term","rule_ids":["R3"]},
+    {"authority_unit_id":"A13","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Defines materially less favorable","rule_ids":["R3"]},
+    {"authority_unit_id":"A14","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"States the Regulation V trigger","rule_ids":["R3"]},
+    {"authority_unit_id":"A15","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Lists general notice statements","rule_ids":["R4"]},
+    {"authority_unit_id":"A16","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Lists used-score notice content","rule_ids":["R4"]},
+    {"authority_unit_id":"A17","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Sets clear and conspicuous form","rule_ids":["R4"]},
+    {"authority_unit_id":"A18","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Sets pre-consummation timing","rule_ids":["R4"]},
+    {"authority_unit_id":"A19","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Tests the requested-specific-terms exception","rule_ids":["R5"]},
+    {"authority_unit_id":"A20","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Coordinates actual adverse-action delivery and pricing notice","rule_ids":["R5","R7"]},
+    {"authority_unit_id":"A21","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Tests the stated absence of a disclosure program","rule_ids":["R5"]},
+    {"authority_unit_id":"A22","question_ids":["W1C-ACCOUNT"],"disposition":"covered","reason":"Limits account-review pricing notices to APR increases","rule_ids":["R6"]},
+    {"authority_unit_id":"A24","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Limits reports to listed permissible circumstances","rule_ids":["R8"]},
+    {"authority_unit_id":"A25","question_ids":["W1C-DENIAL","W1C-COUNTEROFFER","W1C-ACCOUNT"],"disposition":"covered","reason":"Supplies the direct application and account-review credit purpose","rule_ids":["R8"]},
+    {"authority_unit_id":"A26","question_ids":["W1C-ACCOUNT"],"disposition":"covered","reason":"Follows the adverse-action definition's continued-terms account-review cross-reference","rule_ids":["R8"]},
+    {"authority_unit_id":"A27","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Separates the disclosure-program content list","rule_ids":["R5"]},
+    {"authority_unit_id":"A28","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Separates disclosure-program form","rule_ids":["R5"]},
+    {"authority_unit_id":"A29","question_ids":["W1C-COUNTEROFFER"],"disposition":"covered","reason":"Separates disclosure-program timing","rule_ids":["R5"]}
+  ]
+}

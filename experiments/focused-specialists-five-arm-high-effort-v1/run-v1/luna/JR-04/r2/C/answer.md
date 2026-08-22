@@ -1,0 +1,9 @@
+No. The lender should not obtain the sibling’s report now.
+
+Under 15 U.S.C. § 1681b(a), a consumer report may be furnished only for a listed permissible purpose. The facts do not establish § 1681b(a)(2) (the sibling’s written instructions), § 1681b(a)(3)(A) (a credit transaction involving the sibling), or § 1681b(a)(3)(F)(i) (a business transaction initiated by the sibling). The lender’s desire to evaluate possible future backup repayment is not, by itself, a permissible purpose. Section 1681b(f) also prohibits obtaining a report unless the purpose is authorized and certified under § 1681e.
+
+The sibling’s role is only an emergency and business-continuity contact. Under Regulation B, 12 C.F.R. § 1002.2(e), an applicant includes a person who is or may become contractually liable. The fixed facts show that the sibling is not an applicant, guarantor, owner, proposed additional party, or property provider. Under § 1002.7(d)(5), a creditor may request a cosigner, guarantor, endorser, or similar party when personal liability is necessary under its credit standards; that rule does not convert a contact into such a party. The contact field creates no repayment obligation.
+
+Product action: block the report order for contact-only persons. Do not rely on the family relationship, the applicant’s request, the contact field, a “soft pull” label, or a future contingency.
+
+If the sibling later becomes a defined credit participant, first document that role and the sibling’s affirmative intent or agreement at the required time. Before any pull, identify the specific permissible-purpose branch, report subject, transaction, certification, and permitted use. Counsel should review that workflow and any applicable state-law issues before implementation.

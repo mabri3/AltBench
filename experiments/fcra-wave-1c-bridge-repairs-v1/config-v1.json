@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-bridge-repairs-v1",
+  "question_id": "W1C-DENIAL",
+  "replicates": 3,
+  "max_final_words": 700,
+  "models": {
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "gemini": {
+      "provider": "antigravity",
+      "model": "gemini-3.7-flash-medium",
+      "effort": "medium"
+    }
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "arms": [
+    "bounded_prompt",
+    "material_bridge"
+  ],
+  "bounded_prompt": "Resolve only the combined-document issue. Official Comment 9(b)(2)-9 and its reference to Appendix C sample forms support placing the Regulation B and FCRA disclosures in one document when every distinct requirement remains complete and clear. This instruction does not resolve any other issue. Preserve every other supported source limitation or unresolved proposition unchanged.",
+  "candidate_order": {
+    "luna": {
+      "1": ["bounded_prompt", "material_bridge"],
+      "2": ["material_bridge", "bounded_prompt"],
+      "3": ["bounded_prompt", "material_bridge"]
+    },
+    "gemini": {
+      "1": ["material_bridge", "bounded_prompt"],
+      "2": ["bounded_prompt", "material_bridge"],
+      "3": ["material_bridge", "bounded_prompt"]
+    }
+  },
+  "blind_label_maps": {
+    "bounded_prompt": {
+      "luna": {
+        "Candidate A": "bounded_prompt_r2",
+        "Candidate B": "control_r1",
+        "Candidate C": "bounded_prompt_r3",
+        "Candidate D": "control_r2",
+        "Candidate E": "bounded_prompt_r1",
+        "Candidate F": "control_r3"
+      },
+      "gemini": {
+        "Candidate A": "control_r2",
+        "Candidate B": "bounded_prompt_r3",
+        "Candidate C": "control_r1",
+        "Candidate D": "bounded_prompt_r1",
+        "Candidate E": "control_r3",
+        "Candidate F": "bounded_prompt_r2"
+      }
+    },
+    "material_bridge": {
+      "luna": {
+        "Candidate A": "control_r2",
+        "Candidate B": "material_bridge_r3",
+        "Candidate C": "control_r1",
+        "Candidate D": "material_bridge_r1",
+        "Candidate E": "control_r3",
+        "Candidate F": "material_bridge_r2"
+      },
+      "gemini": {
+        "Candidate A": "material_bridge_r2",
+        "Candidate B": "control_r1",
+        "Candidate C": "material_bridge_r3",
+        "Candidate D": "control_r2",
+        "Candidate E": "material_bridge_r1",
+        "Candidate F": "control_r3"
+      }
+    }
+  },
+  "expected_calls": {
+    "candidate_logical": 48,
+    "candidate_by_model": 24,
+    "candidate_by_arm_and_model": 12,
+    "new_final_answers": 12,
+    "reused_control_answers": 6,
+    "judge_logical": 4,
+    "judge_by_comparison_and_model": 1
+  }
+}

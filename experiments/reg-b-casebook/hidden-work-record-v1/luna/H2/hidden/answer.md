@@ -1,0 +1,5 @@
+On these facts, this is a general inquiry—not an application or adverse action under Regulation B. No Regulation B action or adverse-action notice is required.
+
+The site provides the same published rate ranges and minimum criteria to visitors in the ZIP code. It does not collect consumer-specific information, evaluate the visitor, or communicate a qualification decision. This fits the inquiry examples in 12 C.F.R. § 1002.2(f), official interpretations 2(f)-3 and 2(f)-4, and the prequalification guidance in § 1002.9, comment 9-5.
+
+Counsel should preserve this boundary: keep the flow informational and non-individualized. Do not use the visitor’s information to decide, or communicate, that the visitor would or would not qualify. If the product later evaluates consumer-specific information and communicates a negative individual decision, it may become an application and adverse-action notice duties may apply. Product labels or disclaimers alone will not control. Also confirm that ZIP code is not used for an individualized credit decision and separately review any state-law or other federal notice requirements.

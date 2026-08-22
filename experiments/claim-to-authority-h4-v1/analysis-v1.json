@@ -1,0 +1,40 @@
+{
+  "version": "claim-to-authority-h4-v1",
+  "status": "complete_confounded",
+  "causal_limit": "Candidate context omitted governing FCRA text required by H4 checks; private evaluator context included the expected FCRA rules.",
+  "cells": [
+    {"lane": "luna", "s0_aggregate": 71.1, "v_aggregate": 72.75, "delta": 1.65, "preference": "V"},
+    {"lane": "gemini", "s0_aggregate": 89.7, "v_aggregate": 79.45, "delta": -10.25, "preference": "S0"},
+    {"lane": "deepseek", "s0_aggregate": 50.45, "v_aggregate": 50.95, "delta": 0.5, "preference": "V"}
+  ],
+  "mean_delta": -2.7,
+  "preferences": {"V": 2, "S0": 1},
+  "targeted_repairs": [
+    {"lane": "luna", "issue": 1, "status": "correct"},
+    {"lane": "gemini", "issue": 1, "status": "correct"},
+    {"lane": "gemini", "issue": 8, "status": "correct"},
+    {"lane": "gemini", "issue": 10, "status": "missing"},
+    {"lane": "deepseek", "issue": 2, "status": "incorrect"}
+  ],
+  "targeted_correct": 3,
+  "required_item_counts": {
+    "luna": {"S0": {"correct": 7, "incorrect": 0, "missing": 5}, "V": {"correct": 9, "incorrect": 0, "missing": 3}},
+    "gemini": {"S0": {"correct": 8, "incorrect": 1, "missing": 3}, "V": {"correct": 9, "incorrect": 0, "missing": 3}},
+    "deepseek": {"S0": {"correct": 7, "incorrect": 3, "missing": 2}, "V": {"correct": 7, "incorrect": 3, "missing": 2}}
+  },
+  "gates": {
+    "at_least_four_of_five_targets": false,
+    "deepseek_issue_two_correct": false,
+    "mean_gain_at_least_five": false,
+    "no_new_material_incorrect_item": true,
+    "all_pass": false,
+    "clean_mechanism_conclusion": false
+  },
+  "resources": {
+    "S0": {"calls_per_lane": 1, "mean_final_words": 419.0, "mean_latency_seconds": 15.914, "mean_input_tokens_reporting_lanes": 18019.0, "mean_output_tokens_reporting_lanes": 1265.5},
+    "V": {"calls_per_lane": 2, "mean_final_words": 419.333, "mean_latency_seconds": 46.103, "mean_input_tokens_reporting_lanes": 39012.0, "mean_output_tokens_reporting_lanes": 4913.5}
+  },
+  "failures": [],
+  "retries": 0,
+  "opus_calls": 0
+}

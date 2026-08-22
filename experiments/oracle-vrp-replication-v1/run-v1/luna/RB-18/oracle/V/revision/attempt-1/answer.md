@@ -1,0 +1,9 @@
+Decision: Do not launch this program as designed. It does not qualify as a for-profit special purpose credit program under § 1002.8(a)(3).
+
+The controlling limit is § 1002.8(b)(3): a program under the for-profit branch may not use the applicant’s sex as a common characteristic or eligibility factor. The facts place this proposal in that branch. It is not authorized under Federal or State law and is not offered by a nonprofit, so the separate branches in § 1002.8(a)(1) and (2) do not apply.
+
+The plan appears to satisfy the listed written-plan elements in § 1002.8(a)(3)(i)(A)–(E). The facts also satisfy § 1002.8(a)(3)(ii), because the identified class would otherwise not receive the credit under the lender’s standards. The one-year reevaluation date satisfies the timing element described in the Official Interpretation of § 1002.8(a), item 6.
+
+Those facts are necessary but not sufficient. The complete plan, market evidence, need analysis, sex-specific necessity explanation, inability to meet the need through a sex-neutral program, and reevaluation date do not cure the separate prohibition in § 1002.8(b)(3). They also cannot create Federal or State authorization or nonprofit status.
+
+Product action: stop launch. Redesign the program without sex as an eligibility factor, or pause development pending a materially different qualifying program branch. Counsel should review the revised eligibility rule, marketing, application flow, underwriting, and written plan. If an application is rejected because the applicant does not meet program eligibility requirements, the creditor must provide the applicable action notice required by § 1002.9 under § 1002.8(b)(1).

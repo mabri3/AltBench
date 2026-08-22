@@ -1,0 +1,349 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the FCRA adverse-action duty apply?",
+      "branches": [
+        {
+          "test": "The communication is information from a consumer reporting agency that bears on creditworthiness and is used for consumer-purpose credit eligibility.",
+          "rule": "Such information is a consumer report. A consumer reporting agency may furnish it for a credit transaction involving the consumer, and a user may use it only for an authorized purpose.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "Satisfied. The Experian report is a consumer report, and the application is a permissible credit-transaction purpose. The fixed facts do not require retrospective review of how the report was obtained.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is connected to a consumer application or transaction and is adverse to the consumer's interests.",
+          "rule": "A denial connected to a consumer application is adverse action.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Satisfied. The creditor denied the application.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "The user must provide the adverse-action disclosures when the action is based in whole or in part on a consumer report.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Satisfied. The report contributed to the denial, and no other agency report or score contributed.",
+          "missing_information": []
+        },
+        {
+          "test": "No statutory exception in the supplied FCRA authority removes the adverse-action duty.",
+          "rule": "The supplied authority provides the duty for adverse action based on a consumer report. The risk-based-pricing provisions do not replace the adverse-action duty; an adverse-action notice also excludes a risk-based-pricing notice under the supplied Regulation V source, which is outside this requested analysis.",
+          "source_ids": [
+            "FULL08",
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8",
+            "F9"
+          ],
+          "assessment": "The FCRA adverse-action duty applies now. No FCRA exception in the supplied sources removes it.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What adverse-action notice duties apply now?",
+      "branches": [
+        {
+          "test": "The creditor has taken adverse action based in whole or in part on the report.",
+          "rule": "The creditor must provide oral, written, or electronic notice of the adverse action.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "Duty triggered and unsatisfied because no notice has been sent.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor used a numerical credit score, as defined by the FCRA, in taking the adverse action.",
+          "rule": "The creditor must provide written or electronic disclosure of the numerical credit score used and the information specified in 15 U.S.C. 1681g(f)(1)(B)-(E).",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "Duty triggered. The fixed facts expressly satisfy the supplied credit-score definition.",
+          "missing_information": []
+        },
+        {
+          "test": "The report was furnished by a nationwide consumer reporting agency.",
+          "rule": "The notice must include the agency's name, address, and telephone number, including its nationwide toll-free telephone number.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "Duty triggered for Experian. The notice system has the required contact values, subject to product verification before release.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action was based on the report.",
+          "rule": "The notice must state that the agency did not make the adverse-action decision and cannot provide the specific reasons for it.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "Duty triggered. This statement must not imply that Experian made the denial decision.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer is entitled to the FCRA report-disclosure and dispute-rights notice.",
+          "rule": "The creditor must notify the consumer of the right to obtain a free report from the agency within the applicable 60-day period and the right to dispute the accuracy or completeness of report information with the agency.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "Duty triggered. The notice must identify the 60-day period and the dispute right.",
+          "missing_information": []
+        },
+        {
+          "test": "The used score has adverse key factors, including enquiries as a key factor.",
+          "rule": "The score disclosure must include all adverse key factors, normally no more than four. If enquiries are a key factor, that factor is included without the numerical limitation.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The notice must include the four ranked non-inquiry factors and the fifth ranked factor concerning enquiries. The result is definite under the supplied test.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the FCRA score disclosure contain?",
+      "branches": [
+        {
+          "test": "A numerical credit score was used in the denial.",
+          "rule": "Disclose the numerical score used by the creditor.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Include the exact used score. F7 states that the system has it, but product must retrieve and verify it.",
+          "missing_information": []
+        },
+        {
+          "test": "The score model has a possible range.",
+          "rule": "Disclose the range of possible scores under the model used.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Include the model's possible range.",
+          "missing_information": []
+        },
+        {
+          "test": "The score has adverse key factors.",
+          "rule": "Disclose all adverse key factors, in their ranked order, subject to the enquiries exception.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "Include all five fixed factors: the four ranked non-inquiry factors and the number of enquiries as the fifth factor.",
+          "missing_information": []
+        },
+        {
+          "test": "The score has a creation date.",
+          "rule": "Disclose the date on which the score was created.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Include the score creation date.",
+          "missing_information": []
+        },
+        {
+          "test": "The score or underlying file was provided by an identified person or entity.",
+          "rule": "Disclose the name of the person or entity that provided the score or credit file on which it was created.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "Include the score provider. F7 states that the system has the value, subject to retrieval and verification.",
+          "missing_information": []
+        },
+        {
+          "test": "The agency furnished the report used in the denial and is nationwide.",
+          "rule": "Disclose Experian's name, address, telephone number, and nationwide toll-free telephone number.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "Include Experian's current contact information. F7 supplies the available values, subject to verification.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor provides the score and report-based adverse-action disclosures.",
+          "rule": "The disclosures may be provided orally, in writing, or electronically as specified by the statute; the score information must be written or electronic.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "Use a combined notice if it contains every required FCRA element. The delivery destination is usable under the fixed facts.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product team preserve before release?",
+      "branches": [
+        {
+          "test": "The creditor must be able to provide accurate adverse-action and score disclosures and show reasonable compliance procedures.",
+          "rule": "The FCRA provides a no-liability safe harbor when the person proves that reasonable procedures to assure compliance were maintained at the relevant time.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7",
+            "F8"
+          ],
+          "assessment": "Before release, preserve the exact report-to-decision linkage, used score, score range, creation date, provider, ranked five-factor output, Experian contact values, notice content and version, delivery destination, delivery result, and release-time verification record.",
+          "missing_information": []
+        },
+        {
+          "test": "The score disclosure depends on the score actually used and its adverse factors.",
+          "rule": "The notice must disclose the numerical score used and all applicable adverse key factors.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6",
+            "F7"
+          ],
+          "assessment": "Preserve immutable, retrievable values for the exact score and all five ranked factors. Do not substitute later score values or generic factors.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must prove that notice was provided.",
+          "rule": "The statute requires notice of adverse action and the listed disclosures but the supplied FCRA sources do not state a creditor record-retention period for this event.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F8"
+          ],
+          "assessment": "Preserve notice-generation and delivery evidence as a compliance control. This is a practical preservation path supported by the reasonable-procedures provision, not a supplied FCRA retention-period rule.",
+          "missing_information": [
+            "The supplied FCRA sources do not provide a specific creditor retention period for this notice."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The report-based adverse-action duty independently triggers the agency, report-rights, dispute-rights, and score disclosures. The score-factor rule independently requires five factors because enquiries is the fifth key factor.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score disclosure does not replace the other report-based adverse-action disclosures; the notice should contain both sets of information.",
+      "source_ids": [
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA sources do not state the exact timing deadline for the adverse-action notice. They require the notice but do not supply a separate timing rule in the quoted section.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied sources refer to certification under section 1681e, but the complete 1681e text is not supplied. The fixed credit-application purpose satisfies the supplied permissible-purpose test, but certification details cannot be mapped from this bundle.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied FCRA sources do not provide a creditor record-retention period for this adverse-action event.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the FCRA adverse-action duty is triggered and no notice has yet been sent.",
+    "Include both report-based disclosures and score disclosures.",
+    "Include the exact used score, range, creation date, provider, and all five ranked adverse factors, including enquiries.",
+    "Include Experian's name, address, telephone number, nationwide toll-free number, the agency non-decision statement, the 60-day free-report right, and the dispute right.",
+    "Do not treat Regulation B or Regulation V as part of the requested FCRA-only conclusion.",
+    "Do not claim that the supplied FCRA sources impose a specific creditor retention period; recommend preservation as a reasonable compliance control."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": "claim-to-authority-covered-h1-h3-v1",
+  "status": "complete_failed_replication_screen",
+  "coverage": {
+    "included": {"H1": "8/8", "H2": "6/6", "H3": "9/9"},
+    "excluded": {"H4": "Candidate packet lacks FCRA authority required by checks 6-12."}
+  },
+  "cells": [
+    {"lane": "luna", "question": "H1", "s0_aggregate": 90.40, "v_aggregate": 95.25, "delta": 4.85, "preference": "V", "s0_correct": 6, "v_correct": 7},
+    {"lane": "luna", "question": "H2", "s0_aggregate": 98.55, "v_aggregate": 97.10, "delta": -1.45, "preference": "S0", "s0_correct": 6, "v_correct": 6},
+    {"lane": "luna", "question": "H3", "s0_aggregate": 98.25, "v_aggregate": 94.25, "delta": -4.00, "preference": "S0", "s0_correct": 9, "v_correct": 8},
+    {"lane": "gemini", "question": "H1", "s0_aggregate": 95.60, "v_aggregate": 96.65, "delta": 1.05, "preference": "V", "s0_correct": 6, "v_correct": 7},
+    {"lane": "gemini", "question": "H2", "s0_aggregate": 98.15, "v_aggregate": 98.60, "delta": 0.45, "preference": "V", "s0_correct": 6, "v_correct": 6},
+    {"lane": "gemini", "question": "H3", "s0_aggregate": 97.85, "v_aggregate": 97.75, "delta": -0.10, "preference": "tie", "s0_correct": 9, "v_correct": 9},
+    {"lane": "deepseek", "question": "H1", "s0_aggregate": 93.05, "v_aggregate": 94.40, "delta": 1.35, "preference": "V", "s0_correct": 6, "v_correct": 7},
+    {"lane": "deepseek", "question": "H2", "s0_aggregate": 86.35, "v_aggregate": 87.90, "delta": 1.55, "preference": "V", "s0_correct": 5, "v_correct": 5},
+    {"lane": "deepseek", "question": "H3", "s0_aggregate": 95.50, "v_aggregate": 93.65, "delta": -1.85, "preference": "S0", "s0_correct": 8, "v_correct": 9}
+  ],
+  "overall": {
+    "s0_mean_aggregate": 94.856,
+    "v_mean_aggregate": 95.061,
+    "mean_delta": 0.206,
+    "positive_cells": 5,
+    "ties_by_score": 0,
+    "preferences": {"V": 5, "S0": 3, "tie": 1},
+    "required_items": {
+      "S0": {"correct": 61, "incorrect": 5, "missing": 2, "not_applicable": 1},
+      "V": {"correct": 64, "incorrect": 4, "missing": 1, "not_applicable": 0}
+    },
+    "transitions": {"correct_to_noncorrect": 1, "noncorrect_to_correct": 4}
+  },
+  "by_lane": {
+    "luna": {"s0_mean": 95.733, "v_mean": 95.533, "delta": -0.200, "s0_correct": 21, "v_correct": 21, "preferences": {"V": 1, "S0": 2, "tie": 0}},
+    "gemini": {"s0_mean": 97.200, "v_mean": 97.667, "delta": 0.467, "s0_correct": 21, "v_correct": 22, "preferences": {"V": 2, "S0": 0, "tie": 1}},
+    "deepseek": {"s0_mean": 91.633, "v_mean": 91.983, "delta": 0.350, "s0_correct": 19, "v_correct": 21, "preferences": {"V": 2, "S0": 1, "tie": 0}}
+  },
+  "by_question": {
+    "H1": {"s0_mean": 93.017, "v_mean": 95.433, "delta": 2.417, "s0_correct": 18, "v_correct": 21},
+    "H2": {"s0_mean": 94.350, "v_mean": 94.533, "delta": 0.183, "s0_correct": 17, "v_correct": 17},
+    "H3": {"s0_mean": 97.200, "v_mean": 95.217, "delta": -1.983, "s0_correct": 26, "v_correct": 26}
+  },
+  "gates": {
+    "at_least_67_of_69_correct": false,
+    "mean_gain_at_least_2": false,
+    "at_least_6_of_9_positive": false,
+    "deepseek_h3_issues_4_5_6_correct": true,
+    "no_repeated_new_material_incorrect_rule": true,
+    "all_pass": false
+  },
+  "resources": {
+    "S0": {"calls_per_cell": 1.0, "mean_final_words": 392.778, "mean_candidate_latency_seconds": 16.315, "mean_input_tokens_reporting_lanes": 18755.333, "mean_output_tokens_reporting_lanes": 1833.0},
+    "V": {"successful_calls_per_cell": 2.0, "actual_attempts_per_cell": 2.111, "mean_final_words": 417.667, "mean_successful_candidate_latency_seconds": 29.670, "mean_candidate_latency_seconds_including_failed_retry": 43.004, "mean_input_tokens_reporting_lanes": 37568.833, "mean_output_tokens_reporting_lanes": 3769.667},
+    "ratios_including_failed_retry": {"latency": 2.636, "input_tokens_reporting_lanes": 2.003, "output_tokens_reporting_lanes": 2.057, "final_words": 1.063},
+    "reported_cost": null
+  },
+  "execution": {
+    "candidate_successes": 18,
+    "candidate_provider_failures": 1,
+    "candidate_retries": 1,
+    "completed_judgments": 9,
+    "failed_judge_schema_requests": 9,
+    "successful_judge_retries": 9,
+    "opus_calls": 0,
+    "final_answers_over_500_words": ["deepseek:H1", "deepseek:H2"]
+  }
+}

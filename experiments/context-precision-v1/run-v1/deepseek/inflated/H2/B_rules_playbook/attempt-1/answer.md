@@ -1,0 +1,28 @@
+**Short answer:** No application, no adverse action, and no Regulation B notice is required for the described interaction. The tool is an inquiry, not an application, because it does not involve a request for credit, an individual evaluation, or a communicated decision. The product boundary to preserve is that the tool must continue to (1) collect no identity, financial, or other applicant-specific information; (2) make no individualized credit decision; and (3) communicate no statement about whether the visitor qualifies or would be approved. Counsel should also ensure the tool does not inadvertently collect or use information that would convert it into an application (e.g., income, credit score, or a "check your rate" feature that runs a soft pull), and that any follow-on "apply" flow is clearly separate and clearly labeled as the start of an application.
+
+**1. This is not an application under Regulation B.**
+- Under 12 C.F.R. § 1002.2(f), an "application" is a request for an extension of credit made in accordance with the creditor's procedures. The visitor here has not requested credit; they have requested publicly available rate and eligibility information.
+- Under official comment 2(f)-3, whether an inquiry becomes an application depends on how the creditor responds, not on what the consumer says. The examples in comment 2(f)-4 show that a creditor merely explaining general terms, rates, or policies does not create an application—even if the consumer supplies some information. Here, the site supplies only generic, ZIP-based published rate ranges and minimum criteria, with no evaluation or response tailored to the individual.
+- The fact that the visitor enters a loan purpose and ZIP code does not change the result. As in comment 2(f)-4(i), providing basic loan terms in response to a general question remains an inquiry. ZIP code and loan purpose are not identity or financial information, and they are not used to evaluate creditworthiness here.
+
+**2. No adverse action and no notice under § 1002.9.**
+- "Adverse action" under § 1002.2(c)(1) requires a refusal to grant credit in response to an application (or a termination or unfavorable change on an existing account). No credit was requested, so there is no refusal. The site does not say the visitor does not qualify, and no credit decision is made.
+- Official comment 9-5 reinforces that notice is required only when a creditor evaluates information, decides not to approve, and communicates that decision. None of those elements occur here. The site merely presents the same published ranges any visitor would see.
+- Therefore, no adverse-action notice, ECOA notice, or statement of specific reasons is required under § 1002.9.
+
+**3. Product boundary counsel should preserve.**
+- Keep the tool as a pure informational/pre-qualification inquiry, not an application. Specifically:
+  - Do not collect applicant name, contact details, Social Security number, income, employment, assets, credit history, or any other personal or financial information.
+  - Do not perform any individualized evaluation, credit score pull, or underwriting analysis—even a "soft" one.
+  - Do not communicate any statement implying the visitor would or would not qualify, be approved, or receive a particular rate. Use neutral language such as "published rates for your ZIP" and "minimum criteria" without saying "you meet" or "you don't meet."
+  - Clearly label the tool as "rate information" or "eligibility information," not as an application or prequalification.
+- If the visitor proceeds to a formal application, that is a separate step requiring a clear transition, and Regulation B's application and notice rules would then apply from that point.
+- Ensure the website's terms and privacy policy reflect that the tool does not create an application or credit decision.
+- If there is any risk that the tool might collect additional information in the future (e.g., income to personalize rates), that would require re-analysis under § 1002.2(f) and comment 2(f)-3, because evaluating the consumer's information in response could turn the interaction into an application.
+- Counsel should also confirm that the ZIP-based display does not inadvertently vary terms based on prohibited factors (e.g., if ZIP is used as a proxy for race or national origin) and that any state or other federal disclosure obligations (e.g., TILA advertising rules) are considered separately.
+
+**4. Uncertainty and next steps.**
+- The conclusion assumes the site does not collect or use any information beyond loan purpose and ZIP, and that the displayed rates and criteria are the same for all visitors in that ZIP with no individualized tailoring. If any of these facts change (e.g., a soft credit pull, income entry, or a statement about the visitor's likelihood of approval), the analysis shifts.
+- Next steps: (a) Have counsel review the site's code and data flow to confirm no hidden data collection or evaluation; (b) update the site's FAQ or help text to state that the tool is informational only and does not constitute an application; (c) train customer service to avoid making individual eligibility statements based on the tool; (d) preserve records of the tool's design for regulatory examinations; (e) periodically review state-law notice requirements, which may differ.
+
+This analysis is based on the supplied Regulation B authority (12 C.F.R. §§ 1002.2, 1002.9 and official interpretations) and is not a substitute for counsel's review of the specific product implementation.

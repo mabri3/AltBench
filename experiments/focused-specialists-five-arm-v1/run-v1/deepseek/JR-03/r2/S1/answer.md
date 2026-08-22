@@ -1,0 +1,9 @@
+No. Regulation B does not require a separate e-signature from Applicant B before the creditor may treat the application as joint. Under § 1002.7(d)(1) and its official interpretation (comments 7(d)(1)-2 and -3), a joint applicant is someone who applies contemporaneously for shared or joint credit, and each person's intent must be evidenced at the time of application. The regulation does not mandate a specific form—such as an electronic signature—for that evidence. The method must be distinct from merely affirming accuracy of information, and it must produce clear, retained evidence of intent. Here, B's authenticated call—made before completion or evaluation, recorded with B's identity, statement of joint-credit intent, time, and application ID—is an affirmative act satisfying that standard. A signature on a later promissory note would not suffice, but B's call is contemporaneous and distinct from mere consent to verify information or use joint assets. Thus, the creditor may treat the application as joint based on the recorded call.
+
+Action items:
+- Preserve the call recording or a detailed log with metadata (identity, timestamp, application ID, statement) as evidence of B's intent.
+- Update product logic to accept and flag authenticated call recordings as valid evidence of joint intent; ensure the call script explicitly captures B's intent to apply jointly.
+- Confirm the certified permissible purpose before pulling B's consumer report: B is now an applicant in a credit transaction, so § 1681b(a)(3)(A) applies; certify under § 1681e.
+- Counsel should verify state law on recording consent and evidentiary authenticity; this is not a Regulation B issue.
+
+No Reg. B change is needed. ESIGN/UETA signature rules do not govern Regulation B intent evidence. If B's statement had only been consent to verify information or use assets, the result would differ, but the fixed facts exclude that.

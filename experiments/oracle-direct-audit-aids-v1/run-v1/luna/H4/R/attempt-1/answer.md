@@ -1,0 +1,15 @@
+Likely result: Regulation B adverse-action obligations apply. The $23,000 offer is a counteroffer because it materially differs from the requested $36,000. Under 12 C.F.R. § 1002.2(c)(1)(i), the original refusal is not adverse action only if the applicant expressly accepts or uses the counteroffer. The applicant did neither.
+
+**Regulation B timing and notice**
+- If the $23,000 communication clearly notified the applicant of a counteroffer, send the adverse-action notice no later than 90 days after that communication. See § 1002.9(a)(1)(iv). A combined counteroffer/adverse-action notice could have avoided a later notice, but the screen did not provide one.
+- If the communication was not a clear counteroffer notice, the completed-application decision notice was due within 30 days after receipt of the completed application. See § 1002.9(a)(1)(i).
+- The written adverse-action notice must state the action taken, creditor name and address, ECOA nondiscrimination notice, and applicable federal enforcement agency name and address. It must provide the actual specific principal reasons, or explain the right to request them within 60 days, identify the contact office, and state that reasons will be provided within 30 days. If reasons are given orally, disclose the right to written confirmation. See § 1002.9(a)(2), (b)(1)-(2) and Supplement I.
+- “Internal standards,” “failed credit policy,” a vendor name, or merely “consumer report” is insufficient. The reasons should accurately state the actual factors considered, such as high revolving-credit utilization and repeated nonsufficient-funds activity, if those were principal decision factors. Do not state reasons not supported by the decision record.
+
+**FCRA**
+- Because a known consumer report influenced the decision, analyze and provide the applicable FCRA adverse-action notice under 15 U.S.C. § 1681m(a), including the reporting agency information and required consumer rights disclosures. This does not replace the Regulation B reasons.
+- No numerical credit-score notice is indicated if no score was obtained or used. Confirm that no score, risk grade, propensity value, or similar value affected the decision. If one did, add the applicable score, range, key factors, date, and source disclosures.
+- The bank-data vendor’s CRA status is unresolved. Obtain its contract, data flow, report format, purpose, representations, and actual decision use. If it is not a CRA, assess 15 U.S.C. § 1681m(b)(1): the adverse-action communication may need to disclose the right to make a written request, followed by disclosure of the qualifying information within a reasonable time if requested within 60 days after learning of the action. A non-CRA disclosure does not replace a required CRA notice.
+
+**Next steps**
+Confirm the offer wording and dates, application completeness, actual decision factors, report sources, and applicable notice deadline. Preserve reports, decision records, notice logs, and vendor materials. Counsel should assess expired-deadline remediation, accuracy and consistency controls, and applicable state-law requirements.

@@ -1,0 +1,415 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What Regulation B adverse-action notice is required, and when is it due?",
+      "branches": [
+        {
+          "test": "Was there a completed consumer-credit application and an adverse action?",
+          "rule": "A refusal to grant credit in substantially the requested amount or on substantially the requested terms is adverse action. A creditor must notify the applicant within 30 days after receiving a completed application.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The completed unsecured personal-loan application was denied. This is adverse action. The Regulation B notice was due by July 31, calculated from the July 1 completion date. No notice has been sent.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the adverse-action notice provide the required content?",
+          "rule": "The written notice must state the action taken, creditor name and address, the ECOA notice and enforcing agency, and either specific principal reasons or the right to request specific reasons within 60 days. If reasons are provided, they must be specific and accurate.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "The notice should state that the application was denied and give the principal reasons: four overdrafts in six months and a verified 48 percent debt-to-income ratio. The creditor may not substitute general internal-policy language or an unexplained failure to achieve a score.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Applicable Federal enforcement agency name and address.",
+            "The exact approved wording for the two principal reasons."
+          ]
+        },
+        {
+          "test": "Does the one-applicant fact change delivery?",
+          "rule": "When an application has multiple applicants, notice need only be given to one applicant. The notice rule otherwise applies to the applicant.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "There is one applicant, so the creditor must send the notice to that applicant.",
+          "missing_information": [
+            "The applicant's last known address or permitted electronic-delivery details."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What FCRA adverse-action disclosures are required?",
+      "branches": [
+        {
+          "test": "Was the adverse action based in whole or in part on information in a consumer report?",
+          "rule": "A person taking adverse action based in whole or in part on a consumer report must notify the consumer, identify the consumer reporting agency, state that it did not make the decision and cannot give the specific reasons, and disclose the consumer's free-report and dispute rights.",
+          "source_ids": [
+            "FULL05",
+            "FULL08",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The creditor used an Experian consumer report in the decision. The FCRA adverse-action disclosure is therefore required even though the listed principal denial reasons came from the creditor's own deposit-account data and debt-to-income verification.",
+          "missing_information": [
+            "Experian's required address and telephone number, including a toll-free number if applicable.",
+            "The creditor's selected delivery method."
+          ]
+        },
+        {
+          "test": "Was a numerical credit score used in the adverse-action decision?",
+          "rule": "The creditor must disclose the numerical credit score used and the information corresponding to the score-disclosure requirements: score range, all applicable adverse key factors, score date, and score provider.",
+          "source_ids": [
+            "FULL08",
+            "FULL07",
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "One numerical Experian score was used. The notice must include that score, the model's possible range, the score creation date, Experian as the provider, and the score's key factors. Because enquiries were a key factor, the numerical limit does not exclude that factor; up to five factors may be listed in this case.",
+          "missing_information": [
+            "The numerical score.",
+            "The score range.",
+            "The score creation date.",
+            "The complete ordered key-factor list.",
+            "The score provider's contact details if included in the notice."
+          ]
+        },
+        {
+          "test": "Does the consumer receive the FCRA free-report and dispute disclosures?",
+          "rule": "The notice must state the consumer's right to obtain a free copy of the report from the identified agency within 60 days after receiving the notice and the right to dispute inaccurate or incomplete information with the agency.",
+          "source_ids": [
+            "FULL08",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "These disclosures must be included in the adverse-action notice. The 60-day period runs from receipt of the notice, not from the July 1 application or July 10 decision.",
+          "missing_information": []
+        },
+        {
+          "test": "Does creditor deposit-account data trigger the separate third-party-information request disclosure?",
+          "rule": "If personal-purpose credit is denied wholly or partly because of information obtained from a person other than a consumer reporting agency, the user must disclose the nature of that information upon a timely written request and must tell the consumer of that right when the adverse action is communicated.",
+          "source_ids": [
+            "FULL08",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The supplied facts identify the deposit-account data as the creditor's own data. On the supplied record, it is not information obtained from a separate person other than a consumer reporting agency. This separate request-based disclosure is therefore not established by the fixed facts.",
+          "missing_information": [
+            "Whether any deposit-account information was obtained from an outside person or affiliate rather than from the creditor's own files."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Which denial reasons and score factors must remain separate?",
+      "branches": [
+        {
+          "test": "Are the overdrafts and debt-to-income ratio principal reasons actually relied on for denial?",
+          "rule": "Regulation B requires disclosure of the principal reasons actually relied on. Credit-report or score disclosures do not satisfy that requirement.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The notice must separately identify four overdrafts in six months and the verified 48 percent debt-to-income ratio as the Regulation B denial reasons.",
+          "missing_information": []
+        },
+        {
+          "test": "Are the score key factors different from the principal denial reasons?",
+          "rule": "FCRA score key factors disclose factors adversely affecting the score. They do not replace Regulation B's specific denial reasons. A credit-report or score disclosure also does not satisfy the ECOA reason requirement.",
+          "source_ids": [
+            "FULL02",
+            "FULL08",
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The score factors must appear in a distinct score-information section or otherwise be clearly identified as score factors. The creditor must not present them as the reasons for denial unless they were also actual principal denial reasons, which the fixed facts rule out.",
+          "missing_information": [
+            "The exact score factors and their order."
+          ]
+        },
+        {
+          "test": "Is the number of enquiries included despite being the fifth score factor?",
+          "rule": "If the number of enquiries is a key factor adversely affecting the score, it must be included without regard to the four-factor numerical limit. Regulation V states the same five-factor exception for risk-based pricing notices, but the current transaction is denied.",
+          "source_ids": [
+            "FULL07",
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The fifth score factor, number of enquiries, must be disclosed with the other applicable score factors. It does not become a Regulation B denial reason merely because it is a score factor.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May the required disclosures appear in one document, and is a Regulation V risk-based pricing notice required?",
+      "branches": [
+        {
+          "test": "Can the Regulation B and FCRA adverse-action information be combined in one notice?",
+          "rule": "The supplied Regulation B interpretation expressly recognizes combined ECOA-FCRA disclosures, and the sample forms provide both types of information. Combining them is permitted if every required disclosure remains clear, accurate, and distinguishable.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "One document may contain the Regulation B action and principal reasons, the FCRA report notice, the score disclosure, the score factors, and the consumer rights disclosures. The document must keep the two denial reasons separate from the score factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Does Regulation V cover this transaction?",
+          "rule": "Regulation V risk-based pricing rules apply when a person uses a consumer report and grants, extends, or otherwise provides consumer credit on materially less favorable material terms than those available to a substantial proportion of consumers.",
+          "source_ids": [
+            "FULL09",
+            "FULL10",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The application was denied, not granted or extended. The supplied facts do not establish the grant-and-less-favorable-terms trigger. No independent Regulation V risk-based pricing notice is required on these facts.",
+          "missing_information": [
+            "If the decision changes to an approval, the offered APR and comparison method would be needed to assess Regulation V coverage."
+          ]
+        },
+        {
+          "test": "Does the Regulation V adverse-action exception apply?",
+          "rule": "A person need not provide a risk-based pricing notice if it provides an adverse-action notice under FCRA section 615(a).",
+          "source_ids": [
+            "FULL13",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The required FCRA adverse-action disclosure under section 615(a) is the applicable notice path. Regulation V therefore does not require a separate risk-based pricing notice.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the nonmortgage credit-score disclosure exception create a separate notice here?",
+          "rule": "For non-residential-property credit, a person may avoid a risk-based pricing notice by providing a specified written credit-score disclosure, but the exception is an alternative to the risk-based pricing notice and does not replace a required FCRA adverse-action notice.",
+          "source_ids": [
+            "FULL13",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The transaction is nonmortgage and the creditor used a score, but the application was denied. The required adverse-action notice remains necessary. The supplied authority does not require a separate Regulation V score notice in addition to that adverse-action notice.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product team record before release?",
+      "branches": [
+        {
+          "test": "Can the creditor reproduce the decision and the notice contents?",
+          "rule": "For 25 months after notifying an applicant of action taken, the creditor must retain the application, information used to evaluate it, the action notice, and the specific-reasons statement. A computerized system may retain records in a form that can regenerate all pertinent information.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "Before release, the product record should preserve the completion date, decision date, decision result, exact principal denial reasons, report and score usage, exact score factors including enquiries, all notice fields, the final rendered notice, delivery event, and delivery address or electronic destination. The retention period begins after the notice is sent.",
+          "missing_information": [
+            "The system's retention and regeneration capability.",
+            "The final notice delivery date and delivery channel."
+          ]
+        },
+        {
+          "test": "Are the notice deadlines and content controls recorded?",
+          "rule": "Regulation B requires notice within 30 days after a completed application. FCRA requires the adverse-action and report-related disclosures when the decision is based in whole or in part on the report.",
+          "source_ids": [
+            "FULL02",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The release record should show a July 31 Regulation B deadline, a control that blocks release without the required notice fields, and a separate check that ECOA reasons are not replaced by score factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Are the named actors and triggering events recorded correctly?",
+          "rule": "The creditor must send the Regulation B and FCRA adverse-action disclosures to the applicant. The consumer reporting agency supplies the report and score but does not make the adverse-action decision or provide the denial reasons.",
+          "source_ids": [
+            "FULL02",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The product record should identify the creditor as the notice sender, the applicant as recipient, Experian as the reporting agency and score provider, July 1 as the completed-application trigger for the Regulation B deadline, and the denial based on report use as the FCRA trigger.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Are there material source or fact gaps for release?",
+      "branches": [
+        {
+          "test": "Is all information needed to populate the required notice supplied?",
+          "rule": "The required notice fields include creditor and agency contact information, the enforcement agency information, the numerical score, score range, score date, and score key factors.",
+          "source_ids": [
+            "FULL02",
+            "FULL04",
+            "FULL08",
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The legal path is resolved, but the supplied facts do not provide several production fields. Release should not occur until those fields and the exact notice language are available.",
+          "missing_information": [
+            "Creditor name, address, and telephone number.",
+            "Applicable Federal enforcement agency name and address.",
+            "Experian address and telephone number.",
+            "Numerical score, score range, score date, and complete ordered key factors.",
+            "Notice delivery method and applicant address or electronic destination."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The July 1 completed-application date controls the Regulation B 30-day deadline, while the July 10 denial and use of the Experian report control the adverse-action disclosures.",
+      "source_ids": [
+        "FULL02",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Regulation B principal denial reasons and FCRA score key factors are independent disclosure duties. One does not replace the other.",
+      "source_ids": [
+        "FULL02",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The Regulation V risk-based pricing rule concerns granted credit on materially less favorable terms, and its adverse-action exception points to the FCRA adverse-action notice used here.",
+      "source_ids": [
+        "FULL09",
+        "FULL11",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "A single combined document is permitted for the Regulation B and FCRA disclosures, but the document must preserve the separate categories of reasons and score information.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "Record retention begins after the creditor notifies the applicant, so the final notice and delivery evidence must be retained with the application decision record.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide the creditor identity, enforcement agency, reporting-agency contact details, score value, score range, score date, or complete score-factor list needed to populate the notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08",
+        "FULL12"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "description": "The facts do not state whether any deposit-account information came from an outside person or affiliate. The separate FCRA third-party-information disclosure is not triggered on the stated facts if the data is the creditor's own data.",
+      "source_ids": [
+        "FULL08",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The sources do not establish a Regulation V risk-based pricing trigger for a denied application. If the decision changes to an approval, material-term and comparison facts would be needed.",
+      "source_ids": [
+        "FULL09",
+        "FULL10",
+        "FULL11"
+      ],
+      "fact_ids": [
+        "F1",
+        "F3",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the Regulation B notice was due within 30 days after July 1, making July 31 the deadline.",
+    "List four overdrafts in six months and the verified 48 percent debt-to-income ratio as the Regulation B principal denial reasons.",
+    "Include the Experian report notice, free-report right for 60 days, dispute right, numerical Experian score, score range, score date, score provider, and score key factors.",
+    "Include enquiries as the fifth score factor because the supplied authority expressly permits that exception.",
+    "Keep the two actual denial reasons separate from the score key factors.",
+    "State that one combined document may contain the required Regulation B and FCRA disclosures if all elements remain clear and complete.",
+    "Do not add a separate Regulation V risk-based pricing notice for this denied application on the supplied facts; preserve the FCRA adverse-action notice.",
+    "Record the decision inputs, exact reasons, score data, notice version, delivery evidence, and retention schedule before release."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "repair_required"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "enum": [
+              "RB-12",
+              "RB-14",
+              "RB-15",
+              "RB-18",
+              "RB-19"
+            ]
+          },
+          "oracle_complete": {
+            "type": "boolean"
+          },
+          "aid_conflict_free": {
+            "type": "boolean"
+          },
+          "current_rule_applied": {
+            "type": "boolean"
+          },
+          "answerable_now": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "oracle_complete",
+          "aid_conflict_free",
+          "current_rule_applied",
+          "answerable_now",
+          "explanation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "material",
+              "minor"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "required_change": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "file",
+          "issue",
+          "authority",
+          "required_change"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "coverage",
+    "findings",
+    "summary"
+  ],
+  "additionalProperties": false
+}

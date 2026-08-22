@@ -1,0 +1,5 @@
+1. Most likely wrong role/branch: Treating the spouse as a joint applicant, co-signer, or guarantor under Regulation B § 1002.7(d), rather than solely as a co-owner of offered collateral.
+2. Fact not to invent: That the applicant failed individual qualification standards, that the spouse volunteered personal liability, or that state law requires personal liability to reach the securities account.
+3. Irrelevant branch to exclude: FCRA permissible purpose requirements under § 1681b/§ 1681e (no report proposed), unsecured credit joint-property rules, and general business guarantor rules.
+4. Material omission: Failing to explicitly restrict the spouse's required signature solely to the control agreement, and omitting an affirmative prohibition against requiring a note or personal guarantee.
+5. Safest concrete correction: Under Regulation B § 1002.7(d) and Rule 5, the lender may require the spouse to sign only the control agreement necessary to create an enforceable lien on the pledged account, but may not require the spouse to sign the promissory note or guarantee repayment.

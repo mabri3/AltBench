@@ -1,0 +1,7 @@
+No. Giving the report at account opening on the twentieth business day is not compliant.
+
+The AVM report is covered because it estimates the dwelling’s value, was developed in connection with this application, and concerns a first-lien credit application secured by a one-unit dwelling. The fact that the credit is open-end does not remove the valuation-copy requirement.
+
+Under the supplied Regulation B rule, the creditor must provide the applicant a copy of each covered valuation promptly after completion. In all events, delivery must occur no later than three business days before account opening, unless the applicant waived that timing requirement. Here, the creditor received and treated the report as complete on the fifth business day. The applicant did not waive the timing rule. Assuming no holidays or other non-business days, the latest delivery date is the seventeenth business day, and prompt delivery after the fifth business day was also required.
+
+Practical correction: send the AVM report to the applicant promptly now, before account opening, using the required valuation-copy notice and delivery process. Product should also confirm that the report is the final version relied on and retain evidence of delivery and timing. These recordkeeping and process checks are prudent controls unless the supplied authority states otherwise. Counsel should review the notice, delivery method, and business-day calculation before launch.

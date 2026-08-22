@@ -1,0 +1,9 @@
+The spouse is a joint collateral owner, not an applicant, co-signer, or guarantor. The lender may require the spouse to sign only the control agreement, because current law and the account agreement require both owners’ signatures to create an enforceable lien and the agreement makes the account available on default.
+
+The lender may not require the spouse to sign the note, guarantee repayment, or accept other personal liability. Regulation B § 1002.7(d)(4) permits a signature on an instrument necessary to make offered collateral available on default. Its official interpretation states that a creditor may not require a spouse to sign the note when a security agreement is sufficient. The applicant’s independent qualification also triggers the protection in § 1002.7(d)(1).
+
+Use a separate, limited-purpose control agreement. State clearly that the spouse signs only to create or support the security interest and incurs no repayment obligation. Do not label the spouse a joint applicant or guarantor, underwrite the spouse, or require the spouse’s income, assets, or personal liability.
+
+No spouse consumer report is proposed. Do not obtain one unless counsel identifies a separate permissible purpose for this specific report and subject under FCRA §§ 1681b(a) and 1681b(f), with the required purpose certification under § 1681e(a). Marriage or joint ownership alone is not a permissible purpose.
+
+Product should retain evidence of the applicant’s independent qualification and the legal and account-agreement basis for the control-agreement signature. Counsel should confirm the agreement’s wording and any remaining state-law lien, perfection, enforcement, or privacy issues.

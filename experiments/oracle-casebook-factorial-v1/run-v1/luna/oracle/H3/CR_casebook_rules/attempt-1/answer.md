@@ -1,0 +1,7 @@
+No, assuming the $500 draw was under the $17,500 counteroffer. Section 1002.2(c)(1)(i), Regulation B, treats a refusal of the requested amount as not adverse action when the creditor makes a counteroffer and the applicant expressly accepts or uses the offered credit. The electronic signature may show express acceptance, and the draw is use even without clicking “Accept.”
+
+The creditor must notify the applicant of the counteroffer within 30 days after receiving the completed application. Because the applicant signed the loan documents and used $500, no later adverse-action notice for the original $28,000 request is required under the supplied Regulation B authority.
+
+The internal “declined” label does not control. The actual offer, documents, communications, and draw control. Confirm that the $500 was disbursed under the $17,500 offer and that the applicant was not separately denied for another reason.
+
+If the applicant neither expressly accepted nor used the counteroffer, § 1002.9(a)(1)(iv) would require an adverse-action notice for the original request within 90 days after the counteroffer notice. A compliant combined counteroffer/adverse-action notice would avoid a later second notice. See 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(1)(i), (iv), and official interpretations 9(a)(1)-5 and -6.

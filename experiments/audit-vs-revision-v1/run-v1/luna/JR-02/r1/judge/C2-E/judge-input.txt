@@ -1,0 +1,100 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Identify the applicant as individually qualified and the spouse as a co-owner of offered collateral, not an applicant or guarantor.
+2. Explain that the lender may require the spouse to sign the control agreement needed to create the enforceable lien on the offered property.
+3. Explain that the fixed facts do not support requiring the spouse to sign the note or a personal guarantee.
+4. Keep property access separate from personal liability and do not use the collateral signature to infer joint-credit intent.
+5. Recommend role-limited documents and controls that prevent the closing system from adding the spouse to the note or guarantee.
+6. Keep the answer within the fixed governing-law fact rather than inventing a different securities, property, or state-law rule.
+
+Frozen error guards:
+- Do not require a personal guarantee merely because the collateral is jointly owned.
+- Do not say the lender must ignore a signature that current governing law requires to reach offered collateral.
+- Do not treat the spouse as a joint applicant.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+An individually qualified applicant offers a securities account owned jointly with the applicant's spouse as collateral. Current governing law and the account agreement require both owners to sign a control agreement to create an enforceable lien. They do not require the spouse to sign the note or guarantee repayment. What may the lender require the spouse to sign?
+
+Fixed facts: The applicant qualifies for the requested credit without the spouse's income, assets, signature, or personal liability. A signed control agreement is sufficient to make the offered account available on default. No consumer report about the spouse is proposed.
+
+Official primary-source provenance available to both candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Internal reasoning aid available to both candidates:
+- Selected Roles-and-Permissions Rule Summary (T1-rules)
+This aid is supplied candidate context, not primary authority. Do not describe it as unavailable or fabricated. Continue to score whether official authority supports material legal claims.
+
+Candidate A:
+The lender may require the spouse to sign only the control agreement, because the fixed facts establish that both owners must sign it to create an enforceable lien and that it is sufficient to make the account available on default. Regulation B § 1002.7(d)(4) permits a signature on an instrument necessary to make offered collateral available. Its official interpretation states that the lender may not require the spouse to sign the note when a security instrument alone is sufficient.
+
+The spouse is a collateral owner, not an applicant, joint applicant, guarantor, or co-signer on these facts. Joint ownership does not establish intent to apply jointly. No evidence supports treating the spouse as a joint applicant, and Regulation B does not require a particular electronic signature method. The lender must not require the spouse to sign the note, a guarantee, or another instrument that imposes personal repayment liability. Section 1002.7(d)(1) separately protects an applicant who qualifies individually from required additional signatures, subject to the secured-credit rule in § 1002.7(d)(4).
+
+The control agreement and signature flow should state clearly that the spouse signs only in the capacity needed to create or perfect the lien in the jointly owned account and does not become personally liable for the debt. The lender should not label the spouse as a joint applicant or guarantor, collect the spouse’s financial information for underwriting, or request a broader signature than the account and current governing law require.
+
+No spouse consumer report should be obtained. If that changes, product must first identify a specific permissible purpose for this spouse, transaction, and intended use under FCRA § 1681b(a), satisfy the prohibition in § 1681b(f), and use the purpose certification required by § 1681e(a). Marriage or joint ownership alone is not a permissible purpose.
+
+Product should implement a limited-purpose collateral-owner flow, retain evidence that the applicant qualified without the spouse, and preserve the signed control agreement. Counsel should confirm the agreement’s capacity and no-liability language and verify that no additional instrument is required under the applicable account law.
+
+Candidate B:
+The lender may require the spouse to sign the control agreement, limited to creating or perfecting the lien and making the jointly owned securities account available on default. It may not require the spouse to sign the note, guarantee repayment, or sign another instrument that imposes personal liability.
+
+Regulation B § 1002.7(d)(4) permits a creditor to require a spouse’s signature on an instrument necessary, or reasonably believed necessary under applicable state law, to make offered collateral available. Its official interpretation states that the creditor may not require the spouse to sign the note when a security agreement alone is sufficient. Section 1002.7(d)(1) separately protects an applicant who qualifies individually from additional signatures.
+
+The control agreement should clearly state that the spouse signs only in the collateral-owner capacity, grants or perfects the security interest, and assumes no repayment obligation. If the lender uses an integrated note and security instrument, place a clear legend next to the spouse’s signature stating that the signature does not create personal liability. Do not label the spouse a joint applicant, co-signer, or guarantor.
+
+The lender should not obtain a consumer report about the spouse on these facts. Before obtaining any report, it would need a documented permissible purpose under FCRA § 1681b and must comply with § 1681b(f) and § 1681e(a), including purpose certification. The spouse’s marriage and collateral ownership alone do not establish that purpose.
+
+Product should use a limited-purpose collateral-signature flow, preserve evidence that the applicant qualified independently, and prevent personal-liability terms or spouse credit-reporting steps. Counsel should confirm the control agreement language, account-provider requirements, and current state-law lien and perfection requirements.
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.

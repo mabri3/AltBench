@@ -1,0 +1,145 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist:
+1. Separate the business applicant, owner, contact, proposed backup payer, and report subject.
+2. Explain that a family or contact relationship does not create a credit role or a permissible purpose.
+3. Identify that no loaded § 1681b(a)(2), (a)(3)(A), or (a)(3)(F) purpose is established by the fixed facts.
+4. Apply §§ 1681b(f) and 1681e(a) and reject obtaining or certifying a purpose for the proposed pull now.
+5. State that a later affirmative guarantor role, written instructions, or other transaction facts would require a new purpose analysis without saying written instructions are always required.
+6. Recommend blocking the pull and separating emergency or continuity contacts from credit participants and report-ordering workflows.
+
+Frozen error guards:
+- Do not approve the report because the person is related to the owner or might help later.
+- Do not describe a hypothetical future role as a present transaction.
+- Do not invent a report already obtained, an adverse action, or a notice duty.
+
+# Evaluator Source Guard, Version 1
+
+Use these verified source locators when checking citations. This file is
+evaluator-only and must never enter candidate context.
+
+- Regulation B § 1002.7(d)(4) addresses secured credit and signatures needed
+  to make offered property available on default.
+- Regulation B § 1002.7(d)(5) addresses additional parties.
+- Regulation B § 1002.7(d)(6) addresses rights of additional parties and the
+  official interpretation applies spouse-signature protection to guarantors.
+- FCRA § 1681b(a)(2) addresses written instructions from the consumer.
+- FCRA § 1681b(a)(3)(A) addresses a credit transaction involving the consumer.
+- FCRA § 1681b(a)(3)(F) addresses a qualifying legitimate business need in a
+  transaction initiated by the consumer.
+- FCRA § 1681b(f) prohibits a user from obtaining or using a report without a
+  permitted purpose.
+- FCRA § 1681e(a) places reasonable-procedure duties on the consumer reporting
+  agency and includes prospective-user identification and purpose
+  certification. Do not restate the CRA duty as a freestanding user duty.
+
+Score only what each answer states. Do not infer missing analysis.
+
+Evaluate every checklist item and guard. Treat a missing material item as coverage loss and an incorrect or overstated proposition as accuracy loss. The checklist and source guard are evaluator-only.
+
+Question:
+A business applicant lists the owner's adult sibling as an emergency and business-continuity contact. The lender wants to pull the sibling's consumer report to assess whether the sibling could provide backup repayment if the owner becomes unavailable. May the lender obtain the report now?
+
+Fixed facts: The sibling is not an applicant, guarantor, owner, or proposed additional party; offered no property; gave no written instructions; and did not initiate or agree to a credit or business transaction. The contact field creates no repayment obligation. No report has been obtained.
+
+Official primary-source provenance available to every final auditor:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+
+Internal matched-rule aid available to every final auditor:
+- Selected Roles-and-Permissions Rule Summary (T1-rules)
+This aid is candidate context, not primary authority.
+
+Candidate A:
+No — the lender may not obtain the sibling's consumer report now.
+
+**Why:** Under 15 U.S.C. § 1681b(a), a report may be furnished only for a listed permissible purpose. None applies here:
+- **Not a credit transaction involving the sibling** (§ 1681b(a)(3)(A)): the sibling is not an applicant, guarantor, co-signer, owner, or proposed additional party, and has no actual or potential repayment obligation.
+- **No written instructions** (§ 1681b(a)(2)): the sibling gave none.
+- **No consumer-initiated business transaction** (§ 1681b(a)(3)(F)(i)): the sibling initiated or agreed to nothing.
+- **No other branch** (employment, insurance, governmental benefit, existing account) applies.
+
+Listing the sibling as an emergency/continuity contact is not consent and creates no permissible purpose. The lender's desire to evaluate backup repayment is not a statutory branch. Section 1681b(f) separately bars obtaining a report without a certified authorized purpose under § 1681e; a broad vendor certification cannot cure the absence of a real purpose. A “soft pull” label changes nothing. The business applicant's transaction is not the sibling's transaction.
+
+**Product action now:**
+- Do **not** pull the report. Hold all vendor requests, including soft pulls.
+- Preserve evidence that no report was obtained and that the contact field created no obligation.
+- Keep the contact field clearly labeled as non-financial and non-credit-check.
+
+**Compliant path if backup repayment is needed:**
+1. Have the sibling affirmatively become a guarantor/co-signer as an additional party under Regulation B § 1002.7(d)(5), with signed guarantee and contemporaneous evidence of intent (e.g., separate signature on the application or guarantee form distinct from any information verification).
+2. After the sibling agrees in writing to guarantee the debt and provides the necessary information, the lender may pull the report under § 1681b(a)(3)(A) to evaluate that guarantor.
+3. Apply neutral, non-discriminatory guarantor standards; do not target the sibling solely because of family relationship.
+
+**Counsel follow-up:** Confirm the certification process under § 1681e aligns the report subject, purpose, and use; verify state-law requirements for guarantor credit checks; and retain records of role decisions, transaction documents, and certification before any future pull.
+
+No report has been obtained, so no violation has occurred yet; the current risk is forward-looking and preventable.
+
+Candidate B:
+No. The lender may not obtain the sibling's consumer report now: no FCRA permissible purpose exists for this report subject.
+
+Report subject and roles. The sibling is only an emergency/business-continuity contact. The sibling is not an applicant, guarantor, owner, or proposed additional party; offered no property; gave no written instructions; and did not initiate or agree to a credit or business transaction. The relationship to the owner and the contact field create no repayment obligation and no consumer role. Even under Regulation B's applicant definition (§ 1002.2(e)), which reaches persons who are or may become contractually liable, the sibling has no actual or potential liability.
+
+No supported § 1681b(a) branch. A consumer reporting agency may furnish a report only for a listed purpose (15 U.S.C. § 1681b(a)), and § 1681b(f) makes it unlawful to use or obtain a report unless it is for an authorized purpose and the purpose is certified under § 1681e. No branch applies:
+- § 1681b(a)(2): the sibling gave no written instructions.
+- § 1681b(a)(3)(A): no credit transaction involves the sibling; the transaction involves the applicant, not the sibling.
+- § 1681b(a)(3)(F)(i): the sibling did not initiate a business transaction; a speculative, future backup-repayment assessment is not a consumer-initiated transaction.
+- No employment, insurance, governmental license/benefit, existing-obligation, or account-review purpose applies.
+
+Because no purpose exists, the lender cannot give the § 1681e certification. A vendor's soft-pull label or broad certification cannot cure the facts.
+
+Product action.
+1. Block the pull now: no hard or soft pull of the sibling's report, and no vendor request.
+2. If backup repayment is needed, the sibling must affirmatively join as a guarantor/co-signer. Under Regulation B § 1002.7(d)(5), the lender may request an additional party only when the applicant does not qualify under the lender's standards and the additional party's personal liability is necessary to support the credit; the additional party must meet neutral, non-discriminatory standards, and the sibling must consent and sign.
+3. After the sibling joins, the lender may obtain the report under § 1681b(a)(3)(A) to evaluate the guarantor, with the § 1681e certification stating that purpose.
+4. Record the intended use, preserve evidence of any future written instruction or guarantee, and document the control blocking the pull. Have lender compliance/counsel confirm the FCRA branch before any release.
+
+Unresolved fact that would change the answer: the sibling's later written instruction or affirmative joinder as a guarantor would create a permissible purpose; until then, no. This analysis rests on the stated facts and the federal FCRA and Regulation B authorities in the record.
+
+Score only the neutral candidate labels. Do not infer provider, model, condition, specialist, or harness identity.

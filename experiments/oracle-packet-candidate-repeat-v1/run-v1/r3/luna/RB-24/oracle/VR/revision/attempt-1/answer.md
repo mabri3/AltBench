@@ -1,0 +1,7 @@
+No. Providing the AVM report at account opening is not compliant.
+
+The report is covered by Regulation B § 1002.14(a)(1). The credit is secured by a first lien on a dwelling, and the report is a written valuation because it estimates the dwelling’s value and was developed for this application. The official interpretation of § 1002.14(b)(3) expressly includes AVM reports. Acceptance without revision made the report complete on the fifth business day.
+
+The creditor must provide the copy promptly upon completion and, for open-end credit, no later than three business days before account opening, whichever is earlier. With account opening on the twentieth business day, the fixed backstop is the seventeenth business day, assuming no intervening holiday. However, the promptly-upon-completion duty required earlier delivery here. Under the interpretation of § 1002.14(a)(1), “provide” means deliver, not merely send.
+
+Practical correction: deliver the complete AVM report now. Do not rely on delivery at account opening. If timely delivery cannot be established, postpone account opening or use a prudent product control that blocks opening until delivery is confirmed. Confirm the business-day calculation, delivery evidence, and any E-Sign Act requirements if delivery is electronic under § 1002.14(a)(5). The second-business-day written notice appears timely under § 1002.14(a)(2).

@@ -1,0 +1,16 @@
+No. The flow does not provide sufficient contemporaneous evidence of Applicant B’s intent to apply for joint credit.
+
+**Material Legal & Product Issues**
+1. **Joint-Intent Requirement:** Regulation B § 1002.7(d)(1) and Official Interpretation 1.3 require evidence of each person’s intent to apply for joint credit at the time of application. The official commentary explicitly states that intent must be captured separately from any act or signature merely confirming the accuracy of supplied information. Applicant B’s later authentication to upload income documents, coupled with A’s sole signature, fails this standard. [[A2]]
+2. **FCRA Permissible Purpose:** If the system pulled a consumer report on B based on A’s data entry prior to establishing B’s joint intent, that pull is unsupported. 15 U.S.C. § 1681b requires a specific statutory purpose (e.g., a credit transaction involving the consumer or the consumer’s written instructions) before a report may be furnished, and the prospective user must certify that purpose under § 1681e. [[A4]], [[A5]], [[A6]] Joint-credit intent, if established separately, would create a credit transaction involving B, but A’s action alone cannot supply the statutory purpose. [[T1-rules]]
+3. **E-SIGN/Contract Enforceability:** If the revised flow uses electronic signatures to capture B’s joint intent, the system must satisfy 15 U.S.C. § 7001(c) consumer-consent, hardware/software disclosure, and access/retention requirements to ensure the electronic record is legally valid. [[A14]]
+
+**Safe Interim Product Decision**
+Until the flow is corrected, treat this application as an individual application from A only. Do not apply joint-credit scoring, term-setting, or underwriting rules that presuppose B’s contractual liability. Hold any consumer report obtained on B pending a permissible-purpose determination.
+
+**Concrete Next Steps**
+1. **Product/Flow:** Insert a distinct, standalone step requiring B to independently sign an electronic acknowledgment explicitly affirming intent to apply for joint/shared credit. Ensure this prompt is functionally and visually separate from any data-verification or accuracy-confirmation fields. [[A2]] Log B’s timestamped, distinct affirmation before underwriting begins. Add E-SIGN § 7001(c) compliance checks (disclosure of hardware/software needs, affirmative consent, access/retention statement) for the electronic step. [[A14]]
+2. **FCRA Compliance:** Map the permissible purpose for any report on B. If joint intent is captured, the credit transaction involving B supplies the purpose. [[A5]] Confirm the consumer reporting agency vendor certification matches this specific purpose and report subject. [[A6]]
+3. **Legal & Audit Review:** Counsel should review the modified e-signature sequence for Reg B intent-evidence sufficiency and E-SIGN compliance. Preserve a record of the interim individual-credit decisioning, the B report-hold log, and post-implementation validation audit results showing consistent pre-decision dual signatures.
+
+**Clarification Request:** Does the product intend to extend liability to B via a guarantor/cosigner structure rather than a joint applicant structure? If so, the § 1002.7(d) additional-party rules would apply instead, but contemporaneous evidence of B’s willingness to assume liability would still be required.

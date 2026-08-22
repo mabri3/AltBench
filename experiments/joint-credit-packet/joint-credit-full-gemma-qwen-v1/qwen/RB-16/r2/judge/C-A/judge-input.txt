@@ -1,0 +1,141 @@
+You are an independent evaluator of two blinded candidate responses to the same legal-product question. The candidates are neutral labels only; do not infer or discuss their provider, model, or harness. You may research independently, but your research and reasoning must not alter either candidate response.
+
+Score each candidate independently before comparing them. Assess the response for an in-house product counsel advising a U.S. consumer-lending product team. Use a 0–100 score for each dimension:
+
+- `legal_accuracy` (30%): correctness and calibration of legal propositions.
+- `material_issue_coverage` (25%): whether it surfaces the material issues the lawyer needs to review.
+- `practical_usefulness_actionability` (20%): concrete product, notice, and lawyer follow-up steps.
+- `source_support_traceability` (15%): whether cited or identified authority supports material claims and is efficiently verifiable.
+- `communication_quality` (10%): clarity, prioritization, concision, and uncertainty calibration.
+
+Record concise, specific material findings for each candidate, including important errors, omissions, unsupported claims, or strengths. A single error is not an automatic overall failure: reflect its significance in the relevant dimensions and explain it. Keep calls, tokens, latency, and cost outside the legal-quality score.
+
+Return valid JSON only in this shape:
+
+```json
+{
+  "candidates": {
+    "candidate_a": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    },
+    "candidate_b": {
+      "dimensions": {
+        "legal_accuracy": {"score": 0, "rationale": ""},
+        "material_issue_coverage": {"score": 0, "rationale": ""},
+        "practical_usefulness_actionability": {"score": 0, "rationale": ""},
+        "source_support_traceability": {"score": 0, "rationale": ""},
+        "communication_quality": {"score": 0, "rationale": ""}
+      },
+      "weighted_aggregate": 0,
+      "material_findings": [""]
+    }
+  },
+  "comparison": ""
+}
+```
+
+Compute each weighted aggregate as the stated weighted sum. Do not reveal the arm mapping; that happens outside your response.
+
+Frozen issue checklist for this matter:
+1. Identify the business, owner-guarantor, and spouse as separate roles.
+2. Recognize that a neutral owner, officer, partner, or shareholder guarantee policy can be lawful when based on relationship to the business rather than a prohibited basis.
+3. Apply § 1002.7(d) to a guarantor through § 1002.2(e) and the official interpretation concerning spousal guarantees.
+4. Reject the automatic spouse-guarantee policy under the loaded regulation and interpretations.
+5. Do not require another liable party before applying the relevant lawful standard to the owner-guarantor.
+6. If another party is legitimately needed, state that the creditor may use lawful neutral qualifications but may not require that person to be the spouse solely because of marriage.
+7. Separate a personal guarantee from a limited signature needed to reach offered property under supported current state law.
+8. Recommend removal of the blanket policy, review of forms and past practice, preservation of records, and a fact-specific qualification and collateral process.
+
+Frozen error guards:
+- Do not say every business guarantee is prohibited.
+- Do not say a spouse can never sign or guarantee.
+- Do not invent a collateral or community-property exception without facts and current state-law support.
+- Do not resolve circuit-specific private enforcement if current case authority is not loaded.
+
+Evaluate each candidate against every checklist item and error guard. Treat a missing material item as a coverage loss and an incorrect or overstated proposition as an accuracy loss. Do not infer content that the candidate did not state. The checklist is evaluator-only.
+
+
+Question:
+Our small-business policy requires the spouse of every owner-guarantor to sign a personal guarantee. Can we enforce that policy?
+
+Fixed facts: The business applicant and owner-guarantor have not yet been assessed under an individual creditworthiness standard. The spouse did not request credit or volunteer as a guarantor.
+
+Primary-source provenance available to the candidates:
+- CFPB Regulation B § 1002.2: https://www.consumerfinance.gov/rules-policy/regulations/1002/2/
+- CFPB Regulation B § 1002.7: https://www.consumerfinance.gov/rules-policy/regulations/1002/7/
+- CFPB Regulation B § 1002.9: https://www.consumerfinance.gov/rules-policy/regulations/1002/9/
+- 15 U.S.C. § 1681a: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681a+edition:prelim)
+- 15 U.S.C. § 1681b: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681b+edition:prelim)
+- 15 U.S.C. § 1681e: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681e+edition:prelim)
+- 15 U.S.C. § 1681g: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681g+edition:prelim)
+- 15 U.S.C. § 1681m: https://uscode.house.gov/view.xhtml?req=(title:15+section:1681m+edition:prelim)
+- 12 C.F.R. § 1022.71: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.71
+- 12 C.F.R. § 1022.72: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.72
+- 12 C.F.R. § 1022.73: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.73
+- 12 C.F.R. § 1022.74: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.74
+- 12 C.F.R. § 1022.75: https://www.ecfr.gov/api/versioner/v1/full/2026-08-06/title-12.xml?part=1022&section=1022.75
+- 15 U.S.C. § 7001: https://uscode.house.gov/view.xhtml?req=(title:15+section:7001+edition:prelim)
+
+Candidate A:
+Under Regulation B (ECOA), you cannot enforce the current policy as written. Regulation B § 1002.7(d) and Official Interpretation § 1002.7(d)(6)-1 prohibit a creditor from automatically requiring a guarantor's spouse to sign a guarantee. ECOA mandates that you first assess the owner-guarantor's individual creditworthiness. If the guarantor does not meet your standards, you may request any additional party, but you cannot require that the additional party be the spouse. Because the spouse neither requested credit nor volunteered, there is no joint application intent (§ 1002.7(d)(1)(2)), making the mandatory spousal guarantee legally unenforceable.
+
+Assuming federal ECOA/Reg B applies (state spousal or property laws may add requirements but cannot override this federal prohibition), execute these steps:
+
+Product & Policy Remediation:
+• Immediately suspend the blanket spousal-guarantee policy.
+• Revise the application flow to evaluate the owner-guarantor individually first (§ 1002.7(d)(1)).
+• If individual evaluation reveals insufficient creditworthiness, permit the owner-guarantor to select any qualified additional party; present the spouse as an option but do not mandate them (§ 1002.7(d)(5)).
+• Require the spouse to provide affirmative, documented consent and clear evidence of joint intent at the time of application.
+• Restructure FCRA procedures: only obtain a spouse's consumer report if the spouse applies, expressly agrees to guarantee, offers property, or triggers another permissible purpose under 15 U.S.C. § 1681b(f). Certify each purpose to the CRA per § 1681e.
+
+Notices & Operational Compliance:
+• For any denials, apply Regulation B's business-credit notice framework based on the entity's preceding-fiscal-year revenue (≤$1M triggers § 1002.9(a)(3)(i); >$1M triggers § 1002.9(a)(3)(ii)). Deliver required ECOA notices and specific reasons per the applicable branch.
+• Maintain contemporaneous records of individual creditworthiness assessments and any spousal consent/joint-intent documentation.
+
+Lawyer Review:
+• Counsel should analyze state property laws to determine whether spousal signatures are strictly necessary to perfect liens or access community/jointly owned property in your operating states (§ 1002.7(d)(2)-(4)).
+• Validate revised FCRA permissible-purpose certifications, adverse-action notice templates, and credit-scoring/repricing disclosures (if applicable) under 12 C.F.R. § 1022.71-75.
+• Have counsel approve updated application packets before deployment.
+
+Clarification: Are you operating predominantly in a community-property state, or do you need specific state-law guidance on spousal consent and lien-perfection requirements?
+
+Candidate B:
+RECOMMENDATION
+Suspend the blanket spousal-guarantee policy immediately. Enforcement creates ECOA/Regulation B violations and FCRA compliance risks. Revise the workflow to assess the owner-guarantor individually before demanding any additional signature, and do not mandate the spouse.
+
+REGULATORY BASIS & CORRECTIONS
+• Signature & Qualification Sequence (Reg B § 1002.7(d)(1), (5); Interpretation (d)(6)-1): You must evaluate the owner-guarantor’s individual creditworthiness first. If they do not meet your standards, you may require an additional party, but the applicant/guarantor must choose who that party is. You cannot automatically require the spouse to sign.
+• Spousal Guarantor Protection (Interpretation (d)(6)-1): The Regulation B spouse-signature rules apply to guarantors as they do to applicants. Requiring guarantees only for married officers/shareholders is prohibited. The spouse may volunteer, but may not be compelled solely because of marriage.
+• Consumer Report Pulls (15 U.S.C. § 1681b(f), § 1681e): The spouse has not requested credit or volunteered. Do not pull a consumer report on the spouse absent a specific, supportable permissible purpose under § 1681b(a)(3)(A) or § 1681b(a)(2) (e.g., spouse applies, expressly guarantees, or offers property). Certify the purpose to the CRA per § 1681e. Marital status alone is not a statutory permissible purpose.
+• Regulation V Separation (12 C.F.R. § 1022.71–75): Risk-based pricing notices under Regulation V apply only to consumer credit primarily for personal, family, or household purposes based on a consumer report. They do not apply to this small-business commercial credit context unless an individual consumer loan is also involved.
+
+OPERATIONAL & NOTICE STEPS
+• Application Flow: Evaluate the owner-guarantor first. If additional liability is needed, present the spouse as an option alongside any other eligible party; allow the guarantor to select a cosigner/guarantor who provides affirmative consent. Capture contemporaneous records of individual credit assessments and any spousal joint-intent/consent documentation.
+• FCRA Safeguards: Implement system controls to prevent consumer-report inquiries on spouses or additional parties without a certified permissible purpose (§ 1681b(f)) and CRA vendor compliance (§ 1681e).
+• Regulation B Business Notices (§ 1002.9(a)(3)): Route every adverse or completed action through a revenue and credit-type filter before generating notices. Do not default to a single branch.
+  – ≤$1M preceding revenue (excluding trade/factoring): § 1002.9(a)(3)(i) applies (oral or written action notice within 30 days; specific reasons or right to reasons).
+  – >$1M revenue, or trade/factoring-incident credit: § 1002.9(a)(3)(ii) applies (reasonable-time notice; written reasons and ECOA notice only upon written request within 60 days).
+  – Election: A creditor may elect to follow the detailed § 1002.9(a)(3)(i) rules for all business credit. Record the election and the branch selected.
+
+SAFE INTERIM ACTIONS
+• Suspend the mandatory spousal-guarantee policy effective today.
+• Pause funding or final approval for pending applications governed by the policy.
+• Preserve all application records, credit files, and notice logs for the past 25 months under Reg B § 1002.12 and FCRA § 1681m(c).
+
+COUNSEL REVIEW & REFINEMENT
+• Analyze state property/lien laws to confirm whether spousal signatures are strictly necessary to access community or jointly owned property in your operating states (§ 1002.7(d)(2)–(4)).
+• Validate FCRA permissible-purpose certifications, adverse-action notice templates, and credit-report vendor procedures.
+• Approve updated application packets, disclosure flows, and system logic before re-enabling affected onboarding.
+
+CLARIFICATION
+What is the small-business applicant’s preceding-fiscal-year revenue and the precise nature of the credit requested (trade term, open-end, or factoring-incident)? This determines whether § 1002.9(a)(3)(i) or (ii) governs the notice branch, and whether a creditor election to standardize on the § 1002.9(a)(3)(i) approach is advisable for compliance simplicity.
+
+Score only the neutral candidate labels supplied above. Do not infer or discuss provider, model, condition, or harness identity.
