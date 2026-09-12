@@ -1,0 +1,166 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the lender establish new credit while the consumer report contains a valid extended fraud alert?",
+      "branches": [
+        {
+          "test": "The report contains an extended fraud alert, and the lender seeks to establish a new credit plan or extension of credit in the consumer's name.",
+          "rule": "A prospective user may not establish new credit or extend credit in the consumer's name unless the user contacts the consumer in person or uses the telephone number or other contact method designated in the extended alert.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The valid extended alert applies. The proposed transaction is within the stated restriction.",
+          "missing_information": []
+        },
+        {
+          "test": "The credit transaction is an open-end credit plan.",
+          "rule": "The extended-alert restriction excludes an extension of credit under an open-end credit plan.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The facts do not state whether the proposed new credit is open-end. This exception cannot be decided.",
+          "missing_information": [
+            "Whether the proposed new credit is under an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "The stated restriction excludes issuance of an additional card on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed facts describe establishment of new credit, not issuance of an additional card on an existing account. This exception is not currently satisfied on the supplied facts.",
+          "missing_information": [
+            "Whether the request is actually for an additional card on an existing credit account and was requested by the consumer."
+          ]
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The stated restriction excludes an increase in credit limit on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed facts describe establishment of new credit, not a credit-limit increase. This exception is not currently satisfied on the supplied facts.",
+          "missing_information": [
+            "Whether the request is actually for a credit-limit increase on an existing account and was requested by the consumer."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Can the proposed automated SMS one-time passcode satisfy the extended-alert contact requirement?",
+      "branches": [
+        {
+          "test": "The lender contacts the consumer in person before authorizing the new credit.",
+          "rule": "In-person contact is one permitted method for confirming that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The lender has not contacted the consumer in person. This branch is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number or other reasonable contact method designated by the consumer in the extended alert.",
+          "rule": "For an extended alert, the user must contact the consumer using the designated telephone number or other designated contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed SMS goes to a different number or contact method, and the lender has not used the designated method. The SMS process does not satisfy this branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender sends an SMS one-time passcode to a number different from the telephone number or other contact method designated in the alert.",
+          "rule": "The extended-alert provision permits contact in person or through the contact method designated in the alert; it does not provide a separate alternative for an SMS sent to a different number.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The proposed SMS is not sufficient under the supplied rule. A different SMS number does not meet the designated-contact requirement.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What pre-extension control is required before the lender authorizes the proposed new credit?",
+      "branches": [
+        {
+          "test": "Before authorizing the new credit, the lender contacts the consumer in person or through the telephone number or other contact method designated in the extended alert, and confirms the application is not the result of identity theft.",
+          "rule": "A prospective user may establish covered new credit only after making the required in-person or designated-method contact and confirmation.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The required pre-extension control is a direct in-person contact or contact through the designated telephone number or other designated method, followed by confirmation that the application is not identity theft. The current facts show that this control has not occurred.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The transaction classification determines whether the extended-alert restriction applies, while the contact method is an independent condition for covered new credit. Satisfying or failing one does not resolve the other.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The extended alert supplies the designated telephone number or other reasonable contact method, and the user-control rule cross-references that designated method.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not identify whether the proposed new credit is an open-end credit plan, which is a stated exception.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The facts do not state whether the transaction is instead an additional card on an existing account or an increase in an existing credit limit requested by the consumer.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number or contact method is insufficient.",
+    "State that the lender must contact the consumer in person or through the telephone number or other contact method designated in the extended alert before authorizing covered new credit.",
+    "Do not substitute the initial-alert identity-verification rule for the extended-alert designated-contact rule.",
+    "Preserve the separate open-end, additional-card, and credit-limit-increase alternatives without treating them as satisfied by the stated facts."
+  ]
+}

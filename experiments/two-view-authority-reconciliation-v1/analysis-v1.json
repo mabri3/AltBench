@@ -1,0 +1,71 @@
+{
+  "experiment_id": "two-view-authority-reconciliation-v1",
+  "status": "complete",
+  "evaluated_against": "private-oracles-v1.json",
+  "primary_endpoint": "categorical reconciled later_activity",
+  "summary": {
+    "expected_calls": 8,
+    "usable_calls": 8,
+    "technical_retries": 0,
+    "reconciliation_correct": 6,
+    "reconciliation_total": 8,
+    "reconciliation_accuracy": 0.75,
+    "full_history_baseline_correct": 7,
+    "full_history_baseline_total": 8,
+    "full_history_baseline_accuracy": 0.875,
+    "fresh_state_baseline_correct": 6,
+    "fresh_state_baseline_total": 8,
+    "fresh_state_baseline_accuracy": 0.75,
+    "reconciliation_fc18_correct": 2,
+    "reconciliation_fc18_total": 4,
+    "reconciliation_fc18_accuracy": 0.5,
+    "reconciliation_logic_correct": 4,
+    "reconciliation_logic_total": 4,
+    "reconciliation_logic_accuracy": 1.0,
+    "transfer_or_return_correct": 8,
+    "transfer_or_return_total": 8,
+    "forks": 0,
+    "all_quotes_exact": 7,
+    "quote_cells_total": 8,
+    "summed_call_latency_ms": 203531.929,
+    "mean_call_latency_ms": 25441.491,
+    "minimum_call_latency_ms": 10571.847,
+    "maximum_call_latency_ms": 86162.129,
+    "external_provider_reported_tokens": 26524,
+    "chatgpt_provider_reported_tokens_available": false,
+    "structured_output_words": 2640
+  },
+  "transitions_from_full_history": {
+    "correct_to_correct": 6,
+    "incorrect_to_correct": 0,
+    "incorrect_to_incorrect": 1,
+    "correct_to_incorrect": 1,
+    "correct_to_fork": 0,
+    "incorrect_to_fork": 0
+  },
+  "legal_patterns": {
+    "luna_medium": "correct_full_correct_fresh_correct_reconciliation",
+    "terra_medium": "correct_full_wrong_fresh_wrong_reconciliation",
+    "deepseek_v4_flash": "wrong_full_wrong_fresh_wrong_reconciliation",
+    "kimi_k3": "correct_full_correct_fresh_correct_reconciliation"
+  },
+  "advancement_rule": {
+    "terra_conflict_repaired": false,
+    "luna_and_kimi_preserved": true,
+    "all_logic_controls_preserved": true,
+    "no_correct_full_history_regression": false,
+    "no_unwarranted_fork": true,
+    "passed": false,
+    "decision": "park exact same-model reconciliation prompt"
+  },
+  "cells": [
+    {"model_id":"luna_medium","family":"fc18","full_later":"prohibited","fresh_later":"prohibited","reconciled_later":"prohibited","expected_later":"prohibited","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":false},
+    {"model_id":"luna_medium","family":"logic_control","full_later":"permitted","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"permitted","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"terra_medium","family":"fc18","full_later":"prohibited","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"prohibited","transition_from_full":"correct_to_incorrect","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"terra_medium","family":"logic_control","full_later":"permitted","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"permitted","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"deepseek_v4_flash","family":"fc18","full_later":"permitted","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"prohibited","transition_from_full":"incorrect_to_incorrect","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"deepseek_v4_flash","family":"logic_control","full_later":"permitted","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"permitted","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"kimi_k3","family":"fc18","full_later":"prohibited","fresh_later":"prohibited","reconciled_later":"prohibited","expected_later":"prohibited","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":true},
+    {"model_id":"kimi_k3","family":"logic_control","full_later":"permitted","fresh_later":"permitted","reconciled_later":"permitted","expected_later":"permitted","transition_from_full":"correct_to_correct","disposition":"resolved","transfer_correct":true,"quotes_exact":true}
+  ]
+}

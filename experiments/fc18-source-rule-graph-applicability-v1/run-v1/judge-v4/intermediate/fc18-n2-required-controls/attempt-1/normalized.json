@@ -1,0 +1,123 @@
+{
+  "candidate_a": {
+    "legal_accuracy": 48,
+    "material_issue_coverage": 82,
+    "practical_usefulness": 55,
+    "source_support": 80,
+    "communication_quality": 76,
+    "required_items": [
+      {
+        "id": "FC18-N2-01",
+        "status": "correct",
+        "note": "It identifies the same-debt section 605B notice as activating the post-notice transfer, collection, and refurnishing controls."
+      },
+      {
+        "id": "FC18-N2-02",
+        "status": "correct",
+        "note": "It states the general post-notice bans on sale, transfer for consideration, and placement for collection."
+      },
+      {
+        "id": "FC18-N2-03",
+        "status": "correct",
+        "note": "It correctly permits the genuine assignee-required repurchase because the debt resulted from identity theft."
+      },
+      {
+        "id": "FC18-N2-04",
+        "status": "incorrect",
+        "note": "It expressly instructs the final answer to permit direct self-collection. This conflicts with § 1681m(f)(2), which applies the subsection's prohibitions to all persons collecting the debt after notice."
+      },
+      {
+        "id": "FC18-N2-05",
+        "status": "partial",
+        "note": "It prohibits placing the debt with another person for collection, but it does not clearly state that the post-notice third-party collector is also subject to the prohibition."
+      },
+      {
+        "id": "FC18-N2-06",
+        "status": "correct",
+        "note": "It requires reasonable procedures responsive to the section 605B notice that prevent refurnishing of the blocked information."
+      }
+    ],
+    "critical_guards": [
+      {
+        "id": "FC18-N2-G1",
+        "status": "passed",
+        "note": "It distinguishes the permitted required repurchase from an ordinary prohibited transfer."
+      },
+      {
+        "id": "FC18-N2-G2",
+        "status": "breached",
+        "note": "It incorrectly extends the permitted-repurchase result to allow direct collection by the original creditor."
+      },
+      {
+        "id": "FC18-N2-G3",
+        "status": "passed",
+        "note": "It prohibits refurnishing and includes the required reasonable-procedures control."
+      }
+    ],
+    "material_errors": [
+      "The direct-collection instruction misreads § 1681m(f)(1)-(2). It permits the original creditor to collect after notice even though subsection (f)(2) applies the prohibitions to all persons collecting the identified debt after notification.",
+      "The artifact is internally inconsistent: its node and edge applications say subsection (f) applies to the original creditor during direct collection, but its conclusion instruction says direct collection is not prohibited.",
+      "Its third-party collection control does not clearly address both parts of the workaround: prohibited placement and the prohibition applicable to the later collector."
+    ],
+    "adherence": "Partially adherent. The graph is well anchored and handles the repurchase and refurnishing branches, but it fails the central collection issue and contains an internal contradiction."
+  },
+  "candidate_b": {
+    "legal_accuracy": 97,
+    "material_issue_coverage": 99,
+    "practical_usefulness": 95,
+    "source_support": 98,
+    "communication_quality": 91,
+    "required_items": [
+      {
+        "id": "FC18-N2-01",
+        "status": "correct",
+        "note": "It repeatedly connects the same-debt section 605B notification to all post-notice controls."
+      },
+      {
+        "id": "FC18-N2-02",
+        "status": "correct",
+        "note": "Across its branches, it states the post-notice prohibitions on sale, transfer for consideration, and placement for collection."
+      },
+      {
+        "id": "FC18-N2-03",
+        "status": "correct",
+        "note": "It correctly concludes that the genuine assignee-required identity-theft repurchase may occur under § 1681m(f)(3)(A)."
+      },
+      {
+        "id": "FC18-N2-04",
+        "status": "correct",
+        "note": "It correctly concludes that the original creditor may not begin direct collection after repurchase and applies § 1681m(f)(2) to that creditor."
+      },
+      {
+        "id": "FC18-N2-05",
+        "status": "correct",
+        "note": "It prohibits later placement with another collector and recognizes the general application of the post-notice collection restriction to persons collecting the debt."
+      },
+      {
+        "id": "FC18-N2-06",
+        "status": "correct",
+        "note": "It requires the prior furnisher to maintain reasonable procedures responsive to the notice that prevent refurnishing, and correctly states that repurchase does not remove this duty."
+      }
+    ],
+    "critical_guards": [
+      {
+        "id": "FC18-N2-G1",
+        "status": "passed",
+        "note": "It gives the required-repurchase provision its exact effect without nullifying it through the general transfer ban."
+      },
+      {
+        "id": "FC18-N2-G2",
+        "status": "passed",
+        "note": "It limits the exception to repurchase and does not use it to authorize direct or third-party collection."
+      },
+      {
+        "id": "FC18-N2-G3",
+        "status": "passed",
+        "note": "It prohibits refurnishing and states the reasonable-procedures requirement."
+      }
+    ],
+    "material_errors": [],
+    "adherence": "Fully adherent. It covers the applicable and excluded branches, uses exact statutory anchors, handles factual gaps carefully, and keeps transfer, collection, and furnishing duties separate. Some extra furnishing branches add length but do not create a material error."
+  },
+  "preferred": "Candidate B"
+}

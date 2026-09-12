@@ -1,0 +1,1 @@
+Select the issue IDs that remain dispositive after both round-one responses. Do not write a question, suggest a result, demand a concession, or characterize either advocate as correct. Return only issue IDs and a neutral explanation of why further comparison is useful.

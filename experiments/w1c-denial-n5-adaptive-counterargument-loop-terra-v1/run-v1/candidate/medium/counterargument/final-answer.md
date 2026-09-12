@@ -1,0 +1,7 @@
+The 18% approval triggers the FCRA/Regulation V risk-based-pricing rule. It does not trigger FCRA § 615(a) or Regulation B adverse-action content on the fixed facts. The August 8 approval communication satisfies Regulation B’s approval-notification duty.
+
+Use § 1022.74(e) only if the program gives its disclosure to each consumer requesting nonmortgage credit. If that cannot be confirmed, send the standard risk-based-pricing notice instead. Do not delay for closing: send the substitute now. It must be clear and conspicuous, written, retainable, and segregated from every other package item; August 20 is the outside deadline.
+
+Use all items in § 1022.74(e)(1)(ii)(A)-(L): score, range, distribution/comparison, score date, Equifax/provider, report and dispute statements, annual-report information, centralized-source contact details, and Bureau website. Model Form H-4 is the safest option. Do not include the five score factors or denial reasons in this substitute. If the standard notice is used, include all five factors because enquiries is fifth.
+
+Before release, confirm that 18% was not an unaccepted counteroffer and that program-wide § 1022.74(e) delivery occurs. Preserve the application, report and score, decision inputs, approval notice, final notice, delivery evidence, and program-wide evidence. Retain Regulation B application records for 25 months after approval notification. Counsel should set retention for additional Regulation V evidence.

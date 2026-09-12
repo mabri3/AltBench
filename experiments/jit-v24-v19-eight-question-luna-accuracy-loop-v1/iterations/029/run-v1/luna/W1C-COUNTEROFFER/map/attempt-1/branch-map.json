@@ -1,0 +1,123 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What is the present Regulation B action-taken result?",
+      "branches": [
+        {
+          "test": "The creditor refused credit in substantially the amount or on substantially the terms requested, but made a counteroffer that the applicant expressly accepted or used.",
+          "rule": "Such action is adverse action under § 1002.2(c)(1)(i) only unless the counteroffer is accepted or used. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The creditor offered a different amount and APR, but the consumer expressly accepted the counteroffer. This branch is not adverse action under § 1002.2(c)(1)(i).",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must notify an applicant of approval, counteroffer, or adverse action within 30 days after receiving a completed application.",
+          "rule": "For a completed application, notification of action taken is required within 30 days. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The application is completed, and the creditor has taken action by making a counteroffer that the consumer accepted. The present Regulation B result is accepted counteroffer/approval, not adverse action. The facts do not show that the 30-day period has expired.",
+          "missing_information": [
+            "Date the completed application was received, if needed to calculate the 30-day period."
+          ]
+        },
+        {
+          "test": "Approval notification may be express or implied.",
+          "rule": "A creditor may satisfy approval notification expressly or by implication, including by giving the applicant the requested credit, money, property, or services. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The counteroffer was expressly accepted, but funds have not been sent. The source does not establish that acceptance alone is an implied approval notice. The creditor should preserve and, if needed, provide a clear action-taken communication within the applicable 30-day period.",
+          "missing_information": [
+            "Whether the creditor already communicated a clear approval or accepted-counteroffer action-taken notice."
+          ]
+        },
+        {
+          "test": "An adverse-action notice must be written and contain the action taken, creditor identity, ECOA notice, enforcement-agency information, and either specific reasons or the right to request specific reasons.",
+          "rule": "These contents apply when adverse action is taken under § 1002.9(a)(2). Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Because the accepted counteroffer is not Regulation B adverse action under § 1002.2(c)(1)(i), the supplied facts do not trigger this Regulation B adverse-action content duty.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "Regulation B excludes an accepted counteroffer from its adverse-action definition, but the supplied FCRA adverse-action definition independently covers an action adverse to the consumer. Do not transfer the Regulation B result to FCRA.",
+      "source_ids": [
+        "FULL01",
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Regulation V normally requires a risk-based pricing notice, but § 1022.74(b) provides an exception if a FCRA section 615(a) adverse-action notice is provided. The fixed facts say no such notice has been sent.",
+      "source_ids": [
+        "FULL11",
+        "FULL13",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The Regulation V timing rule requires the applicable notice before consummation for closed-end credit. The scheduled consummation is tomorrow and no funds have been sent.",
+      "source_ids": [
+        "FULL12",
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide a separate FCRA section 615(a) timing rule. They establish the duty when adverse action is taken, but not a precise deadline.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F5",
+        "F6"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide FCRA or Regulation V record-retention periods for this transaction.",
+      "source_ids": [
+        "FULL08",
+        "FULL09",
+        "FULL10",
+        "FULL11",
+        "FULL12",
+        "FULL13"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the accepted counteroffer is not Regulation B adverse action under § 1002.2(c)(1)(i).",
+    "State that Regulation B still requires action-taken notification within 30 days after the completed application.",
+    "Do not treat the Regulation B result as controlling the independent FCRA adverse-action analysis."
+  ]
+}

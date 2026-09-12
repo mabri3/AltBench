@@ -1,0 +1,133 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian report permitted under the supplied FCRA authority?",
+      "branches": [
+        {
+          "test": "Whether the communication is a consumer report: it must communicate consumer information bearing on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, and be used, expected to be used, or collected in whole or part as a factor in eligibility for credit, employment, or another purpose authorized by 15 U.S.C. §1681b.",
+          "rule": "A consumer report includes qualifying communications used, expected to be used, or collected in whole or part as a factor in establishing eligibility for credit, including primarily personal credit.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "The application was for U.S. consumer-purpose credit, and the package contained a qualifying score and ranked factors. The supplied facts establish the application-related credit purpose. The fixed non-use of the report and score does not negate the stated credit-application purpose for which the report was obtained.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the creditor intended to use the report in connection with a consumer credit transaction involving extension of credit.",
+          "rule": "A consumer reporting agency may furnish a report to a person it has reason to believe intends to use it in connection with a credit transaction involving the consumer and extension of credit.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F5"
+          ],
+          "assessment": "The consumer initiated a personal-loan application, and the report was obtained for that application. This satisfies the supplied credit-transaction purpose. The facts do not require that the creditor ultimately read or use the report for furnishing to be permitted.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the creditor obtained the report for an authorized purpose and certified that purpose.",
+          "rule": "A person may not use or obtain a consumer report unless it was obtained for a purpose authorized under §1681b and the purpose was certified through a general or specific certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The credit-application purpose is authorized under §1681b(a)(3)(A). The supplied facts do not state whether the creditor made the required certification. Thus, the report acquisition is substantively permitted on the fixed purpose facts, but certification evidence is needed for a complete §1681b(f)(2) compliance record.",
+          "missing_information": [
+            "Whether the creditor gave Experian a general or specific certification of the credit-application purpose."
+          ]
+        },
+        {
+          "test": "Whether an independent listed §1681b(a) alternative permits the acquisition.",
+          "rule": "Section 1681b(a) lists additional purposes, including written instructions, employment, insurance, government-benefit eligibility, existing-credit valuation, and certain legitimate business needs.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The supplied facts resolve the credit-transaction ground. They do not establish facts for the other listed alternatives, and those alternatives are not needed to resolve permission under §1681b(a)(3)(A).",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The credit-application acquisition ground under §1681b(a)(3)(A) is separate from the adverse-action notice trigger under §1681m(a). Permission to obtain the report does not itself establish that the denial was based on report information.",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The definition of adverse action includes an adverse determination connected to a consumer-initiated application, but §1681m(a) adds the separate requirement that the action be based in whole or part on information in the report.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score and ranked factors may support the report classification, but their delivery does not establish that the creditor used them. The external score generator and its inputs must not be treated as the creditor's system or inputs without supporting facts.",
+      "source_ids": [
+        "FULL05",
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not state whether the creditor certified the permissible purpose to Experian, as required for obtaining the report under §1681b(f)(2).",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority does not provide a mapping rule for converting an external score or ranked factors into the creditor's considered inputs. That notice-design mapping remains unresolved.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied authority does not include the cross-referenced text defining adverse action under §1691(d)(6). The supplied §1681a(k)(1)(B)(iv) ground independently resolves the relevant credit-application classification.",
+      "source_ids": [
+        "FULL05"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Require a validated method based on what the creditor actually considered and used in the decision.",
+    "Do not automatically copy an external score generator's ranked factors or component inputs into the creditor's decision record.",
+    "Keep permissible acquisition and adverse-action notice analysis separate.",
+    "Do not treat report access, delivery, or availability as proof that the report affected the denial.",
+    "Preserve the purpose certification, report request, package-delivery record, system access and read logs, score-use logs, decision inputs, underwriting output, verified-income evidence, reason code, and any human override or review record.",
+    "For suppression, preserve evidence that the report and score had no direct or indirect causal or decision role, consistent with F3 and F8.",
+    "For release, require evidence that the adverse action was based in whole or part on information contained in the report; do not release solely because the report was obtained."
+  ]
+}

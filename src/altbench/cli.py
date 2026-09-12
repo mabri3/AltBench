@@ -73,6 +73,10 @@ def _npm_command() -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "reasoning":
+        from .reasoning.cli import main as reasoning_main
+        return reasoning_main(argv[1:])
     parser = argparse.ArgumentParser(description="Start the local AltBench API and browser interface.")
     parser.add_argument("--no-browser", action="store_true", help="start both servers without opening a browser")
     parser.add_argument("--web-port", type=int, default=5173, help="loopback Vite port (default: 5173)")

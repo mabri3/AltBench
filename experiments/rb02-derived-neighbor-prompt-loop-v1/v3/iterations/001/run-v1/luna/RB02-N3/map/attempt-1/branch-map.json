@@ -1,0 +1,90 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor complete the remaining cash-flow or bureau review stages?",
+      "branches": [
+        {
+          "test": "Determine whether the request is an application and whether it is complete under § 1002.2(f).",
+          "rule": "An application is an oral or written request made under the creditor's procedures. A completed application contains all information the creditor regularly obtains and considers, including credit reports and other required reports. The creditor must use reasonable diligence to obtain needed information.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F5"
+          ],
+          "assessment": "F1 establishes a completed application. F2 shows that review began. F5 establishes that the planned bureau report was neither ordered nor used. The supplied sources do not require a creditor to finish every planned review stage after the applicant expressly withdraws.",
+          "missing_information": []
+        },
+        {
+          "test": "Determine whether the applicant expressly withdrew before any credit decision.",
+          "rule": "When an applicant expressly withdraws a credit application, § 1002.9 notification requirements do not apply. The source does not impose a separate duty to complete unfinished evaluation after withdrawal.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F7",
+            "F8"
+          ],
+          "assessment": "The withdrawal was clear, applicant-initiated, and occurred before any decision. The creditor stopped review. Further cash-flow or bureau evaluation is not required under the supplied sources. The creditor should not order or use the planned bureau report on these fixed facts.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application rule normally starts the 30-day action-notification period, but the express-withdrawal rule removes the notification requirement and the retention rule supplies a separate record duty.",
+      "source_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03"
+      ]
+    },
+    {
+      "description": "Because no bureau report was ordered or used, no adverse-action reason can be based on bureau information, and external-report disclosures are not triggered by these fixed facts.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a separate product-control specification for unfinished automated review stages. The conclusion is limited to the supplied Regulation B rules.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied sources do not specify a storage format or field-level schema. They require retention of written or recorded information concerning the applicant and a notation of action taken.",
+      "source_ids": [
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that no further cash-flow or bureau evaluation is required on the fixed facts; do not convert the reasonable-diligence discussion into a duty to finish review after withdrawal.",
+    "State that no Regulation B action-taken notice, denial notice, or statement of denial reasons is required because the applicant expressly withdrew before any decision.",
+    "Use a validated retention method based on what the creditor actually considered and recorded. Do not automatically copy components of an external aggregate output into the creditor's own system or treat an unrequested bureau report as obtained or used.",
+    "Retain the application and all written or recorded information in the creditor's possession concerning the applicant, including the withdrawal, review status, stop action, and notation of action taken, for 25 months from the application date under § 1002.12(b)(3).",
+    "Retain records longer if the creditor has actual notice of a covered investigation or enforcement proceeding, until final disposition unless an earlier period is allowed by an agency or court order."
+  ]
+}

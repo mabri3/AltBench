@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["continue", "finish"]},
+    "iteration_summary": {"type": "string"},
+    "plan": {"type": "array", "items": {"type": "string"}},
+    "resolved_issues": {"type": "array", "items": {"type": "string"}},
+    "open_issues": {"type": "array", "items": {"type": "string"}},
+    "conclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "issue": {"type": "string"},
+          "conclusion": {"type": "string"},
+          "material": {"type": "boolean"},
+          "authority": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+        },
+        "required": ["id", "issue", "conclusion", "material", "authority", "confidence"],
+        "additionalProperties": false
+      }
+    },
+    "counterarguments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "conclusion_id": {"type": "string"},
+          "argument": {"type": "string"},
+          "support": {"type": "array", "items": {"type": "string"}},
+          "response": {"type": "string"},
+          "status": {"type": "string", "enum": ["defeated", "accepted", "unresolved"]},
+          "changes_product_action": {"type": "boolean"}
+        },
+        "required": ["conclusion_id", "argument", "support", "response", "status", "changes_product_action"],
+        "additionalProperties": false
+      }
+    },
+    "new_material_counterarguments": {"type": "array", "items": {"type": "string"}},
+    "no_new_material_counterarguments": {"type": "boolean"},
+    "unresolved_action_changing_counterarguments": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string"},
+    "final_answer": {"type": "string"}
+  },
+  "required": ["status", "iteration_summary", "plan", "resolved_issues", "open_issues", "conclusions", "counterarguments", "new_material_counterarguments", "no_new_material_counterarguments", "unresolved_action_changing_counterarguments", "next_action", "final_answer"],
+  "additionalProperties": false
+}

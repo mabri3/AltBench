@@ -1,0 +1,535 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian report permitted?",
+      "branches": [
+        {
+          "test": "Is the information a consumer report under 15 U.S.C. §1681a(d)(1)(A)?",
+          "rule": "A consumer report includes communication by a consumer reporting agency bearing on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, used or expected for eligibility for primarily personal, family, or household credit.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "The report was obtained from Experian and used for a personal credit-limit decision. This branch is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "Is the information a consumer report under §1681a(d)(1)(B)?",
+          "rule": "A consumer report includes information used or expected for employment purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "This branch is not applicable. The fixed facts concern an existing personal credit account, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "Is the information a consumer report under §1681a(d)(1)(C)?",
+          "rule": "A consumer report includes information used or expected for another purpose authorized under §1681b.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "This alternative is independently satisfied because the report was used for an account review and the supplied §1681b purpose applies.",
+          "missing_information": []
+        },
+        {
+          "test": "Does an exclusion under §1681a(d)(2)(A)-(D) apply?",
+          "rule": "Specified exclusions cover certain creditor transactions or experiences, affiliated-person communications, specific credit-extension decisions, and communications described in subsections (o) or (x), subject to the stated limits.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "No supplied fact establishes any exclusion. The report was obtained from a nationwide consumer reporting agency and used with an external score for the credit-limit reduction. The exclusions are unproven.",
+          "missing_information": []
+        },
+        {
+          "test": "Does §1681b(a)(3)(A) apply: credit transaction involving extension of credit or review or collection of an account?",
+          "rule": "A consumer reporting agency may furnish a report to a person it has reason to believe intends to use it in connection with a credit transaction involving the consumer, including extension of credit or review or collection of an account.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The creditor reviewed an existing unsecured personal credit account and used the report in a credit-limit decision. This purpose is satisfied. The fact that the action was not related to default or delinquency does not defeat the account-review alternative.",
+          "missing_information": []
+        },
+        {
+          "test": "Does §1681b(a)(3)(F)(ii) apply: legitimate business need to review an account to determine whether the consumer continues to meet its terms?",
+          "rule": "A consumer reporting agency may furnish a report for a legitimate business need to review an account to determine whether the consumer continues to meet the account terms.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The account review satisfies this independent purpose. No delinquency or default is required by this branch.",
+          "missing_information": []
+        },
+        {
+          "test": "Was the purpose certified under §1681b(f)(1)-(2)?",
+          "rule": "A person may not use or obtain a report unless it was obtained for an authorized purpose and the purpose was certified under §1681e through a general or specific certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F8"
+          ],
+          "assessment": "The authorized-purpose element is satisfied. The supplied facts do not state whether the creditor certified the purpose under §1681e. The certification element is unresolved.",
+          "missing_information": [
+            "Whether the creditor made the required general or specific certification under §1681e."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Did the credit-limit reduction trigger current adverse-action duties?",
+      "branches": [
+        {
+          "test": "Is the reduction an adverse action under §1681a(k)(1)(A)?",
+          "rule": "Adverse action has the meaning in §1691(d)(6).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F3",
+            "F9"
+          ],
+          "assessment": "The supplied sources do not provide the text of §1691(d)(6). This independent definition cannot be resolved from the supplied authority alone.",
+          "missing_information": [
+            "The supplied §1691(d)(6) definition or facts applying it."
+          ]
+        },
+        {
+          "test": "Is the reduction an adverse action under §1681a(k)(1)(B)(iv)(I)-(II)?",
+          "rule": "Adverse action includes an action or determination made in connection with an application or a review of an account under §1681b(a)(3)(F)(ii), and adverse to the consumer's interests.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F9"
+          ],
+          "assessment": "The action followed review of an existing account and was adverse to the consumer's interests. This branch is definitely satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "Does §1681m(a) apply because the adverse action was based in whole or in part on a consumer report?",
+          "rule": "A person taking adverse action based in whole or in part on information in a consumer report must provide the notice, score disclosure, agency information, and rights notices specified in §1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6",
+            "F9"
+          ],
+          "assessment": "The report contributed to the reduction, and no notice has been sent. The §1681m(a) duties apply now and remain unperformed.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the third-party-information duty in §1681m(b)(1) apply?",
+          "rule": "If personal, family, or household credit is denied or charged more because of information from a person other than a consumer reporting agency, the user must disclose the nature of that information after a timely written request and state that right when communicating the action.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "The fixed facts identify the report and score as the decision inputs. They do not establish qualifying information from a non-consumer-reporting-agency person. This branch is not established.",
+          "missing_information": [
+            "Whether any qualifying information from a non-consumer-reporting-agency person also caused the reduction."
+          ]
+        },
+        {
+          "test": "Does the materially-less-favorable-terms notice in §1681m(h) independently apply?",
+          "rule": "A person using a consumer report for credit on materially less favorable terms than the most favorable terms available to a substantial proportion of consumers must provide the prescribed notice, subject to rules and exceptions.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "The supplied facts do not establish the material-terms comparison or the applicable rules. This branch is unresolved. A §1681m(a) notice, when required, does not satisfy §1681m(h), but §1681m(h) does not eliminate §1681m(a).",
+          "missing_information": [
+            "Whether the reduced limit is a materially less favorable credit term under the applicable rules.",
+            "Whether the consumer received the specific terms and whether a listed §1681m(h) exception applies."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the adverse-action notice contain?",
+      "branches": [
+        {
+          "test": "Must the notice state that adverse action was taken?",
+          "rule": "The user must provide oral, written, or electronic notice of the adverse action.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6",
+            "F9"
+          ],
+          "assessment": "Yes. The notice must identify the credit-limit reduction as the adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice disclose the used numerical credit score?",
+          "rule": "The user must provide written or electronic disclosure of each numerical credit score, as defined in §1681g(f)(2)(A), used in taking the adverse action in whole or in part.",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "Yes. One qualifying score was used, so the notice must disclose that exact score.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the supplied credit-score definition's numerical-value alternative apply?",
+          "rule": "A credit score means a numerical value or categorization derived from a statistical tool or modeling system used by a person who makes or arranges a loan to predict certain credit behaviors, including default.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The fixed facts state that the used score satisfies the supplied credit-score definition. The numerical-score duty therefore applies.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the exclusion for a mortgage score or automated underwriting rating apply?",
+          "rule": "The credit-score definition excludes a mortgage score or automated-underwriting rating that considers factors in addition to credit information, such as loan-to-value ratio, down payment, or financial assets.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "No fact establishes that the used score is this excluded type. The exception is unproven and does not remove the score duty.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the exclusion for other underwriting elements or the underwriting decision apply?",
+          "rule": "The credit-score definition excludes other elements of the underwriting process or underwriting decision.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The fixed facts identify the used item as a qualifying numerical credit score. The excluded underwriting-element alternative does not apply to that score.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice include the possible score range?",
+          "rule": "The notice must include the range of possible credit scores under the model used.",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The system can retrieve and verify the range.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice include all four ranked non-inquiry adverse factors?",
+          "rule": "The notice must include all key factors adversely affecting the score, normally no more than four. Key factors are relevant adverse elements listed in importance.",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "Yes. The four ranked non-inquiry factors are the first four key factors and must be included.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice also include enquiries as a fifth factor?",
+          "rule": "If the number of enquiries is a key factor adversely affecting the score, it must be included without regard to the four-factor numerical limit.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Yes. Enquiries are the fifth ranked adverse factor, so the notice must include them in addition to the four other factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice include the score creation date?",
+          "rule": "The notice must include the date on which the credit score was created.",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The system can retrieve and verify the creation date.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice identify the score or credit-file provider?",
+          "rule": "The notice must include the name of the person or entity that provided the credit score or credit file on which it was created.",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The notice must identify the provider of the used score or underlying credit file.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice provide Experian's name, address, telephone number, and nationwide-agency toll-free number?",
+          "rule": "The user must provide the name, address, and telephone number of the consumer reporting agency that furnished the report, including its toll-free number if it compiles and maintains nationwide files.",
+          "source_ids": [
+            "FULL08",
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F7"
+          ],
+          "assessment": "Yes. Experian is a nationwide consumer reporting agency, so the required agency contact information includes the applicable toll-free number. The system can retrieve and verify it.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice state that Experian did not make the decision and cannot provide the specific reasons?",
+          "rule": "The user must state that the consumer reporting agency did not make the adverse-action decision and cannot provide the specific reasons for it.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The notice must include this statement. The supplied facts show the creditor made the reduction decision.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice state the right to obtain a free report and the 60-day period?",
+          "rule": "The user must notify the consumer of the right to obtain a free copy of the report under §1681j and indicate the 60-day period for obtaining it.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The notice must include both the free-report right and the 60-day period.",
+          "missing_information": []
+        },
+        {
+          "test": "Must the notice state the right to dispute accuracy or completeness?",
+          "rule": "The user must notify the consumer of the right to dispute the accuracy or completeness of information in the furnished report with the consumer reporting agency.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Yes. The notice must include this dispute right.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the product team preserve before release?",
+      "branches": [
+        {
+          "test": "Can the product team validate that the disclosed score is the exact score used in the decision?",
+          "rule": "The notice must disclose the numerical credit score used in the adverse action and the related score information required by §1681m(a)(2).",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Release must preserve a validated link between the decision record and the exact score disclosed, including the score value, model-related range, creation date, provider, and factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Can the product team preserve the complete ranked-factor set without truncating the enquiry factor?",
+          "rule": "The four-factor limit does not apply when enquiries are a key factor; all four preceding factors and the enquiry factor must be disclosed.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5",
+            "F7"
+          ],
+          "assessment": "Release must preserve the four ranked non-inquiry factors plus enquiries. A four-item truncation rule would be incorrect.",
+          "missing_information": []
+        },
+        {
+          "test": "Can the product team preserve the actual agency contact and delivery data?",
+          "rule": "The notice must provide the furnishing agency's required contact information and the required consumer notices in oral, written, or electronic form.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "Release must preserve verified Experian contact details, the selected delivery destination, the notice payload, and evidence of delivery or attempted delivery.",
+          "missing_information": []
+        },
+        {
+          "test": "Can the product team distinguish an external aggregate output from the creditor's own inputs?",
+          "rule": "The supplied authority requires disclosure of the score used and its key factors, but does not state that an external aggregate score makes every component input an independently used creditor input.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F7"
+          ],
+          "assessment": "The product must map notice content to what the creditor actually considered. It must not automatically copy all external component inputs into the notice or decision record without validation.",
+          "missing_information": [
+            "The product's validated mapping between the external score output, the factors supplied with that output, and the information actually considered by the creditor."
+          ]
+        },
+        {
+          "test": "Can the product team preserve a certification record for permissible purpose?",
+          "rule": "Use or obtaining is prohibited unless the report was obtained for an authorized purpose and the purpose was certified under §1681e.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Release should preserve the account-review purpose and the creditor's certification record. The supplied facts do not establish that the certification exists.",
+          "missing_information": [
+            "Whether a general or specific §1681e certification exists and can be retained with the decision record."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The account-review purpose in §1681b(a)(3)(A) and the independent legitimate-business-need purpose in §1681b(a)(3)(F)(ii) both support permitted furnishing; the absence of default or delinquency does not defeat either branch.",
+      "source_ids": [
+        "FULL05",
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The account-review adverse-action definition in §1681a(k)(1)(B)(iv) connects the fixed account review and adverse result to the user duties in §1681m(a).",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Section 1681m(a)(2) cross-references the score disclosures in §1681g(f)(1)(B)-(E), while §1681g(f)(9) expands the factor disclosure when enquiries are a key factor.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The separate materially-less-favorable-terms branch under §1681m(h) does not replace the §1681m(a) notice duty when §1681m(a) applies.",
+      "source_ids": [
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not include §1681e, so the required certification cannot be confirmed.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority does not include the text of §1691(d)(6), so the independent §1681a(k)(1)(A) adverse-action definition cannot be resolved.",
+      "source_ids": [
+        "FULL05"
+      ],
+      "fact_ids": [
+        "F3",
+        "F9"
+      ]
+    },
+    {
+      "description": "The supplied facts do not establish whether the §1681m(h) materially-less-favorable-terms test or an exception applies.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied authority does not provide a mapping rule for external score components to the creditor's independently used inputs. Notice design must remain unresolved on that mapping without changing the established score and factor duties.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5",
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the account-review purpose is permitted under each independently satisfied §1681b(a)(3)(A) and §1681b(a)(3)(F)(ii) branch, subject to the unresolved §1681e certification requirement.",
+    "State that the adverse-action duty applies now because the action followed an account review, was adverse, and was based in part on the consumer report.",
+    "Require notice of the adverse action, the exact qualifying score used, score range, creation date, provider, Experian contact details including the applicable nationwide-agency toll-free number, the statement that Experian did not make the decision, the free-report right with the 60-day period, and the dispute right.",
+    "Require disclosure of all four ranked non-inquiry factors plus enquiries as the fifth factor; do not apply the four-factor limit to enquiries.",
+    "Require a validated method based on what the creditor actually considered. Prohibit automatic copying of external aggregate-score components as the creditor's independently used inputs.",
+    "Require preservation of the decision-to-score link, factor ranking, source and delivery data, notice version, certification evidence, and delivery or attempted-delivery evidence before release."
+  ]
+}

@@ -1,0 +1,19 @@
+Product decision: No. On the fixed facts, do not sell the debt, transfer it for consideration, or place it for collection. The ordinary transaction is prohibited after the company received the § 605B notice, and the stated facts exclude each statutory exception.
+
+May the company sell, transfer, or place the debt for collection? Under 15 U.S.C. § 1681m(f)(1), no person may sell, transfer for consideration, or place for collection a debt that the person was notified under § 605B resulted from identity theft. Section 1681m(f)(2) applies to all persons collecting the debt after the notification date. Therefore, the proposed sale, consideration-based transfer, and third-party collection placement are each prohibited. The pre-notice furnishing does not change the post-notice result.
+
+The three stated exceptions do not apply. Section 1681m(f)(3)(A) preserves a repurchase required by the assignee because the debt resulted from identity theft; the facts exclude that transaction. Section 1681m(f)(3)(B) preserves securitization or pledging a debt portfolio as collateral for borrowing; the facts exclude both. Section 1681m(f)(3)(C) preserves a transfer resulting from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets; the facts exclude each. These exceptions do not authorize the proposed ordinary sale or collection placement.
+
+What refurnishing controls apply? Under 15 U.S.C. § 1681s-2(a)(6)(A), a furnisher that receives a § 605B notification must have reasonable procedures to respond to it and prevent refurnishing the blocked information. The company must stop refurnishing this debt and implement controls that suppress it from all furnishing files and processes. Separately, § 1681s-2(a)(6)(B) prohibits furnishing if the consumer directly submits an identity-theft report at the company’s specified address stating that the information resulted from identity theft, unless the company later knows or is informed by the consumer that the information is correct. The facts do not establish that separate trigger. Confirm whether such a submission occurred and whether any later consumer statement addressed accuracy.
+
+What collection-communication controls apply if a collector is involved? Under § 1681m(g), if a person acting as a title VIII debt collector for a third-party creditor or other consumer-report user is notified that debt information may be fraudulent or may result from identity theft, that person must notify the third party. On the consumer’s request, it must provide all information the consumer would otherwise receive to dispute the debt under applicable law. The supplied facts do not establish the title VIII status, the required third-party relationship, the collector’s receipt of notice, or a consumer request. These duties are separate and do not authorize a prohibited placement or collection activity.
+
+Immediate controls:
+- Mark the account as identity-theft blocked and suppress it from sale, assignment, collection, furnishing, and automated-contact workflows.
+- Stop calls, letters, payment demands, lawsuits, and other collection activity by the company and vendors after the notice date.
+- Notify affiliates, servicers, vendors, and any collector that the account cannot be collected, transferred, sold, or furnished.
+- Review post-notice activity. If any occurred, stop it and obtain counsel’s direction on recalls, corrections, consumer communications, and regulatory reporting.
+- Preserve the CRA notice, effective dates, account history, furnishing records, workflow logs, vendor notices, and control evidence.
+- Require counsel to review any future transaction, including any claimed § 1681m(f)(3) exception, before action.
+
+No Regulation B or credit-score issue is established by these facts. Do not add § 1681m(a) adverse-action notices without facts showing an adverse action based on a consumer report.

@@ -1,0 +1,2391 @@
+{
+  "schema_version": 1,
+  "experiment_id": "sqlite-legal-chunking-v1",
+  "status": "complete",
+  "primary_endpoint": "mean binary required-authority recall within first 8000 returned characters",
+  "absolute_ranking": [
+    "C0-current-1800",
+    "P1-legal-paragraph",
+    "S1-legal-subparagraph"
+  ],
+  "observed_leader": "C0-current-1800",
+  "best_structured_arm": "P1-legal-paragraph",
+  "decision_outcome": "no useful chunking improvement",
+  "arm_summary": [
+    {
+      "arm": "C0-current-1800",
+      "questions": 4,
+      "mean_required_authority_recall_at_8000_chars": 0.283333,
+      "mean_recall_at_k": {
+        "1": 0.080556,
+        "3": 0.241667,
+        "5": 0.283333,
+        "10": 0.452778
+      },
+      "mean_precision_at_k": {
+        "1": 0.75,
+        "3": 0.5,
+        "5": 0.4,
+        "10": 0.3
+      },
+      "mean_mrr": 0.833333,
+      "mean_unrelated_chunk_rate": 0.7,
+      "mean_returned_characters": 16284.25,
+      "total_plugin_process_latency_ms": 319.599,
+      "mean_chunks_indexed": 111,
+      "all_provenance_valid": true
+    },
+    {
+      "arm": "P1-legal-paragraph",
+      "questions": 4,
+      "mean_required_authority_recall_at_8000_chars": 0.261111,
+      "mean_recall_at_k": {
+        "1": 0.066667,
+        "3": 0.191667,
+        "5": 0.247223,
+        "10": 0.277778
+      },
+      "mean_precision_at_k": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.4,
+        "10": 0.25
+      },
+      "mean_mrr": 0.75,
+      "mean_unrelated_chunk_rate": 0.75,
+      "mean_returned_characters": 12249,
+      "total_plugin_process_latency_ms": 321.833,
+      "mean_chunks_indexed": 225,
+      "all_provenance_valid": true
+    },
+    {
+      "arm": "S1-legal-subparagraph",
+      "questions": 4,
+      "mean_required_authority_recall_at_8000_chars": 0.138889,
+      "mean_recall_at_k": {
+        "1": 0.094445,
+        "3": 0.094445,
+        "5": 0.111111,
+        "10": 0.138889
+      },
+      "mean_precision_at_k": {
+        "1": 0.75,
+        "3": 0.416666,
+        "5": 0.3,
+        "10": 0.2
+      },
+      "mean_mrr": 0.875,
+      "mean_unrelated_chunk_rate": 0.8,
+      "mean_returned_characters": 7527.5,
+      "total_plugin_process_latency_ms": 321.239,
+      "mean_chunks_indexed": 575.5,
+      "all_provenance_valid": true
+    }
+  ],
+  "cells": [
+    {
+      "cell_id": "W1C-DENIAL::C0-current-1800",
+      "question_id": "W1C-DENIAL",
+      "arm": "C0-current-1800",
+      "qrel_count": 15,
+      "budget_retrieved_qrel_ids": [
+        "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+        "W1C-DENIAL:RB-ACTUAL-FACTORS",
+        "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION"
+      ],
+      "required_authority_recall_at_8000_chars": 0.2,
+      "recall_at_k": {
+        "1": 0.066667,
+        "3": 0.2,
+        "5": 0.2,
+        "10": 0.266667
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.666667,
+        "5": 0.4,
+        "10": 0.3
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.7,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 15853,
+      "plugin_process_latency_ms": 89.756,
+      "elapsed_ms": 90.548,
+      "chunks_indexed": 136,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-DENIAL:RB-DENIAL-STATUS",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION",
+          "source_id": "FULL02",
+          "start": 16661,
+          "end": 18245,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "W1C-DENIAL::P1-legal-paragraph",
+      "question_id": "W1C-DENIAL",
+      "arm": "P1-legal-paragraph",
+      "qrel_count": 15,
+      "budget_retrieved_qrel_ids": [
+        "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION"
+      ],
+      "required_authority_recall_at_8000_chars": 0.066667,
+      "recall_at_k": {
+        "1": 0.066667,
+        "3": 0.066667,
+        "5": 0.066667,
+        "10": 0.133333
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.2,
+        "10": 0.2
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.8,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 13945,
+      "plugin_process_latency_ms": 77.347,
+      "elapsed_ms": 78.35,
+      "chunks_indexed": 275,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-DENIAL:RB-DENIAL-STATUS",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION",
+          "source_id": "FULL02",
+          "start": 16661,
+          "end": 18245,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "cell_id": "W1C-DENIAL::S1-legal-subparagraph",
+      "question_id": "W1C-DENIAL",
+      "arm": "S1-legal-subparagraph",
+      "qrel_count": 15,
+      "budget_retrieved_qrel_ids": [
+        "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION",
+        "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES"
+      ],
+      "required_authority_recall_at_8000_chars": 0.133333,
+      "recall_at_k": {
+        "1": 0.066667,
+        "3": 0.066667,
+        "5": 0.133333,
+        "10": 0.133333
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.4,
+        "10": 0.2
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.8,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 10158,
+      "plugin_process_latency_ms": 77.524,
+      "elapsed_ms": 78.618,
+      "chunks_indexed": 699,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-DENIAL:RB-DENIAL-STATUS",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:RB-ECOA-FCRA-SEPARATION",
+          "source_id": "FULL02",
+          "start": 16661,
+          "end": 18245,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "W1C-COUNTEROFFER::C0-current-1800",
+      "question_id": "W1C-COUNTEROFFER",
+      "arm": "C0-current-1800",
+      "qrel_count": 18,
+      "budget_retrieved_qrel_ids": [
+        "W1C-COUNTEROFFER:RBP-COVERAGE",
+        "W1C-COUNTEROFFER:RBP-GENERAL-RULE"
+      ],
+      "required_authority_recall_at_8000_chars": 0.111111,
+      "recall_at_k": {
+        "1": 0.055556,
+        "3": 0.055556,
+        "5": 0.111111,
+        "10": 0.166667
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.4,
+        "10": 0.3
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.7,
+      "distinct_relevant_source_count": 3,
+      "provenance_valid": true,
+      "returned_characters": 16183,
+      "plugin_process_latency_ms": 78.616,
+      "elapsed_ms": 79.561,
+      "chunks_indexed": 172,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACCEPTED-COUNTEROFFER",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            8
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-COVERAGE",
+          "source_id": "FULL09",
+          "start": 32,
+          "end": 814,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            4
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TERM",
+          "source_id": "FULL10",
+          "start": 2282,
+          "end": 2415,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-MATERIALLY-LESS-FAVORABLE",
+          "source_id": "FULL10",
+          "start": 2769,
+          "end": 3499,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-RULE",
+          "source_id": "FULL11",
+          "start": 63,
+          "end": 759,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-CONTENT",
+          "source_id": "FULL12",
+          "start": 95,
+          "end": 1575,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TIMING",
+          "source_id": "FULL12",
+          "start": 5812,
+          "end": 6268,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SPECIFIC-TERMS-EXCEPTION",
+          "source_id": "FULL13",
+          "start": 59,
+          "end": 725,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "cell_id": "W1C-COUNTEROFFER::P1-legal-paragraph",
+      "question_id": "W1C-COUNTEROFFER",
+      "arm": "P1-legal-paragraph",
+      "qrel_count": 18,
+      "budget_retrieved_qrel_ids": [
+        "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+        "W1C-COUNTEROFFER:RBP-GENERAL-RULE"
+      ],
+      "required_authority_recall_at_8000_chars": 0.111111,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.055556,
+        "5": 0.055556,
+        "10": 0.111111
+      },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.666667,
+        "5": 0.4,
+        "10": 0.3
+      },
+      "mrr": 0.5,
+      "unrelated_chunk_rate": 0.7,
+      "distinct_relevant_source_count": 3,
+      "provenance_valid": true,
+      "returned_characters": 10799,
+      "plugin_process_latency_ms": 90.379,
+      "elapsed_ms": 91.485,
+      "chunks_indexed": 350,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACCEPTED-COUNTEROFFER",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-COVERAGE",
+          "source_id": "FULL09",
+          "start": 32,
+          "end": 814,
+          "coverage_within_8000": 0.624041,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.624041,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TERM",
+          "source_id": "FULL10",
+          "start": 2282,
+          "end": 2415,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-MATERIALLY-LESS-FAVORABLE",
+          "source_id": "FULL10",
+          "start": 2769,
+          "end": 3499,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-RULE",
+          "source_id": "FULL11",
+          "start": 63,
+          "end": 759,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            2
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-CONTENT",
+          "source_id": "FULL12",
+          "start": 95,
+          "end": 1575,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TIMING",
+          "source_id": "FULL12",
+          "start": 5812,
+          "end": 6268,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SPECIFIC-TERMS-EXCEPTION",
+          "source_id": "FULL13",
+          "start": 59,
+          "end": 725,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "cell_id": "W1C-COUNTEROFFER::S1-legal-subparagraph",
+      "question_id": "W1C-COUNTEROFFER",
+      "arm": "S1-legal-subparagraph",
+      "qrel_count": 18,
+      "budget_retrieved_qrel_ids": [],
+      "required_authority_recall_at_8000_chars": 0.0,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.666667,
+        "5": 0.4,
+        "10": 0.2
+      },
+      "mrr": 0.5,
+      "unrelated_chunk_rate": 0.8,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 4739,
+      "plugin_process_latency_ms": 90.113,
+      "elapsed_ms": 91.321,
+      "chunks_indexed": 904,
+      "qrel_details": [
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACCEPTED-COUNTEROFFER",
+          "source_id": "FULL01",
+          "start": 648,
+          "end": 926,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-COVERAGE",
+          "source_id": "FULL09",
+          "start": 32,
+          "end": 814,
+          "coverage_within_8000": 0.368286,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.368286,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            2
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TERM",
+          "source_id": "FULL10",
+          "start": 2282,
+          "end": 2415,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-MATERIALLY-LESS-FAVORABLE",
+          "source_id": "FULL10",
+          "start": 2769,
+          "end": 3499,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-RULE",
+          "source_id": "FULL11",
+          "start": 63,
+          "end": 759,
+          "coverage_within_8000": 0.413793,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.413793,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-GENERAL-CONTENT",
+          "source_id": "FULL12",
+          "start": 95,
+          "end": 1575,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-CLOSED-END-TIMING",
+          "source_id": "FULL12",
+          "start": 5812,
+          "end": 6268,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SPECIFIC-TERMS-EXCEPTION",
+          "source_id": "FULL13",
+          "start": 59,
+          "end": 725,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "cell_id": "RB-02::C0-current-1800",
+      "question_id": "RB-02",
+      "arm": "C0-current-1800",
+      "qrel_count": 5,
+      "budget_retrieved_qrel_ids": [
+        "RB-02:RB-PRINCIPAL-REASONS",
+        "RB-02:RB-ACTUAL-FACTORS",
+        "RB-02:RB-STAGED-SYSTEM"
+      ],
+      "required_authority_recall_at_8000_chars": 0.6,
+      "recall_at_k": {
+        "1": 0.2,
+        "3": 0.6,
+        "5": 0.6,
+        "10": 0.6
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.666667,
+        "5": 0.4,
+        "10": 0.2
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.8,
+      "distinct_relevant_source_count": 1,
+      "provenance_valid": true,
+      "returned_characters": 16183,
+      "plugin_process_latency_ms": 77.198,
+      "elapsed_ms": 78.239,
+      "chunks_indexed": 57,
+      "qrel_details": [
+        {
+          "qrel_id": "RB-02:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "RB-02:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "RB-02:RB-STAGED-SYSTEM",
+          "source_id": "FULL02",
+          "start": 14901,
+          "end": 16206,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "RB-02::P1-legal-paragraph",
+      "question_id": "RB-02",
+      "arm": "P1-legal-paragraph",
+      "qrel_count": 5,
+      "budget_retrieved_qrel_ids": [
+        "RB-02:RB-STAGED-SYSTEM"
+      ],
+      "required_authority_recall_at_8000_chars": 0.2,
+      "recall_at_k": {
+        "1": 0.2,
+        "3": 0.2,
+        "5": 0.2,
+        "10": 0.2
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.2,
+        "10": 0.1
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.9,
+      "distinct_relevant_source_count": 1,
+      "provenance_valid": true,
+      "returned_characters": 12721,
+      "plugin_process_latency_ms": 76.758,
+      "elapsed_ms": 77.795,
+      "chunks_indexed": 138,
+      "qrel_details": [
+        {
+          "qrel_id": "RB-02:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-STAGED-SYSTEM",
+          "source_id": "FULL02",
+          "start": 14901,
+          "end": 16206,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "RB-02::S1-legal-subparagraph",
+      "question_id": "RB-02",
+      "arm": "S1-legal-subparagraph",
+      "qrel_count": 5,
+      "budget_retrieved_qrel_ids": [
+        "RB-02:RB-STAGED-SYSTEM"
+      ],
+      "required_authority_recall_at_8000_chars": 0.2,
+      "recall_at_k": {
+        "1": 0.2,
+        "3": 0.2,
+        "5": 0.2,
+        "10": 0.2
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.2,
+        "10": 0.1
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.9,
+      "distinct_relevant_source_count": 1,
+      "provenance_valid": true,
+      "returned_characters": 11485,
+      "plugin_process_latency_ms": 76.4,
+      "elapsed_ms": 77.428,
+      "chunks_indexed": 186,
+      "qrel_details": [
+        {
+          "qrel_id": "RB-02:RB-COMPLETE-TIMING",
+          "source_id": "FULL02",
+          "start": 5205,
+          "end": 5350,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-PRINCIPAL-REASONS",
+          "source_id": "FULL02",
+          "start": 12096,
+          "end": 12546,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-ACTUAL-FACTORS",
+          "source_id": "FULL02",
+          "start": 12897,
+          "end": 13087,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "RB-02:RB-STAGED-SYSTEM",
+          "source_id": "FULL02",
+          "start": 14901,
+          "end": 16206,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "FCRA-AN-01::C0-current-1800",
+      "question_id": "FCRA-AN-01",
+      "arm": "C0-current-1800",
+      "qrel_count": 9,
+      "budget_retrieved_qrel_ids": [
+        "FCRA-AN-01:FCRA-SCORE-FIELDS",
+        "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES"
+      ],
+      "required_authority_recall_at_8000_chars": 0.222222,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.111111,
+        "5": 0.222222,
+        "10": 0.777778
+      },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.333333,
+        "5": 0.4,
+        "10": 0.4
+      },
+      "mrr": 0.333333,
+      "unrelated_chunk_rate": 0.6,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 16918,
+      "plugin_process_latency_ms": 74.029,
+      "elapsed_ms": 74.908,
+      "chunks_indexed": 79,
+      "qrel_details": [
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            7
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            5
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            10
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "FCRA-AN-01::P1-legal-paragraph",
+      "question_id": "FCRA-AN-01",
+      "arm": "P1-legal-paragraph",
+      "qrel_count": 9,
+      "budget_retrieved_qrel_ids": [
+        "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+        "FCRA-AN-01:FCRA-SCORE-CROSSREF",
+        "FCRA-AN-01:FCRA-CRA-CONTENT",
+        "FCRA-AN-01:FCRA-SCORE-FIELDS",
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+        "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES"
+      ],
+      "required_authority_recall_at_8000_chars": 0.666667,
+      "recall_at_k": {
+        "1": 0.0,
+        "3": 0.444444,
+        "5": 0.666667,
+        "10": 0.666667
+      },
+      "precision_at_k": {
+        "1": 0.0,
+        "3": 0.666667,
+        "5": 0.8,
+        "10": 0.4
+      },
+      "mrr": 0.5,
+      "unrelated_chunk_rate": 0.6,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 11531,
+      "plugin_process_latency_ms": 77.349,
+      "elapsed_ms": 78.415,
+      "chunks_indexed": 137,
+      "qrel_details": [
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.675229,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.675229,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            3
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            5
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            4
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 0.884735,
+          "recovered_within_8000": true,
+          "coverage_at_10": 0.884735,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cell_id": "FCRA-AN-01::S1-legal-subparagraph",
+      "question_id": "FCRA-AN-01",
+      "arm": "S1-legal-subparagraph",
+      "qrel_count": 9,
+      "budget_retrieved_qrel_ids": [
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+        "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES"
+      ],
+      "required_authority_recall_at_8000_chars": 0.222222,
+      "recall_at_k": {
+        "1": 0.111111,
+        "3": 0.111111,
+        "5": 0.111111,
+        "10": 0.222222
+      },
+      "precision_at_k": {
+        "1": 1.0,
+        "3": 0.333333,
+        "5": 0.2,
+        "10": 0.3
+      },
+      "mrr": 1.0,
+      "unrelated_chunk_rate": 0.7,
+      "distinct_relevant_source_count": 2,
+      "provenance_valid": true,
+      "returned_characters": 3728,
+      "plugin_process_latency_ms": 77.202,
+      "elapsed_ms": 78.252,
+      "chunks_indexed": 513,
+      "qrel_details": [
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-PERMISSIBLE-PURPOSE",
+          "source_id": "FULL06",
+          "start": 2221,
+          "end": 2462,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-ADVERSE-DEFINITION",
+          "source_id": "FULL05",
+          "start": 8245,
+          "end": 8550,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+          "source_id": "FULL08",
+          "start": 1759,
+          "end": 2016,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-CROSSREF",
+          "source_id": "FULL08",
+          "start": 2017,
+          "end": 2385,
+          "coverage_within_8000": 0.55163,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.55163,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            8
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-CRA-CONTENT",
+          "source_id": "FULL08",
+          "start": 2386,
+          "end": 2920,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-REPORT-RIGHTS",
+          "source_id": "FULL08",
+          "start": 2921,
+          "end": 3466,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-SCORE-FIELDS",
+          "source_id": "FULL07",
+          "start": 16111,
+          "end": 16527,
+          "coverage_within_8000": 0.420673,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.420673,
+          "recovered_at_10": false,
+          "overlap_ranks": [
+            6
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+          "source_id": "FULL07",
+          "start": 17363,
+          "end": 17591,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            9
+          ]
+        },
+        {
+          "qrel_id": "FCRA-AN-01:FCRA-FIFTH-ENQUIRIES",
+          "source_id": "FULL07",
+          "start": 19895,
+          "end": 20216,
+          "coverage_within_8000": 1.0,
+          "recovered_within_8000": true,
+          "coverage_at_10": 1.0,
+          "recovered_at_10": true,
+          "overlap_ranks": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast": "P1-legal-paragraph-minus-C0-current-1800",
+      "treatment": "P1-legal-paragraph",
+      "control": "C0-current-1800",
+      "mean_recall_delta": -0.022222,
+      "positive_cells": 1,
+      "negative_cells": 2,
+      "zero_cells": 1,
+      "gained_qrels": [
+        "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+        "FCRA-AN-01:FCRA-CRA-CONTENT",
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+        "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+        "FCRA-AN-01:FCRA-SCORE-CROSSREF"
+      ],
+      "lost_qrels": [
+        "W1C-DENIAL:RB-ACTUAL-FACTORS",
+        "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+        "W1C-COUNTEROFFER:RBP-COVERAGE",
+        "RB-02:RB-ACTUAL-FACTORS",
+        "RB-02:RB-PRINCIPAL-REASONS"
+      ],
+      "named_split_gains": [],
+      "non_split_gains": [
+        "W1C-COUNTEROFFER:RB-ACTION-TIMING",
+        "FCRA-AN-01:FCRA-CRA-CONTENT",
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+        "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+        "FCRA-AN-01:FCRA-SCORE-CROSSREF"
+      ],
+      "broad_material_improvement": false,
+      "secondary_chunking_problem": false,
+      "paired": [
+        {
+          "question_id": "W1C-DENIAL",
+          "recall_delta": -0.133333,
+          "gained_qrels": [],
+          "lost_qrels": [
+            "W1C-DENIAL:RB-ACTUAL-FACTORS",
+            "W1C-DENIAL:RB-PRINCIPAL-REASONS"
+          ]
+        },
+        {
+          "question_id": "W1C-COUNTEROFFER",
+          "recall_delta": 0.0,
+          "gained_qrels": [
+            "W1C-COUNTEROFFER:RB-ACTION-TIMING"
+          ],
+          "lost_qrels": [
+            "W1C-COUNTEROFFER:RBP-COVERAGE"
+          ]
+        },
+        {
+          "question_id": "RB-02",
+          "recall_delta": -0.4,
+          "gained_qrels": [],
+          "lost_qrels": [
+            "RB-02:RB-ACTUAL-FACTORS",
+            "RB-02:RB-PRINCIPAL-REASONS"
+          ]
+        },
+        {
+          "question_id": "FCRA-AN-01",
+          "recall_delta": 0.444445,
+          "gained_qrels": [
+            "FCRA-AN-01:FCRA-CRA-CONTENT",
+            "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER",
+            "FCRA-AN-01:FCRA-NOTICE-TRIGGER",
+            "FCRA-AN-01:FCRA-SCORE-CROSSREF"
+          ],
+          "lost_qrels": []
+        }
+      ]
+    },
+    {
+      "contrast": "S1-legal-subparagraph-minus-C0-current-1800",
+      "treatment": "S1-legal-subparagraph",
+      "control": "C0-current-1800",
+      "mean_recall_delta": -0.144444,
+      "positive_cells": 0,
+      "negative_cells": 3,
+      "zero_cells": 1,
+      "gained_qrels": [
+        "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES",
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER"
+      ],
+      "lost_qrels": [
+        "W1C-DENIAL:RB-ACTUAL-FACTORS",
+        "W1C-DENIAL:RB-PRINCIPAL-REASONS",
+        "W1C-COUNTEROFFER:RBP-COVERAGE",
+        "W1C-COUNTEROFFER:RBP-GENERAL-RULE",
+        "RB-02:RB-ACTUAL-FACTORS",
+        "RB-02:RB-PRINCIPAL-REASONS",
+        "FCRA-AN-01:FCRA-SCORE-FIELDS"
+      ],
+      "named_split_gains": [],
+      "non_split_gains": [
+        "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES",
+        "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER"
+      ],
+      "broad_material_improvement": false,
+      "secondary_chunking_problem": false,
+      "paired": [
+        {
+          "question_id": "W1C-DENIAL",
+          "recall_delta": -0.066667,
+          "gained_qrels": [
+            "W1C-DENIAL:FCRA-FIFTH-ENQUIRIES"
+          ],
+          "lost_qrels": [
+            "W1C-DENIAL:RB-ACTUAL-FACTORS",
+            "W1C-DENIAL:RB-PRINCIPAL-REASONS"
+          ]
+        },
+        {
+          "question_id": "W1C-COUNTEROFFER",
+          "recall_delta": -0.111111,
+          "gained_qrels": [],
+          "lost_qrels": [
+            "W1C-COUNTEROFFER:RBP-COVERAGE",
+            "W1C-COUNTEROFFER:RBP-GENERAL-RULE"
+          ]
+        },
+        {
+          "question_id": "RB-02",
+          "recall_delta": -0.4,
+          "gained_qrels": [],
+          "lost_qrels": [
+            "RB-02:RB-ACTUAL-FACTORS",
+            "RB-02:RB-PRINCIPAL-REASONS"
+          ]
+        },
+        {
+          "question_id": "FCRA-AN-01",
+          "recall_delta": 0.0,
+          "gained_qrels": [
+            "FCRA-AN-01:FCRA-KEY-FACTOR-ORDER"
+          ],
+          "lost_qrels": [
+            "FCRA-AN-01:FCRA-SCORE-FIELDS"
+          ]
+        }
+      ]
+    }
+  ],
+  "named_split_evaluations": [
+    {
+      "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+      "cells": [
+        {
+          "arm": "C0-current-1800",
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "P1-legal-paragraph",
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "S1-legal-subparagraph",
+          "qrel_id": "RB-02:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+      "cells": [
+        {
+          "arm": "C0-current-1800",
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "P1-legal-paragraph",
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "S1-legal-subparagraph",
+          "qrel_id": "W1C-COUNTEROFFER:RBP-SCORE-CONTENT",
+          "source_id": "FULL12",
+          "start": 1576,
+          "end": 2586,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    },
+    {
+      "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+      "cells": [
+        {
+          "arm": "C0-current-1800",
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "P1-legal-paragraph",
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        },
+        {
+          "arm": "S1-legal-subparagraph",
+          "qrel_id": "W1C-DENIAL:RB-ADVERSE-CONTENT",
+          "source_id": "FULL02",
+          "start": 5698,
+          "end": 6703,
+          "coverage_within_8000": 0.0,
+          "recovered_within_8000": false,
+          "coverage_at_10": 0.0,
+          "recovered_at_10": false,
+          "overlap_ranks": []
+        }
+      ]
+    }
+  ],
+  "integrity": {
+    "valid": true,
+    "result_sets": 12,
+    "candidates": 120,
+    "all_provenance_valid": true,
+    "model_calls": 0,
+    "network_calls": 0
+  }
+}

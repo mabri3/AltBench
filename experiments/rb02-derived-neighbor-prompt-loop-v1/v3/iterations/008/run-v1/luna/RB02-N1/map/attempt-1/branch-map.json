@@ -1,0 +1,377 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused cash-flow stage?",
+      "branches": [
+        {
+          "test": "Determine whether the application is complete based on whether the creditor received all information it regularly obtains and considers for the requested credit.",
+          "rule": "A completed application includes all information the creditor regularly obtains and considers. The creditor has latitude to establish its information requirements.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The application is complete. The unused planned cash-flow stage does not prevent completeness because the fixed assumption states that the creditor received all information it normally obtains and considers before the final decision.",
+          "missing_information": []
+        },
+        {
+          "test": "Determine whether supplied Regulation B authority requires the creditor to run a planned stage after it has made a final denial using sufficient information.",
+          "rule": "The supplied Regulation B provisions require action notice and record preservation. They do not require running an unused planned decision stage after a final denial.",
+          "source_ids": [
+            "FULL01",
+            "FULL02",
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5",
+            "F7"
+          ],
+          "assessment": "No duty to run the unused cash-flow stage is established by the supplied sources. The creditor may preserve the fact that the stage was not reached and that no cash-flow data was obtained or used.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Is the final denial adverse action requiring a Regulation B notice?",
+      "branches": [
+        {
+          "test": "A refusal to grant credit in substantially the amount or on substantially the terms requested is made, without an accepted counteroffer.",
+          "rule": "§ 1002.2(c)(1)(i) defines adverse action as a refusal to grant credit in substantially the requested amount or terms unless the creditor makes a counteroffer that the applicant uses or expressly accepts.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The final denial is a refusal to grant the requested credit. No counteroffer or acceptance is stated. This branch is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "A termination or unfavorable change affects an account but not all or substantially all of a class of accounts.",
+          "rule": "§ 1002.2(c)(1)(ii) treats that account termination or unfavorable change as adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts concern a completed new application and final denial, not an existing-account termination or change. This branch is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant applied to increase available credit and the creditor refused or failed to increase it.",
+          "rule": "§ 1002.2(c)(1)(iii) treats refusal or failure to increase available credit as adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts do not identify an application to increase available credit. This branch is not satisfied.",
+          "missing_information": [
+            "Whether the request was an increase to an existing account, if that classification is disputed."
+          ]
+        },
+        {
+          "test": "The refusal or failure concerns a point-of-sale or loan account transaction, subject to the stated exceptions.",
+          "rule": "§ 1002.2(c)(2)(iii) excludes a refusal or failure to authorize an account transaction at point of sale or loan, except for the listed termination, account-change, and credit-increase circumstances.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts describe a completed application and final denial, not a point-of-sale authorization refusal. This exclusion does not alter the adverse-action result under § 1002.2(c)(1)(i).",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is because applicable law prohibits extending the requested credit.",
+          "rule": "§ 1002.2(c)(2)(iv) excludes a refusal to extend credit because applicable law prohibits the requested credit.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The fixed principal reasons are insufficient verified income and excessive current obligations, not a legal prohibition. This exception is unproven and does not qualify the resolved adverse-action result.",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is because the creditor does not offer the requested type of credit or credit plan.",
+          "rule": "§ 1002.2(c)(2)(v) excludes a refusal based on the creditor not offering the requested type of credit or plan.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The fixed principal reasons are income and current obligations. The facts do not establish that the creditor did not offer the requested credit type or plan. This exception is unproven.",
+          "missing_information": []
+        },
+        {
+          "test": "The action falls within both a paragraph (c)(1) and a paragraph (c)(2) definition.",
+          "rule": "§ 1002.2(c)(3) provides that an action covered by both paragraphs is governed by paragraph (c)(2).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The fixed facts establish paragraph (c)(1)(i). They do not establish a paragraph (c)(2) exclusion or exception. Paragraph (c)(3) therefore does not change the result.",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is a change expressly agreed to by the applicant, relates to inactivity, default, or delinquency, or is otherwise within § 1002.2(c)(2)(i)-(ii).",
+          "rule": "§ 1002.2(c)(2)(i) excludes an expressly agreed account-term change. § 1002.2(c)(2)(ii) excludes action or forbearance relating to inactivity, default, or delinquency on that account.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts describe a new application denial and do not establish any of these account circumstances. These exclusions are unproven.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Which reasons must the notice state?",
+      "branches": [
+        {
+          "test": "Identify the factors that actually caused the adverse action and were principal reasons.",
+          "rule": "The notice must state the principal reasons. Reasons must relate to and accurately describe factors actually considered or scored. Internal standards or a generic failure to achieve a qualifying score are insufficient.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice must state both principal reasons: verified income insufficient for the amount of credit requested, and excessive current obligations in relation to income.",
+          "missing_information": []
+        },
+        {
+          "test": "A factor was considered or scored in a component that denied the application.",
+          "rule": "For a combined scoring and judgmental system, reasons come from the component the applicant failed. For automatic denial, the specific automatic-denial factor must be disclosed.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The denial occurred at the automated income-capacity stage, and no judgmental review occurred. The reasons must come from that failed automated stage. The passed identity-fraud stage is not a principal denial reason on the fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "A planned factor was not obtained, considered, or used in the decision.",
+          "rule": "Specific reasons must accurately describe factors actually considered or scored.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Cash-flow data and the unused cash-flow stage must not appear as denial reasons because no cash-flow data was obtained or used.",
+          "missing_information": []
+        },
+        {
+          "test": "A listed sample-form reason matches the actual factor used.",
+          "rule": "A creditor does not satisfy the notice requirement by checking the closest sample-form factor when that factor was not actually used. The creditor must add or explain the actual factor.",
+          "source_ids": [
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The supplied sample form contains matching descriptions for both principal reasons. The product must still validate that the selected labels match the actual decision factors.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "When and how must the creditor send the notice?",
+      "branches": [
+        {
+          "test": "The application is complete and the creditor takes adverse action.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving a completed application concerning approval, counteroffer, or adverse action.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F7"
+          ],
+          "assessment": "The notice is due within 30 days after receipt of the completed application.",
+          "missing_information": [
+            "The date the completed application was received."
+          ]
+        },
+        {
+          "test": "Determine when notification occurs.",
+          "rule": "Notification occurs when the creditor delivers or mails the notice to the applicant's last known address, or, for oral notification, when the creditor communicates the decision.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F8"
+          ],
+          "assessment": "The creditor will use an initial written notice. The product must record the delivery or mailing event and use the applicant's last known address.",
+          "missing_information": [
+            "Applicant's last known address.",
+            "Actual mailing or delivery timestamp."
+          ]
+        },
+        {
+          "test": "The creditor gives specific reasons instead of the right-to-request-reasons option.",
+          "rule": "An adverse-action notice must be written and contain the action taken, creditor name and address, the § 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the right-to-request-reasons disclosure.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F8"
+          ],
+          "assessment": "The notice must include the specific reasons directly. It need not use the alternative right-to-request-reasons disclosure.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Applicable Federal agency name and address."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What records must the product retain and control?",
+      "branches": [
+        {
+          "test": "Retain records after notice of action taken on an application.",
+          "rule": "For 25 months after notifying the applicant of action taken, retain the application, compliance-monitoring information, and other written or recorded information used in evaluating the application, plus the action notice and specific-reasons statement.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Retain the completed application, information actually used, the final decision, the two principal reasons, the written notice, and the notice date and delivery record for at least 25 months after notice.",
+          "missing_information": [
+            "Notice date needed to calculate the retention period."
+          ]
+        },
+        {
+          "test": "The decision is made mechanically from information entered into a computerized system.",
+          "rule": "A creditor may retain the information actually entered into the computerized or mechanized system when the decision was made mechanically from those items, if the system can regenerate pertinent information in a timely manner.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The product may use a reproducible electronic record instead of a paper copy, but it must preserve the information actually entered and the pertinent notice information.",
+          "missing_information": [
+            "The system's retention and regeneration capability.",
+            "The exact decision inputs entered into each automated stage."
+          ]
+        },
+        {
+          "test": "Preserve the unused-stage status and prevent unsupported reason substitution.",
+          "rule": "Retained records must include information used in evaluating the application, and stated reasons must accurately describe factors actually considered or scored.",
+          "source_ids": [
+            "FULL02",
+            "FULL03",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "Record stage order and outcome, the income-capacity inputs and outputs, the identity-fraud pass, the fact that the cash-flow stage was not reached, and that no cash-flow data was obtained or used. Block notice generation from copying unused or unconsidered factors.",
+          "missing_information": [
+            "Decision-system version or rule-set identifier.",
+            "A validated mapping from actual failed-stage factors to notice reason text."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification under § 1002.2(f) starts the 30-day notice period under § 1002.9(a)(1)(i).",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The failed automated income-capacity stage controls the reason source; the passed identity-fraud stage and unused cash-flow stage do not supply principal denial reasons.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The specific reasons in the notice must match the factors actually considered or scored, and the retained records must support that match.",
+      "source_ids": [
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide the creditor identity, applicant last known address, Federal enforcement agency name and address, completed-application receipt date, or notice delivery date.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F1",
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied sources do not specify a technical record schema. The product must choose controls that preserve the actual inputs, stage results, decision version, reason mapping, notice content, and delivery event.",
+      "source_ids": [
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the unused cash-flow stage is not required by the supplied Regulation B authority after the final denial.",
+    "State both principal reasons: verified income insufficient for the requested amount and excessive current obligations in relation to income.",
+    "Do not list identity-fraud review as a denial reason because the application passed that stage.",
+    "Do not list cash flow as a denial reason because no cash-flow data was obtained or used.",
+    "Use the 30-day period after receipt of the completed application and record when the written notice was mailed or delivered.",
+    "Include the action taken, creditor name and address, § 701(a) ECOA notice, responsible Federal agency name and address, and the specific reasons.",
+    "Use a validated reason-selection method based on factors actually considered or scored. Do not automatically copy components from an unused stage or any external aggregate output.",
+    "Retain the application, actually used evaluation information, decision record, notice, and specific-reasons statement for 25 months after notice, subject to the supplied enforcement-proceeding rule."
+  ]
+}

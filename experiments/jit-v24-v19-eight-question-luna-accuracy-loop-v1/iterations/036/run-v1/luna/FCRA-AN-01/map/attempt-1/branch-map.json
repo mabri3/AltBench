@@ -1,0 +1,102 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the creditor have FCRA adverse-action duties?",
+      "branches": [
+        {
+          "test": "A consumer report is used, and the action is adverse to the consumer in connection with a consumer-initiated application or transaction.",
+          "rule": "Adverse action includes an action or determination made in connection with a consumer application or transaction that is adverse to the consumer.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "Satisfied. The creditor denied the consumer's initiated credit application after using the Experian report and score.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer report was obtained for a credit transaction involving extension of credit to the consumer.",
+          "rule": "A consumer reporting agency may furnish a report to a person it has reason to believe intends to use it in a credit transaction involving the consumer and extension of credit.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Satisfied. The application was for a consumer-purpose personal loan, and the report was obtained for that application.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "A person taking adverse action based in whole or in part on information in a consumer report must provide the notices and disclosures in 15 U.S.C. 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "Satisfied. Both the report and one score contributed to the denial.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The adverse-action duty in 1681m(a) applies because the denial is adverse action under 1681a(k) and is based in part on the Experian report and score.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score disclosure duty incorporates the score-definition and disclosure elements in 1681g(f).",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not provide the actual score, range, date, provider, factor wording, or Experian contact values. The notice system must retrieve and verify them before release.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied FCRA sources do not state a separate FCRA record-retention period for this credit denial. Preservation controls are therefore product controls to support accurate notice delivery and verification, not a stated FCRA retention period.",
+      "source_ids": [
+        "FULL08",
+        "FULL07"
+      ],
+      "fact_ids": [
+        "F7",
+        "F8"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Send the FCRA adverse-action notice now; no FCRA adverse-action notice has yet been sent.",
+    "Include notice of the adverse action.",
+    "Include the exact numerical credit score used in the denial.",
+    "Include the score range, score creation date, and score provider.",
+    "Include all four ranked non-inquiry adverse factors and the fifth factor because the number of enquiries is a key factor.",
+    "Include Experian's name, address, telephone number, and nationwide toll-free number.",
+    "State that Experian did not make the decision and cannot provide the specific reasons for the denial.",
+    "State the consumer's right to obtain a free Experian report within 60 days and the right to dispute inaccurate or incomplete report information.",
+    "Use oral, written, or electronic delivery for the adverse-action and agency-information components; provide the score disclosure in writing or electronically.",
+    "Preserve a release-time snapshot of the used report and score, the exact five factors, all required score metadata, Experian contact data, decision linkage, notice version, delivery destination, and delivery result.",
+    "Do not use the four-factor limit to omit the enquiry factor."
+  ]
+}

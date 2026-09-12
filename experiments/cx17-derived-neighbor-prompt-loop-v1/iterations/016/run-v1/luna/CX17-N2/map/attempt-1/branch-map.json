@@ -1,0 +1,282 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What Regulation B notice is required, and by when?",
+      "branches": [
+        {
+          "test": "The application is a completed consumer-credit application, adverse action was taken, and no exception applies.",
+          "rule": "A creditor must notify the applicant within 30 days after receiving a completed application. The adverse-action notification must be in writing and must state the action taken; the creditor's name and address; the section 701(a) notice; the responsible Federal agency's name and address; and either specific reasons or the right to request them.",
+          "source_ids": [
+            "cfr-12-1002-9"
+          ],
+          "fact_ids": [
+            "F10",
+            "F11"
+          ],
+          "assessment": "The completed application and adverse-action facts require a written Regulation B adverse-action notice. The fixed assumptions remove the listed exception path.",
+          "missing_information": [
+            "The creditor's name and address.",
+            "The responsible Federal agency's name and address."
+          ]
+        },
+        {
+          "test": "The creditor uses the immediate specific-reasons option.",
+          "rule": "The specific-reasons statement must identify the principal reason(s), be specific, and relate to factors actually considered or scored. Internal standards, policy statements, or failure to achieve a qualifying score are insufficient.",
+          "source_ids": [
+            "cfr-12-1002-9",
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F7",
+            "F8",
+            "F13"
+          ],
+          "assessment": "The ECOA reasons are the two documented principal reasons: limited credit experience and delinquent credit obligations. The notice must not state only that the score failed a threshold. Report A's other score factors are not automatically ECOA reasons, and Report B's 681 score or its factors are not ECOA reasons because the creditor did not use or consider them.",
+          "missing_information": []
+        },
+        {
+          "test": "The denial uses both a scoring component and a judgmental review component, and each component contributed to the denial.",
+          "rule": "For a combined credit scoring and judgmental system, reasons must come from the component the applicant failed. If both components supply the denial, reasons may come from both components. Scoring reasons must be actually scored; judgmental reasons must be based on factors actually reviewed.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F7",
+            "F8"
+          ],
+          "assessment": "Limited credit experience was actually scored and delinquent credit obligations were actually reviewed. Both are valid principal reasons under the documented method. The fixed facts resolve the reason selection; no additional reason mapping is required.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice includes the statutory ECOA notice.",
+          "rule": "The creditor must provide a notice substantially similar to the stated Federal Equal Credit Opportunity Act notice, including the prohibited bases and the responsible Federal agency's name and address.",
+          "source_ids": [
+            "cfr-12-1002-9",
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F10",
+            "F11"
+          ],
+          "assessment": "The Regulation B notice must include the ECOA protected-bases language and the responsible Federal agency information. The supplied sources do not identify that agency.",
+          "missing_information": [
+            "The responsible Federal agency's name and address."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Which numerical credit scores require the FCRA score block?",
+      "branches": [
+        {
+          "test": "A numerical value is a credit score under 15 U.S.C. § 1681g(f)(2)(A), and the person used it in taking adverse action based in whole or in part on consumer-report information.",
+          "rule": "The user must disclose each numerical credit score used in taking the adverse action, together with the information in 15 U.S.C. § 1681g(f)(1)(B) through (E).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6",
+            "F12"
+          ],
+          "assessment": "The 604 score is a covered credit score and was used in the scoring stage. Its FCRA score block is required.",
+          "missing_information": []
+        },
+        {
+          "test": "A numerical score appears in a consumer report but was not used, relied on, or considered in the adverse action.",
+          "rule": "Section 1681m(a)(2) requires disclosure of a numerical credit score used by the person in taking adverse action. It does not require disclosure of an unused score.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "The 681 score does not require an FCRA score block. Its existence in Report B does not make it a score used by the creditor.",
+          "missing_information": []
+        },
+        {
+          "test": "The used score requires the information listed in 15 U.S.C. § 1681g(f)(1)(B) through (E).",
+          "rule": "The required score information is the possible score range, all adversely affecting key factors subject to the stated limit, the score-creation date, and the name of the person or entity that provided the score or credit file.",
+          "source_ids": [
+            "usc-15-1681m",
+            "usc-15-1681g"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F12"
+          ],
+          "assessment": "For the 604 score, the block must state the possible range of 300 to 850, the complete ordered list of four key factors—high revolving utilization, recent inquiries, limited credit history, and high account balances—the creation date of July 8, and the score provider's name. Because the fixed list contains four items, the complete list must be preserved. The inquiry item is included in the supplied list; no additional factor is needed.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor used an external report's score and receives or uses the report's listed score factors.",
+          "rule": "FCRA score information may be disclosed as the score and associated information required by the statute. A reason disclosure under Regulation B must still use the creditor's actual reasons and must not substitute an outside generator's component explanations unless equivalence is established.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations",
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F7"
+          ],
+          "assessment": "Report A's four supplied key factors belong in the FCRA score block for the used 604 score. They do not replace the documented ECOA reasons. Report B's 681 score and factors must not be copied into either block.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Which consumer reporting agencies require FCRA contact, nondecision, and consumer-rights information?",
+      "branches": [
+        {
+          "test": "The adverse action is based in whole or in part on information contained in a consumer report, and an agency furnished that report.",
+          "rule": "The user must provide the name, address, and telephone number of each consumer reporting agency that furnished a report, including the agency's toll-free number when it compiles and maintains nationwide files. The notice must state that the agency did not make the adverse-action decision and cannot provide the specific reasons.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F5",
+            "F6",
+            "F9"
+          ],
+          "assessment": "Both Report A's and Report B's nationwide consumer reporting agencies require contact information and the nondecision statement. Report B qualifies because the delinquency entry contributed to the denial, even though its numerical score did not.",
+          "missing_information": [
+            "The name, address, telephone number, and toll-free telephone number for the nationwide agency supplying Report A.",
+            "The name, address, telephone number, and toll-free telephone number for the nationwide agency supplying Report B."
+          ]
+        },
+        {
+          "test": "A furnished report contributed to the adverse action.",
+          "rule": "The notice must state the consumer's right to obtain a free copy of the consumer report from the referred agency under 15 U.S.C. § 1681j, including the 60-day period, and the right to dispute the report's accuracy or completeness under 15 U.S.C. § 1681i.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6",
+            "F9"
+          ],
+          "assessment": "The free-report and dispute-right notices apply for both agencies. The notice must identify the 60-day period for obtaining each free report and the right to dispute information with each agency.",
+          "missing_information": [
+            "The agency-specific contact information needed to obtain each free report."
+          ]
+        },
+        {
+          "test": "The score provider is separately identified in the used score block.",
+          "rule": "The score block requires the name of the person or entity that provided the score or credit file. This score-provider field is separate from the report-furnishing agency contact block.",
+          "source_ids": [
+            "usc-15-1681g",
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F9"
+          ],
+          "assessment": "Report A's score provider name belongs in the 604 score block. It does not eliminate the requirement to provide the Report A furnishing agency's name, address, telephone number, toll-free number, nondecision statement, and rights information.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What complete notice components must be combined without merging the Regulation B and FCRA duties?",
+      "branches": [
+        {
+          "test": "The creditor gives one adverse-action notice covering both laws.",
+          "rule": "FCRA report-use and score disclosures do not satisfy Regulation B's specific-reasons requirement. FCRA key-factor disclosures do not satisfy the ECOA requirement to disclose specific reasons.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations",
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "assessment": "The notice must separately contain: the Regulation B written adverse-action and ECOA content; the two actual ECOA reasons; the FCRA block for the used 604 score; and the agency blocks and rights for both report-furnishing agencies.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor's documented reasons and selection method are fixed.",
+          "rule": "Specific reasons must accurately describe factors actually considered or scored. No single selection method is required, and acceptable methods include methods producing substantially similar results to the examples in the official interpretation.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8",
+            "F13"
+          ],
+          "assessment": "Use the documented selected reasons—limited credit experience and delinquent credit obligations—as resolved. Do not require a new method merely because Report B also contains an unused numerical score.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Report A 604 score triggers the FCRA score block, while the Report B delinquency triggers Report B's agency contact and rights block but not a score block for the unused 681 score.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681g"
+      ]
+    },
+    {
+      "description": "The two Regulation B reasons remain separate from the FCRA score factors: limited credit experience and delinquent credit obligations are the actual ECOA reasons, while all four Report A key factors belong in the 604-score block.",
+      "source_ids": [
+        "cfr-12-1002-9-interpretations",
+        "usc-15-1681m",
+        "usc-15-1681g"
+      ]
+    },
+    {
+      "description": "The Regulation B 30-day completed-application deadline applies to the adverse-action notice; missing agency contact data must be resolved before the notice is complete and must not delay completion past that deadline.",
+      "source_ids": [
+        "cfr-12-1002-9",
+        "usc-15-1681m",
+        "usc-15-1681g"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not provide the creditor's name and address or the responsible Federal agency's name and address required for the Regulation B notice.",
+      "source_ids": [
+        "cfr-12-1002-9"
+      ],
+      "fact_ids": [
+        "F10",
+        "F11"
+      ]
+    },
+    {
+      "description": "The supplied facts do not provide the name, address, telephone number, or toll-free telephone number for either nationwide consumer reporting agency. Those values are required for the two FCRA agency blocks.",
+      "source_ids": [
+        "usc-15-1681m"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the FCRA numerical score block is required for the used 604 score only, not the unused 681 score.",
+    "Include the complete ordered Report A factor list: high revolving utilization, recent inquiries, limited credit history, and high account balances.",
+    "Include the 300-to-850 range, July 8 creation date, and Report A score provider name in the 604 score block.",
+    "Give agency contact, nondecision, free-report-with-60-day-period, and dispute-right information for both nationwide agencies because both reports contributed information to the denial.",
+    "Keep the ECOA reasons as the documented actual principal reasons: limited credit experience and delinquent credit obligations.",
+    "Use a validated reason-selection method based on what the creditor actually considered or scored. Do not automatically copy Report A or Report B component explanations into the ECOA reasons, and do not treat Report B's unused 681 score as used."
+  ]
+}

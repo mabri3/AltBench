@@ -1,0 +1,31 @@
+ISSUE LEDGER — audit only; not a final answer.
+
+1. CORE RULE — Correct. Under 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(1)(i), (iv), and official interpretations 9(a)(1)-5/-6, nonacceptance or nonuse requires a later Regulation B adverse-action notice, unless a compliant combined notice was given. The October 10 counteroffer was timely.
+
+2. TIMING ERROR — January 8 is in the following year, not the same year. The 30-day completed-application deadline was October 31; October 10 met it. The 90-day clock runs from the October 10 counteroffer notification, not the October 25 expiration. The offer did not need to remain open for 90 days. Whether the creditor was already late is unsupported without the assessment date and confirmed notification date.
+
+3. STANDALONE COUNTEROFFER — Overstated. The supplied authority does not require a standalone counteroffer to include a sentence that nonacceptance may cause an adverse-action notice. Form C-4 is a model for a combined notice. The terms and expiration were already stated in the facts.
+
+4. REGULATION B CONTENT OMISSIONS — Because the creditor received more than 150 applications, the oral-notice exception in § 1002.9(d) is unavailable; the later notice must be written. The draft omits the required § 1002.9(a)(2) checklist: action taken; creditor name and address; ECOA § 701(a) notice; federal enforcement agency name and address; and either specific reasons or the complete right-to-request-reasons procedure, including the 60-day request period, contact information, and 30-day response period.
+
+5. REASONS — Substantively correct. The notice should identify the verified 46% debt-to-income ratio and delinquent credit obligations as the actual principal reasons. The draft correctly separates these from score factors. Its categorical statement that “insufficient credit history” is never adequate is too broad; a specific credit-history factor can be valid if actually considered and principal. Here, it is not an actual stated reason. See § 1002.9(b)(2) and interpretations 9(b)(2)-2, -4, and -9.
+
+6. FCRA TRIGGER AND TIMING — The report-based § 615(a) trigger is supported because report information contributed to the decision, and a numerical score was used. The draft does not address the possible independent FCRA adverse-action branch in 15 U.S.C. § 1681a(k)(1)(B)(iv) for a report-based action adverse to the consumer. R1 and R7 flag this issue for counteroffers. The facts do not expressly resolve that “adverse to interests” question. Section 615(a) itself supplies no numeric deadline in the supplied text; do not treat the Regulation B 90-day deadline as the only possible FCRA timing rule.
+
+7. FCRA REPORT CONTENT — Incomplete and understated. Section 1681m(a) requires the CRA name, address, and telephone number, including a toll-free number if applicable; the statement that the CRA did not make the decision and cannot provide the specific reasons; the free-report right with the 60-day period; and the right to dispute inaccurate or incomplete information. The draft omits or does not specify the 60-day period, completeness, and telephone/toll-free details.
+
+8. FCRA SCORE CONTENT — Incomplete. The notice must include the exact score used, possible range, score creation date, name of the score or file provider, and adverse key factors in importance order. Because inquiries are the fifth ranked factor, they must be included as the fifth factor, in addition to the first four. “Apply the applicable rule” is not sufficiently definite. See 15 U.S.C. §§ 1681m(a)(2), 1681g(f)(1)(B)-(E), (2)(B), and (9); R2 and C3.
+
+9. COMBINED NOTICE — Partly correct. A combined counteroffer and adverse-action notice could avoid the later Regulation B notice only if it fully complies with § 1002.9(a)(2), not merely if it lists reasons and FCRA score data. The draft omits the other Regulation B fields. The proposed conditional explanation is prudent but is not stated as a mandatory sentence in the supplied authority. If the independent FCRA counteroffer branch applies, the FCRA block must also be delivered at that time.
+
+10. LATE-NOTICE STATEMENT — “Send promptly” and counsel review are reasonable remediation recommendations, not a source-backed cure. The draft should not assert that the deadline was missed until the applicable date is known.
+
+11. RECORD-RETENTION ERROR — The 25-month period under § 1002.12(b)(1) does not depend on receiving more than 150 applications. That assumption controls the written-versus-oral notice rule, not retention. The retention period runs from the applicable action or incompleteness notification and must be extended for a known investigation or enforcement matter.
+
+12. RETENTION OMISSIONS — The draft should also preserve the application; applicable monitoring information; all written or recorded information used in evaluation; the written action and reasons notices; and any applicant statement alleging a violation. The current “decision record and notices” formulation is too narrow. See § 1002.12(b)(1) and interpretations 12(b)-1/-2.
+
+13. PRODUCT-CONTROL GAPS — Add the exact numeric score, score creation date, provider, ranked factors including fifth-place inquiries, report fields that caused the decision, CRA contact data, and a causal decision trace. Record the actual notification timestamp and last-known delivery address, rendered notice, version, delivery result, acceptance/use evidence, separate Regulation B reason fields, and separate FCRA score-factor fields. Add fail-closed gates for the October 31 and January 8 deadlines, combined-notice completeness, late-notice escalation, and legal holds.
+
+14. AID-ONLY OMISSION — R8 and P5 recommend recording the FCRA permissible-purpose code, application link, requestor, system, and report-access time before report access. The supplied packet does not include the underlying § 1681b text, so treat this as an operational recommendation pending authority review.
+
+15. SCOPE — State law, electronic-delivery requirements, and risk-based-pricing duties are not resolved by the supplied authority. The draft should not imply that the listed notices are necessarily exhaustive. No other material fact change appears; the main fact distortion is the same-year deadline and the unsupported assertion that it has already been missed.

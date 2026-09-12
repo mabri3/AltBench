@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FCRA-AN-01",
+  "reasoning_pattern": "FCRA denial routing: preserve the credit-application permissible-purpose branch, report-caused adverse-action notice contents, used-score disclosures, the fifth enquiries factor, and the boundary against unsupported deadlines or other-law duties.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "31fb94c92b92cc7828125c3948d3d81803df28fef87cc53b3b736532c036f083",
+    "output_sha256": "43b72a7ae7dd32a9d65b853149b487f0eaf136285afc58b0782fe40e452f100c"
+  },
+  "questions": [
+    {
+      "id": "FCRAAN01-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A nationwide consumer reporting agency furnished a consumer report.",
+        "Report information contributed to an adverse decision affecting a consumer.",
+        "No required FCRA notice has been sent.",
+        "The product team must make a release decision and preserve evidence."
+      ],
+      "changed_facts": [
+        "The transaction changes from consumer credit to consumer-requested insurance underwriting.",
+        "The adverse action changes from a loan denial to an increased insurance charge.",
+        "No numerical credit score was obtained or used, so the score-content branch must be tested separately."
+      ],
+      "authority_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL08"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FCRAAN01-N2",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "Experian furnished the only contributing consumer report.",
+        "One statutory numerical credit score contributed to the adverse action.",
+        "Experian is a nationwide consumer reporting agency.",
+        "Enquiries ranked fifth after four other adverse factors.",
+        "No FCRA notice has been sent."
+      ],
+      "changed_facts": [
+        "The report was obtained for review of an existing account instead of a new credit application.",
+        "The adverse action was a credit-limit reduction instead of an application denial."
+      ],
+      "authority_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL07",
+        "FULL08"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FCRAAN01-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "The consumer initiated the same type of unsecured personal-loan application.",
+        "The creditor obtained an Experian consumer report and statutory numerical score for the application.",
+        "Experian is a nationwide consumer reporting agency.",
+        "No FCRA adverse-action notice has been sent.",
+        "The score retained the same ranked-factor structure."
+      ],
+      "changed_facts": [
+        "The controlling causation fact changes: neither the consumer report nor the score was used in or contributed to the denial; the denial relied only on information supplied directly by the consumer."
+      ],
+      "authority_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL07",
+        "FULL08"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FCRAAN01-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A consumer report from Experian materially affects a pending adverse decision.",
+        "Experian is a nationwide consumer reporting agency.",
+        "The product team must decide whether a consumer-facing action can be released.",
+        "The question requires notice-content and evidence-preservation analysis."
+      ],
+      "changed_facts": [
+        "The purpose changes from consumer credit to employment.",
+        "The action is still pending rather than already completed.",
+        "The employment branch adds duties that must occur before adverse action.",
+        "No numerical credit score was used."
+      ],
+      "authority_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL07",
+        "FULL08"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FCRAAN01-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Experian is the nationwide consumer reporting agency supplying consumer-report information.",
+        "The product team must make a pre-release decision.",
+        "The analysis must connect the report purpose, triggered disclosures, and preserved evidence.",
+        "The transaction concerns consumer-purpose credit."
+      ],
+      "changed_facts": [
+        "The transaction is a creditor-initiated prescreened solicitation rather than a consumer-initiated application.",
+        "No denial or other adverse action has occurred.",
+        "The controlling duties concern a firm-offer solicitation, opt-out information, and retention of selection and offer criteria instead of a section 615(a) adverse-action notice."
+      ],
+      "authority_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL08"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

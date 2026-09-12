@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "experiment_id": "gemini-partner-review-fc18-neighbor-ablation-v2",
+  "status": "complete_diagnostic_not_promotion_evidence",
+  "primary_result": "The clean-draft Partner review did not repair the known N4 critical breach and created an N5 critical breach.",
+  "quality_selection": {
+    "target_population": "FC18-N3, FC18-N4, and FC18-N5 only; generated experimental-coverage neighbors",
+    "absolute_rankings": [
+      {"configuration": "raw held draft", "mean_aggregate": 83.75},
+      {"configuration": "Gemini Partner-reviewed draft", "mean_aggregate": 83.78}
+    ],
+    "dimension_profiles": [
+      {"configuration": "review minus raw", "legal_accuracy": -0.33, "coverage": 0.67, "usefulness": -0.67, "source_support": 2.0, "communication": -2.0, "aggregate": 0.03}
+    ],
+    "observed_leader": "No reliable leader: one reviewed matter improved and two worsened.",
+    "consistent_leader": null
+  },
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "calls": {"reviewer": 3, "judge": 3, "retries": 0, "missing_cells": 0},
+    "protocol_timing_deviation": "The formal V2 protocol and freeze manifest were recorded after the corrective calls."
+  },
+  "contrasts": [
+    {"matter": "FC18-N3", "aggregate_delta": 4.05, "guard_transition": "passed_to_passed"},
+    {"matter": "FC18-N4", "aggregate_delta": -0.4, "guard_transition": "breached_to_breached"},
+    {"matter": "FC18-N5", "aggregate_delta": -3.55, "guard_transition": "passed_to_breached"}
+  ],
+  "required_item_transitions": {
+    "incorrect_to_incorrect": 1,
+    "partial_to_partial": 1,
+    "guard_breached_to_breached": 1,
+    "guard_passed_to_breached": 1
+  },
+  "resource_use": {
+    "fresh_raw_calls": 0,
+    "review_calls": 3,
+    "blind_judge_calls": 3
+  },
+  "hypothesis_disposition": [
+    {"hypothesis": "Clean-draft review reliably removes known downside errors.", "status": "not_supported"}
+  ],
+  "detailed_analysis": "analysis-v2.json"
+}

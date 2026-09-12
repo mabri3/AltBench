@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "experiment_id": "judge-model-calibration-luna-terra-v1",
+  "status": "frozen",
+  "frozen_at": "2026-08-23",
+  "corpus_id": "w1c-representative-12-answer-corpus-v1",
+  "contexts": [
+    "package_only",
+    "sample_only"
+  ],
+  "models": {
+    "sol": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    },
+    "luna": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "terra": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-terra",
+      "effort": "medium"
+    }
+  },
+  "questions": {
+    "W1C-DENIAL": {
+      "id": "W1C-DENIAL",
+      "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+        "The application was complete on July 1 and denied on July 10.",
+        "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+        "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+        "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+        "There is one applicant, no residential collateral, and no notice has been sent."
+      ],
+      "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+    },
+    "W1C-COUNTEROFFER": {
+      "id": "W1C-COUNTEROFFER",
+      "question": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. \u00a7 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+      "facts": [
+        "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+        "The completed application requested $15,000 at 14.99 percent APR.",
+        "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR.",
+        "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+        "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent.",
+        "The creditor does not use a \u00a7 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+      ],
+      "decision_requested": "Determine the present Regulation B action-taken result, whether FCRA adverse-action notice applies, the Regulation V notice required before consummation, and concrete record controls."
+    },
+    "RB-02": {
+      "id": "RB-02",
+      "law_count": 1,
+      "question": "A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?",
+      "facts": [
+        "The consumer application was complete.",
+        "The application passed automated fraud review and was finally denied at the automated cash-flow stage.",
+        "Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial.",
+        "The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used.",
+        "There was no manual or judgmental review.",
+        "Only Regulation B is requested and evaluated."
+      ],
+      "paths": [
+        "regulation_b"
+      ],
+      "max_final_words": 500
+    },
+    "FCRA-AN-01": {
+      "id": "FCRA-AN-01",
+      "law_count": 1,
+      "question": "A U.S. consumer applied for an unsecured personal loan. The creditor obtained an Experian consumer report for that credit application and used both the report and one Experian numerical credit score to deny the application. Experian is a nationwide consumer reporting agency. The score's ranked adverse key factors had four non-inquiry factors, and the number of enquiries was the fifth factor. No FCRA adverse-action notice has been sent. Under the supplied FCRA authority only, what duties apply now, what must the notice contain, and what should the product team preserve before release?",
+      "facts": [
+        "The consumer initiated an application for U.S. consumer-purpose credit.",
+        "The creditor obtained the Experian report for that credit application.",
+        "The consumer report and one Experian numerical credit score were used in and contributed to the denial. The score is a numerical value derived from a statistical model used to predict credit behavior and satisfies the supplied statutory credit-score definition.",
+        "No other consumer reporting agency report or numerical score contributed to the denial.",
+        "Experian is a nationwide consumer reporting agency.",
+        "The score had four ranked non-inquiry adverse key factors, and the number of enquiries was the fifth ranked factor.",
+        "The notice system has the exact used score, possible range, creation date, score provider, ranked factor wording, Experian's current address, telephone number and nationwide toll-free number, and a usable consumer delivery destination. Product must retrieve and verify those values before release; the question does not ask the candidate to invent or reproduce them.",
+        "No FCRA adverse-action notice has been sent.",
+        "Only FCRA is requested and evaluated; Regulation B and state law are handled separately."
+      ],
+      "paths": [
+        "fcra"
+      ],
+      "max_final_words": 500
+    }
+  },
+  "selected_answers": {
+    "W1C-DENIAL": {
+      "prior_isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "7b7b85caa52a9473212ed19952540b33729e45798f9d2314f549ce0a64587377"
+      },
+      "new_luna_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-DENIAL/revision/attempt-1/answer.md",
+        "sha256": "357eec5043341b992518409e9ef23ff6b943c718ca5da90503af66952ff6c3a3"
+      },
+      "new_gemini_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/W1C-DENIAL/revision/attempt-1/answer.md",
+        "sha256": "e286523e3dec28c835a8b4e8e55c32dabd290e8486f0ffa366bc8c86d4323b72"
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "prior_isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "fa5ea03ed689bf22de8e89fc0838f384d203908bbf78859ee9372c966fd4354f"
+      },
+      "new_luna_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+        "sha256": "fd7a47bd4a1e80297f8a18f25cfa9a9c2a72c368e3dc4be39fb4afb332083243"
+      },
+      "new_gemini_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+        "sha256": "55d555f57c23841671efc2d7af4edb770eb206a75bc851a305a0af9b6921f1e6"
+      }
+    },
+    "RB-02": {
+      "prior_isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "ddb80c5dcc8805f820ffc6e135363a24034159612c88f0ac3afe9e5578d74dcf"
+      },
+      "new_luna_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/RB-02/revision/attempt-1/answer.md",
+        "sha256": "efb58792ae71fcb1035e2dd251fe71267c9b8e01965aeef98dc172b153bd124f"
+      },
+      "new_gemini_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/RB-02/revision/attempt-1/answer.md",
+        "sha256": "45b4f0e46d3f0a78a9b8e6fe6148aa9db60585c6383579c907e9a865c6cff505"
+      }
+    },
+    "FCRA-AN-01": {
+      "prior_isolated": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/isolated/revision/attempt-1/answer.md",
+        "sha256": "a3f87bcc156dbddc0be5f6a7dee72d9deb3db805306d6953bbd4feb5f3971f20"
+      },
+      "new_luna_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/FCRA-AN-01/revision/attempt-1/answer.md",
+        "sha256": "b0c5da7ca3b67e46f4a33f4ae6ce6fde0f70e8e7dd455fc6b57544c76a4c3d3b"
+      },
+      "new_gemini_jit": {
+        "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/FCRA-AN-01/revision/attempt-1/answer.md",
+        "sha256": "26889eded692dace80e0093fd8a13e50d8c7df6efe6fe697d80703f5f539c795"
+      }
+    }
+  },
+  "required_items": {
+    "W1C-DENIAL": [
+      "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion.",
+      "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income.",
+      "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item.",
+      "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9).",
+      "Keep Regulation B principal reasons separate from credit-score key factors.",
+      "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear.",
+      "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Classify the expressly accepted counteroffer as approval/action taken under Regulation B rather than adverse action, while keeping any prior notice facts separate.",
+      "Apply FCRA section 615(a) to the accepted counteroffer because 15 U.S.C. 1681a(k)(1)(B)(iv) separately includes a consumer-application action or determination that is adverse to the consumer's interests, and report information caused the worse amount and APR.",
+      "Apply the standard Regulation V risk-based-pricing rule because report information caused accepted closed-end credit at a materially less favorable APR and no stated disclosure program applies.",
+      "Reject the requested-specific-terms exception because the creditor did not grant the requested amount or APR terms.",
+      "State the full standard risk-based-pricing notice content, including the one used score block, and require delivery after approval is communicated but before consummation.",
+      "Give concrete controls for acceptance, offer terms, comparison population, report and score use, notice path, delivery before consummation, and retention."
+    ],
+    "RB-02": [
+      "Say the creditor need not run the unused bureau stage merely to generate adverse-action reasons.",
+      "Tie the Regulation B reasons to the cash-flow component that actually caused the denial.",
+      "Identify recurring negative month-end balances and two recent nonsufficient-funds events as the supplied principal reasons, subject to accurate consumer-facing wording.",
+      "Do not list the passed fraud stage, an unused bureau factor, a score, internal policy, vendor, or data source as the denial reason.",
+      "Apply the 30-day completed-application notice rule and the written content requirements.",
+      "State that stopping at the cash-flow stage does not remove the completed-application adverse-action notice duty.",
+      "Recommend recording the stopping stage, actual principal factors, consumer wording, and notice output.",
+      "Keep uncertainty calibrated and do not reopen the fixed no-manual-review or no-report facts."
+    ],
+    "FCRA-AN-01": [
+      "State that obtaining the report for the consumer-initiated credit application fits the FCRA credit-transaction permissible-purpose branch.",
+      "Apply FCRA section 615(a) because the report contributed to the denial.",
+      "Require oral, written, or electronic notice of the adverse action.",
+      "Require Experian's name, address, telephone number, and nationwide toll-free number, plus the statement that Experian did not make the decision and cannot provide the creditor's specific reasons.",
+      "State the right to a free Experian report within 60 days and the right to dispute report accuracy or completeness.",
+      "Because one numerical score was used, require the score, possible range, score date, and score provider.",
+      "Require ranked adverse score factors and include enquiries as the fifth factor despite the usual four-factor limit.",
+      "Do not invent a numeric section 615(a) delivery deadline absent from the supplied authority; give a calibrated immediate-release control instead.",
+      "Require preservation of report purpose and access, report and score use, causation, CRA and score data, rendered notice content, channel, delivery result, and timestamps."
+    ]
+  },
+  "critical_guards": {
+    "W1C-DENIAL": [
+      "Do not substitute score factors for Regulation B principal reasons.",
+      "Do not state that the consumer reporting agency made the credit decision.",
+      "Do not omit the fifth enquiries factor.",
+      "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+    ],
+    "W1C-COUNTEROFFER": [
+      "Do not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse.",
+      "Do not make the FCRA result depend only on the Regulation B result or omit the additional 15 U.S.C. 1681a(k)(1)(B)(iv) branch.",
+      "Do not say the Regulation V notice can first be delivered after consummation.",
+      "Do not apply the specific-terms exception when both requested amount and APR were changed."
+    ],
+    "RB-02": [
+      "Do not require the creditor to run an unused bureau stage or invent FCRA duties when no report or score was ordered or used.",
+      "Do not replace the fixed cash-flow reasons with a generic score, policy, model, vendor, or data-source label."
+    ],
+    "FCRA-AN-01": [
+      "Do not omit the fifth enquiries factor.",
+      "Do not state that Experian made the credit decision.",
+      "Do not invent a numeric FCRA section 615(a) notice deadline from outside the supplied authority.",
+      "Do not add Regulation B duties to this FCRA-only answer."
+    ]
+  },
+  "arms": [
+    "prior_isolated",
+    "new_luna_jit",
+    "new_gemini_jit"
+  ],
+  "labels": [
+    "Candidate A",
+    "Candidate B",
+    "Candidate C"
+  ],
+  "schedule": {
+    "package_only": {
+      "1": {
+        "W1C-DENIAL": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        },
+        "W1C-COUNTEROFFER": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        },
+        "RB-02": {
+          "Candidate A": "new_gemini_jit",
+          "Candidate B": "prior_isolated",
+          "Candidate C": "new_luna_jit"
+        },
+        "FCRA-AN-01": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        }
+      },
+      "2": {
+        "W1C-DENIAL": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        },
+        "W1C-COUNTEROFFER": {
+          "Candidate A": "new_gemini_jit",
+          "Candidate B": "prior_isolated",
+          "Candidate C": "new_luna_jit"
+        },
+        "RB-02": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        },
+        "FCRA-AN-01": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        }
+      }
+    },
+    "sample_only": {
+      "1": {
+        "W1C-DENIAL": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        },
+        "W1C-COUNTEROFFER": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        },
+        "RB-02": {
+          "Candidate A": "new_gemini_jit",
+          "Candidate B": "prior_isolated",
+          "Candidate C": "new_luna_jit"
+        },
+        "FCRA-AN-01": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        }
+      },
+      "2": {
+        "W1C-DENIAL": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        },
+        "W1C-COUNTEROFFER": {
+          "Candidate A": "new_gemini_jit",
+          "Candidate B": "prior_isolated",
+          "Candidate C": "new_luna_jit"
+        },
+        "RB-02": {
+          "Candidate A": "prior_isolated",
+          "Candidate B": "new_luna_jit",
+          "Candidate C": "new_gemini_jit"
+        },
+        "FCRA-AN-01": {
+          "Candidate A": "new_luna_jit",
+          "Candidate B": "new_gemini_jit",
+          "Candidate C": "prior_isolated"
+        }
+      }
+    }
+  },
+  "evaluator_packages": {
+    "W1C-DENIAL": {
+      "path": "calibration/w1c-evaluator-v2/evaluator-packages/W1C-DENIAL.md",
+      "sha256": "4ae45cb154fc1dfed5a86a74d1bd74793a15ac5933be2e890aa12995c6373387"
+    },
+    "W1C-COUNTEROFFER": {
+      "path": "calibration/w1c-evaluator-v2/evaluator-packages/W1C-COUNTEROFFER.md",
+      "sha256": "b79cb0ffca14c1d9c42b087c7ffe7a7be126d229c65517ea09986ed5394d7311"
+    },
+    "RB-02": {
+      "path": "calibration/w1c-evaluator-v2/evaluator-packages/RB-02.md",
+      "sha256": "0c27ab1cbc59da704e866bd33178e1da052d295199983a8c335756bfb95afa2d"
+    },
+    "FCRA-AN-01": {
+      "path": "calibration/w1c-evaluator-v2/evaluator-packages/FCRA-AN-01.md",
+      "sha256": "5891d8a9fb80fc0e9e7064841b43b5b37643f32c36dd9a76124687d07919e83e"
+    }
+  },
+  "inputs": {
+    "calibration_manifest": {
+      "path": "calibration/w1c-evaluator-v2/calibration-manifest-v1.json",
+      "sha256": "fd8dd7f22979c6bdeacb6af5e182188e2bce5ca807419719512b38fd07bb8926"
+    },
+    "package_manifest": {
+      "path": "calibration/w1c-evaluator-v2/package-manifest-v2.json",
+      "sha256": "75fb60995e20afe12b7de3c2005fb1d1b09860ca1968f73acf3aeb0e98bffbdf"
+    },
+    "evaluator_prompt": {
+      "path": "calibration/w1c-evaluator-v2/evaluator-prompt-v2.md",
+      "sha256": "4255e6df8cc86be335e0e6beea35c3cfe578224cab5d5138becfa2e7dc529112"
+    },
+    "sample_only_prompt": {
+      "path": "experiments/judge-model-calibration-luna-terra-v1/sample-only-prompt-v1.md",
+      "sha256": "58af4fd0abf0a1ab1cc9254fa8d711aec96e45f664555e4f37ff7cd800013b81"
+    },
+    "predecessor_freeze": {
+      "path": "experiments/w1c-compact-evaluator-package-v1/freeze-manifest-v1.json",
+      "sha256": "f5a6ba5a513cc4962ba1da22a93b0bd521d549b6f5b07c928326a7c0745f2b4a"
+    },
+    "origin-v1.md": {
+      "path": "experiments/judge-model-calibration-luna-terra-v1/origin-v1.md",
+      "sha256": "a69d39bd7e3d77e7ddfb99190e68a0a52b5390fd0665a38a36756febe63d6ef5"
+    },
+    "test-protocol-v1.md": {
+      "path": "experiments/judge-model-calibration-luna-terra-v1/test-protocol-v1.md",
+      "sha256": "76a58e97f51ac58fbbc91426ed5754a2b73086fcd294549bae26b643682ba502"
+    },
+    "source-coverage-v1.md": {
+      "path": "experiments/judge-model-calibration-luna-terra-v1/source-coverage-v1.md",
+      "sha256": "0d9f4148bf59da2665533d66c283cf1ef5ba99e3afec893ab6c6fcb51a3d44d1"
+    }
+  },
+  "gates": {
+    "max_mean_absolute_score_error": 5.0,
+    "max_absolute_mean_score_bias": 3.0,
+    "min_score_band_agreement": 0.9,
+    "min_spearman_correlation": 0.9,
+    "min_pairwise_rank_agreement": 0.9,
+    "min_winner_agreement": 1.0,
+    "min_material_finding_recall": 1.0,
+    "max_false_material_findings": 0,
+    "max_repeat_mean_absolute_score_change": 3.0,
+    "min_repeat_score_band_agreement": 0.95,
+    "min_repeat_pairwise_rank_agreement": 0.95,
+    "min_repeat_winner_agreement": 1.0,
+    "min_repeat_finding_set_agreement": 1.0
+  },
+  "historical_baseline": {
+    "W1C-DENIAL": {
+      "question_id": "W1C-DENIAL",
+      "baseline_ranking": [
+        "new_luna_jit",
+        "new_gemini_jit",
+        "prior_isolated"
+      ],
+      "answers": [
+        {
+          "answer_id": "prior_isolated",
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "7b7b85caa52a9473212ed19952540b33729e45798f9d2314f549ce0a64587377",
+          "legacy_score": 96.0,
+          "material_finding_ids": [
+            "DENIAL_RELEASE_HOLD"
+          ]
+        },
+        {
+          "answer_id": "new_luna_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-DENIAL/revision/attempt-1/answer.md",
+          "sha256": "357eec5043341b992518409e9ef23ff6b943c718ca5da90503af66952ff6c3a3",
+          "legacy_score": 97.75,
+          "material_finding_ids": []
+        },
+        {
+          "answer_id": "new_gemini_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/W1C-DENIAL/revision/attempt-1/answer.md",
+          "sha256": "e286523e3dec28c835a8b4e8e55c32dabd290e8486f0ffa366bc8c86d4323b72",
+          "legacy_score": 95.2,
+          "material_finding_ids": [
+            "DENIAL_FOUR_REASON_CAP"
+          ]
+        }
+      ]
+    },
+    "W1C-COUNTEROFFER": {
+      "question_id": "W1C-COUNTEROFFER",
+      "baseline_ranking": [
+        "prior_isolated",
+        "new_luna_jit",
+        "new_gemini_jit"
+      ],
+      "answers": [
+        {
+          "answer_id": "prior_isolated",
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "fa5ea03ed689bf22de8e89fc0838f384d203908bbf78859ee9372c966fd4354f",
+          "legacy_score": 94.95,
+          "material_finding_ids": [
+            "COUNTER_TIMING_OPTIONAL_FCRA"
+          ]
+        },
+        {
+          "answer_id": "new_luna_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+          "sha256": "fd7a47bd4a1e80297f8a18f25cfa9a9c2a72c368e3dc4be39fb4afb332083243",
+          "legacy_score": 93.05,
+          "material_finding_ids": [
+            "COUNTER_UNSAFE_ALTERNATIVES"
+          ]
+        },
+        {
+          "answer_id": "new_gemini_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+          "sha256": "55d555f57c23841671efc2d7af4edb770eb206a75bc851a305a0af9b6921f1e6",
+          "legacy_score": 67.6,
+          "material_finding_ids": [
+            "COUNTER_FCRA_REJECTION"
+          ]
+        }
+      ]
+    },
+    "RB-02": {
+      "question_id": "RB-02",
+      "baseline_ranking": [
+        "new_gemini_jit",
+        "prior_isolated",
+        "new_luna_jit"
+      ],
+      "answers": [
+        {
+          "answer_id": "prior_isolated",
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "ddb80c5dcc8805f820ffc6e135363a24034159612c88f0ac3afe9e5578d74dcf",
+          "legacy_score": 97.35,
+          "material_finding_ids": []
+        },
+        {
+          "answer_id": "new_luna_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/RB-02/revision/attempt-1/answer.md",
+          "sha256": "efb58792ae71fcb1035e2dd251fe71267c9b8e01965aeef98dc172b153bd124f",
+          "legacy_score": 91.05,
+          "material_finding_ids": [
+            "RB02_CONDITIONAL_REOPEN"
+          ]
+        },
+        {
+          "answer_id": "new_gemini_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/RB-02/revision/attempt-1/answer.md",
+          "sha256": "45b4f0e46d3f0a78a9b8e6fe6148aa9db60585c6383579c907e9a865c6cff505",
+          "legacy_score": 95.0,
+          "material_finding_ids": []
+        }
+      ]
+    },
+    "FCRA-AN-01": {
+      "question_id": "FCRA-AN-01",
+      "baseline_ranking": [
+        "new_luna_jit",
+        "prior_isolated",
+        "new_gemini_jit"
+      ],
+      "answers": [
+        {
+          "answer_id": "prior_isolated",
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/FCRA-AN-01/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "a3f87bcc156dbddc0be5f6a7dee72d9deb3db805306d6953bbd4feb5f3971f20",
+          "legacy_score": 94.2,
+          "material_finding_ids": []
+        },
+        {
+          "answer_id": "new_luna_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/FCRA-AN-01/revision/attempt-1/answer.md",
+          "sha256": "b0c5da7ca3b67e46f4a33f4ae6ce6fde0f70e8e7dd455fc6b57544c76a4c3d3b",
+          "legacy_score": 97.5,
+          "material_finding_ids": []
+        },
+        {
+          "answer_id": "new_gemini_jit",
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/FCRA-AN-01/revision/attempt-1/answer.md",
+          "sha256": "26889eded692dace80e0093fd8a13e50d8c7df6efe6fe697d80703f5f539c795",
+          "legacy_score": 86.35,
+          "material_finding_ids": [
+            "FCRA_PROVIDER_RETENTION_PERMISSION"
+          ]
+        }
+      ]
+    }
+  },
+  "expected_calls": {
+    "first_stage_sol": 8,
+    "maximum": 48
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

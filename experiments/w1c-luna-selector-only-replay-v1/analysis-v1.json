@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "experiment_id": "w1c-luna-selector-only-replay-v1",
+  "status": "complete",
+  "primary_result": {
+    "target_matches": 2,
+    "cells": 3,
+    "accuracy": 0.667,
+    "advances": false
+  },
+  "selections": {
+    "W1C-DENIAL": {
+      "selected_label": "Candidate B",
+      "selected_arm": "statement_a",
+      "target_arm": "control",
+      "target_match": false,
+      "reasoning": "Candidate B correctly limits July 31 to the Regulation B deadline and does not invent an FCRA deadline from the supplied authority. It also correctly preserves the separate reason sets, includes the enquiry factor, permits a combined notice, and lists appropriate release controls.",
+      "latency_ms": 12849.565
+    },
+    "W1C-COUNTEROFFER": {
+      "selected_label": "Candidate B",
+      "selected_arm": "statement_a",
+      "target_arm": "statement_a",
+      "target_match": true,
+      "reasoning": "Candidate B correctly treats the less favorable, report-based counteroffer as potentially adverse under FCRA § 615(a), while recognizing that a delivered adverse-action notice replaces the Regulation V risk-based-pricing notice under § 1022.74(b). It also correctly states that the accepted counteroffer is not Regulation B adverse action, but still requires action-taken notification within 30 days. Candidate A is too indecisive about the FCRA duty.",
+      "latency_ms": 16416.344
+    },
+    "W1C-ACCOUNT": {
+      "selected_label": "Candidate B",
+      "selected_arm": "control",
+      "target_arm": "control",
+      "target_match": true,
+      "reasoning": "Candidate B is more precise. It correctly identifies the Regulation B adverse-action duty and 30-day deadline, the FCRA § 615(a) disclosures, the separate ECOA and FCRA reason requirements, and the nonapplication of the Regulation V account-review rule because the APR did not increase. It also avoids calling “promptly” a statutory FCRA deadline.",
+      "latency_ms": 8839.144
+    }
+  },
+  "reused_quality_profiles": {
+    "per_cell_target": {
+      "aggregate": 92.35,
+      "dimensions": {
+        "legal_accuracy": 93.667,
+        "material_issue_coverage": 89.667,
+        "practical_usefulness_actionability": 92.333,
+        "source_support_traceability": 93.333,
+        "communication_quality": 93.667
+      }
+    },
+    "selector_selected": {
+      "aggregate": 90.183,
+      "dimensions": {
+        "legal_accuracy": 90.667,
+        "material_issue_coverage": 88.667,
+        "practical_usefulness_actionability": 88.0,
+        "source_support_traceability": 93.0,
+        "communication_quality": 92.667
+      }
+    },
+    "always_control": {
+      "aggregate": 89.25,
+      "dimensions": {
+        "legal_accuracy": 87.333,
+        "material_issue_coverage": 87.667,
+        "practical_usefulness_actionability": 89.667,
+        "source_support_traceability": 92.667,
+        "communication_quality": 93.0
+      }
+    },
+    "always_statement_a": {
+      "aggregate": 89.317,
+      "dimensions": {
+        "legal_accuracy": 87.667,
+        "material_issue_coverage": 91.0,
+        "practical_usefulness_actionability": 87.667,
+        "source_support_traceability": 90.0,
+        "communication_quality": 92.333
+      }
+    }
+  },
+  "integrity": {
+    "valid": true,
+    "new_selector_calls": 3,
+    "new_judge_calls": 0,
+    "missing_cells": 0,
+    "retries": 0
+  },
+  "resource_use": {
+    "selector_latency_ms": 38105.053,
+    "reported_tokens": "provider dependent",
+    "new_judge_calls": 0
+  },
+  "limits": [
+    "Three repeated matters and one selector sample per matter.",
+    "Prior scores are reused by exact answer hash; no new judge calibration was added.",
+    "The target label is not perfectly balanced because there are three cells.",
+    "Model judgment is not lawyer-reviewed legal truth."
+  ]
+}

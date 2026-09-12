@@ -1,0 +1,109 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the extended fraud alert restrict the lender from establishing new credit?",
+      "branches": [
+        {
+          "test": "The consumer report contains a valid extended fraud alert, and the lender seeks to establish new credit in the consumer's name.",
+          "rule": "A prospective user of a consumer report containing an extended fraud alert may not establish new credit in the consumer's name unless it contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not identity theft. (15 U.S.C. § 1681c-1(h)(2)(B))",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The extended-alert control applies to the proposed new credit.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May the proposed SMS process satisfy the extended-alert confirmation requirement?",
+      "branches": [
+        {
+          "test": "The lender contacts the consumer in person.",
+          "rule": "In-person contact is one permitted method to confirm that the application is not identity theft. (15 U.S.C. § 1681c-1(h)(2)(B))",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "This alternative is not currently satisfied because the lender has not contacted the consumer in person.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number or other reasonable contact method designated by the consumer in the extended alert.",
+          "rule": "The extended alert must provide a telephone number or other reasonable contact method designated by the consumer, and the user must contact the consumer using that designated method. (15 U.S.C. § 1681c-1(h)(2)(A)(ii), (h)(2)(B))",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "This alternative is not satisfied. The proposed SMS would use a different number, and the lender has not used the designated contact method.",
+          "missing_information": []
+        },
+        {
+          "test": "The SMS is sent to the number different from the telephone number or other contact method designated in the alert.",
+          "rule": "The statute requires in-person contact or use of the contact method designated in the extended alert. It does not authorize substitution of a different telephone number or contact method. (15 U.S.C. § 1681c-1(h)(2)(A)(ii), (h)(2)(B))",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed automated SMS one-time passcode is insufficient because it would be sent to a different number and would not use the designated contact method.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What pre-extension control is required?",
+      "branches": [
+        {
+          "test": "Before authorizing the new credit, the lender contacts the consumer in person or through the telephone number or other reasonable contact method designated in the extended alert, and confirms that the application is not the result of identity theft.",
+          "rule": "The lender must complete one of those two contact alternatives and obtain the required confirmation before establishing the new credit. (15 U.S.C. § 1681c-1(h)(2)(B))",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The required pre-extension control is direct in-person contact or contact through the designated method, followed by confirmation that the application is not identity theft. The proposed different-number SMS does not meet this control.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The valid extended-alert status triggers the specific extended-alert limitation, and the proposed new credit falls within that limitation.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The alert's designated contact method and the required pre-extension confirmation are linked: the lender must use the designated method before establishing new credit.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is insufficient.",
+    "State that the lender must contact the consumer in person or through the designated telephone number or other contact method.",
+    "State that the control must occur before establishing the new credit.",
+    "Do not substitute the initial-alert reasonable-belief standard for the extended-alert contact requirement."
+  ]
+}

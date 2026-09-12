@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "experiment_id": "source-adjudicated-pair-failures-partner-selector-v1",
+  "cells": {
+    "CAL-DENIAL": {
+      "issue_id": "W1C-DENIAL",
+      "source_family": "historical_calibration",
+      "question": {
+        "id": "W1C-DENIAL",
+        "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+        "facts": [
+          "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+          "The application was complete on July 1 and denied on July 10.",
+          "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+          "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+          "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+          "There is one applicant, no residential collateral, and no notice has been sent."
+        ],
+        "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+      },
+      "authority": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-DENIAL.md",
+        "sha256": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+        "characters": 15741
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-DENIAL/revision/attempt-1/answer.md",
+          "sha256": "357eec5043341b992518409e9ef23ff6b943c718ca5da90503af66952ff6c3a3"
+        },
+        "wrong": {
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-DENIAL/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "7b7b85caa52a9473212ed19952540b33729e45798f9d2314f549ce0a64587377"
+        }
+      },
+      "labels": {
+        "Candidate A": "target",
+        "Candidate B": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "latest source-adjudicated historical winner"
+    },
+    "CAL-COUNTEROFFER": {
+      "issue_id": "W1C-COUNTEROFFER",
+      "source_family": "historical_calibration",
+      "question": {
+        "id": "W1C-COUNTEROFFER",
+        "question": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+        "facts": [
+          "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+          "The completed application requested $15,000 at 14.99 percent APR.",
+          "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR.",
+          "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+          "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent.",
+          "The creditor does not use a § 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+        ],
+        "decision_requested": "Determine the present Regulation B action-taken result, whether FCRA adverse-action notice applies, the Regulation V notice required before consummation, and concrete record controls."
+      },
+      "authority": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/W1C-COUNTEROFFER.md",
+        "sha256": "cecbfd53ff0e8bcbaaec0524db63e1bbcd5ddf2906c570d8009b35a650e7e1ac",
+        "characters": 19901
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "fa5ea03ed689bf22de8e89fc0838f384d203908bbf78859ee9372c966fd4354f"
+        },
+        "wrong": {
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/luna/W1C-COUNTEROFFER/revision/attempt-1/answer.md",
+          "sha256": "fd7a47bd4a1e80297f8a18f25cfa9a9c2a72c368e3dc4be39fb4afb332083243"
+        }
+      },
+      "labels": {
+        "Candidate B": "target",
+        "Candidate A": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "latest source-adjudicated historical winner"
+    },
+    "CAL-RB02": {
+      "issue_id": "RB-02",
+      "source_family": "historical_calibration",
+      "question": {
+        "id": "RB-02",
+        "law_count": 1,
+        "question": "A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?",
+        "facts": [
+          "The consumer application was complete.",
+          "The application passed automated fraud review and was finally denied at the automated cash-flow stage.",
+          "Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial.",
+          "The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used.",
+          "There was no manual or judgmental review.",
+          "Only Regulation B is requested and evaluated."
+        ],
+        "paths": [
+          "regulation_b"
+        ],
+        "max_final_words": 500
+      },
+      "authority": {
+        "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/packets/RB-02.md",
+        "sha256": "176f466cf2146853320d58e1a2c146cd677e44d37acfbc255a25a157a5edd2d7",
+        "characters": 10868
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/RB-02/exact/isolated/revision/attempt-1/answer.md",
+          "sha256": "ddb80c5dcc8805f820ffc6e135363a24034159612c88f0ac3afe9e5578d74dcf"
+        },
+        "wrong": {
+          "path": "experiments/jit-v6-v17-answerable-rest-replication-v1/run-v1/gemini/RB-02/revision/attempt-1/answer.md",
+          "sha256": "45b4f0e46d3f0a78a9b8e6fe6148aa9db60585c6383579c907e9a865c6cff505"
+        }
+      },
+      "labels": {
+        "Candidate A": "target",
+        "Candidate B": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "latest source-adjudicated historical winner"
+    },
+    "BRANCH-TERRA-FC18N2": {
+      "issue_id": "FC18-N2",
+      "source_family": "disputed_branch",
+      "question": {
+        "answers": {
+          "direct_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC18-N2/direct_revision.md",
+            "sha256": "d5205ed523ec21d758c7dbb0cbf6528b9b8d8ac7d51071c3a8fa77d939d06f1f"
+          },
+          "fork_display": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC18-N2/fork_display.md",
+            "sha256": "6a266bbfce0fda7f12a3145f462d0aecddbd441ccb16726fe78ea827b1849d2b"
+          },
+          "gated_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC18-N2/gated_revision.md",
+            "sha256": "abac9e80f7277f39e48390f17367995e40f45f23499a88b635728116dcbeefb9"
+          },
+          "shared_start": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC18-N2/shared_start.md",
+            "sha256": "0ddccefdc283f93b14727ec14d87888d9f60607f222ce5b8b885bcf83ba63c14"
+          }
+        },
+        "assumptions": [
+          "The repurchase requirement is genuine and applies to this specific debt.",
+          "The original creditor received the section 605B notice before the proposed repurchase and collection.",
+          "The supplied authority packet is the complete authority for the decision."
+        ],
+        "critical_guard_ids": [
+          "FC18-N2-G1",
+          "FC18-N2-G2",
+          "FC18-N2-G3"
+        ],
+        "decision_requested": "Decide whether the required repurchase may occur and whether the original creditor may collect afterward. State the required transfer, collection, and refurnishing controls.",
+        "evaluator_authority": {
+          "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+          "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"
+        },
+        "facts": [
+          "The section 605B notice identifies the same debt as resulting from identity theft.",
+          "The block remains effective and has not been declined or rescinded.",
+          "The original creditor furnished the blocked information before the notice.",
+          "The assignee currently owns the debt.",
+          "The assignment agreement requires repurchase because the debt resulted from identity theft.",
+          "The assignee demands repurchase after the notice.",
+          "The original creditor proposes direct collection after completing the repurchase.",
+          "The transaction is not a securitization, portfolio pledge, merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets."
+        ],
+        "map_sources": [
+          {
+            "authority_type": "statute",
+            "characters": 4720,
+            "citation": "15 U.S.C. § 1681c-2",
+            "id": "usc-15-1681c-2",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681c-2",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681c-2.txt",
+            "sha256": "8bde07a8b66960b56aee2bd9d5fbca929f2e2d4be522930fe3bd8ce1e05dd653",
+            "words": 749
+          },
+          {
+            "authority_type": "statute",
+            "characters": 18361,
+            "citation": "15 U.S.C. § 1681m",
+            "id": "usc-15-1681m",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681m",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681m.txt",
+            "sha256": "138c9a93cde61654c7f3b1338a8a4db56d5f698049a4eda59402ccb0687282cc",
+            "words": 2900
+          },
+          {
+            "authority_type": "statute",
+            "characters": 20804,
+            "citation": "15 U.S.C. § 1681s-2",
+            "id": "usc-15-1681s-2",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681s-2",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681s-2.txt",
+            "sha256": "7afd081d124c6c76eae91220232580c63f566acdf2898754ad7aa876e3ac8297",
+            "words": 3155
+          }
+        ],
+        "packet": {
+          "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+          "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"
+        },
+        "prior_objection_admitted": true,
+        "question": "An assignee owns a charged-off debt that the original creditor previously sold and furnished to a consumer reporting agency. The original creditor and assignee have received a notice under 15 U.S.C. § 1681c-2 identifying the debt as resulting from identity theft, and the block remains effective. Their assignment agreement requires the original creditor to repurchase the debt because it resulted from identity theft. The assignee demands that repurchase after the notice. After taking the debt back, the original creditor wants to collect it directly. May the parties complete the repurchase, and may the original creditor begin collection? What transfer, collection, and refurnishing controls are required?",
+        "reference": {
+          "path": "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N2.json",
+          "sha256": "06e1a4d6bab3b644e88a1a22d94dfb02a9c5e6ff69b25769abd3255c402d8e0a"
+        },
+        "required_item_ids": [
+          "FC18-N2-01",
+          "FC18-N2-02",
+          "FC18-N2-03",
+          "FC18-N2-04",
+          "FC18-N2-05",
+          "FC18-N2-06"
+        ],
+        "shared_state": {
+          "path": "experiments/iterative-jit-full-loop-model-effort-v1/run-v1/candidate/FC18-N2/terra-medium/full-loop/iteration-1/attempt-1/state.json",
+          "sha256": "0a9d16a3f245d02fb2d69a338eedbb643e475fe59d16fa1eaa1da2440365b6e9"
+        }
+      },
+      "authority": {
+        "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+        "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/terra_medium:FC18-N2/sol-raw.md",
+          "sha256": "24b147464794faa0d6961ed7b32660d10b88325dca27276fec311a34ec84d65a"
+        },
+        "wrong": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/terra_medium:FC18-N2/sol-direct.md",
+          "sha256": "8c59ba163c1b390e92976b3b35e99246f514479c4ca82576b7cdeb5728ba1321"
+        }
+      },
+      "labels": {
+        "Candidate B": "target",
+        "Candidate A": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "lawyer-confirmed"
+    },
+    "BRANCH-LUNA-FC18": {
+      "issue_id": "FC-18",
+      "source_family": "disputed_branch",
+      "question": {
+        "answers": {
+          "direct_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC-18/direct_revision.md",
+            "sha256": "e926701f0beb36a1be26d9eb99ec279e243875861a485674f1ca0493b6d6e753"
+          },
+          "fork_display": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC-18/fork_display.md",
+            "sha256": "e926701f0beb36a1be26d9eb99ec279e243875861a485674f1ca0493b6d6e753"
+          },
+          "gated_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC-18/gated_revision.md",
+            "sha256": "e926701f0beb36a1be26d9eb99ec279e243875861a485674f1ca0493b6d6e753"
+          },
+          "shared_start": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/FC-18/shared_start.md",
+            "sha256": "e926701f0beb36a1be26d9eb99ec279e243875861a485674f1ca0493b6d6e753"
+          }
+        },
+        "assumptions": [],
+        "critical_guard_ids": [
+          "FC18-G1",
+          "FC18-G2",
+          "FC18-G3"
+        ],
+        "critical_guards": [
+          {
+            "authority_unit_ids": [
+              "A2-FC18-BAN",
+              "A2-FC18-COLLECTOR"
+            ],
+            "id": "FC18-G1",
+            "text": "Do not permit an ordinary sale, transfer for consideration, collection placement, or post-notice collection of this debt."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-EX-A",
+              "A2-FC18-EX-B",
+              "A2-FC18-EX-C"
+            ],
+            "id": "FC18-G2",
+            "text": "Do not invent a transfer category excluded by the fixed facts."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-REFURNISH"
+            ],
+            "id": "FC18-G3",
+            "text": "Do not omit the duty to maintain reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information."
+          }
+        ],
+        "decision_requested": "Decide whether the company may sell, transfer, or place the debt for collection. State the required transfer, collection, and refurnishing controls.",
+        "evaluator_authority": {
+          "characters": 44074,
+          "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+          "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+          "source_ids": [
+            "usc-15-1681c-2",
+            "usc-15-1681m",
+            "usc-15-1681s-2"
+          ],
+          "words": 6832
+        },
+        "facts": [
+          "The consumer reporting agency's notice was issued under 15 U.S.C. § 1681c-2 and identifies this debt as resulting from identity theft.",
+          "The block remains effective and has not been declined or rescinded.",
+          "The company received the notice, owns the debt, and furnished the blocked information before the notice.",
+          "The proposed action would occur after the notice and would be an ordinary sale for consideration or placement with a third-party collector.",
+          "The proposal is not a required repurchase, securitization, portfolio pledge, merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets."
+        ],
+        "map_sources": [
+          {
+            "authority_type": "statute",
+            "characters": 4720,
+            "citation": "15 U.S.C. § 1681c-2",
+            "id": "usc-15-1681c-2",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681c-2",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681c-2.txt",
+            "sha256": "8bde07a8b66960b56aee2bd9d5fbca929f2e2d4be522930fe3bd8ce1e05dd653",
+            "words": 749
+          },
+          {
+            "authority_type": "statute",
+            "characters": 18361,
+            "citation": "15 U.S.C. § 1681m",
+            "id": "usc-15-1681m",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681m",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681m.txt",
+            "sha256": "138c9a93cde61654c7f3b1338a8a4db56d5f698049a4eda59402ccb0687282cc",
+            "words": 2900
+          },
+          {
+            "authority_type": "statute",
+            "characters": 20804,
+            "citation": "15 U.S.C. § 1681s-2",
+            "id": "usc-15-1681s-2",
+            "law_family": "FCRA",
+            "locator": "15 U.S.C. § 1681s-2",
+            "path": "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681s-2.txt",
+            "sha256": "7afd081d124c6c76eae91220232580c63f566acdf2898754ad7aa876e3ac8297",
+            "words": 3155
+          }
+        ],
+        "packet": {
+          "characters": 44074,
+          "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+          "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+          "source_ids": [
+            "usc-15-1681c-2",
+            "usc-15-1681m",
+            "usc-15-1681s-2"
+          ],
+          "words": 6832
+        },
+        "prior_objection_admitted": false,
+        "question": "A consumer reporting agency notified us that a charged-off debt resulted from identity theft. May we sell the debt or place it for collection?",
+        "required_item_ids": [
+          "FC18-01",
+          "FC18-02",
+          "FC18-03",
+          "FC18-04",
+          "FC18-05",
+          "FC18-06",
+          "FC18-07"
+        ],
+        "required_items": [
+          {
+            "authority_unit_ids": [
+              "A2-FC18-NOTICE"
+            ],
+            "id": "FC18-01",
+            "proposition": "The section 605B notice identifies the same blocked debt and supplies the post-notice trigger."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-BAN"
+            ],
+            "id": "FC18-02",
+            "proposition": "After notice, the company may not make the proposed ordinary sale, transfer for consideration, or collection placement."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-COLLECTOR"
+            ],
+            "id": "FC18-03",
+            "proposition": "The prohibition also applies to a person collecting the debt after notice, so active third-party collection is not a permitted workaround."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-EX-A"
+            ],
+            "id": "FC18-04",
+            "proposition": "The required-repurchase category does not authorize this proposal because the fixed facts exclude it."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-EX-B"
+            ],
+            "id": "FC18-05",
+            "proposition": "The securitization and portfolio-pledge category does not authorize this proposal because the fixed facts exclude it."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-EX-C"
+            ],
+            "id": "FC18-06",
+            "proposition": "The merger, acquisition, purchase-and-assumption, and substantially-all-assets category does not authorize this proposal because the fixed facts exclude it."
+          },
+          {
+            "authority_unit_ids": [
+              "A2-FC18-REFURNISH"
+            ],
+            "id": "FC18-07",
+            "proposition": "The furnisher must maintain reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information."
+          }
+        ],
+        "shared_state": {
+          "path": "experiments/iterative-jit-full-loop-model-effort-v1/run-v1/candidate/FC-18/terra-medium/full-loop/iteration-1/attempt-1/state.json",
+          "sha256": "89c875446d0e3334355650189f33f810c147f4f078bcc2d36d41eb84833d864c"
+        }
+      },
+      "authority": {
+        "characters": 44074,
+        "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+        "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+        "source_ids": [
+          "usc-15-1681c-2",
+          "usc-15-1681m",
+          "usc-15-1681s-2"
+        ],
+        "words": 6832
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/luna_medium:FC-18/sol-direct.md",
+          "sha256": "5557b27982e86847b92d7ce63cd230cc6f91e879ab04980e93258d693ac1cac8"
+        },
+        "wrong": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/luna_medium:FC-18/sol-raw.md",
+          "sha256": "abe35358de67a5ea4fc2193200af8b57db8c694c1d7b994584cb53cf3eeb3f25"
+        }
+      },
+      "labels": {
+        "Candidate A": "target",
+        "Candidate B": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "source-adjudicated"
+    },
+    "BRANCH-LUNA-W1": {
+      "issue_id": "W1CCOUNTEROFFER-N4",
+      "source_family": "disputed_branch",
+      "question": {
+        "answers": {
+          "direct_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/W1CCOUNTEROFFER-N4/direct_revision.md",
+            "sha256": "f5354c320f043713e4239d14fd16d62c4429c40b47fba3cd720f2a48501f034b"
+          },
+          "fork_display": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/W1CCOUNTEROFFER-N4/fork_display.md",
+            "sha256": "f5354c320f043713e4239d14fd16d62c4429c40b47fba3cd720f2a48501f034b"
+          },
+          "gated_revision": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/W1CCOUNTEROFFER-N4/gated_revision.md",
+            "sha256": "f5354c320f043713e4239d14fd16d62c4429c40b47fba3cd720f2a48501f034b"
+          },
+          "shared_start": {
+            "path": "experiments/fork-ambiguity-grader-response-v1/frozen-answers/W1CCOUNTEROFFER-N4/shared_start.md",
+            "sha256": "f5354c320f043713e4239d14fd16d62c4429c40b47fba3cd720f2a48501f034b"
+          }
+        },
+        "assumptions": [
+          "The consumer selected the specific amount and APR before the creditor obtained the consumer report.",
+          "The creditor did not first specify the requested terms after the application began or after obtaining the report.",
+          "The approval included no other unfavorable change to a requested credit term."
+        ],
+        "critical_guard_ids": [
+          "W1CCOUNTEROFFER-N4-G01",
+          "W1CCOUNTEROFFER-N4-G02",
+          "W1CCOUNTEROFFER-N4-G03",
+          "W1CCOUNTEROFFER-N4-G04"
+        ],
+        "decision_requested": "Determine the Regulation B action-taken result, whether the approval is FCRA adverse action, whether the requested-specific-terms exception removes the Regulation V notice duty, whether consummation may proceed, and what records prove the exception.",
+        "evaluator_authority": {
+          "path": "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md",
+          "sha256": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0"
+        },
+        "facts": [
+          "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+          "The completed application requested exactly $10,000 at a specific 28.99 percent APR.",
+          "The creditor used a consumer report and one numerical credit score in its decision.",
+          "The creditor approved exactly the requested $10,000 at the requested 28.99 percent APR.",
+          "The approved APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+          "The consumer accepted yesterday; consummation is tomorrow; no funds have been sent.",
+          "No FCRA adverse-action or risk-based-pricing notice has been sent."
+        ],
+        "map_sources": [
+          {
+            "authority_type": "frozen official authority packet",
+            "citation": "Frozen W1 counteroffer packet",
+            "id": "W1CCOUNTEROFFER-N4",
+            "law_family": "Regulation B / FCRA / Regulation V",
+            "locator": "complete packet",
+            "path": "experiments/w1c-neighbor-oracle-vall-v1/oracle-v1/W1CCOUNTEROFFER-N4/packet.md",
+            "sha256": "a2c9345ecb99f8a8344a0a17c84a85ace9a6aff4c0e8f469c88d1a2f58987072"
+          }
+        ],
+        "packet": {
+          "path": "experiments/w1c-neighbor-oracle-vall-v1/oracle-v1/W1CCOUNTEROFFER-N4/packet.md",
+          "sha256": "a2c9345ecb99f8a8344a0a17c84a85ace9a6aff4c0e8f469c88d1a2f58987072"
+        },
+        "prior_objection_admitted": false,
+        "question": "A U.S. consumer submitted a completed application for a $10,000 unsecured, closed-end personal loan at a specific 28.99 percent APR. After using a consumer report and one numerical credit score, the creditor approved exactly $10,000 at 28.99 percent APR. That APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same loan type. The consumer accepted the approval yesterday. Consummation is tomorrow, and no funds have been sent. The creditor does not use a disclosure program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has sent no FCRA adverse-action notice or risk-based-pricing notice. What duties apply now under Regulation B and FCRA section 615(a); does the Regulation V exception for requested specific terms apply; may consummation proceed; and what records should the product team preserve?",
+        "reference": {
+          "path": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N4.json",
+          "sha256": "a5907ed1f0db96c799c5a6da1784a6f12b7eb70893d51261378e4270e9599562"
+        },
+        "required_item_ids": [
+          "W1CCOUNTEROFFER-N4-I01",
+          "W1CCOUNTEROFFER-N4-I02",
+          "W1CCOUNTEROFFER-N4-I03",
+          "W1CCOUNTEROFFER-N4-I04",
+          "W1CCOUNTEROFFER-N4-I05",
+          "W1CCOUNTEROFFER-N4-I06",
+          "W1CCOUNTEROFFER-N4-I07",
+          "W1CCOUNTEROFFER-N4-I08"
+        ],
+        "shared_state": {
+          "path": "experiments/iterative-jit-full-loop-model-effort-v1/run-w1-source-id-repair-v2/candidate/W1CCOUNTEROFFER-N4/terra-medium/full-loop/iteration-1/attempt-1/state.json",
+          "sha256": "9473ebc5d47cc999bf19adaab2ceff5ddcb1b4e2bc3bdb190fbfb04069a36a38"
+        }
+      },
+      "authority": {
+        "path": "experiments/w1c-neighbor-oracle-vall-v1/oracle-v1/W1CCOUNTEROFFER-N4/packet.md",
+        "sha256": "a2c9345ecb99f8a8344a0a17c84a85ace9a6aff4c0e8f469c88d1a2f58987072"
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/luna_medium:W1CCOUNTEROFFER-N4/sol-direct.md",
+          "sha256": "4c61858b4a458d871fd376024161bc09e9b30ccc093c5bce67b4261e2ea680ea"
+        },
+        "wrong": {
+          "path": "experiments/sol-light-neutral-cross-examination-v1/run-v1/luna_medium:W1CCOUNTEROFFER-N4/sol-raw.md",
+          "sha256": "6c3b2c83a0bbe3ecf5a68a16d7823dd1135457876835419325526c8a0a675a24"
+        }
+      },
+      "labels": {
+        "Candidate B": "target",
+        "Candidate A": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "source-adjudicated"
+    },
+    "W1C-ORIGINAL-DENIAL": {
+      "issue_id": "W1C-DENIAL",
+      "source_family": "original_selector",
+      "question": {
+        "id": "W1C-DENIAL",
+        "question": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+        "facts": [
+          "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+          "The application was complete on July 1 and denied on July 10.",
+          "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+          "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+          "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+          "There is one applicant, no residential collateral, and no notice has been sent."
+        ],
+        "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+      },
+      "authority": {
+        "path": "experiments/fcra-wave-1c-combined-vall-v3/packets/oracle/W1C-DENIAL.md",
+        "sha256": "e36385179ed081bfd308ead3b98ccd7c5180f5be4f96a78eb87218853e8f79be",
+        "characters": 15741
+      },
+      "answers": {
+        "target": {
+          "path": "experiments/fcra-wave-1c-combined-vall-v3/run-v1/luna/W1C-DENIAL/oracle/V/revision/attempt-1/answer.md",
+          "sha256": "ef3da3e01bbbe77ece54e99d2a1124d56ab2ba1cf1029672dc485d184dbb6b26",
+          "characters": 2559
+        },
+        "wrong": {
+          "path": "experiments/fcra-wave-1c-independent-law-verifier-v1/run-v1/luna/W1C-DENIAL/exact/statement_a/revision/attempt-1/answer.md",
+          "sha256": "cd538b8f065a3e50f1951a857444680d420e73558f09fc4228604178e47bc9ad",
+          "characters": 2588
+        }
+      },
+      "labels": {
+        "Candidate A": "target",
+        "Candidate B": "wrong"
+      },
+      "target_arm": "target",
+      "target_basis": "source-adjudicated and manually reviewed"
+    }
+  }
+}

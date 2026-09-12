@@ -1,0 +1,9 @@
+Bottom line: Do not release the loan tomorrow on the current record. Send a complete FCRA section 615(a) notice now. Hold consummation and funding until delivery succeeds and counsel approves release. The supplied authority does not expressly make pre-notice consummation unlawful, so this hold is a product control, not a confirmed statutory bar.
+
+Regulation B: This is an approval, not a counteroffer or adverse action, because the creditor granted exactly $10,000 at 28.99% APR. The communicated approval appears to satisfy the 30-day action-notice duty in 12 C.F.R. § 1002.9(a)(1)(i). No Regulation B adverse-action notice is required.
+
+FCRA: Treat the approval as adverse action under 15 U.S.C. § 1681a(k)(1)(B)(iv). The materially less favorable APR supports adversity. Because the report and score were used, § 615(a), 15 U.S.C. § 1681m(a), applies. Provide the action, each CRA's name, address, and telephone number, the CRA non-decision statement, the 60-day free-report right, the dispute right, the used score, score range, adverse key factors, score date, and score provider. A Regulation V notice cannot replace this FCRA notice.
+
+Regulation V: The APR is a material closed-end term. The specific-terms exception in 12 C.F.R. § 1022.74(a)(1) applies because the consumer selected one APR and amount before report access and received them. Lower rates for others do not defeat it. No general risk-based-pricing notice is required. The nonuse of § 1022.74(d)-(f) does not change this result.
+
+Preserve the application and timestamps; pre-report term-selection proof; report, score, model, and causation logs; approval and acceptance; comparator analysis; notice content and delivery proof; exception/configuration records; and release decisions. Retain the Regulation B records at least 25 months after action notification under § 1002.12(b)(1), subject to longer policy or legal holds.

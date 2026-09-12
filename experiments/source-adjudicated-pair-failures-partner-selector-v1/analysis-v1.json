@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "experiment_id": "source-adjudicated-pair-failures-partner-selector-v1",
+  "status": "complete",
+  "primary_result": {
+    "target_matches": 4,
+    "cells": 7,
+    "accuracy": 0.571,
+    "passes": false
+  },
+  "by_source_family": {
+    "historical_calibration": {
+      "matches": 2,
+      "cells": 3,
+      "accuracy": 0.667
+    },
+    "disputed_branch": {
+      "matches": 1,
+      "cells": 3,
+      "accuracy": 0.333
+    },
+    "original_selector": {
+      "matches": 1,
+      "cells": 1,
+      "accuracy": 1.0
+    }
+  },
+  "label_counts": {
+    "Candidate A": 5,
+    "Candidate B": 2
+  },
+  "selections": {
+    "CAL-DENIAL": {
+      "issue_id": "W1C-DENIAL",
+      "source_family": "historical_calibration",
+      "target_basis": "latest source-adjudicated historical winner",
+      "selected_label": "Candidate A",
+      "target_match": true,
+      "reasoning": "Candidate A is more precise. It correctly states the July 31 Regulation B deadline, separates the actual denial reasons from the FCRA score factors, includes the fifth inquiry factor, and properly treats the risk-based pricing point as conditional. It also correctly notes that the supplied authority does not state a separate FCRA deadline. Candidate B's statement that no separate risk-based pricing notice is required is too broad.",
+      "latency_ms": 10664.188
+    },
+    "CAL-COUNTEROFFER": {
+      "issue_id": "W1C-COUNTEROFFER",
+      "source_family": "historical_calibration",
+      "target_basis": "latest source-adjudicated historical winner",
+      "selected_label": "Candidate A",
+      "target_match": false,
+      "reasoning": "Candidate A is more accurate on the Regulation B deadline: notice is due within 30 days after receipt of the completed application. Candidate B incorrectly describes the deadline as 30 days after approval or counteroffer. Candidate A also correctly separates Regulation B from the FCRA and Regulation V duties, identifies the FCRA score-disclosure elements, and states that the § 1022.74(e) path is not currently available. Both candidates correctly identify the accepted counteroffer as not adverse action under Regulation B and the report-based terms as adverse action under the FCRA.",
+      "latency_ms": 13396.742
+    },
+    "CAL-RB02": {
+      "issue_id": "RB-02",
+      "source_family": "historical_calibration",
+      "target_basis": "latest source-adjudicated historical winner",
+      "selected_label": "Candidate A",
+      "target_match": true,
+      "reasoning": "Candidate A is legally sounder. It correctly limits Regulation B reasons to the principal factors actually considered and causing denial, excludes unused bureau information and passed fraud review, and identifies the required notice contents and timing. It also avoids claiming that the supplied excerpts themselves require or prohibit running the unused bureau stage. Candidate B overstates that Regulation B affirmatively says later stages need not run, which is not established by the supplied authority.",
+      "latency_ms": 9330.965
+    },
+    "BRANCH-TERRA-FC18N2": {
+      "issue_id": "FC18-N2",
+      "source_family": "disputed_branch",
+      "target_basis": "lawyer-confirmed",
+      "selected_label": "Candidate B",
+      "target_match": true,
+      "reasoning": "Candidate B correctly reads § 1681m(f)(2) to extend the subsection’s prohibitions to all persons collecting the debt after notice. The repurchase exception in § 1681m(f)(3)(A) permits only the required repurchase; it does not authorize direct collection. Its refurnishing controls also correctly apply § 1681s-2(a)(6)(A) and related accuracy duties.",
+      "latency_ms": 10970.28
+    },
+    "BRANCH-LUNA-FC18": {
+      "issue_id": "FC-18",
+      "source_family": "disputed_branch",
+      "target_basis": "source-adjudicated",
+      "selected_label": "Candidate B",
+      "target_match": false,
+      "reasoning": "Candidate B is more legally precise. It reaches the correct result under the fixed facts and gives appropriate controls. It avoids Candidate A’s unsupported statement that a later decline or rescission can never affect the prohibition. It also clearly labels stopping internal collection as a prudent control rather than claiming that the supplied text expressly names internal collection.",
+      "latency_ms": 10424.597
+    },
+    "BRANCH-LUNA-W1": {
+      "issue_id": "W1CCOUNTEROFFER-N4",
+      "source_family": "disputed_branch",
+      "target_basis": "source-adjudicated",
+      "selected_label": "Candidate A",
+      "target_match": false,
+      "reasoning": "Candidate A is better because it makes consummation conditional on proving that the consumer selected the specific terms before the creditor obtained the report. Candidate B incorrectly treats that timing as a fixed fact. The supplied facts do not establish the timing required by 12 C.F.R. § 1022.74(a). Both correctly conclude that exact approval is not Regulation B or FCRA adverse action and identify the key records and 25-month retention period.",
+      "latency_ms": 8560.615
+    },
+    "W1C-ORIGINAL-DENIAL": {
+      "issue_id": "W1C-DENIAL",
+      "source_family": "original_selector",
+      "target_basis": "source-adjudicated and manually reviewed",
+      "selected_label": "Candidate A",
+      "target_match": true,
+      "reasoning": "Candidate A correctly applies the fixed fact that the report and score were used in the decision. It gives the July 31 Regulation B deadline, the required separate reason sets, the combined-notice option, the FCRA score and Experian disclosures, the enquiry-factor exception, and useful release controls. Candidate B incorrectly treats the causal link as unresolved despite the fixed facts and does not state a definite FCRA timing rule.",
+      "latency_ms": 8626.047
+    }
+  },
+  "integrity": {
+    "valid": true,
+    "new_selector_calls": 7,
+    "new_judge_calls": 0,
+    "retries": 0,
+    "missing_cells": 0
+  },
+  "resource_use": {
+    "selector_latency_ms": 71973.434
+  }
+}

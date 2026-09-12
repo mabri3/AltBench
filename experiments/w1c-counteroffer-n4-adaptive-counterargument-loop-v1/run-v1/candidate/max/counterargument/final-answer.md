@@ -1,0 +1,9 @@
+Regulation B: This is an approval, not adverse action. The creditor granted exactly the requested $10,000 and 28.99% APR. Under 12 C.F.R. § 1002.9(a)(1)(i), approval notification was due within 30 days after the completed application. The consumer's acceptance likely proves the approval was communicated. No ECOA adverse-action notice or specific-reasons notice is required on these facts.
+
+FCRA: Treat the report-based pricing decision as adverse action under 15 U.S.C. § 1681a(k)(1)(B)(iv). The APR is materially more costly than terms available to a substantial proportion of consumers. Send a written or electronic § 615(a) notice immediately. Include the adverse-action notice, numerical score used, § 1681g(f)(1)(B)-(E) disclosures, reporting-agency information, the statement that the agency did not decide the matter, and the free-report and dispute rights.
+
+Regulation V: The requested-specific-terms exception applies under 12 C.F.R. § 1022.74(a)(1). The consumer selected one APR before the report, and the creditor granted it. No risk-based-pricing notice is required. This exception does not remove the FCRA notice duty.
+
+Consummation: The supplied authority does not expressly bar closing before § 615(a) notice delivery. The product team should still hold consummation and funding until the notice is delivered and counsel approves the classification and wording.
+
+Preserve the application and interface version; selection and report timestamps; report, score, and decision data; proof that terms matched; pricing comparisons; approval and notice copies and delivery logs; consummation and funding events; and relevant policies. Retain Regulation B records generally for 25 months after action notification under § 1002.12(b)(1), and longer if required by an investigation or proceeding.

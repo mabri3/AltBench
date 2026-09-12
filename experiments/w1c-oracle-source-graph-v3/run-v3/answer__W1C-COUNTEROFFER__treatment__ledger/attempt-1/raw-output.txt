@@ -1,0 +1,958 @@
+{
+  "actions": [
+    {
+      "id": "A_NOW_1",
+      "action": "Do not consummate until the notice path is complete.",
+      "basis": [
+        "N29_RBP_NOTICE_TIMING",
+        "E26_RBP_TIMING_QUALIFIES_DUTY"
+      ]
+    },
+    {
+      "id": "A_NOW_2",
+      "action": "Provide the FCRA section 615(a) adverse-action notice now.",
+      "reason": "The report-based counteroffer was adverse to the consumer's interests. Express acceptance removes Regulation B adverse-action treatment, but it does not clearly remove the separate FCRA catch-all path.",
+      "form": "Use one written or electronic notice so that the credit-score disclosure meets its required form.",
+      "content": [
+        "Notice of the adverse action.",
+        "The numerical credit score used.",
+        "The possible score range.",
+        "The adverse key factors in order of importance, subject to the applicable limit and enquiry rule.",
+        "The score-creation date.",
+        "The score or credit-file provider.",
+        "The consumer reporting agency's name, address, and telephone number, including its toll-free number when applicable.",
+        "A statement that the consumer reporting agency did not make the decision and cannot give the specific reasons.",
+        "The right to a free report from the identified agency during the stated 60-day period.",
+        "The right to dispute inaccurate or incomplete report information."
+      ],
+      "basis": [
+        "N14_FCRA_ADVERSE_ACTION_DEFINITION",
+        "N15_FCRA_ADVERSE_ACTION_NOTICE_DUTY",
+        "N16_FCRA_CREDIT_SCORE_DISCLOSURE",
+        "N17_FCRA_CRA_AND_DECISION_DISCLOSURE",
+        "N18_FCRA_CONSUMER_RIGHTS_NOTICE"
+      ]
+    },
+    {
+      "id": "A_NOW_3",
+      "action": "After the FCRA adverse-action notice is provided, record reliance on the Regulation V adverse-action-notice exception.",
+      "result": "A separate risk-based-pricing notice is then not required under the cited Regulation V rule.",
+      "basis": [
+        "N31_RBP_ADVERSE_ACTION_NOTICE_EXCEPTION",
+        "E28_FCRA_NOTICE_EXCEPTS_RBP_DUTY",
+        "E29_RBP_EXCEPTION_CROSS_REFERENCES_FCRA_NOTICE"
+      ]
+    },
+    {
+      "id": "A_NOW_4",
+      "action": "If the creditor does not provide the FCRA adverse-action notice before consummation, provide the risk-based-pricing notice after communication of the decision and before consummation.",
+      "warning": "This risk-based-pricing notice does not replace an independently applicable FCRA adverse-action notice.",
+      "required_form": "Clear and conspicuous; oral, written, or electronic.",
+      "required_content": [
+        "All content listed in N26_RBP_BASIC_CONTENT.",
+        "All score content listed in N27_RBP_CREDIT_SCORE_CONTENT."
+      ],
+      "basis": [
+        "N25_RBP_NOTICE_DUTY",
+        "N26_RBP_BASIC_CONTENT",
+        "N27_RBP_CREDIT_SCORE_CONTENT",
+        "N28_RBP_NOTICE_FORM",
+        "N29_RBP_NOTICE_TIMING"
+      ]
+    },
+    {
+      "id": "A_REGB_1",
+      "action": "Confirm and preserve the Regulation B action-taken communication for the completed application.",
+      "result": "The accepted counteroffer is not adverse action under the cited Regulation B counteroffer rule. No Regulation B adverse-action-content notice or later 90-day unaccepted-counteroffer notice applies on the fixed facts.",
+      "basis": [
+        "N1_REGB_ADVERSE_ACTION_COUNTEROFFER_DEFINITION",
+        "N3_REGB_COMPLETED_APPLICATION_NOTICE_DUTY",
+        "N4_REGB_UNACCEPTED_COUNTEROFFER_NOTICE_DUTY",
+        "N12_REGB_COMPLETE_APPLICATION_TIMING"
+      ]
+    },
+    {
+      "id": "A_PRESERVE_1",
+      "action": "Preserve the application and decision record.",
+      "items": [
+        "The completed application.",
+        "The requested $15,000 amount and 14.99 percent APR.",
+        "The offered $10,000 amount and 28.99 percent APR.",
+        "The date and method used to communicate the counteroffer.",
+        "The consumer's express acceptance and its timestamp.",
+        "The planned consummation date.",
+        "The funding status."
+      ]
+    },
+    {
+      "id": "A_PRESERVE_2",
+      "action": "Preserve the consumer-report and score record.",
+      "items": [
+        "The consumer report used.",
+        "The identity and contact information of each consumer reporting agency.",
+        "The numerical score used.",
+        "The possible score range.",
+        "The score-creation date.",
+        "The score or credit-file provider.",
+        "The adverse key factors and their order.",
+        "Whether the number of enquiries was a key factor.",
+        "The decision reasons and evidence that the report and score caused the offered terms."
+      ]
+    },
+    {
+      "id": "A_PRESERVE_3",
+      "action": "Preserve the risk-based-pricing comparison and notice record.",
+      "items": [
+        "Evidence that APR is the closed-end material term.",
+        "The most favorable APR used for comparison.",
+        "Evidence concerning the substantial proportion of consumers.",
+        "Evidence that the offered APR was materially less favorable.",
+        "The exact notice version and content.",
+        "The notice form, delivery channel, delivery time, and delivery result.",
+        "The exception selected by the creditor.",
+        "Evidence that no section 1022.74(d), (e), or (f) program was used."
+      ],
+      "qualification": "The packet supplies no record-retention period."
+    }
+  ],
+  "paths": [
+    {
+      "id": "P1_REGB_ACCEPTED_COUNTEROFFER",
+      "conclusion": "Regulation B requires action-taken notification for the completed application. The expressly accepted counteroffer prevents the different amount and terms from being adverse action under the cited counteroffer rule. The 90-day unaccepted-counteroffer duty does not apply.",
+      "facts": {
+        "F2": "The completed application requested $15,000 at 14.99 percent APR.",
+        "F3": "The creditor offered $10,000 at 28.99 percent APR.",
+        "F5": "The consumer expressly accepted the counteroffer yesterday."
+      },
+      "node_map": [
+        {
+          "node_id": "N1_REGB_ADVERSE_ACTION_COUNTEROFFER_DEFINITION",
+          "status": "exception_applies",
+          "facts": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.2(c)(1)(i)"
+          ],
+          "result": "The refusal to provide the requested amount and terms is not adverse action because the consumer expressly accepted the counteroffer."
+        },
+        {
+          "node_id": "N2_REGB_REQUESTED_TERMS_QUALIFICATION",
+          "status": "exception_applies",
+          "facts": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.2(c), samples/regulation-b-1002-2.txt lines 80-84"
+          ],
+          "result": "The creditor did not offer the requested rate or amount, but the accepted-counteroffer exception controls."
+        },
+        {
+          "node_id": "N3_REGB_COMPLETED_APPLICATION_NOTICE_DUTY",
+          "status": "applies",
+          "facts": [
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(1)(i)"
+          ],
+          "result": "The creditor must notify the applicant of the counteroffer or other action taken within 30 days after receipt of the completed application."
+        },
+        {
+          "node_id": "N4_REGB_UNACCEPTED_COUNTEROFFER_NOTICE_DUTY",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(1)(iv)"
+          ],
+          "result": "The consumer expressly accepted the offer, so the unaccepted-or-unused trigger is absent."
+        },
+        {
+          "node_id": "N5_REGB_ADVERSE_ACTION_NOTICE_CONTENT_DUTY",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)"
+          ],
+          "result": "No Regulation B adverse action exists on the fixed accepted-counteroffer facts."
+        },
+        {
+          "node_id": "N6_REGB_REASON_DISCLOSURE_ALTERNATIVES",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(i)-(ii)"
+          ],
+          "result": "The Regulation B adverse-action reason alternatives are not activated."
+        },
+        {
+          "node_id": "N7_REGB_SPECIFIC_REASONS_CONTENT",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(i)"
+          ],
+          "result": "This adverse-action content option is not required."
+        },
+        {
+          "node_id": "N8_REGB_RIGHT_TO_REASONS_CONTENT",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(ii)"
+          ],
+          "result": "This alternative adverse-action content option is not required."
+        },
+        {
+          "node_id": "N9_REGB_COMBINED_NOTICE_EXCEPTION",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1)(iv), comment 6"
+          ],
+          "result": "This exception concerns a counteroffer that the applicant does not accept."
+        },
+        {
+          "node_id": "N10_REGB_COUNTEROFFER_DURATION",
+          "status": "background_applies",
+          "facts": [
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1)(iv), comment 5"
+          ],
+          "result": "The rule did not require the counteroffer to remain open for 90 days or another fixed period."
+        },
+        {
+          "node_id": "N11_REGB_OVERLAPPING_ACTION_RULE",
+          "status": "not_established",
+          "facts": [],
+          "authority": [
+            "12 C.F.R. § 1002.2(c)(3)"
+          ],
+          "result": "The facts do not identify a separate paragraph (c)(2) classification."
+        },
+        {
+          "node_id": "N12_REGB_COMPLETE_APPLICATION_TIMING",
+          "status": "applies",
+          "facts": [
+            "F2"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1), comment 1"
+          ],
+          "result": "The question states that the application was completed. The 30-day action-taken period applies."
+        },
+        {
+          "node_id": "N13_REGB_APPROVAL_NOTIFICATION_FORM",
+          "status": "conditional_background",
+          "facts": [
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1), comment 2"
+          ],
+          "result": "Approval notification can be express or implied, but the fixed facts describe an expressly accepted counteroffer rather than delivery of funds."
+        }
+      ],
+      "edge_map": [
+        {
+          "edge_id": "E1_REQUESTED_TERMS_QUALIFIES_ADVERSE_ACTION",
+          "status": "qualified_by_acceptance",
+          "facts": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.2(c)"
+          ]
+        },
+        {
+          "edge_id": "E2_ADVERSE_ACTION_ACTIVATES_REGB_CONTENT",
+          "status": "not_activated",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(2)"
+          ]
+        },
+        {
+          "edge_id": "E3_COMPLETE_APPLICATION_TIMING_QUALIFIES_NOTICE",
+          "status": "applies",
+          "facts": [
+            "F2"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1), comment 1"
+          ]
+        },
+        {
+          "edge_id": "E4_COUNTEROFFER_DURATION_QUALIFIES_NOTICE_TIMING",
+          "status": "background_only",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1)(iv), comment 5"
+          ]
+        },
+        {
+          "edge_id": "E5_COMBINED_NOTICE_EXCEPTS_SECOND_NOTICE",
+          "status": "does_not_apply",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1)(iv), comment 6"
+          ]
+        },
+        {
+          "edge_id": "E6_REGB_NOTICE_HAS_REASON_ALTERNATIVES",
+          "status": "not_activated",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)"
+          ]
+        },
+        {
+          "edge_id": "E7_REASON_GROUP_HAS_SPECIFIC_REASONS",
+          "status": "not_activated",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(i)"
+          ]
+        },
+        {
+          "edge_id": "E8_REASON_GROUP_HAS_RIGHT_TO_REASONS",
+          "status": "not_activated",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(ii)"
+          ]
+        },
+        {
+          "edge_id": "E9_REASON_METHODS_ARE_ALTERNATIVES",
+          "status": "legally_valid_but_not_activated",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1002.9(a)(2)(i)-(ii)"
+          ]
+        },
+        {
+          "edge_id": "E10_OVERLAP_RULE_QUALIFIES_DEFINITION",
+          "status": "not_established",
+          "facts": [],
+          "authority": [
+            "12 C.F.R. § 1002.2(c)(3)"
+          ]
+        },
+        {
+          "edge_id": "E11_APPROVAL_FORM_QUALIFIES_COMPLETED_NOTICE",
+          "status": "conditional_background",
+          "facts": [
+            "F3",
+            "F5"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.9(a)(1), comment 2"
+          ]
+        },
+        {
+          "edge_id": "E12_REQUESTED_TERMS_ACTIVATES_COMPLETED_APPLICATION_NOTICE",
+          "status": "applies",
+          "facts": [
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "Official interpretation of 12 C.F.R. § 1002.2(c)",
+            "12 C.F.R. § 1002.9(a)(1)(i)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P2_FCRA_ADVERSE_ACTION",
+      "conclusion": "The FCRA catch-all path independently treats the report-based, less favorable counteroffer as an action adverse to the consumer's interests. On that path, a section 615(a) notice and all score, agency, and consumer-right disclosures apply now.",
+      "facts": {
+        "F1": "The transaction is U.S. consumer-purpose credit.",
+        "F3": "A consumer report and one numerical credit score caused the offer of $10,000 at 28.99 percent APR.",
+        "F5": "The consumer accepted, but consummation has not occurred and no funds were sent.",
+        "F6": "No FCRA adverse-action notice has been sent."
+      },
+      "node_map": [
+        {
+          "node_id": "N14_FCRA_ADVERSE_ACTION_DEFINITION",
+          "status": "applies_with_stated_uncertainty",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681a(k)(1)(A)-(B)",
+            "15 U.S.C. § 1681a(k)(1)(B)(iv)"
+          ],
+          "result": "The different amount and higher APR were determined in connection with the application and were adverse to the consumer's interests."
+        },
+        {
+          "node_id": "N15_FCRA_ADVERSE_ACTION_NOTICE_DUTY",
+          "status": "applies",
+          "facts": [
+            "F3",
+            "F6"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(1)-(4)"
+          ],
+          "result": "The creditor must provide the adverse-action notice and required disclosures."
+        },
+        {
+          "node_id": "N16_FCRA_CREDIT_SCORE_DISCLOSURE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(2)",
+            "15 U.S.C. § 1681g(f)(1)(B)-(E)"
+          ],
+          "result": "The score disclosure must be written or electronic and include the score, range, key factors, date, and provider."
+        },
+        {
+          "node_id": "N17_FCRA_CRA_AND_DECISION_DISCLOSURE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(3)"
+          ],
+          "result": "The notice must identify the reporting agency and explain that it did not make the decision."
+        },
+        {
+          "node_id": "N18_FCRA_CONSUMER_RIGHTS_NOTICE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(4)"
+          ],
+          "result": "The notice must state the free-report right, its 60-day period, and the dispute right."
+        },
+        {
+          "node_id": "N19_FCRA_CREDIT_SCORE_DEFINITION",
+          "status": "applies_as_definition",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681g(f)(2)(A)"
+          ],
+          "result": "The fixed fact identifies the value as a numerical credit score."
+        },
+        {
+          "node_id": "N20_FCRA_KEY_FACTORS_DEFINITION",
+          "status": "applies_as_definition",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681g(f)(2)(B)"
+          ],
+          "result": "Adverse score factors must be identified and ordered by their effect on the score."
+        },
+        {
+          "node_id": "N21_FCRA_ENQUIRY_FACTOR_QUALIFICATION",
+          "status": "conditional",
+          "facts": [],
+          "authority": [
+            "15 U.S.C. § 1681g(f)(9)"
+          ],
+          "result": "It applies only if the number of enquiries was an adverse key factor."
+        },
+        {
+          "node_id": "N36_FCRA_CREDIT_TRANSACTION_PERMISSIBLE_PURPOSE",
+          "status": "background_condition_partly_established",
+          "facts": [
+            "F1",
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681b(a)",
+            "15 U.S.C. § 1681b(a)(3)(A)"
+          ],
+          "result": "The report was used for a credit transaction involving the consumer. The agency's reason-to-believe fact is not stated."
+        }
+      ],
+      "edge_map": [
+        {
+          "edge_id": "E13_FCRA_ADVERSE_ACTION_QUALIFIES_NOTICE_DUTY",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(1)"
+          ]
+        },
+        {
+          "edge_id": "E14_FCRA_NOTICE_HAS_SCORE_DISCLOSURE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(2)"
+          ]
+        },
+        {
+          "edge_id": "E15_FCRA_NOTICE_HAS_CRA_DISCLOSURE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(3)"
+          ]
+        },
+        {
+          "edge_id": "E16_FCRA_NOTICE_HAS_RIGHTS_NOTICE",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681m(a)(4)"
+          ]
+        },
+        {
+          "edge_id": "E17_CREDIT_SCORE_DEFINITION_DEFINES_SCORE_DISCLOSURE_TERM",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. §§ 1681m(a)(2)(A), 1681g(f)(2)(A)"
+          ]
+        },
+        {
+          "edge_id": "E18_KEY_FACTORS_DEFINE_SCORE_CONTENT",
+          "status": "applies",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "15 U.S.C. § 1681g(f)(2)(B)"
+          ]
+        },
+        {
+          "edge_id": "E19_ENQUIRY_RULE_QUALIFIES_SCORE_CONTENT",
+          "status": "conditional",
+          "facts": [],
+          "authority": [
+            "15 U.S.C. § 1681g(f)(9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3_REGULATION_V_RISK_BASED_PRICING",
+      "conclusion": "The ordinary risk-based-pricing notice trigger is satisfied. The requested-specific-terms exception does not apply, and the unused score-disclosure program does not apply. Providing the FCRA section 615(a) notice activates a separate exception to the risk-based-pricing notice. Without an activated exception, the risk-based-pricing notice must be delivered before consummation.",
+      "facts": {
+        "F1": "The credit is consumer-purpose, unsecured, closed-end, and has no residential collateral.",
+        "F2": "The consumer requested a specific 14.99 percent APR.",
+        "F3": "A consumer report and score caused the 28.99 percent APR.",
+        "F4": "The offered APR is materially less favorable than the most favorable APR available to a substantial proportion of consumers for the same loan type.",
+        "F5": "Consummation is tomorrow and has not occurred.",
+        "F6": "No FCRA adverse-action notice, risk-based-pricing notice, or section 1022.74(d), (e), or (f) program notice has been used."
+      },
+      "node_map": [
+        {
+          "node_id": "N22_RBP_SCOPE",
+          "status": "applies_unless_person_is_excluded",
+          "facts": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.70(a)(1)"
+          ],
+          "result": "The consumer-report use and materially-less-favorable consumer-credit conditions are satisfied."
+        },
+        {
+          "node_id": "N23_CLOSED_END_MATERIAL_TERM_DEFINITION",
+          "status": "applies",
+          "facts": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.71(n)(2)"
+          ],
+          "result": "APR is the material term for this closed-end credit."
+        },
+        {
+          "node_id": "N24_MATERIALLY_LESS_FAVORABLE_DEFINITION",
+          "status": "satisfied_by_fixed_fact",
+          "facts": [
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.71(o)"
+          ],
+          "result": "The question fixes the offered APR as materially less favorable."
+        },
+        {
+          "node_id": "N25_RBP_NOTICE_DUTY",
+          "status": "applies_unless_exception_is_activated",
+          "facts": [
+            "F1",
+            "F3",
+            "F4",
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.72(a)"
+          ],
+          "result": "An ordinary risk-based-pricing notice is required unless the creditor provides the FCRA adverse-action notice or uses another valid exception."
+        },
+        {
+          "node_id": "N26_RBP_BASIC_CONTENT",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F3",
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(a)(1)(i)-(viii)"
+          ],
+          "result": "All eight listed basic content items must be included."
+        },
+        {
+          "node_id": "N27_RBP_CREDIT_SCORE_CONTENT",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(a)(1)(ix)"
+          ],
+          "result": "Because the score set the material terms, the score explanation and data must be included."
+        },
+        {
+          "node_id": "N28_RBP_NOTICE_FORM",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(b)(1)"
+          ],
+          "result": "The notice must be clear and conspicuous and may be oral, written, or electronic."
+        },
+        {
+          "node_id": "N29_RBP_NOTICE_TIMING",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(c)(1)(i)"
+          ],
+          "result": "The current delivery window is open, and the notice must be given before consummation."
+        },
+        {
+          "node_id": "N30_RBP_SPECIFIC_TERMS_EXCEPTION",
+          "status": "does_not_apply",
+          "facts": [
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(a)(1)"
+          ],
+          "result": "The consumer requested 14.99 percent APR but was offered 28.99 percent APR. The requested specific material term was not granted."
+        },
+        {
+          "node_id": "N31_RBP_ADVERSE_ACTION_NOTICE_EXCEPTION",
+          "status": "available_but_not_yet_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(b)"
+          ],
+          "result": "The exception becomes effective when the creditor provides the FCRA section 615(a) notice."
+        },
+        {
+          "node_id": "N32_RBP_ALTERNATIVE_SCORE_DISCLOSURE_EXCEPTION",
+          "status": "does_not_apply",
+          "facts": [
+            "F1",
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(1)"
+          ],
+          "result": "The collateral condition is satisfied, but the fixed facts state that the creditor does not use this disclosure program."
+        },
+        {
+          "node_id": "N33_ALTERNATIVE_SCORE_NOTICE_CONTENT",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(1)(ii)(A)-(L)"
+          ],
+          "result": "The alternative notice path is not used."
+        },
+        {
+          "node_id": "N34_ALTERNATIVE_SCORE_NOTICE_FORM",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(2)"
+          ],
+          "result": "The alternative notice path is not used."
+        },
+        {
+          "node_id": "N35_ALTERNATIVE_SCORE_NOTICE_TIMING",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(3)"
+          ],
+          "result": "The alternative notice path is not used."
+        }
+      ],
+      "edge_map": [
+        {
+          "edge_id": "E20_RBP_SCOPE_QUALIFIES_DUTY",
+          "status": "applies_unless_person_is_excluded",
+          "facts": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. §§ 1022.70(a)(1), 1022.72(a)"
+          ]
+        },
+        {
+          "edge_id": "E21_CLOSED_END_TERM_DEFINES_RBP_TRIGGER",
+          "status": "applies",
+          "facts": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.71(n)(2)"
+          ]
+        },
+        {
+          "edge_id": "E22_LESS_FAVORABLE_DEFINES_RBP_TRIGGER",
+          "status": "applies",
+          "facts": [
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.71(o)"
+          ]
+        },
+        {
+          "edge_id": "E23_RBP_DUTY_HAS_BASIC_CONTENT",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F3",
+            "F4"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(a)(1)(i)-(viii)"
+          ]
+        },
+        {
+          "edge_id": "E24_RBP_DUTY_HAS_CONDITIONAL_SCORE_CONTENT",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(a)(1)(ix)"
+          ]
+        },
+        {
+          "edge_id": "E25_RBP_FORM_QUALIFIES_DUTY",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(b)(1)"
+          ]
+        },
+        {
+          "edge_id": "E26_RBP_TIMING_QUALIFIES_DUTY",
+          "status": "applies_if_rbp_notice_path_is_used",
+          "facts": [
+            "F5"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.73(c)(1)(i)"
+          ]
+        },
+        {
+          "edge_id": "E27_SPECIFIC_TERMS_EXCEPTS_RBP_DUTY",
+          "status": "does_not_apply",
+          "facts": [
+            "F2",
+            "F3"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(a)(1)"
+          ]
+        },
+        {
+          "edge_id": "E28_FCRA_NOTICE_EXCEPTS_RBP_DUTY",
+          "status": "available_but_not_yet_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(b)"
+          ]
+        },
+        {
+          "edge_id": "E29_RBP_EXCEPTION_CROSS_REFERENCES_FCRA_NOTICE",
+          "status": "applies_to_available_exception",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(b)",
+            "15 U.S.C. § 1681m(a)(1)"
+          ]
+        },
+        {
+          "edge_id": "E30_ALTERNATIVE_SCORE_NOTICE_EXCEPTS_RBP_DUTY",
+          "status": "does_not_apply",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(1)"
+          ]
+        },
+        {
+          "edge_id": "E31_ALTERNATIVE_EXCEPTION_HAS_CONTENT",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(1)",
+            "12 C.F.R. § 1022.74(e)(1)(ii)(A)-(L)"
+          ]
+        },
+        {
+          "edge_id": "E32_ALTERNATIVE_FORM_QUALIFIES_EXCEPTION",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(2)"
+          ]
+        },
+        {
+          "edge_id": "E33_ALTERNATIVE_TIMING_QUALIFIES_EXCEPTION",
+          "status": "not_activated",
+          "facts": [
+            "F6"
+          ],
+          "authority": [
+            "12 C.F.R. § 1022.74(e)(3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "id": "U1_FCRA_CLASSIFICATION",
+      "issue": "The packet does not contain authority that directly applies the FCRA catch-all definition to an expressly accepted credit counteroffer.",
+      "effect": "The catch-all text supports adverse-action treatment because the determination was connected with the application and adverse to the consumer's interests. The Regulation B accepted-counteroffer result remains a separate path."
+    },
+    {
+      "id": "U2_FCRA_TIMING",
+      "issue": "The supplied FCRA section 615(a) excerpts do not state a delivery deadline.",
+      "effect": "The ledger identifies the duty as existing now but does not add a statutory deadline. Providing the notice before consummation also permits use of the cited Regulation V exception before the risk-based-pricing deadline."
+    },
+    {
+      "id": "U3_RBP_COVERED_PERSON",
+      "issue": "The facts do not state whether the creditor is excluded by section 1029 of the Consumer Financial Protection Act.",
+      "effect": "Regulation V scope applies unless that exclusion exists."
+    },
+    {
+      "id": "U4_RBP_TIMING_EXCEPTION",
+      "issue": "N29 refers to 12 C.F.R. § 1022.73(c)(3), but the packet does not include its text.",
+      "effect": "No conclusion about that unprovided exception is added."
+    },
+    {
+      "id": "U5_REGB_NOTICE_PROOF",
+      "issue": "The offer and express acceptance show that the counteroffer was communicated, but the facts do not give the completed-application receipt date, the exact communication, or its delivery record.",
+      "effect": "Compliance with the 30-day Regulation B action-taken duty cannot be fully confirmed."
+    },
+    {
+      "id": "U6_SCORE_DETAILS",
+      "issue": "The score, range, creation date, provider, key factors, and possible enquiry factor are not supplied.",
+      "effect": "These facts must be obtained to prepare a complete FCRA or risk-based-pricing notice."
+    },
+    {
+      "id": "U7_PERMISSIBLE_PURPOSE",
+      "issue": "The facts do not state what reason the consumer reporting agency had to believe concerning the intended credit use.",
+      "effect": "N36 is only partly mapped and does not change the notice conclusions."
+    },
+    {
+      "id": "U8_RECORD_RETENTION",
+      "issue": "The authority packet does not state a required preservation period.",
+      "effect": "The listed preservation items are operational evidence for the mapped duties, not a new legal retention rule."
+    }
+  ]
+}

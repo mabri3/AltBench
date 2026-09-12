@@ -1,0 +1,19 @@
+Product decision: Do not release the reduced limit until the creditor verifies the permissible-purpose certification, generates the complete FCRA notice, validates every field against the decision record, and records delivery.
+
+**Permissible purpose.** The report was obtainable under two independent grounds in 15 U.S.C. § 1681b(a)(3): a credit transaction involving extension or review of the consumer’s account, § 1681b(a)(3)(A), and a legitimate business need to review the account to determine whether the consumer continues to meet its terms, § 1681b(a)(3)(F)(ii). The facts satisfy both grounds. Because the creditor used or obtained the report, it also needed to certify the authorized purpose under § 1681b(f)(1)-(2). The facts do not confirm that certification. Verify and preserve it before further report use. The special non-consumer-initiated transaction limits in § 1681b(c) do not apply because § 1681a(m) excludes an existing creditor’s account review.
+
+**Current adverse-action duties.** The limit reduction is an adverse action because it followed an existing-account review and was adverse to the consumer’s interests, 15 U.S.C. § 1681a(k)(1)(A), (k)(1)(B)(iv). Because the report contributed to the decision, § 1681m(a) now requires notice. The qualifying numerical score independently triggers the score disclosure under § 1681m(a)(2). No supplied FCRA provision sets a specific delivery deadline for this notice. Send it now; use a release block as a product control, not as a stated statutory timing rule.
+
+**Notice content.** Provide a clear written or electronic notice that states the credit-limit reduction and that the decision was based in whole or in part on a consumer report. Include:
+- The exact numerical score used;
+- The score model’s possible range;
+- The score creation date;
+- The name of the person or entity that provided the score or credit file;
+- The four ranked non-inquiry adverse key factors, in importance order; and
+- The number of enquiries as the additional factor. Because enquiries were a key factor, their fifth-ranked position does not exclude them from disclosure. See 15 U.S.C. §§ 1681g(f)(1)(B)-(E), (f)(2)(B), (f)(9), and 1681m(a)(2).
+
+Also include Experian’s name, address, telephone number, and nationwide toll-free number; state that Experian did not make the decision and cannot provide the specific reasons; state the right to obtain a free Experian report under § 1681j and identify the 60-day period; and state the right to dispute the report’s accuracy or completeness under § 1681i. See § 1681m(a)(1), (3), (4).
+
+A separate § 1681m(h) notice is not established on these facts. Determine whether the action involved materially less favorable credit terms than those available to a substantial proportion of consumers and whether an exception or implementing rule applies. That uncertainty does not delay the established § 1681m(a) notice.
+
+**Preserve and control before release.** Create an immutable snapshot linking the action to the exact Experian report and score. Preserve the report and score identifiers, exact score, range, creation date, provider, factor wording and order, enquiry count, Experian contact data, notice version and content, destination, transmission time, delivery result, decision timestamp, implementation status, certification evidence, procedure version, validation results, approval or block outcome, and audit trail. Validate exact values and the delivery destination. Prevent later-score substitution, generic reasons, factor reordering, duplicate release, or copying unrelated components from an external aggregate output. If such an output was used, document the validated mapping to what the creditor actually considered. The cited FCRA provisions give no specific retention period for these records; apply company retention rules and any litigation hold. Counsel or designated compliance review should approve the notice before release.

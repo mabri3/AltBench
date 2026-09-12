@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["continue", "finish"]},
+    "iteration_summary": {"type": "string"},
+    "plan": {"type": "array", "items": {"type": "string"}},
+    "resolved_issues": {"type": "array", "items": {"type": "string"}},
+    "open_issues": {"type": "array", "items": {"type": "string"}},
+    "conclusions": {"type": "array", "items": {"type": "object", "properties": {
+      "id": {"type": "string"}, "issue": {"type": "string"}, "conclusion": {"type": "string"},
+      "material": {"type": "boolean"}, "authority": {"type": "array", "items": {"type": "string"}},
+      "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+    }, "required": ["id", "issue", "conclusion", "material", "authority", "confidence"], "additionalProperties": false}},
+    "counterarguments": {"type": "array", "items": {"type": "object", "properties": {
+      "conclusion_id": {"type": "string"}, "argument": {"type": "string"},
+      "support": {"type": "array", "items": {"type": "string"}}, "response": {"type": "string"},
+      "status": {"type": "string", "enum": ["defeated", "accepted", "unresolved"]},
+      "changes_product_action": {"type": "boolean"}
+    }, "required": ["conclusion_id", "argument", "support", "response", "status", "changes_product_action"], "additionalProperties": false}},
+    "reversal_records": {"type": "array", "items": {"type": "object", "properties": {
+      "conclusion_id": {"type": "string"}, "prior_conclusion": {"type": "string"},
+      "prior_support": {"type": "array", "items": {"type": "string"}},
+      "proposed_conclusion": {"type": "string"}, "proposed_support": {"type": "array", "items": {"type": "string"}},
+      "adjudication": {"type": "string"}, "product_action_change": {"type": "string"},
+      "status": {"type": "string", "enum": ["accepted", "rejected", "unresolved"]}
+    }, "required": ["conclusion_id", "prior_conclusion", "prior_support", "proposed_conclusion", "proposed_support", "adjudication", "product_action_change", "status"], "additionalProperties": false}},
+    "final_alignment": {"type": "array", "items": {"type": "object", "properties": {
+      "conclusion_id": {"type": "string"}, "included": {"type": "boolean"}, "final_answer_text": {"type": "string"}
+    }, "required": ["conclusion_id", "included", "final_answer_text"], "additionalProperties": false}},
+    "new_material_counterarguments": {"type": "array", "items": {"type": "string"}},
+    "no_new_material_counterarguments": {"type": "boolean"},
+    "unresolved_action_changing_counterarguments": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string"}, "final_answer": {"type": "string"}
+  },
+  "required": ["status", "iteration_summary", "plan", "resolved_issues", "open_issues", "conclusions", "counterarguments", "reversal_records", "final_alignment", "new_material_counterarguments", "no_new_material_counterarguments", "unresolved_action_changing_counterarguments", "next_action", "final_answer"],
+  "additionalProperties": false
+}

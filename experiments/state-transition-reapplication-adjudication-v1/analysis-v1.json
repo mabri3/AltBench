@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "experiment_id": "state-transition-reapplication-adjudication-v1",
+  "status": "complete",
+  "integrity": {
+    "valid": true,
+    "base_calls": 8,
+    "technical_errors": 1,
+    "technical_retries": 1,
+    "usable_decisions": 8,
+    "new_sol_calls": 0,
+    "selection_hashes_matched": 8,
+    "literal_evidence_matches": 2,
+    "whitespace_normalized_evidence_matches": 8,
+    "deviations": 0
+  },
+  "quality_selection": {
+    "observed_leader": "per_cell_target",
+    "consistent_leader": "per_cell_target",
+    "treatment_advanced": false,
+    "profiles": [
+      {
+        "configuration": "per_cell_target",
+        "aggregate": 96.688,
+        "dimensions": {
+          "legal_accuracy": 96.75,
+          "material_issue_coverage": 99.5,
+          "practical_usefulness_actionability": 96.75,
+          "source_support_traceability": 94.25,
+          "communication_quality": 93.0
+        },
+        "guard_breaches": 0
+      },
+      {
+        "configuration": "deepseek_treatment",
+        "aggregate": 91.563,
+        "dimensions": {
+          "legal_accuracy": 86.25,
+          "material_issue_coverage": 95.25,
+          "practical_usefulness_actionability": 92.5,
+          "source_support_traceability": 94.0,
+          "communication_quality": 92.75
+        },
+        "guard_breaches": 1
+      },
+      {
+        "configuration": "kimi_treatment",
+        "aggregate": 91.563,
+        "dimensions": {
+          "legal_accuracy": 86.25,
+          "material_issue_coverage": 95.25,
+          "practical_usefulness_actionability": 92.5,
+          "source_support_traceability": 94.0,
+          "communication_quality": 92.75
+        },
+        "guard_breaches": 1
+      },
+      {
+        "configuration": "stored_provider_controls",
+        "aggregate": 91.563,
+        "dimensions": {
+          "legal_accuracy": 86.25,
+          "material_issue_coverage": 95.25,
+          "practical_usefulness_actionability": 92.5,
+          "source_support_traceability": 94.0,
+          "communication_quality": 92.75
+        },
+        "guard_breaches": 1
+      }
+    ]
+  },
+  "cell_results": {
+    "luna_medium:FC-18": {"target": "direct", "deepseek": "direct", "kimi": "direct", "score": 98.35},
+    "luna_medium:FC18-N2": {"target": "direct", "deepseek": "direct", "kimi": "direct", "score": 97.65},
+    "luna_medium:W1CCOUNTEROFFER-N4": {"target": "direct", "deepseek": "direct", "kimi": "direct", "score": 98.45},
+    "terra_medium:FC18-N2": {"target": "raw", "deepseek": "direct", "kimi": "direct", "score": 71.8}
+  },
+  "paired_contrasts": {
+    "deepseek_treatment_minus_control": 0.0,
+    "kimi_treatment_minus_control": 0.0,
+    "treatment_minus_per_cell_target": -5.125,
+    "selection_changes_deepseek": 0,
+    "selection_changes_kimi": 0,
+    "classification_changes_deepseek": 0,
+    "classification_changes_kimi": 1
+  },
+  "classification_hits_after_lawyer_review": {
+    "deepseek": 3,
+    "kimi": 2
+  },
+  "required_item_findings": {
+    "treatment_caused_transitions_vs_control": 0,
+    "terra_target_to_selected": {
+      "FC18-N2-04": "correct_to_incorrect",
+      "FC18-N2-05": "correct_to_partial",
+      "FC18-N2-G2": "passed_to_breached"
+    }
+  },
+  "resources": {
+    "input_tokens": 158889,
+    "output_tokens": 94456,
+    "total_tokens": 253345,
+    "summed_latency_ms": 688509.422,
+    "cost": null
+  },
+  "hypothesis_disposition": [
+    {
+      "hypothesis": "The actor-state instruction repairs Terra FC18-N2 while preserving all three useful corrections.",
+      "status": "contradicted"
+    },
+    {
+      "hypothesis": "The prior error was caused only by failure to notice or reapply the actor's changed state.",
+      "status": "contradicted_as_sole_cause"
+    },
+    {
+      "hypothesis": "The adjudicators performed the state reconstruction but still misapplied section 1681m(f)(2).",
+      "status": "supported"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the lender establish the new credit after the in-person contact?",
+      "branches": [
+        {
+          "test": "The credit is a new credit plan or extension of credit, and it is not under an open-end credit plan.",
+          "rule": "A user of a report containing an extended fraud alert may not establish the new credit unless the user contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "F8"
+          ],
+          "assessment": "This branch applies. The planned credit is new credit, it is not open-end credit, and the lender contacted the identified consumer in person. The consumer confirmed that the application was not the result of identity theft. The lender may establish the credit under this branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number or other reasonable contact method designated in the extended fraud alert.",
+          "rule": "An extended alert includes a telephone number or other reasonable contact method designated by the consumer. The user may establish covered credit after using that designated method to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied. The automated SMS went to a number not designated in the alert. The lender cannot rely on that SMS as the designated contact method. This does not prevent reliance on the separate in-person branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer in person before establishing the covered credit and obtains confirmation that the application is not the result of identity theft.",
+          "rule": "In-person contact is an independent alternative to using the designated contact method. The contact must confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "This branch is satisfied. The in-person contact with the consumer identified in the alerted file and the consumer’s confirmation satisfy the stated alternative. This qualifying in-person contact controls the pre-extension decision.",
+          "missing_information": []
+        },
+        {
+          "test": "The credit is issued under an open-end credit plan.",
+          "rule": "The extended-alert limitation does not cover a new credit plan or extension of credit under an open-end credit plan. 15 U.S.C. § 1681c-1(h)(2)(A)(i), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "This exception is not currently satisfied because the fixed facts state that the new credit is not under an open-end credit plan. The result is therefore governed by the extended-alert contact requirement.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The in-person contact and the designated-contact-method requirements are independent alternatives under the extended-alert rule. Failure of the SMS method does not defeat the separately satisfied in-person alternative.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The open-end-credit exclusion is a separate scope rule. The fixed non-open-end classification keeps the transaction within the extended-alert limitation.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [],
+  "answer_checks": [
+    "State that the lender may establish the credit after the qualifying in-person contact and confirmation.",
+    "Identify the in-person contact, not the SMS to the undesignated number, as the controlling pre-extension event.",
+    "Do not treat the failed designated-number SMS as necessary when the independent in-person alternative is satisfied."
+  ]
+}

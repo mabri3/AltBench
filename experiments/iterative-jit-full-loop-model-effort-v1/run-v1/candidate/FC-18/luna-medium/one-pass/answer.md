@@ -1,0 +1,15 @@
+Product decision: No. The company must not sell, transfer for consideration, or place this debt for collection while the § 605B block remains effective. It must also stop collection activity and prevent refurnishing of the blocked information.
+
+May the company sell the debt for consideration after receiving the identity-theft notice? Under 15 U.S.C. § 1681m(f)(1), no person may sell, transfer for consideration, or place for collection a debt that the person has been notified under § 605B has resulted from identity theft. Section 1681m(f)(2) applies the prohibition to all persons collecting the debt after notification. The company received the notice, and the proposed ordinary sale or third-party placement would occur afterward. Both actions are prohibited. A third-party collector or intermediary cannot be used to avoid the restriction.
+
+Do any statutory exceptions apply? Section 1681m(f)(3) preserves only these listed transactions: (A) repurchase required by the assignee because the debt resulted from identity theft; (B) securitization or pledging a debt portfolio as collateral for borrowing; and (C) transfer resulting from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets. The fixed facts exclude each exception. None permits the proposed ordinary sale or collection placement. Any permitted transfer would not, by itself, remove the separate refurnishing controls.
+
+Required controls:
+- Stop calls, letters, texts, payment demands, settlement offers, and litigation activity.
+- Block sale, assignment, transfer for consideration, and collection placement in all systems and contracts.
+- If a collector, servicer, buyer, or agent already has the account, send an immediate stop-work notice. Require written confirmation that collection and related furnishing have stopped.
+- Suppress the account from furnishing. Under 15 U.S.C. § 1681s-2(a)(6)(A), maintain reasonable procedures to prevent refurnishing information covered by the CRA’s § 605B notification. If the consumer separately submits an identity-theft report to the company at its designated address, § 1681s-2(a)(6)(B) also prohibits furnishing the information unless the company later knows or is informed by the consumer that it is correct.
+- Use a system-level identity-theft-block flag that prevents collection, sale, and furnishing. Preserve the CRA notice, effective-date information, account and transfer records, suppression logs, and communications.
+- Do not treat an informal claim, challenge, or alleged rescission as sufficient to resume activity. Route any asserted decline or rescission to counsel and verify the CRA’s formal action and effective date before changing controls.
+
+Counsel should review any proposed action only after confirming that the block was formally declined or rescinded, or that a specific § 1681m(f)(3) exception applies. Separately assess prior furnishing, collection, and downstream activity for possible FCRA, debt-collection, and state-law exposure; the supplied facts do not establish whether those events occurred.

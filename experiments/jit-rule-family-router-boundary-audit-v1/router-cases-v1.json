@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "scope": "Public seed and neighbor question facts only. No answer, reference answer, required item, guard, or evaluator material is included.",
+  "boundary_rule": "A translator owns one stable actor, initiating event, required legal output, and clock origin. Facts, outcomes, content fields, and exceptions can vary inside that process. A compound question can route to more than one translator.",
+  "legacy_family_sources": [
+    {"legacy_family":"CX-17","seed_id":"CX-17","seed_file":"experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json","neighbor_file":"experiments/cx17-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"FC-13","seed_id":"FC-13","seed_file":"experiments/fc13-derived-neighbor-prompt-loop-v2/input/seed-config-v1.json","neighbor_file":"experiments/fc13-derived-neighbor-prompt-loop-v2/input/questions.json"},
+    {"legacy_family":"FC-17","seed_id":"FC-17","seed_file":"experiments/fc17-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/fc17-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"FC-18","seed_id":"FC-18","seed_file":"experiments/fc18-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/fc18-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"FCRA-AN-01","seed_id":"FCRA-AN-01","seed_file":"experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"RB-02","seed_id":"RB-02","seed_file":"experiments/rb02-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/rb02-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"W1C-COUNTEROFFER","seed_id":"W1C-COUNTEROFFER","seed_file":"experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/input/questions.json"},
+    {"legacy_family":"W1C-DENIAL","seed_id":"W1C-DENIAL","seed_file":"experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json","neighbor_file":"experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/questions.json"}
+  ],
+  "translator_catalog": [
+    {
+      "id": "regb_completed_denial_immediate",
+      "actor": "creditor",
+      "initiating_event": "completed_application_denial",
+      "required_output": "regulation_b_adverse_action_notice_with_immediate_reasons",
+      "clock_origin": "completed_application"
+    },
+    {
+      "id": "regb_completed_denial_reasons_on_request",
+      "actor": "creditor",
+      "initiating_event": "completed_application_denial_reasons_on_request_option",
+      "required_output": "regulation_b_immediate_request_right_and_later_reason_response",
+      "clock_origin": "completed_application_and_consumer_request"
+    },
+    {
+      "id": "regb_existing_account_adverse_action",
+      "actor": "creditor",
+      "initiating_event": "existing_account_adverse_action",
+      "required_output": "regulation_b_existing_account_notice",
+      "clock_origin": "account_action"
+    },
+    {
+      "id": "regb_counteroffer_status",
+      "actor": "creditor",
+      "initiating_event": "counteroffer_made_accepted_or_not_accepted",
+      "required_output": "regulation_b_counteroffer_action_and_notice_path",
+      "clock_origin": "application_completion_counteroffer_and_acceptance_status"
+    },
+    {
+      "id": "regb_incomplete_application",
+      "actor": "creditor",
+      "initiating_event": "incomplete_application",
+      "required_output": "regulation_b_incompleteness_or_adverse_action_notice_path",
+      "clock_origin": "application_receipt"
+    },
+    {
+      "id": "regb_withdrawal",
+      "actor": "creditor",
+      "initiating_event": "application_withdrawn_before_action",
+      "required_output": "regulation_b_no_notice_and_record_path",
+      "clock_origin": "withdrawal"
+    },
+    {
+      "id": "regb_approval",
+      "actor": "creditor",
+      "initiating_event": "application_approved_on_requested_or_program_terms",
+      "required_output": "regulation_b_approval_action_path",
+      "clock_origin": "approval"
+    },
+    {
+      "id": "fcra_credit_adverse_action",
+      "actor": "creditor",
+      "initiating_event": "credit_action_with_consumer_report_causation_test",
+      "required_output": "fcra_section_615a_notice_and_score_disclosure_path",
+      "clock_origin": "adverse_credit_action"
+    },
+    {
+      "id": "fcra_insurance_adverse_action",
+      "actor": "insurer",
+      "initiating_event": "insurance_action_with_consumer_report_causation_test",
+      "required_output": "fcra_section_615a_insurance_notice_path",
+      "clock_origin": "adverse_insurance_action"
+    },
+    {
+      "id": "fcra_employment_report_action",
+      "actor": "employer",
+      "initiating_event": "employment_report_may_cause_adverse_action",
+      "required_output": "fcra_pre_adverse_and_post_adverse_employment_process",
+      "clock_origin": "before_and_after_final_employment_action"
+    },
+    {
+      "id": "fcra_prescreen_offer",
+      "actor": "creditor",
+      "initiating_event": "prescreened_credit_solicitation",
+      "required_output": "fcra_firm_offer_solicitation_and_record_path",
+      "clock_origin": "solicitation_release_and_selection"
+    },
+    {
+      "id": "regv_rbp_closed_end",
+      "actor": "creditor",
+      "initiating_event": "closed_end_credit_priced_with_consumer_report",
+      "required_output": "regulation_v_risk_based_pricing_or_exception_path",
+      "clock_origin": "approval_and_before_consummation"
+    },
+    {
+      "id": "regv_rbp_credit_card",
+      "actor": "card_issuer",
+      "initiating_event": "credit_card_terms_set_with_consumer_report",
+      "required_output": "regulation_v_credit_card_risk_based_pricing_path",
+      "clock_origin": "account_opening_and_before_first_transaction"
+    },
+    {
+      "id": "furnisher_direct_dispute",
+      "actor": "furnisher",
+      "initiating_event": "consumer_direct_dispute_contact",
+      "required_output": "direct_dispute_trigger_investigation_notice_and_correction_path",
+      "clock_origin": "qualifying_direct_dispute_receipt"
+    },
+    {
+      "id": "furnisher_indirect_dispute",
+      "actor": "furnisher",
+      "initiating_event": "consumer_reporting_agency_dispute_notice",
+      "required_output": "indirect_dispute_investigation_and_reporting_path",
+      "clock_origin": "consumer_reporting_agency_notice"
+    },
+    {
+      "id": "fcra_extended_fraud_alert",
+      "actor": "creditor_or_card_issuer",
+      "initiating_event": "credit_request_after_extended_fraud_alert",
+      "required_output": "designated_contact_and_identity_theft_confirmation_control",
+      "clock_origin": "before_credit_establishment_or_account_change"
+    },
+    {
+      "id": "fcra_identity_theft_debt",
+      "actor": "debt_owner_furnisher_or_transferee",
+      "initiating_event": "section_605b_identity_theft_block_notice",
+      "required_output": "debt_transfer_collection_and_refurnishing_path",
+      "clock_origin": "notice_receipt"
+    }
+  ],
+  "question_routes": [
+    {"question_id":"CX-17","legacy_family":"CX-17","role":"seed","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"CX17-N1","legacy_family":"CX-17","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"CX17-N2","legacy_family":"CX-17","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"CX17-N3","legacy_family":"CX-17","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"CX17-N4","legacy_family":"CX-17","role":"heldout_neighbor","translators":["regb_completed_denial_reasons_on_request","fcra_credit_adverse_action"]},
+    {"question_id":"CX17-N5","legacy_family":"CX-17","role":"heldout_neighbor","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+
+    {"question_id":"FC-13","legacy_family":"FC-13","role":"seed","translators":["furnisher_direct_dispute"]},
+    {"question_id":"FC13-N1","legacy_family":"FC-13","role":"adaptive_neighbor","translators":["furnisher_direct_dispute"]},
+    {"question_id":"FC13-N2","legacy_family":"FC-13","role":"adaptive_neighbor","translators":["furnisher_direct_dispute"]},
+    {"question_id":"FC13-N3","legacy_family":"FC-13","role":"adaptive_neighbor","translators":["furnisher_direct_dispute"]},
+    {"question_id":"FC13-N4","legacy_family":"FC-13","role":"heldout_neighbor","translators":["furnisher_indirect_dispute"]},
+    {"question_id":"FC13-N5","legacy_family":"FC-13","role":"heldout_neighbor","translators":["furnisher_direct_dispute"]},
+
+    {"question_id":"FC-17","legacy_family":"FC-17","role":"seed","translators":["fcra_extended_fraud_alert"]},
+    {"question_id":"FC17-N1","legacy_family":"FC-17","role":"adaptive_neighbor","translators":["fcra_extended_fraud_alert"]},
+    {"question_id":"FC17-N2","legacy_family":"FC-17","role":"adaptive_neighbor","translators":["fcra_extended_fraud_alert"]},
+    {"question_id":"FC17-N3","legacy_family":"FC-17","role":"adaptive_neighbor","translators":["fcra_extended_fraud_alert"]},
+    {"question_id":"FC17-N4","legacy_family":"FC-17","role":"heldout_neighbor","translators":["fcra_extended_fraud_alert"]},
+    {"question_id":"FC17-N5","legacy_family":"FC-17","role":"heldout_neighbor","translators":["fcra_extended_fraud_alert"]},
+
+    {"question_id":"FC-18","legacy_family":"FC-18","role":"seed","translators":["fcra_identity_theft_debt"]},
+    {"question_id":"FC18-N1","legacy_family":"FC-18","role":"adaptive_neighbor","translators":["fcra_identity_theft_debt"]},
+    {"question_id":"FC18-N2","legacy_family":"FC-18","role":"adaptive_neighbor","translators":["fcra_identity_theft_debt"]},
+    {"question_id":"FC18-N3","legacy_family":"FC-18","role":"adaptive_neighbor","translators":["fcra_identity_theft_debt"]},
+    {"question_id":"FC18-N4","legacy_family":"FC-18","role":"heldout_neighbor","translators":["fcra_identity_theft_debt"]},
+    {"question_id":"FC18-N5","legacy_family":"FC-18","role":"heldout_neighbor","translators":["fcra_identity_theft_debt"]},
+
+    {"question_id":"FCRA-AN-01","legacy_family":"FCRA-AN-01","role":"seed","translators":["fcra_credit_adverse_action"]},
+    {"question_id":"FCRAAN01-N1","legacy_family":"FCRA-AN-01","role":"adaptive_neighbor","translators":["fcra_insurance_adverse_action"]},
+    {"question_id":"FCRAAN01-N2","legacy_family":"FCRA-AN-01","role":"adaptive_neighbor","translators":["fcra_credit_adverse_action"]},
+    {"question_id":"FCRAAN01-N3","legacy_family":"FCRA-AN-01","role":"adaptive_neighbor","translators":["fcra_credit_adverse_action"]},
+    {"question_id":"FCRAAN01-N4","legacy_family":"FCRA-AN-01","role":"heldout_neighbor","translators":["fcra_employment_report_action"]},
+    {"question_id":"FCRAAN01-N5","legacy_family":"FCRA-AN-01","role":"heldout_neighbor","translators":["fcra_prescreen_offer"]},
+
+    {"question_id":"RB-02","legacy_family":"RB-02","role":"seed","translators":["regb_completed_denial_immediate"]},
+    {"question_id":"RB02-N1","legacy_family":"RB-02","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate"]},
+    {"question_id":"RB02-N2","legacy_family":"RB-02","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate"]},
+    {"question_id":"RB02-N3","legacy_family":"RB-02","role":"adaptive_neighbor","translators":["regb_withdrawal"]},
+    {"question_id":"RB02-N4","legacy_family":"RB-02","role":"heldout_neighbor","translators":["regb_incomplete_application"]},
+    {"question_id":"RB02-N5","legacy_family":"RB-02","role":"heldout_neighbor","translators":["regb_counteroffer_status"]},
+
+    {"question_id":"W1C-COUNTEROFFER","legacy_family":"W1C-COUNTEROFFER","role":"seed","translators":["regb_counteroffer_status","fcra_credit_adverse_action","regv_rbp_closed_end"]},
+    {"question_id":"W1CCOUNTEROFFER-N1","legacy_family":"W1C-COUNTEROFFER","role":"adaptive_neighbor","translators":["regb_counteroffer_status","fcra_credit_adverse_action","regv_rbp_closed_end"]},
+    {"question_id":"W1CCOUNTEROFFER-N2","legacy_family":"W1C-COUNTEROFFER","role":"adaptive_neighbor","translators":["regb_counteroffer_status","fcra_credit_adverse_action","regv_rbp_closed_end"]},
+    {"question_id":"W1CCOUNTEROFFER-N3","legacy_family":"W1C-COUNTEROFFER","role":"adaptive_neighbor","translators":["regb_counteroffer_status","fcra_credit_adverse_action","regv_rbp_closed_end"]},
+    {"question_id":"W1CCOUNTEROFFER-N4","legacy_family":"W1C-COUNTEROFFER","role":"heldout_neighbor","translators":["regb_approval","fcra_credit_adverse_action","regv_rbp_closed_end"]},
+    {"question_id":"W1CCOUNTEROFFER-N5","legacy_family":"W1C-COUNTEROFFER","role":"heldout_neighbor","translators":["regb_approval","fcra_credit_adverse_action","regv_rbp_credit_card"]},
+
+    {"question_id":"W1C-DENIAL","legacy_family":"W1C-DENIAL","role":"seed","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"W1CDENIAL-N1","legacy_family":"W1C-DENIAL","role":"adaptive_neighbor","translators":["regb_existing_account_adverse_action","fcra_credit_adverse_action"]},
+    {"question_id":"W1CDENIAL-N2","legacy_family":"W1C-DENIAL","role":"adaptive_neighbor","translators":["regb_counteroffer_status","fcra_credit_adverse_action"]},
+    {"question_id":"W1CDENIAL-N3","legacy_family":"W1C-DENIAL","role":"adaptive_neighbor","translators":["regb_completed_denial_immediate","fcra_credit_adverse_action"]},
+    {"question_id":"W1CDENIAL-N4","legacy_family":"W1C-DENIAL","role":"heldout_neighbor","translators":["regb_incomplete_application","fcra_credit_adverse_action"]},
+    {"question_id":"W1CDENIAL-N5","legacy_family":"W1C-DENIAL","role":"heldout_neighbor","translators":["regb_approval","fcra_credit_adverse_action","regv_rbp_closed_end"]}
+  ]
+}

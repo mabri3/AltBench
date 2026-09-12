@@ -1,0 +1,7 @@
+Result: Regulation B does not treat this accepted counteroffer as adverse action. No ECOA adverse-action notice is due. Preserve the offer and acceptance as the action-taken record.
+
+Report non-use removes both requested FCRA duties. Section 615(a) applies only when adverse action is based, in whole or part, on a consumer report. Regulation V risk-based pricing also requires the less favorable APR to be based, in whole or part, on the report. Here, verified consumer income alone set the amount and APR. Thus no section 615(a) notice and no risk-based-pricing notice are due. Consummation may proceed tomorrow without those two notices, if the decision audit confirms report and score non-use. See 15 U.S.C. § 1681m(a); 12 C.F.R. §§ 1022.70(a), 1022.72(a), 1022.73(c)(1)(i).
+
+Important separate issue: FCRA section 615(b)(1) likely requires a disclosure of the consumer's right to request the nature of the income information, because the APR increased due to information obtained from the consumer. Check whether the offer communication included it. If not, send it now and preserve delivery proof. The supplied text does not say this late disclosure blocks consummation.
+
+Preserve for 25 months: the application; income and verification source; underwriting policy and rules version; decision inputs, outputs, and manual notes; report and score request/receipt and non-use logs; offer delivery; acceptance; and consummation record. See 12 C.F.R. § 1002.12(b)(1).

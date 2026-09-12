@@ -1,0 +1,84 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor complete cash-flow or bureau review after the applicant withdraws?",
+      "branches": [
+        {
+          "test": "The application is a completed application when the creditor has received all information it regularly obtains and considers, including credit reports and other required information.",
+          "rule": "§ 1002.2(f), locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt: A creditor must exercise reasonable diligence in obtaining information needed to complete the application. Official interpretation 2(f)-6 says the creditor should request third-party information promptly after receiving the application.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F5"
+          ],
+          "assessment": "F1 establishes a completed application. The supplied rule does not state that a creditor must finish every planned evaluation after an applicant expressly withdraws. It also does not require ordering the unrequested bureau report after withdrawal.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must provide notice under § 1002.9 after an express withdrawal.",
+          "rule": "Official interpretation 9-2, locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt: When an applicant expressly withdraws a credit application, the creditor is not required to comply with § 1002.9 notification requirements.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "The withdrawal is expressly initiated by the applicant. The notification exception applies. The supplied sources do not create a separate duty to continue cash-flow or bureau review.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application rule can trigger the ordinary 30-day notification framework, but the express-withdrawal interpretation removes the § 1002.9 notice duty and points instead to record retention.",
+      "source_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03"
+      ]
+    },
+    {
+      "description": "The absence of a bureau report means no bureau-based credit decision or bureau-based reason can be treated as having occurred.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state whether a creditor must complete or abandon particular review stages after an express withdrawal. They establish the withdrawal notification exception and record-retention duty, but not a separate post-withdrawal evaluation duty.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a special product-control format for recording a stopped automated review. The required record categories are stated, but implementation details are not.",
+      "source_ids": [
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that the creditor must complete cash-flow or bureau review when the supplied authorities impose no such post-withdrawal duty.",
+    "Do not state that the creditor must order or use the planned bureau report after withdrawal.",
+    "Treat the express withdrawal as removing the § 1002.9 notification duty, while preserving the separate § 1002.12(b)(3) retention duty.",
+    "Retain a clear notation of the applicant's withdrawal and the action taken: review stopped, no approval, counteroffer, or denial, and no bureau report ordered or used.",
+    "If an external aggregate output is discussed, use a validated method based on what the creditor actually considered. Do not automatically copy the external generator's component inputs into the creditor's own considered inputs."
+  ]
+}

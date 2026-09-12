@@ -1,0 +1,7 @@
+Regulation B: treat this as an approval, not a counteroffer or adverse action. The creditor granted exactly the requested $10,000 and 28.99% APR. No Regulation B adverse-action notice is required on these facts. See 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(1)(i).
+
+FCRA: provide a section 615(a) adverse-action notice. The report-based determination was adverse to the consumer's interests under 15 U.S.C. § 1681a(k)(1)(B)(iv), despite acceptance. Include the action, CRA identity and contact information, the CRA non-decision statement, 60-day free-report and dispute rights, and the used score, range, adverse key factors, score date, and provider. See 15 U.S.C. § 1681m(a).
+
+Regulation V: the general risk-based-pricing notice is excused by § 1022.74(a)(1). The consumer requested one specific APR before report access and received it. The creditor's better pricing for other consumers does not defeat that exception. Section 1022.74(b) is an additional exception if the FCRA notice is provided.
+
+Consummation is not barred by the supplied Regulation V text. As a product control, hold consummation and funding until the complete FCRA notice is delivered or counsel approves a documented no-notice position. Preserve the application, pre-report term-selection timestamps, report and score data, causation trace, comparator analysis, approval and acceptance records, notice rendering and delivery proof, and exception analysis. Retain Regulation B application records for at least 25 months after action notification under § 1002.12(b)(1).

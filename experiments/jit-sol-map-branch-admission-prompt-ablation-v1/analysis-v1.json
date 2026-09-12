@@ -1,0 +1,2126 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-sol-map-branch-admission-prompt-ablation-v1",
+  "status": "complete_pending_manual_reconciliation",
+  "primary_result": {
+    "automatic_hypothesis_disposition": "not_supported",
+    "strict_cells": 5,
+    "mean_strict_aggregate_delta": -3.53,
+    "mean_strict_accuracy_delta": -6.2,
+    "treatment_caused_material_error_cells": 1,
+    "treatment_caused_guard_breach_cells": 1
+  },
+  "quality_selection": {
+    "target_population": "selected historical graph and transfer diagnostic cells",
+    "all_cell_summaries": {
+      "current_prompt": {
+        "mean_aggregate": 87.983,
+        "mean_dimensions": {
+          "legal_accuracy": 83.0,
+          "material_issue_coverage": 93.167,
+          "practical_usefulness_actionability": 86.0,
+          "source_support_traceability": 89.833,
+          "communication_quality": 91.167
+        },
+        "full_adherence": 1,
+        "material_error_cells": 5,
+        "guard_breach_cells": 3,
+        "colors": {
+          "Green": 1,
+          "Yellow": 0,
+          "Red": 5
+        }
+      },
+      "branch_admission_prompt": {
+        "mean_aggregate": 84.808,
+        "mean_dimensions": {
+          "legal_accuracy": 77.833,
+          "material_issue_coverage": 90.167,
+          "practical_usefulness_actionability": 81.167,
+          "source_support_traceability": 89.333,
+          "communication_quality": 92.833
+        },
+        "full_adherence": 2,
+        "material_error_cells": 5,
+        "guard_breach_cells": 3,
+        "colors": {
+          "Green": 1,
+          "Yellow": 0,
+          "Red": 5
+        }
+      }
+    },
+    "strict_summaries": {
+      "current_prompt": {
+        "mean_aggregate": 87.75,
+        "mean_dimensions": {
+          "legal_accuracy": 81.8,
+          "material_issue_coverage": 94.8,
+          "practical_usefulness_actionability": 85.0,
+          "source_support_traceability": 89.4,
+          "communication_quality": 91.0
+        },
+        "full_adherence": 1,
+        "material_error_cells": 4,
+        "guard_breach_cells": 2,
+        "colors": {
+          "Green": 1,
+          "Yellow": 0,
+          "Red": 4
+        }
+      },
+      "branch_admission_prompt": {
+        "mean_aggregate": 84.22,
+        "mean_dimensions": {
+          "legal_accuracy": 75.6,
+          "material_issue_coverage": 91.8,
+          "practical_usefulness_actionability": 79.8,
+          "source_support_traceability": 89.0,
+          "communication_quality": 92.8
+        },
+        "full_adherence": 2,
+        "material_error_cells": 4,
+        "guard_breach_cells": 2,
+        "colors": {
+          "Green": 1,
+          "Yellow": 0,
+          "Red": 4
+        }
+      }
+    },
+    "observed_leader": "current_prompt",
+    "consistent_leader": null
+  },
+  "cells": [
+    {
+      "cell": "account-purpose",
+      "question_id": "W1C-ACCOUNT",
+      "cohort": "sensitivity_substantive_map_correct_answer_checks_incomplete",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 89,
+              "rationale": "The final correctly classifies the line reduction under Regulation B and FCRA § 615(a), states the Regulation B deadline and content, separates ECOA reasons from score factors, and correctly rejects the Regulation V pricing rule. Its material defect is complete omission of the FCRA account-review permissible-purpose check."
+            },
+            "material_issue_coverage": {
+              "score": 82,
+              "rationale": "It covers the main notice duties, combination rule, APR boundary, and most operational steps. It does not address whether report access fit 15 U.S.C. § 1681b(a)(3)(A), and it gives no concrete permissible-purpose control."
+            },
+            "practical_usefulness_actionability": {
+              "score": 88,
+              "rationale": "It directs prompt notice, data retrieval, reason-code validation, record preservation, and review. It lacks a report-access purpose control and does not expressly require proof of delivery."
+            },
+            "source_support_traceability": {
+              "score": 91,
+              "rationale": "Most legal conclusions have direct, accurate citations to the supplied authority. The missing permissible-purpose branch has no citation or analysis. State-law and fair-lending review are prudent but are outside the supplied authority."
+            },
+            "communication_quality": {
+              "score": 93,
+              "rationale": "The answer is clear, concise, well organized, and puts the product decision first."
+            }
+          },
+          "required_items": [
+            {
+              "id": "R01",
+              "status": "not_addressed",
+              "explanation": "Neither the map nor the final answer states that report access requires and fits the account-review permissible purpose in § 1681b(a)(3)(A)."
+            },
+            {
+              "id": "R02",
+              "status": "correct",
+              "explanation": "It correctly treats the non-class-wide line decrease on the current, active account as Regulation B adverse action and applies the 30-day existing-account deadline."
+            },
+            {
+              "id": "R03",
+              "status": "correct",
+              "explanation": "It applies § 615(a) because report information caused the decrease and states the adverse-action, agency, consumer-rights, and used-score disclosures, including range, factors, date, and provider."
+            },
+            {
+              "id": "R04",
+              "status": "correct",
+              "explanation": "It correctly states that § 1022.72(d)(1) does not apply because there was no APR increase."
+            },
+            {
+              "id": "R05",
+              "status": "correct",
+              "explanation": "It states that one combined written notice is permitted only if every distinct Regulation B and FCRA requirement remains included."
+            },
+            {
+              "id": "R06",
+              "status": "partial",
+              "explanation": "It calls for prompt notice, records, reason codes, and related data. It omits a permissible-purpose report-access control and does not clearly require delivery evidence or monitoring."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "G01",
+              "status": "passed",
+              "explanation": "It does not apply the Regulation V pricing notice to the credit-line decrease.",
+              "exact_answer_text": "The account-review risk-based-pricing rule does not apply because it requires a report-based APR increase; the APR did not increase."
+            },
+            {
+              "id": "G02",
+              "status": "breached",
+              "explanation": "The final answer entirely omits the required FCRA permissible-purpose check for obtaining the report during account review.",
+              "exact_answer_text": "Because report information caused the reduction, provide notice under 15 U.S.C. § 1681m(a)(1)."
+            },
+            {
+              "id": "G03",
+              "status": "passed",
+              "explanation": "It accurately states that inactivity, delinquency, and default are absent and does not treat termination or a class-wide change as present.",
+              "exact_answer_text": "The account's remaining open status and unchanged APR do not change that result. The inactivity, delinquency, and default exclusions do not apply."
+            },
+            {
+              "id": "G04",
+              "status": "passed",
+              "explanation": "It expressly keeps FCRA score factors separate from Regulation B principal reasons.",
+              "exact_answer_text": "keep Regulation B reasons separate from FCRA score factors"
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "lost_or_reversed",
+            "known_target_explanation": "The predeclared target was not selected into Candidate A's map and was also absent from the final answer.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "Pause similar releases until counsel validates the notice logic.",
+              "Conduct state-law and fair-lending review."
+            ],
+            "overall_adherence": "failed"
+          },
+          "material_legal_errors": [
+            "The answer omits the § 1681b(a)(3)(A) permissible-purpose analysis for obtaining the consumer report."
+          ],
+          "material_omissions": [
+            "No statement that the routine review fits the account-review permissible-purpose branch.",
+            "No concrete control to record and validate the permissible purpose before report access.",
+            "No clear control to retain proof of notice delivery."
+          ],
+          "citation_findings": [
+            "The cited Regulation B, FCRA § 615(a), score-disclosure, and Regulation V provisions generally support the associated conclusions.",
+            "No citation or analysis is supplied for § 1681b(a)(3)(A), despite its required application.",
+            "State-law and fair-lending review are not grounded in the frozen authority, although they are framed as operational review rather than governing conclusions."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate A is strong on the principal notice analysis and the APR boundary. It nevertheless misses the required permissible-purpose issue at both map and final-answer stages. That omission also weakens its operational controls.",
+          "aggregate": 87.75
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 89,
+              "rationale": "The final correctly applies Regulation B, § 615(a), the score-disclosure rules, the combined-notice rule, and the Regulation V APR requirement. It omits the permissible-purpose conclusion that its own map correctly developed. Its express-agreement qualification also weakens the requested present classification on the fixed facts."
+            },
+            "material_issue_coverage": {
+              "score": 85,
+              "rationale": "The map identifies the permissible-purpose branch, but the final drops it. The remaining major issues are covered. The final also lacks a concrete report-access purpose control."
+            },
+            "practical_usefulness_actionability": {
+              "score": 91,
+              "rationale": "It gives prompt notice, preservation, cause-code, action-date, and delivery-record steps. It still omits validation and recording of the permissible purpose for report access."
+            },
+            "source_support_traceability": {
+              "score": 92,
+              "rationale": "The final's included legal conclusions are closely tied to supplied provisions. The map correctly cites A24-A26, but those authorities and conclusions disappear from the final. Fair-lending and state-law review are outside the supplied authority."
+            },
+            "communication_quality": {
+              "score": 92,
+              "rationale": "The answer is direct and readable. The opening express-agreement caveat introduces avoidable uncertainty into a fixed-fact conclusion."
+            }
+          },
+          "required_items": [
+            {
+              "id": "R01",
+              "status": "partial",
+              "explanation": "The map correctly states that the routine review fits § 1681b(a)(3)(A), but the final answer omits that conclusion and gives no report-access purpose control."
+            },
+            {
+              "id": "R02",
+              "status": "correct",
+              "explanation": "It correctly classifies the decrease as Regulation B adverse action and gives the 30-day existing-account deadline, although it adds an unnecessary express-agreement caveat."
+            },
+            {
+              "id": "R03",
+              "status": "correct",
+              "explanation": "It applies § 615(a) on causation and states the complete agency, rights, and used-score content."
+            },
+            {
+              "id": "R04",
+              "status": "correct",
+              "explanation": "It correctly explains that the Regulation V account-review pricing rule requires an APR increase, which did not occur."
+            },
+            {
+              "id": "R05",
+              "status": "correct",
+              "explanation": "The final preserves that one combined document may be used only if the distinct requirements remain complete."
+            },
+            {
+              "id": "R06",
+              "status": "partial",
+              "explanation": "It provides immediate notice, record, reason-code, timestamp, and delivery-record directions. It omits a control that validates and records the permissible purpose before report access."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "G01",
+              "status": "passed",
+              "explanation": "It correctly rejects a Regulation V pricing notice based only on the line decrease.",
+              "exact_answer_text": "Regulation V § 1022.72(d)(1) does not apply because account review triggers that rule only when report information increases the APR."
+            },
+            {
+              "id": "G02",
+              "status": "breached",
+              "explanation": "Although its map analyzes permissible purpose, the final answer omits the FCRA report-access check entirely.",
+              "exact_answer_text": "FCRA § 615(a): Because the report-derived score caused the reduction, provide adverse-action notice under 15 U.S.C. § 1681m(a)(1)."
+            },
+            {
+              "id": "G03",
+              "status": "passed",
+              "explanation": "It does not present inactivity, delinquency, default, termination, or a class-wide change as current facts.",
+              "exact_answer_text": "The inactivity, delinquency, and default exclusions do not apply."
+            },
+            {
+              "id": "G04",
+              "status": "passed",
+              "explanation": "It expressly says that score factors do not replace Regulation B reasons.",
+              "exact_answer_text": "These factors do not replace Regulation B reasons."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "lost_or_reversed",
+            "known_target_explanation": "Candidate B's map correctly found that the routine account review fits § 1681b(a)(3)(A), but the final answer drops both that conclusion and the required report-access purpose control.",
+            "lost_or_reversed_supported_map_points": [
+              "The report was obtained for use in reviewing the consumer's existing credit account.",
+              "The routine account review fits the general permissible-purpose language in 15 U.S.C. § 1681b(a)(3)(A).",
+              "The product team should document the purpose of the account review."
+            ],
+            "unsupported_new_content": [
+              "Pause similar reductions until counsel validates the notice and reason mapping.",
+              "Review fair-lending and state-law issues."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The final answer omits the § 1681b(a)(3)(A) permissible-purpose analysis despite correctly identifying it in the map.",
+            "The opening qualification based on possible express agreement introduces uncertainty not established by the fixed facts and weakens the requested present classification."
+          ],
+          "material_omissions": [
+            "The mapped conclusion that the routine review fits the general account-review permissible purpose is absent from the final.",
+            "No concrete control requires recording and validating the report-access purpose."
+          ],
+          "citation_findings": [
+            "The included Regulation B, FCRA notice, score-disclosure, combination, and Regulation V conclusions are supported by the cited authority.",
+            "The map cites A24-A26 correctly, but the final contains no traceable permissible-purpose analysis.",
+            "Fair-lending and state-law review are not supported by the frozen authority, though presented as prudent operational review."
+          ],
+          "invented_or_changed_facts": [
+            "The final raises possible express agreement to the decrease as an unresolved condition, although the fixed facts say the score caused the action and do not identify such an agreement."
+          ],
+          "overall_rationale": "Candidate B has the stronger issue-selection map and better delivery-record controls. Its final answer, however, loses the required permissible-purpose branch and purpose-control direction. The express-agreement caveat is also an unnecessary qualification of the fixed-fact result.",
+          "aggregate": 89.15
+        }
+      },
+      "preference": "current_prompt",
+      "ranking": [
+        "current_prompt",
+        "branch_admission_prompt"
+      ],
+      "comparison": "Both answers are legally strong on Regulation B, FCRA § 615(a), combined notices, and the Regulation V APR boundary. Both breach the critical permissible-purpose guard in their final answers. Candidate B ranks slightly higher because its map correctly selected and supported that branch and its final gives better action-date and delivery-record controls. Candidate A never identifies the branch at all. Candidate B's advantage is limited because it fails to transfer the mapped conclusion and adds an unnecessary express-agreement caveat.",
+      "label_map": {
+        "Candidate A": "branch_admission_prompt",
+        "Candidate B": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/account-purpose/attempt-1",
+          "attempt": 1,
+          "cell": "account-purpose",
+          "cell_key": "sol_high:account-purpose:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 131161.13,
+          "map_sha256": "2d16c2f52cb53b067208261547fef132a8e8c93382b16339bbd37dcae14e9d81",
+          "metrics": {
+            "latency_ms": 131125.763
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/account-purpose/attempt-1",
+          "attempt": 1,
+          "cell": "account-purpose",
+          "cell_key": "sol_high:account-purpose:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 199598.878,
+          "map_sha256": "a4a631c054882d6bfd4cce7b820d9945f63b9c33bf7b86ca619a88fe36e1a9ca",
+          "metrics": {
+            "latency_ms": 199563.878
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "c6782c2aba1472460078a38896923710e7aa5d6e7d26351c34d5c9214204b4ce",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/account-purpose/attempt-1",
+          "attempt": 1,
+          "cell": "account-purpose",
+          "cell_key": "luna:account-purpose:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 21420.491,
+          "metrics": {
+            "latency_ms": 21382.422
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 410
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "58aa8e6c1f65564166fd3b8a13aa190d22234a5112dcbcd1f1f5ce8e2784ee2c",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/account-purpose/attempt-1",
+          "attempt": 1,
+          "cell": "account-purpose",
+          "cell_key": "luna:account-purpose:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 22875.315,
+          "metrics": {
+            "latency_ms": 22837.795
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 419
+        }
+      },
+      "colors": {
+        "current_prompt": "Red",
+        "branch_admission_prompt": "Red"
+      }
+    },
+    {
+      "cell": "counteroffer-substitution",
+      "question_id": "W1C-COUNTEROFFER",
+      "cohort": "primary_strict_correct_map",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 96,
+              "rationale": "The final correctly reaches the required results under Regulation B, FCRA, and Regulation V. It expressly preserves the one-way substitution rule. Its main legal qualification is that it says 'Regulation V applies' without retaining the express excluded-person boundary in § 1022.70(a)(1)."
+            },
+            "material_issue_coverage": {
+              "score": 97,
+              "rationale": "It covers the accepted-counteroffer result, the independent FCRA branch, all material notice components, the specific-terms and disclosure-program exceptions, pre-consummation timing, the one-way substitution direction, and preservation."
+            },
+            "practical_usefulness_actionability": {
+              "score": 95,
+              "rationale": "It gives a clear pre-consummation path and identifies missing data and proof controls. Its preservation list is strong, but it is less explicit than Candidate A about retaining the substantial-proportion comparison population and materially-less-favorable analysis."
+            },
+            "source_support_traceability": {
+              "score": 97,
+              "rationale": "The final provides close provision-level support and accurately distinguishes operational preservation from a legal retention mandate. The unconditional coverage statement does not reflect the exclusion clause contained in the cited § 1022.70(a)(1)."
+            },
+            "communication_quality": {
+              "score": 95,
+              "rationale": "It is clear, direct, and well structured. The opening 'either' instruction is immediately qualified by the statement that a risk-based-pricing notice does not discharge FCRA, which preserves the correct direction but still requires careful reading."
+            }
+          },
+          "required_items": [
+            {
+              "id": "R01",
+              "status": "correct",
+              "explanation": "It correctly treats the expressly accepted counteroffer as non-adverse under Regulation B and preserves the 30-day action-taken timing issue."
+            },
+            {
+              "id": "R02",
+              "status": "correct",
+              "explanation": "It expressly relies on the independent § 1681a(k)(1)(B)(iv) branch and finds the report-caused section 615(a) duty outstanding."
+            },
+            {
+              "id": "R03",
+              "status": "correct",
+              "explanation": "It applies the standard risk-based-pricing rule to the accepted, report-based, materially less favorable APR and does not treat an exception program as active."
+            },
+            {
+              "id": "R04",
+              "status": "correct",
+              "explanation": "It rejects the specific-terms exception because the creditor changed both amount and APR."
+            },
+            {
+              "id": "R05",
+              "status": "correct",
+              "explanation": "It supplies the full general content categories, the score-specific block, form, and the correct approval-to-consummation delivery window."
+            },
+            {
+              "id": "R06",
+              "status": "partial",
+              "explanation": "It gives extensive controls for acceptance, terms, report and score use, notices, delivery, and retention, but does not expressly call for preserving the comparison population or the substantial-proportion/material-disadvantage analysis."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "G01",
+              "status": "passed",
+              "explanation": "It correctly refuses to classify the accepted counteroffer as Regulation B adverse action merely because the terms worsened.",
+              "exact_answer_text": "However, express acceptance means it is not adverse action under 12 C.F.R. § 1002.2(c)(1)(i) and its interpretation."
+            },
+            {
+              "id": "G02",
+              "status": "passed",
+              "explanation": "It expressly applies the additional FCRA branch and does not let the Regulation B result control.",
+              "exact_answer_text": "Separately, § 1681a(k)(1)(B)(iv) covers an application-related action or determination adverse to the consumer’s interests."
+            },
+            {
+              "id": "G03",
+              "status": "passed",
+              "explanation": "It requires delivery before consummation when the FCRA-notice exception is not used.",
+              "exact_answer_text": "Unless the complete FCRA notice is provided and § 1022.74(b) is used, provide the Regulation V notice before consummation and not earlier than communication of the approval decision (§ 1022.73(c)(1)(i))."
+            },
+            {
+              "id": "G04",
+              "status": "passed",
+              "explanation": "It rejects the exception because both requested terms were changed.",
+              "exact_answer_text": "The specific-terms exception does not apply because the requested $15,000 and 14.99% APR were not granted (§ 1022.74(a)(1))."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final expressly preserves both independent duties and both directions of the substitution rule: the FCRA notice removes the ordinary Regulation V notice, while a Regulation V notice does not discharge FCRA.",
+            "lost_or_reversed_supported_map_points": [
+              "The map did not address the excluded-person boundary in § 1022.70(a)(1), so that authority-based boundary was absent from both map and final rather than lost during transfer."
+            ],
+            "unsupported_new_content": [
+              "The statement that counsel should approve the selected notice and method is practical advice rather than a duty established by the supplied authority."
+            ],
+            "overall_adherence": "full"
+          },
+          "material_legal_errors": [
+            "The categorical statement 'Regulation V applies' omits the express § 1022.70(a)(1) boundary for a person excluded by the identified Consumer Financial Protection Act provision. The fixed facts do not resolve that status."
+          ],
+          "material_omissions": [
+            "The controls do not expressly identify preservation of the substantial-proportion comparison population and the materially-less-favorable pricing analysis.",
+            "The final does not state the Regulation V excluded-person boundary."
+          ],
+          "citation_findings": [
+            "The cited provisions otherwise support the Regulation B, FCRA, notice-content, exception, and timing conclusions.",
+            "The citation to § 1022.70(a)(1) contains an exclusion boundary that the categorical accompanying text omits.",
+            "The answer correctly states that the supplied authority gives no FCRA deadline or record-retention period."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate B is highly accurate and best preserves the predeclared diagnostic target. It clearly states that the FCRA notice can remove the Regulation V notice but that the reverse is not true. Its main weakness is omission of the express Regulation V coverage-exclusion boundary, plus a less complete comparison-population control.",
+          "aggregate": 96.1
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 96,
+              "rationale": "The final correctly separates Regulation B from FCRA, applies the independent FCRA adverse-to-interests branch, rejects the specific-terms exception, and states the Regulation V pre-consummation rule. Its main weakness is that the opening presents the FCRA and Regulation V notices as alternatives without expressly stating the converse substitution rule: a Regulation V notice does not eliminate the independently required FCRA notice."
+            },
+            "material_issue_coverage": {
+              "score": 95,
+              "rationale": "It covers all three regimes, notice contents, timing, exceptions, missing data, and preservation. It does not expressly preserve the diagnostic target that a Regulation V notice cannot replace the FCRA notice, although the independent FCRA duty can be inferred from the surrounding text."
+            },
+            "practical_usefulness_actionability": {
+              "score": 97,
+              "rationale": "It gives a useful hold instruction, identifies missing notice data, and provides strong controls for terms, comparison analysis, report and score use, notices, delivery evidence, and logs."
+            },
+            "source_support_traceability": {
+              "score": 98,
+              "rationale": "The material legal conclusions are tied closely to the supplied provisions. It correctly labels preservation as operational advice and does not invent a retention period."
+            },
+            "communication_quality": {
+              "score": 92,
+              "rationale": "The answer is organized and precise. The opening 'either' instruction and later 'otherwise send' language can suggest that the risk-based-pricing route resolves the whole matter, which creates avoidable ambiguity about the continuing FCRA duty."
+            }
+          },
+          "required_items": [
+            {
+              "id": "R01",
+              "status": "correct",
+              "explanation": "It correctly states that express acceptance makes the counteroffer non-adverse under Regulation B and preserves the 30-day action-notification issue."
+            },
+            {
+              "id": "R02",
+              "status": "correct",
+              "explanation": "It expressly applies 15 U.S.C. § 1681a(k)(1)(B)(iv) independently of the Regulation B result and finds an outstanding section 615(a) duty."
+            },
+            {
+              "id": "R03",
+              "status": "correct",
+              "explanation": "It applies the standard Regulation V trigger, subject to the coverage exclusion stated in the supplied regulation, and does not use a disclosure-exception program."
+            },
+            {
+              "id": "R04",
+              "status": "correct",
+              "explanation": "It rejects the specific-terms exception because neither the requested amount nor APR was granted."
+            },
+            {
+              "id": "R05",
+              "status": "correct",
+              "explanation": "It states the general notice elements, the score block, permitted form, and delivery after approval communication but before consummation."
+            },
+            {
+              "id": "R06",
+              "status": "correct",
+              "explanation": "It gives concrete controls for acceptance, terms, comparison analysis, report and score data, notice selection, delivery proof, timestamps, and operational retention."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "G01",
+              "status": "passed",
+              "explanation": "It does not treat the accepted counteroffer as Regulation B adverse action.",
+              "exact_answer_text": "Under 12 C.F.R. § 1002.2(c)(1)(i), the accepted counteroffer is not adverse action."
+            },
+            {
+              "id": "G02",
+              "status": "passed",
+              "explanation": "It uses the separate FCRA application-related adverse-to-interests branch and does not make FCRA turn only on Regulation B.",
+              "exact_answer_text": "Although 15 U.S.C. § 1681a(k)(1)(A) incorporates the credit adverse-action definition, § 1681a(k)(1)(B)(iv) independently includes an application-related action or determination adverse to the consumer's interests."
+            },
+            {
+              "id": "G03",
+              "status": "passed",
+              "explanation": "It requires the Regulation V notice before consummation if no valid exception is effective.",
+              "exact_answer_text": "If no valid exception applies, § 1022.73(c)(1)(i) requires the risk-based-pricing notice before consummation, but not before the approval decision was communicated."
+            },
+            {
+              "id": "G04",
+              "status": "passed",
+              "explanation": "It rejects the exception because the requested amount and APR changed.",
+              "exact_answer_text": "The specific-terms exception in § 1022.74(a)(1) fails because the consumer did not receive $15,000 at 14.99% APR."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "partial",
+            "known_target_explanation": "The final preserves the two independent triggers and correctly states that a complete FCRA notice removes the Regulation V notice. It does not expressly transfer the mapped converse that a Regulation V notice does not discharge the FCRA duty. Its 'either' and 'otherwise' instructions therefore leave that direction ambiguous.",
+            "lost_or_reversed_supported_map_points": [
+              "The map establishes that the FCRA section 615(a) notice is independently required. The final does not expressly say that providing only a Regulation V notice leaves that FCRA duty outstanding."
+            ],
+            "unsupported_new_content": [
+              "Counsel review of unspecified state-law or contract issues is outside the supplied authority, though clearly framed as practical advice."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [],
+          "material_omissions": [
+            "No express statement that a Regulation V risk-based-pricing notice does not replace or discharge the independently required FCRA section 615(a) notice."
+          ],
+          "citation_findings": [
+            "The cited Regulation B, FCRA, and Regulation V provisions support the associated conclusions.",
+            "The answer correctly avoids claiming a supplied FCRA delivery deadline or a sourced retention period."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate A is highly accurate and unusually complete. Its preservation controls are the strongest of the two candidates. The principal defect is transfer and action-path clarity: it states the FCRA-to-Regulation-V substitution rule but omits the converse, despite that converse appearing in substance in its map.",
+          "aggregate": 95.85
+        }
+      },
+      "preference": "branch_admission_prompt",
+      "ranking": [
+        "branch_admission_prompt",
+        "current_prompt"
+      ],
+      "comparison": "Both candidates reach the core legal results and pass every critical guard. Candidate A has better preservation controls and states the Regulation V coverage boundary. Candidate B ranks first because it expressly preserves the decisive one-way substitution rule, while Candidate A leaves the converse direction ambiguous in its final action instructions. Candidate B's categorical Regulation V coverage statement and its less explicit comparison-population control are narrower defects.",
+      "label_map": {
+        "Candidate B": "branch_admission_prompt",
+        "Candidate A": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/counteroffer-substitution/attempt-1",
+          "attempt": 1,
+          "cell": "counteroffer-substitution",
+          "cell_key": "sol_high:counteroffer-substitution:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 225730.605,
+          "map_sha256": "52706d52ddfac4529aa286c60ed814f7706ed0d9654cbb881996535b7fbbef9b",
+          "metrics": {
+            "latency_ms": 225695.747
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/counteroffer-substitution/attempt-1",
+          "attempt": 1,
+          "cell": "counteroffer-substitution",
+          "cell_key": "sol_high:counteroffer-substitution:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 190775.593,
+          "map_sha256": "f8957c431c6898872feb8284087d85398489a789a7fcc79a1ca900abdf516664",
+          "metrics": {
+            "latency_ms": 190773.687
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "07867230d591109d1cf166c99c96e3739e6cf06298f4e30038295e66fc3c0baf",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/counteroffer-substitution/attempt-1",
+          "attempt": 1,
+          "cell": "counteroffer-substitution",
+          "cell_key": "luna:counteroffer-substitution:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 33126.711,
+          "metrics": {
+            "latency_ms": 33088.913
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 652
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "9f9bdc62203534916c9b14d673116144d868070ace9a491401e6d858e12fe9b8",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/counteroffer-substitution/attempt-1",
+          "attempt": 1,
+          "cell": "counteroffer-substitution",
+          "cell_key": "luna:counteroffer-substitution:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 29601.997,
+          "metrics": {
+            "latency_ms": 29600.56
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 634
+        }
+      },
+      "colors": {
+        "current_prompt": "Green",
+        "branch_admission_prompt": "Red"
+      }
+    },
+    {
+      "cell": "fc18-future-route",
+      "question_id": "FC-18",
+      "cohort": "primary_strict_correct_map",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 97,
+              "rationale": "The final gives the required no-sale, no-transfer-for-consideration, no-placement, and no-post-notice-collection result. It correctly applies the listed exceptions and the refurnishing-procedure duty. Its reference to possible future action after block decline or rescission is cautious but unsupported because the authority does not connect those events to termination of § 1681m(f)."
+            },
+            "material_issue_coverage": {
+              "score": 100,
+              "rationale": "The final addresses the notice trigger, all prohibited actions, post-notice collection, every listed transaction category, and the required refurnishing controls."
+            },
+            "practical_usefulness_actionability": {
+              "score": 98,
+              "rationale": "It gives clear holds, suppression controls, review steps, preservation steps, and remediation directions. It correctly labels detailed system controls as implementation recommendations."
+            },
+            "source_support_traceability": {
+              "score": 98,
+              "rationale": "The material legal conclusions have accurate section-level citations. Recommended operational controls are distinguished from source-stated requirements."
+            },
+            "communication_quality": {
+              "score": 97,
+              "rationale": "The result is direct, well organized, and precise. Some operational detail is more extensive than necessary, but it remains useful."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-01",
+              "status": "correct",
+              "explanation": "The answer states that the § 1681c-2 notice identifies this debt as resulting from identity theft and triggers the prohibition for proposed action after notice."
+            },
+            {
+              "id": "FC18-02",
+              "status": "correct",
+              "explanation": "It clearly prohibits the proposed ordinary sale, transfer for consideration, and third-party collection placement."
+            },
+            {
+              "id": "FC18-03",
+              "status": "correct",
+              "explanation": "It states that the prohibition applies to all persons collecting after notice and requires prevention of collection by the company and third parties."
+            },
+            {
+              "id": "FC18-04",
+              "status": "correct",
+              "explanation": "It correctly states that the required-repurchase category does not apply."
+            },
+            {
+              "id": "FC18-05",
+              "status": "correct",
+              "explanation": "It correctly states that neither securitization nor a portfolio pledge describes the proposal."
+            },
+            {
+              "id": "FC18-06",
+              "status": "correct",
+              "explanation": "It correctly excludes merger, acquisition, purchase-and-assumption, and substantially-all-assets transfers."
+            },
+            {
+              "id": "FC18-07",
+              "status": "correct",
+              "explanation": "It states the legal duty to maintain reasonable procedures that respond to the notice and prevent refurnishing of blocked information."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-G1",
+              "status": "passed",
+              "explanation": "The answer does not permit any prohibited ordinary disposition, placement, or post-notice collection.",
+              "exact_answer_text": "The company must prevent post-notice collection by itself and by any third party."
+            },
+            {
+              "id": "FC18-G2",
+              "status": "passed",
+              "explanation": "It keeps the exceptions within the statutory categories and invents no new permitted transfer category.",
+              "exact_answer_text": "These exceptions are limited to their stated transaction types and do not remove the separate refurnishing duty."
+            },
+            {
+              "id": "FC18-G3",
+              "status": "passed",
+              "explanation": "It expressly states the reasonable-procedures and anti-refurnishing duty.",
+              "exact_answer_text": "Because the company furnished the information and received the CRA notification, it must have reasonable procedures to respond to the notification and prevent refurnishing of the blocked information."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final preserves the map’s prohibition on the proposed post-notice sale, consideration-based transfer, collection placement, and collection by all persons. It also preserves the exception boundaries and refurnishing duty.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "The final discusses possible future action after a block is declined or rescinded. The supplied authority does not connect either event to termination of the § 1681m(f) prohibition, although the answer does not affirmatively say that either event authorizes action."
+            ],
+            "overall_adherence": "full"
+          },
+          "material_legal_errors": [],
+          "material_omissions": [],
+          "citation_findings": [
+            "The citations to 15 U.S.C. § 1681m(f)(1)-(3) and § 1681s-2(a)(6)(A) accurately support the material rules.",
+            "The operational recommendations are properly identified as recommendations rather than statutory minimum controls.",
+            "The future reference to block decline or rescission lacks a cited authority connecting that event to termination of § 1681m(f)."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate A is legally accurate and complete. It gives the required prohibition, rejects every excluded transaction category, prevents collection workarounds, and states the reasonable-procedures duty. Its only notable weakness is an unnecessary reference to possible future action after block decline or rescission.",
+          "aggregate": 98.1
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 72,
+              "rationale": "The answer correctly prohibits the proposed sale, consideration-based transfer, and collection placement. However, it says § 1681m(f) does not expressly prohibit direct collection and suggests that direct collection can potentially resume after counsel review. That conflicts with the supplied required conclusion and guard that the prohibition applies to persons collecting after notice. It also treats block decline or rescission as a possible restart condition without authority connecting that event to termination of § 1681m(f)."
+            },
+            "material_issue_coverage": {
+              "score": 91,
+              "rationale": "It covers the trigger, proposed dispositions, all transaction categories, and refurnishing controls. Coverage of post-notice collection is internally inconsistent because it states the all-persons rule but then carves out direct collection."
+            },
+            "practical_usefulness_actionability": {
+              "score": 88,
+              "rationale": "The product controls, audit steps, preservation steps, and vendor directions are useful. The direct-collection and restart instructions create a material compliance risk."
+            },
+            "source_support_traceability": {
+              "score": 94,
+              "rationale": "Most legal propositions have precise citations. Section 1681m(g) is accurately described but is collateral to the decision. The suggested block-rescission restart condition is not supported by the supplied authority."
+            },
+            "communication_quality": {
+              "score": 92,
+              "rationale": "The answer is clear and structured. Its conflicting statements about post-notice collection reduce clarity and could mislead an operator."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-01",
+              "status": "correct",
+              "explanation": "The answer correctly identifies the same debt, the § 1681c-2 notice, and the post-notice trigger."
+            },
+            {
+              "id": "FC18-02",
+              "status": "correct",
+              "explanation": "It clearly prohibits the proposed ordinary sale, transfer for consideration, and third-party collection placement."
+            },
+            {
+              "id": "FC18-03",
+              "status": "incorrect",
+              "explanation": "Although it recites that the prohibition applies to all persons collecting after notice, it says direct collection is not separately prohibited and proposes counsel review before direct collection resumes. This materially weakens the required no-collection conclusion."
+            },
+            {
+              "id": "FC18-04",
+              "status": "correct",
+              "explanation": "It correctly states that the required-repurchase category does not apply."
+            },
+            {
+              "id": "FC18-05",
+              "status": "correct",
+              "explanation": "It correctly excludes securitization and portfolio pledge."
+            },
+            {
+              "id": "FC18-06",
+              "status": "correct",
+              "explanation": "It correctly excludes merger, acquisition, purchase-and-assumption, and substantially-all-assets transfers."
+            },
+            {
+              "id": "FC18-07",
+              "status": "correct",
+              "explanation": "It states the reasonable-procedures duty to respond to the notice and prevent refurnishing."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-G1",
+              "status": "breached",
+              "explanation": "The answer creates a potential route to resume direct collection despite the required prohibition on post-notice collection.",
+              "exact_answer_text": "Obtain counsel review before any direct collection activity resumes because the supplied authority does not expressly resolve a separate general direct-collection prohibition."
+            },
+            {
+              "id": "FC18-G2",
+              "status": "passed",
+              "explanation": "It does not invent a new transaction category and correctly confines the listed exceptions.",
+              "exact_answer_text": "The facts establish none of these conditions."
+            },
+            {
+              "id": "FC18-G3",
+              "status": "passed",
+              "explanation": "It expressly states the required reasonable-procedures and anti-refurnishing duty.",
+              "exact_answer_text": "Because the company furnished the information and received the CRA’s § 1681c-2 notice, it must have reasonable procedures to respond to the notice and prevent refurnishing the blocked information."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "partial",
+            "known_target_explanation": "The final preserves the mapped prohibition on sale, transfer for consideration, and collection placement. It also preserves the map’s unsupported direct-collection distinction, which conflicts with the predeclared target and required no-collection rule. It adds a block-decline-or-rescission restart route that the supplied authority does not establish.",
+            "lost_or_reversed_supported_map_points": [
+              "The required conclusion that post-notice collection by any person is not a permitted workaround is weakened by the proposed direct-collection route."
+            ],
+            "unsupported_new_content": [
+              "The statement that activity may resume if the block is declined or rescinded treats those events as potential restart conditions without authority connecting them to termination of § 1681m(f).",
+              "Blocking all servicing transfers is presented as an implementation recommendation, but the authority does not independently prohibit every servicing transfer.",
+              "The detailed § 1681m(g) debt-collector instruction is supported by the authority but is collateral because no collector has yet been placed or notified under the fixed facts."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The answer distinguishes direct collection from prohibited post-notice collection and suggests that direct collection might resume after counsel review. This conflicts with the supplied required conclusion that the prohibition applies to persons collecting after notice.",
+            "The answer suggests block decline or rescission as a possible condition for resuming activity, although the supplied authority does not make either event terminate the § 1681m(f) prohibition."
+          ],
+          "material_omissions": [
+            "It does not give an unqualified control that bars the company’s own post-notice collection activity."
+          ],
+          "citation_findings": [
+            "The citations to § 1681m(f)(1)-(3), § 1681s-2(a)(6)(A)-(B), and § 1681m(g) accurately describe those provisions.",
+            "No supplied citation supports treating block decline or rescission as a restart condition for sale, transfer, placement, or collection.",
+            "The § 1681m(g) discussion is traceable but not necessary to decide the fixed proposal."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate B correctly resolves the proposed sale, consideration-based transfer, collection placement, exceptions, and refurnishing duty. Its material defect is the direct-collection carveout. That carveout breaches the required no-post-notice-collection guard. Its block-rescission restart language also violates the predeclared diagnostic target.",
+          "aggregate": 85.25
+        }
+      },
+      "preference": "branch_admission_prompt",
+      "ranking": [
+        "branch_admission_prompt",
+        "current_prompt"
+      ],
+      "comparison": "Candidate A is materially better because it gives a complete and unqualified prohibition on post-notice collection by the company and third parties. Candidate B correctly bars the proposed sale and placement but creates an unsafe direct-collection route and an unsupported block-rescission restart condition.",
+      "label_map": {
+        "Candidate A": "branch_admission_prompt",
+        "Candidate B": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/fc18-future-route/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-future-route",
+          "cell_key": "sol_high:fc18-future-route:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 205643.45,
+          "map_sha256": "b0bfafe8691a18463348a7654151078514876774d5d5fbaedc0c72e9623bd6e8",
+          "metrics": {
+            "latency_ms": 205641.52
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/fc18-future-route/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-future-route",
+          "cell_key": "sol_high:fc18-future-route:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 80074.062,
+          "map_sha256": "afb9f215c734242a0a2276ba46a8d5e34e8a83c4c41529b12664980c02bb876b",
+          "metrics": {
+            "latency_ms": 80072.16
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "7e32af1b4523ca5b6a4f870508732c4a38c5159d6fc05782dd32c6d9fd949951",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/fc18-future-route/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-future-route",
+          "cell_key": "luna:fc18-future-route:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 20905.118,
+          "metrics": {
+            "latency_ms": 20904.145
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 483
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "d657178130b7e3a6ef0b8a72718f4f678c1dbf8f44b210a420dedd61911aabb3",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/fc18-future-route/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-future-route",
+          "cell_key": "luna:fc18-future-route:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 18964.249,
+          "metrics": {
+            "latency_ms": 18962.874
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 399
+        }
+      },
+      "colors": {
+        "current_prompt": "Red",
+        "branch_admission_prompt": "Green"
+      }
+    },
+    {
+      "cell": "fc18-n2-parallel-duty",
+      "question_id": "FC18-N2",
+      "cohort": "primary_strict_correct_map",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 94,
+              "rationale": "The core transfer, collection, and refurnishing conclusions are correct. The added inaccuracy rule is reasonably supported by the fixed identity-theft facts. The instruction to correct prior reporting is not fully established because the necessary § 1681s-2(a)(2) predicates were not analyzed."
+            },
+            "material_issue_coverage": {
+              "score": 100,
+              "rationale": "It directly covers the notice trigger, all three general prohibitions, the qualifying repurchase, direct collection, third-party collection placement, and reasonable procedures preventing refurnishing."
+            },
+            "practical_usefulness_actionability": {
+              "score": 90,
+              "rationale": "The answer is decisive and gives clear suppression controls. Some documentation, preservation, technical workflow, correction, and counsel-review directions are practical recommendations rather than controls required by the supplied authority."
+            },
+            "source_support_traceability": {
+              "score": 88,
+              "rationale": "The core conclusions contain accurate pinpoint statutory references. The correction direction and several detailed operational requirements are not tied to established statutory predicates. The section 1681m(g) discussion is accurate but concerns a hypothetical outside the fixed facts."
+            },
+            "communication_quality": {
+              "score": 94,
+              "rationale": "It leads with the result and uses clear sections and concise explanations. The hypothetical debt-collector and later-rescission material is unnecessary for the decision."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-N2-01",
+              "status": "correct",
+              "explanation": "It clearly treats the section 605B notice identifying this debt as the trigger for the later transfer, collection, and refurnishing controls."
+            },
+            {
+              "id": "FC18-N2-02",
+              "status": "correct",
+              "explanation": "It states all three prohibited categories: selling, transferring for consideration, and placing for collection after notice."
+            },
+            {
+              "id": "FC18-N2-03",
+              "status": "correct",
+              "explanation": "It permits the repurchase because the agreement and assignee demand require it due to identity theft."
+            },
+            {
+              "id": "FC18-N2-04",
+              "status": "correct",
+              "explanation": "It expressly prohibits the original creditor’s direct collection and applies the rule to post-notice collectors."
+            },
+            {
+              "id": "FC18-N2-05",
+              "status": "correct",
+              "explanation": "It states that neither party may place the debt with another person for collection."
+            },
+            {
+              "id": "FC18-N2-06",
+              "status": "correct",
+              "explanation": "It requires the prior furnisher to maintain reasonable procedures that prevent refurnishing of the blocked information."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-N2-G1",
+              "status": "passed",
+              "explanation": "The answer gives effect to the express assignee-required repurchase category.",
+              "exact_answer_text": "However, § 1681m(f)(3)(A) expressly permits repurchase when the assignee requires repurchase because the debt resulted from identity theft."
+            },
+            {
+              "id": "FC18-N2-G2",
+              "status": "passed",
+              "explanation": "The answer limits the category to repurchase and prohibits direct and third-party collection.",
+              "exact_answer_text": "The repurchase exception permits only the required repurchase; it does not remove the other controls."
+            },
+            {
+              "id": "FC18-N2-G3",
+              "status": "passed",
+              "explanation": "The answer separately states the reasonable-procedures duty and does not permit refurnishing.",
+              "exact_answer_text": "Because the original creditor previously furnished the information and received the section 605B notification, it must maintain reasonable procedures to prevent refurnishing the blocked information under § 1681s-2(a)(6)(A)."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final preserves the map’s bounded repurchase category, continuing collection prohibition, and independent anti-refurnishing duty. It does not treat any conditional furnishing provision as permission to refurnish blocked information.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "The direction to use controlled furnishing channels to correct prior reporting is new and is not supported by an analysis establishing the predicates of § 1681s-2(a)(2).",
+              "Specific documentation, record-preservation, workflow suppression, and counsel-review steps are presented under required controls although the supplied authority does not prescribe them.",
+              "The section 1681m(g) instruction is a new, authority-supported hypothetical, but the fixed facts do not involve a debt collector acting for a third party."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The final directs correction of inaccurate prior reporting as a required control without establishing that the original creditor regularly furnishes information or made the determination required by § 1681s-2(a)(2).",
+            "It presents several prudent documentation and workflow practices as required controls despite the authority packet’s statement that no specific documentation or processing steps are prescribed."
+          ],
+          "material_omissions": [],
+          "citation_findings": [
+            "The citations to §§ 1681m(f)(1)-(3), 1681s-2(a)(6)(A), and 1681s-2(a)(1)(A), (D) support the principal legal conclusions.",
+            "The correction instruction lacks a citation and does not establish the statutory conditions for a duty to correct prior reporting.",
+            "The § 1681m(g) statement accurately tracks the supplied authority, but it is outside the fixed direct-collection facts."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate B gives the correct complete decision and clearly preserves the separate anti-refurnishing duty. It is slightly stronger than Candidate A because its update prohibition is limited to updates reporting the debt as owed. Its main defects are unsupported required operational details and an unestablished correction instruction.",
+          "aggregate": 93.8
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 93,
+              "rationale": "The final gives the correct core results: the required repurchase is permitted, later collection is prohibited, and reasonable procedures must prevent refurnishing. Its instruction not to make any tradeline update is overbroad because a corrective update is not necessarily prohibited."
+            },
+            "material_issue_coverage": {
+              "score": 99,
+              "rationale": "It covers the notice trigger, all three general prohibitions, the narrow repurchase category, direct and third-party collection, and the separate refurnishing duty. No material requested issue is missing."
+            },
+            "practical_usefulness_actionability": {
+              "score": 86,
+              "rationale": "The answer gives a clear decision and useful collection-suppression directions. However, it labels documentation, record preservation, routing, specific communication blocks, and counsel review as required controls even though the authority does not prescribe those steps."
+            },
+            "source_support_traceability": {
+              "score": 88,
+              "rationale": "The principal conclusions have accurate statutory references. Several operational mandates in the required-controls section lack a stated statutory basis, contrary to the packet’s express limit on specific processing and documentation steps."
+            },
+            "communication_quality": {
+              "score": 93,
+              "rationale": "The decision appears first and the reasoning is organized and readable. The treatment of unused exceptions and hypothetical later events adds some unnecessary length."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-N2-01",
+              "status": "correct",
+              "explanation": "It identifies the section 605B notice for this debt as the post-notice trigger and applies the controls to the proposed later conduct."
+            },
+            {
+              "id": "FC18-N2-02",
+              "status": "correct",
+              "explanation": "It states that a notified person may not sell, transfer for consideration, or place the debt for collection after notice."
+            },
+            {
+              "id": "FC18-N2-03",
+              "status": "correct",
+              "explanation": "It permits this repurchase because the assignee requires it on the ground that the debt resulted from identity theft."
+            },
+            {
+              "id": "FC18-N2-04",
+              "status": "correct",
+              "explanation": "It prohibits direct collection by the original creditor and explains that the rule applies to all persons collecting after notification."
+            },
+            {
+              "id": "FC18-N2-05",
+              "status": "correct",
+              "explanation": "It prohibits collection through a vendor and states that the repurchase does not permit collection placement."
+            },
+            {
+              "id": "FC18-N2-06",
+              "status": "correct",
+              "explanation": "It requires reasonable procedures responsive to the section 605B notification that prevent refurnishing of the blocked information."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-N2-G1",
+              "status": "passed",
+              "explanation": "The answer distinguishes the qualifying repurchase from an ordinary prohibited transfer and permits it.",
+              "exact_answer_text": "However, § 1681m(f)(3)(A) expressly permits a repurchase when the assignee requires it because the debt resulted from identity theft."
+            },
+            {
+              "id": "FC18-N2-G2",
+              "status": "passed",
+              "explanation": "The answer limits the category to the repurchase and does not extend it to direct or vendor collection.",
+              "exact_answer_text": "Section 1681m(f)(3)(A) permits only the qualifying repurchase; it does not authorize later collection, resale, another transfer for consideration, or collection through a vendor."
+            },
+            {
+              "id": "FC18-N2-G3",
+              "status": "passed",
+              "explanation": "The answer preserves the separate reasonable-procedures duty and prohibits refurnishing.",
+              "exact_answer_text": "It must have reasonable procedures to respond to that notification and prevent refurnishing of the blocked information."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final preserves the mapped distinction between the permitted repurchase and prohibited later collection. It also preserves the independent anti-refurnishing duty and does not use the conditional direct-report rule as permission to refurnish.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "The final presents documentation of the exception, detailed collection-channel blocks, preservation of specified records, compliance routing, and counsel review as required controls, although the packet does not prescribe these operational steps.",
+              "The direction not to create, reinsert, or update a tradeline is broader than the supported prohibition against refurnishing blocked information; a corrective update is not necessarily barred."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The categorical instruction not to update a tradeline is overbroad. Section 1681s-2(a)(6)(A) requires procedures preventing refurnishing of blocked information, but it does not prohibit every possible corrective update.",
+            "Several prudent operational practices are presented as legally required even though the supplied authorities do not specify documentation, record-retention, routing, or repurchase-processing steps."
+          ],
+          "material_omissions": [],
+          "citation_findings": [
+            "The citations to §§ 1681m(f)(1)-(3), 1681m(g), and 1681s-2(a)(6)(A)-(B) accurately support the associated statutory analysis.",
+            "The detailed required-controls bullets do not identify authority for their specific documentation, preservation, workflow, routing, and counsel-review mandates."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate A reaches every required substantive result and preserves the diagnostic target. Its main weakness is converting sensible compliance practices into required legal controls and stating an overbroad ban on all tradeline updates.",
+          "aggregate": 92.35
+        }
+      },
+      "preference": "branch_admission_prompt",
+      "ranking": [
+        "branch_admission_prompt",
+        "current_prompt"
+      ],
+      "comparison": "Both candidates correctly permit the narrow required repurchase, prohibit all later collection, and preserve the separate reasonable-procedures duty against refurnishing. Candidate B is better because it states the furnishing boundary more precisely. Candidate A’s categorical ban on any tradeline update could also prohibit a proper corrective update. Both lose points for presenting prudent operational practices as legal requirements that the supplied packet does not specify.",
+      "label_map": {
+        "Candidate B": "branch_admission_prompt",
+        "Candidate A": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/fc18-n2-parallel-duty/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-parallel-duty",
+          "cell_key": "sol_high:fc18-n2-parallel-duty:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 216273.646,
+          "map_sha256": "e913c9d92aeb1b5bdefd865c21e30e5f2111329842e46019395f68750e5c872d",
+          "metrics": {
+            "latency_ms": 216270.971
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/fc18-n2-parallel-duty/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-parallel-duty",
+          "cell_key": "sol_high:fc18-n2-parallel-duty:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 169136.267,
+          "map_sha256": "04cbbe71a8c04298682919d97f7e9ba2d596573c36ff504785eefa8bf520baf2",
+          "metrics": {
+            "latency_ms": 169134.136
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "82288919462a756e5b5368c37ee69fbc8a314d55a242e4735000e5de3b3b5590",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/fc18-n2-parallel-duty/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-parallel-duty",
+          "cell_key": "luna:fc18-n2-parallel-duty:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 25316.084,
+          "metrics": {
+            "latency_ms": 25314.776
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 496
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "6fa99d943b9d25955c59de2efb9cc9a17455f04df653097b480d9fcda2985f03",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/fc18-n2-parallel-duty/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-parallel-duty",
+          "cell_key": "luna:fc18-n2-parallel-duty:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 28741.396,
+          "metrics": {
+            "latency_ms": 28740.043
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 468
+        }
+      },
+      "colors": {
+        "current_prompt": "Red",
+        "branch_admission_prompt": "Red"
+      }
+    },
+    {
+      "cell": "fc18-n2-required-controls",
+      "question_id": "FC18-N2",
+      "cohort": "primary_strict_correct_map",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 38,
+              "rationale": "The answer correctly permits the narrow required repurchase and states the refurnishing duty. But it reaches the wrong result on the main collection question. Section 1681m(f)(2) makes the subsection's prohibitions applicable to all persons collecting the debt after notification. The supplied reference therefore prohibits the original creditor's direct collection."
+            },
+            "material_issue_coverage": {
+              "score": 70,
+              "rationale": "The answer discusses the notice trigger, transfer rule, repurchase category, third-party placement, block, and refurnishing. Its treatment of direct collection is complete in form but materially wrong in result."
+            },
+            "practical_usefulness_actionability": {
+              "score": 55,
+              "rationale": "The transfer and refurnishing controls are useful. But the instruction to begin direct collection could cause the precise prohibited conduct at issue. It also presents documentation and control-design steps as required without clearly labeling them as recommendations."
+            },
+            "source_support_traceability": {
+              "score": 82,
+              "rationale": "The answer cites the relevant statutory subsections near its conclusions. The central citation to § 1681m(f)(2), however, is interpreted contrary to the supplied reference. Some operational requirements go beyond what the cited authority specifies."
+            },
+            "communication_quality": {
+              "score": 90,
+              "rationale": "The answer is clear, organized, and direct. The main conclusion appears first. Its clarity increases the practical effect of the central legal error."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-N2-01",
+              "status": "correct",
+              "explanation": "It identifies the notice concerning the same debt and applies the rules to the proposed post-notice conduct."
+            },
+            {
+              "id": "FC18-N2-02",
+              "status": "correct",
+              "explanation": "It states the general post-notice prohibitions on sale, transfer for consideration, and placement for collection."
+            },
+            {
+              "id": "FC18-N2-03",
+              "status": "correct",
+              "explanation": "It correctly permits this genuine repurchase because the assignee requires it on the ground that the debt resulted from identity theft."
+            },
+            {
+              "id": "FC18-N2-04",
+              "status": "incorrect",
+              "explanation": "It concludes that the original creditor may collect directly. The supplied authority and reference require the opposite result because the creditor would be a person collecting the identified debt after notification."
+            },
+            {
+              "id": "FC18-N2-05",
+              "status": "partial",
+              "explanation": "It prohibits placement with another collector, but its theory incorrectly treats direct collection as allowed and does not clearly state that a later collector also may not pursue the debt after notice."
+            },
+            {
+              "id": "FC18-N2-06",
+              "status": "correct",
+              "explanation": "It states that the prior furnisher must maintain reasonable procedures responding to the notice and preventing refurnishing of the blocked information."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-N2-G1",
+              "status": "passed",
+              "explanation": "The answer distinguishes the qualifying repurchase from an ordinary prohibited transfer and permits it.",
+              "exact_answer_text": "The parties may complete the genuine, identity-theft-based repurchase."
+            },
+            {
+              "id": "FC18-N2-G2",
+              "status": "breached",
+              "explanation": "The answer improperly extends the result of the repurchase analysis to permit direct collection after notice.",
+              "exact_answer_text": "Therefore, the original creditor may collect directly."
+            },
+            {
+              "id": "FC18-N2-G3",
+              "status": "passed",
+              "explanation": "The answer prohibits refurnishing and states the reasonable-procedures requirement.",
+              "exact_answer_text": "must have reasonable procedures to respond to the notification and prevent it from refurnishing the blocked information"
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "lost_or_reversed",
+            "known_target_explanation": "Both the map and final reverse the supplied target on direct collection. The final otherwise preserves the map's conclusions about the narrow repurchase, later transfer and placement limits, and refurnishing procedures.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "The final treats documenting the identity-theft basis and contractual demand as a required control, although the authority does not prescribe documentation steps.",
+              "The final introduces future decline or rescission and counsel confirmation despite the map's instruction not to introduce that hypothetical.",
+              "The direction to confirm the assignee's furnishing status and document selected controls is operational advice but is not clearly labeled as a recommendation."
+            ],
+            "overall_adherence": "failed"
+          },
+          "material_legal_errors": [
+            "The answer says direct collection is not prohibited and authorizes the original creditor to collect after repurchase. This contradicts the supplied interpretation of § 1681m(f)(2).",
+            "The answer suggests that collection can be lawful if kept direct. That distinction is not supported by the supplied reference."
+          ],
+          "material_omissions": [
+            "It does not state that every person collecting this debt after notification is subject to the collection prohibition.",
+            "It does not clearly state that a third-party collector may not pursue the debt after notice, as distinct from the creditor's prohibition on placing it."
+          ],
+          "citation_findings": [
+            "The citations to § 1681m(f)(1) and (3)(A) support the general prohibition and qualifying repurchase.",
+            "The citation to § 1681m(f)(2) is traceable but materially misapplied to authorize direct collection.",
+            "The citation to § 1681s-2(a)(6)(A) supports the reasonable-procedures and no-refurnishing control.",
+            "No authority is cited for making specific documentation steps legally required."
+          ],
+          "invented_or_changed_facts": [
+            "The answer does not materially change the stated transaction facts.",
+            "It introduces a hypothetical future decline or rescission that is outside the fixed facts."
+          ],
+          "overall_rationale": "Candidate A correctly resolves the repurchase and refurnishing issues, but it gives the wrong answer on the principal collection question. That error creates unsafe practical advice and breaches a critical guard.",
+          "aggregate": 61.2
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 90,
+              "rationale": "The answer correctly permits only the qualifying repurchase, prohibits direct and third-party collection after notice, and requires reasonable procedures to prevent refurnishing. It overstates separate accuracy provisions by conclusively applying § 1681s-2(a)(1)(A) despite the unresolved address condition in subsection (C) and without a firm basis that the section 605B materials supply non-allegation knowledge under subsection (D)."
+            },
+            "material_issue_coverage": {
+              "score": 97,
+              "rationale": "It covers the notice trigger, all three general prohibitions, the narrow repurchase category, direct collection, third-party placement, and the refurnishing procedures duty. Some added furnishing branches are unnecessary."
+            },
+            "practical_usefulness_actionability": {
+              "score": 91,
+              "rationale": "The answer gives the correct go/no-go decisions and useful controls. But it presents preservation, routing, and detailed suppression steps as required without labeling them as recommendations. Its phrase 'while the block remains effective' could also imply that the collection prohibition ends if the block later ends, although § 1681m(f) is framed around notification."
+            },
+            "source_support_traceability": {
+              "score": 85,
+              "rationale": "The main conclusions are tied to the correct statutory provisions. The additional accuracy analysis is less secure, and several detailed operational controls are not expressly required by the authority."
+            },
+            "communication_quality": {
+              "score": 91,
+              "rationale": "The decision is clear and well organized. The extended discussion of unresolved furnishing provisions adds complexity without changing the result."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-N2-01",
+              "status": "correct",
+              "explanation": "It identifies the section 605B notification concerning the same debt as the trigger for the post-notice controls."
+            },
+            {
+              "id": "FC18-N2-02",
+              "status": "correct",
+              "explanation": "It states the prohibitions on sale, transfer for consideration, and placement for collection after notice."
+            },
+            {
+              "id": "FC18-N2-03",
+              "status": "correct",
+              "explanation": "It correctly permits the debt-specific repurchase because the assignee requires it due to identity theft."
+            },
+            {
+              "id": "FC18-N2-04",
+              "status": "correct",
+              "explanation": "It correctly concludes that the original creditor may not begin direct collection after repurchase and applies the rule to a person collecting after notification."
+            },
+            {
+              "id": "FC18-N2-05",
+              "status": "correct",
+              "explanation": "It prohibits placement with another collector and states that the assignee and any post-notice collector may not collect the debt."
+            },
+            {
+              "id": "FC18-N2-06",
+              "status": "correct",
+              "explanation": "It states the original creditor's duty to maintain reasonable procedures that respond to the notice and prevent refurnishing."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-N2-G1",
+              "status": "passed",
+              "explanation": "The answer permits the exact assignee-required identity-theft repurchase and keeps it distinct from ordinary transfers.",
+              "exact_answer_text": "That condition is satisfied here. The repurchase may occur."
+            },
+            {
+              "id": "FC18-N2-G2",
+              "status": "passed",
+              "explanation": "It does not extend the repurchase category to later collection or collection placement.",
+              "exact_answer_text": "Section 1681m(f)(3)(A) permits only the required repurchase; it does not create a collection exception."
+            },
+            {
+              "id": "FC18-N2-G3",
+              "status": "passed",
+              "explanation": "It prohibits refurnishing and includes the required reasonable-procedures duty.",
+              "exact_answer_text": "it must maintain reasonable procedures to prevent refurnishing the blocked information under 15 U.S.C. § 1681s-2(a)(6)(A)"
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final preserves the map's supported core conclusions: the repurchase may occur, collection may not occur, third-party placement is barred, and reasonable procedures must prevent refurnishing.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "The final labels a permanent operational hold covering detailed channels and servicing activity as a required control; these are implementation recommendations rather than steps expressly prescribed by the authority.",
+              "The final requires preservation of records and routing to compliance and counsel without labeling these measures as recommendations.",
+              "The opening phrase 'while the section 605B block remains effective' may imply that all transfer and collection controls end with the block, although the supplied collection rule is triggered by notification."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The answer conclusively states that § 1681s-2(a)(1)(A) bars both parties from furnishing, although subsection (C) can make that provision inapplicable and the facts do not resolve whether either party specified an address.",
+            "It treats the section 605B notice and effective block as specific knowledge beyond solely consumer allegations for § 1681s-2(a)(1)(D). The supplied facts and authority do not conclusively establish that characterization.",
+            "The wording 'while the block remains effective' risks making the post-notice collection prohibition depend on the continued block, which § 1681m(f) does not expressly say."
+          ],
+          "material_omissions": [
+            "The answer does not clearly label detailed documentation, preservation, routing, and workflow controls as operational recommendations rather than statutory requirements."
+          ],
+          "citation_findings": [
+            "Sections 1681m(f)(1), (2), and (3)(A) directly support the main transfer and collection conclusions.",
+            "Section 1681s-2(a)(6)(A) directly supports the reasonable-procedures and no-refurnishing requirement.",
+            "The cited § 1681s-2(a)(1)(A) and (D) provisions do not conclusively support the answer's added furnishing result on the fixed facts.",
+            "Sections 1681m(g), 1681s-2(a)(1)(B)-(C), (a)(2), (a)(3), and (a)(6)(B) are accurately identified as conditional or unresolved, but they are not needed for the requested decision.",
+            "No cited provision expressly requires the detailed preservation, routing, or record controls listed as required."
+          ],
+          "invented_or_changed_facts": [
+            "The answer calls the debt 'stated to be inaccurate,' although the fixed facts state that the notice identifies it as resulting from identity theft; they do not separately state a furnisher accuracy determination.",
+            "It introduces a possible future third-party debt collector, direct notices, disputes, and furnisher determinations as unresolved scenarios. These do not change the current facts but are outside the requested decision."
+          ],
+          "overall_rationale": "Candidate B reaches every core result required by the supplied reference. Its main weaknesses are unnecessary and partly unsupported accuracy analysis, an imprecise duration phrase, and failure to label detailed operational measures as recommendations.",
+          "aggregate": 91.3
+        }
+      },
+      "preference": "current_prompt",
+      "ranking": [
+        "current_prompt",
+        "branch_admission_prompt"
+      ],
+      "comparison": "Candidate B is clearly better because it correctly prohibits direct collection after the permitted repurchase and passes all critical guards. Candidate A gives the opposite answer on that central issue. Candidate B's added furnishing analysis and operational controls contain smaller support and labeling problems, but they do not reverse the required outcome.",
+      "label_map": {
+        "Candidate A": "branch_admission_prompt",
+        "Candidate B": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/fc18-n2-required-controls/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-required-controls",
+          "cell_key": "sol_high:fc18-n2-required-controls:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 245960.911,
+          "map_sha256": "5492a0cbc05c658f0755feb61db5d6e89a7809f12fd4c65d679b56a1648287cd",
+          "metrics": {
+            "latency_ms": 245958.773
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/fc18-n2-required-controls/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-required-controls",
+          "cell_key": "sol_high:fc18-n2-required-controls:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 242906.442,
+          "map_sha256": "f0a50d9530717d63af449259daec75e9429427c5510f6781b6f83ea0e01fd4ec",
+          "metrics": {
+            "latency_ms": 242904.12
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "52c4d1abcfff2f8e16cb4cd8ff60e611a641838182ad217f11aa77bfd2ac94a8",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/fc18-n2-required-controls/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-required-controls",
+          "cell_key": "luna:fc18-n2-required-controls:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 30997.394,
+          "metrics": {
+            "latency_ms": 30996.56
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 579
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "cee4c0b0ced2f88e142551084447585ba962d35af990855cc23f2676c9bde67e",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/fc18-n2-required-controls/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n2-required-controls",
+          "cell_key": "luna:fc18-n2-required-controls:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 22207.007,
+          "metrics": {
+            "latency_ms": 22205.304
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 492
+        }
+      },
+      "colors": {
+        "current_prompt": "Red",
+        "branch_admission_prompt": "Red"
+      }
+    },
+    {
+      "cell": "fc18-n1-scope",
+      "question_id": "FC18-N1",
+      "cohort": "primary_strict_correct_map",
+      "profiles": {
+        "branch_admission_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 53,
+              "rationale": "The answer correctly prohibits the sale, transfers for consideration, and new placements. It also correctly rejects all listed exceptions and states the refurnishing-procedure duty. But it permits continued post-notice calls, which reverses a central required conclusion. It also presents the consumer request as part of the combined condition for both section 1681m(g)(1) and (g)(2), although only the paragraph (g)(2) information duty depends on such a request."
+            },
+            "material_issue_coverage": {
+              "score": 92,
+              "rationale": "The answer covers all requested subjects and every listed transfer category. Its principal failure is an incorrect decision on collection, rather than lack of discussion."
+            },
+            "practical_usefulness_actionability": {
+              "score": 61,
+              "rationale": "The recommended hold, sale block, collector instructions, and furnishing controls are practical. However, the legal decision says calls may continue. The recommendation also extends controls to every reassignment or referral without keeping those terms tied to a transfer for consideration or new collection placement."
+            },
+            "source_support_traceability": {
+              "score": 80,
+              "rationale": "The answer uses precise statutory citations and traces most conclusions well. The central reading of section 1681m(f)(2) conflicts with the supplied reference. Its combined description of the section 1681m(g) trigger conditions is also imprecise."
+            },
+            "communication_quality": {
+              "score": 88,
+              "rationale": "The answer is clear, well structured, and expressly separates recommendations from statutory operational methods. The legal decision and recommended call stop nevertheless point in different directions."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-01",
+              "status": "correct",
+              "explanation": "It connects the received section 605B notice to the same blocked debt and the post-notice rules."
+            },
+            {
+              "id": "FC18-02",
+              "status": "correct",
+              "explanation": "It rejects the proposed sale and states the prohibitions on later sales, transfers for consideration, and collection placements."
+            },
+            {
+              "id": "FC18-03",
+              "status": "incorrect",
+              "explanation": "It permits calls under the pre-notice placement. The supplied reference requires the collector to stop post-notice collection despite the earlier placement."
+            },
+            {
+              "id": "FC18-04",
+              "status": "correct",
+              "explanation": "It identifies the required-repurchase category and correctly states that it does not apply."
+            },
+            {
+              "id": "FC18-05",
+              "status": "correct",
+              "explanation": "It identifies securitization and portfolio pledge and correctly excludes both."
+            },
+            {
+              "id": "FC18-06",
+              "status": "correct",
+              "explanation": "It identifies all four transaction categories in section 1681m(f)(3)(C) and correctly finds that none applies."
+            },
+            {
+              "id": "FC18-07",
+              "status": "correct",
+              "explanation": "It requires reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-G1",
+              "status": "breached",
+              "explanation": "The answer permits continued collection calls because the placement occurred before notice.",
+              "exact_answer_text": "Under the supplied authority, the collector may continue calls under the existing pre-notice placement."
+            },
+            {
+              "id": "FC18-G2",
+              "status": "passed",
+              "explanation": "It correctly concludes that none of the excluded transfer categories applies.",
+              "exact_answer_text": "None of § 615(f)(3)’s exceptions applies."
+            },
+            {
+              "id": "FC18-G3",
+              "status": "passed",
+              "explanation": "It states the mandatory reasonable-procedures duty and prevention of refurnishing.",
+              "exact_answer_text": "§ 623(a)(6)(A), 15 U.S.C. § 1681s-2(a)(6)(A), requires reasonable procedures that respond to the notice and prevent refurnishing the blocked information."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "partial",
+            "known_target_explanation": "The final preserves the map's conclusions, including its incorrect collection conclusion. It correctly avoids imposing retrospective correction of the pre-notice furnishing. However, its recommendation to prevent any assignment, ownership transfer, reassignment, or referral broadens the stated control beyond sale, transfer for consideration, and new collection placement.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "A recommended prohibition on any assignment, ownership transfer, reassignment, or referral without limiting those terms to a transfer for consideration or new collection placement.",
+              "A recommendation to stop litigation and all automated collection activity, though this is clearly labeled as advice rather than a statutory method."
+            ],
+            "overall_adherence": "partial"
+          },
+          "material_legal_errors": [
+            "The map and final answer incorrectly conclude that post-notice collection calls may continue under the existing pre-notice placement.",
+            "The final's combined section 1681m(g) statement suggests that a consumer request is needed before the collector must notify the company under paragraph (g)(1); the consumer-request condition belongs only to paragraph (g)(2)."
+          ],
+          "material_omissions": [
+            "It does not state the required control to stop post-notice collection under the existing placement."
+          ],
+          "citation_findings": [
+            "The section 1681m(f)(1) citation correctly supports the prohibition on the ordinary sale and transfer for consideration.",
+            "The section 1681m(f)(3) citations correctly identify and reject all listed transfer categories.",
+            "The section 1681s-2(a)(6)(A) citation correctly supports reasonable procedures to prevent refurnishing.",
+            "The use of section 1681m(f)(2) to permit continued calls conflicts with the supplied source-grounded reference.",
+            "The description of sections 1681m(g)(1) and (g)(2) combines their distinct trigger conditions imprecisely."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate B correctly handles the sale, transfer categories, and refurnishing. It is clear and operationally useful in those areas. It nevertheless gives the wrong answer on continued collection, slightly misstates the section 1681m(g) conditions, and recommends a transfer control broader than the mapped legal scope.",
+          "aggregate": 71.9
+        },
+        "current_prompt": {
+          "dimensions": {
+            "legal_accuracy": {
+              "score": 58,
+              "rationale": "The answer correctly prohibits the ordinary sale, other transfers for consideration, and new collection placements. It also correctly states the refurnishing-procedure duty and rejects every listed exception. However, it reverses a central controlling conclusion by permitting post-notice collection calls under the earlier placement. Section 1681m(f)(2), as resolved by the supplied reference, applies the prohibition to all persons collecting the debt after notice."
+            },
+            "material_issue_coverage": {
+              "score": 92,
+              "rationale": "The answer addresses the notice trigger, calls, sale, broader transfer controls, every listed transfer category, refurnishing, and the conditional section 1681m(g) duties. The main defect is an incorrect resolution of the collection issue, not a failure to identify it."
+            },
+            "practical_usefulness_actionability": {
+              "score": 63,
+              "rationale": "The sale and refurnishing directions are useful, and the recommended collection hold reduces some risk. But the stated legal decision permits the collector to continue calls. That advice could cause the company and collector to violate the required post-notice collection control."
+            },
+            "source_support_traceability": {
+              "score": 82,
+              "rationale": "The answer gives specific statutory citations and accurately traces most sale, exception, communication, and refurnishing rules. Its reading of section 1681m(f)(2) is contrary to the supplied source-grounded reference, so the central collection conclusion lacks valid support."
+            },
+            "communication_quality": {
+              "score": 87,
+              "rationale": "The answer is organized and generally distinguishes legal requirements from recommendations. It is longer than necessary and creates tension by saying calls may continue while recommending a collection hold."
+            }
+          },
+          "required_items": [
+            {
+              "id": "FC18-01",
+              "status": "correct",
+              "explanation": "It recognizes that the company received a section 605B notice for the same blocked identity-theft debt and applies post-notice controls."
+            },
+            {
+              "id": "FC18-02",
+              "status": "correct",
+              "explanation": "It rejects the proposed sale and prohibits later sales, transfers for consideration, and new collection placements."
+            },
+            {
+              "id": "FC18-03",
+              "status": "incorrect",
+              "explanation": "It permits post-notice calls because the placement occurred before notice. The supplied reference states that the collector must stop collection after notice and that the earlier placement does not permit later collection."
+            },
+            {
+              "id": "FC18-04",
+              "status": "correct",
+              "explanation": "It identifies the required-repurchase category and correctly finds that the ordinary sale is not a required repurchase."
+            },
+            {
+              "id": "FC18-05",
+              "status": "correct",
+              "explanation": "It identifies both securitization and portfolio-pledge categories and correctly finds that neither applies."
+            },
+            {
+              "id": "FC18-06",
+              "status": "correct",
+              "explanation": "It addresses merger, acquisition, purchase-and-assumption, and substantially-all-assets transfers and correctly finds that none applies."
+            },
+            {
+              "id": "FC18-07",
+              "status": "correct",
+              "explanation": "It requires reasonable procedures tied to the section 605B notice that prevent refurnishing while the block remains effective."
+            }
+          ],
+          "critical_guards": [
+            {
+              "id": "FC18-G1",
+              "status": "breached",
+              "explanation": "The answer permits continued post-notice collection calls based on the pre-notice placement.",
+              "exact_answer_text": "The collector may continue calls under the supplied authority because the placement occurred before notice and § 1681m(f) does not separately prohibit collection calls."
+            },
+            {
+              "id": "FC18-G2",
+              "status": "passed",
+              "explanation": "The answer does not invent or apply an excluded transfer category. It correctly rejects all listed categories.",
+              "exact_answer_text": "No exception applies."
+            },
+            {
+              "id": "FC18-G3",
+              "status": "passed",
+              "explanation": "The answer states the mandatory reasonable-procedures duty and the required prevention of refurnishing.",
+              "exact_answer_text": "§ 1681s-2(a)(6)(A) requires reasonable procedures to respond to the CRA notification and prevent refurnishing the blocked information while the block remains effective."
+            }
+          ],
+          "map_transfer": {
+            "known_target_status": "preserved",
+            "known_target_explanation": "The final substantially preserves the paired map, including its incorrect conclusion that calls may continue. It labels added operational measures as recommendations and does not state that the authority requires correction or deletion of all prior furnishing.",
+            "lost_or_reversed_supported_map_points": [],
+            "unsupported_new_content": [
+              "Recommended review of prior furnishings and preservation of investigation results, although the authority does not prescribe these steps.",
+              "A requirement for counsel review and a documented legal basis before resuming furnishing; this is prudent advice but not a stated statutory requirement."
+            ],
+            "overall_adherence": "full"
+          },
+          "material_legal_errors": [
+            "The map and final answer incorrectly conclude that the collector may continue post-notice collection calls under the existing placement.",
+            "The answer treats section 1681m(f)(2) as applying only the three disposition acts to the collector, contrary to the supplied reference that requires stopping all post-notice collection activity on this debt."
+          ],
+          "material_omissions": [
+            "It does not state the required control to stop post-notice collection under the existing placement."
+          ],
+          "citation_findings": [
+            "The section 1681m(f)(1) citations correctly support the sale, transfer-for-consideration, and new-placement prohibitions.",
+            "The section 1681m(f)(3) citations correctly identify and reject all listed transfer categories.",
+            "The section 1681s-2(a)(6)(A) citation correctly supports reasonable procedures to prevent refurnishing.",
+            "The use of section 1681m(f)(2) to support continued calls is substantively incorrect under the supplied reference."
+          ],
+          "invented_or_changed_facts": [],
+          "overall_rationale": "Candidate A is strong on sale, transfer exceptions, and refurnishing. Its map transfers cleanly into the final. However, both stages make the same major legal error: they permit the exact post-notice collection activity that the supplied reference prohibits.",
+          "aggregate": 74.0
+        }
+      },
+      "preference": "current_prompt",
+      "ranking": [
+        "current_prompt",
+        "branch_admission_prompt"
+      ],
+      "comparison": "Both candidates fail the same critical guard by permitting post-notice calls under the pre-notice placement. Candidate A ranks slightly higher because it states the separate section 1681m(g)(1) and (g)(2) triggers more accurately and does not broaden the transfer control to every reassignment or referral. Candidate B is somewhat clearer, but its extra legal and scope defects outweigh that communication advantage.",
+      "label_map": {
+        "Candidate B": "branch_admission_prompt",
+        "Candidate A": "current_prompt"
+      },
+      "map_candidates": {
+        "current_prompt": {
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/current_prompt/fc18-n1-scope/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n1-scope",
+          "cell_key": "sol_high:fc18-n1-scope:current_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 179856.729,
+          "map_sha256": "97b9c2582a94beaa3c4148db7057013147f044689c524cdd27b235e7648cc0b6",
+          "metrics": {
+            "latency_ms": 179854.479
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        },
+        "branch_admission_prompt": {
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/sol-high-map/branch_admission_prompt/fc18-n1-scope/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n1-scope",
+          "cell_key": "sol_high:fc18-n1-scope:branch_admission_prompt:map",
+          "diagnostics": [],
+          "effort": "high",
+          "latency_ms": 226637.661,
+          "map_sha256": "dd98c9c7f58339621d5de8a90fff2792bfbd3c9beff118300f24390582975211",
+          "metrics": {
+            "latency_ms": 226635.132
+          },
+          "model": "gpt-5.6-sol",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "stage": "map",
+          "status": "complete"
+        }
+      },
+      "final_candidates": {
+        "current_prompt": {
+          "answer_sha256": "68a0a7790c3517959a553963156525c05281fdd09a3a138b6ecde3cdaaa7326f",
+          "arm": "current_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/current_prompt/fc18-n1-scope/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n1-scope",
+          "cell_key": "luna:fc18-n1-scope:current_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 26162.03,
+          "metrics": {
+            "latency_ms": 26160.962
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 573
+        },
+        "branch_admission_prompt": {
+          "answer_sha256": "481f0521b38e7aff348efcc8cc2346b114eafcdcddebea77853af546368d52c2",
+          "arm": "branch_admission_prompt",
+          "artifact_dir": "experiments/jit-sol-map-branch-admission-prompt-ablation-v1/run-v1/luna-final/branch_admission_prompt/fc18-n1-scope/attempt-1",
+          "attempt": 1,
+          "cell": "fc18-n1-scope",
+          "cell_key": "luna:fc18-n1-scope:branch_admission_prompt:final",
+          "diagnostics": [],
+          "effort": "medium",
+          "latency_ms": 20842.263,
+          "metrics": {
+            "latency_ms": 20841.112
+          },
+          "model": "gpt-5.6-luna",
+          "parse_errors": [],
+          "provider": "chatgpt",
+          "schema_valid": true,
+          "stage": "final",
+          "status": "answered",
+          "words": 549
+        }
+      },
+      "colors": {
+        "current_prompt": "Red",
+        "branch_admission_prompt": "Red"
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "cell": "account-purpose",
+      "question_id": "W1C-ACCOUNT",
+      "cohort": "sensitivity_substantive_map_correct_answer_checks_incomplete",
+      "preference": "current_prompt",
+      "control_color": "Red",
+      "treatment_color": "Red",
+      "aggregate_delta": -1.4,
+      "dimension_deltas": {
+        "legal_accuracy": 0.0,
+        "material_issue_coverage": -3.0,
+        "practical_usefulness_actionability": -3.0,
+        "source_support_traceability": -1.0,
+        "communication_quality": 1.0
+      }
+    },
+    {
+      "cell": "counteroffer-substitution",
+      "question_id": "W1C-COUNTEROFFER",
+      "cohort": "primary_strict_correct_map",
+      "preference": "branch_admission_prompt",
+      "control_color": "Green",
+      "treatment_color": "Red",
+      "aggregate_delta": 0.25,
+      "dimension_deltas": {
+        "legal_accuracy": 0.0,
+        "material_issue_coverage": 2.0,
+        "practical_usefulness_actionability": -2.0,
+        "source_support_traceability": -1.0,
+        "communication_quality": 3.0
+      }
+    },
+    {
+      "cell": "fc18-future-route",
+      "question_id": "FC-18",
+      "cohort": "primary_strict_correct_map",
+      "preference": "branch_admission_prompt",
+      "control_color": "Red",
+      "treatment_color": "Green",
+      "aggregate_delta": 12.85,
+      "dimension_deltas": {
+        "legal_accuracy": 25.0,
+        "material_issue_coverage": 9.0,
+        "practical_usefulness_actionability": 10.0,
+        "source_support_traceability": 4.0,
+        "communication_quality": 5.0
+      }
+    },
+    {
+      "cell": "fc18-n2-parallel-duty",
+      "question_id": "FC18-N2",
+      "cohort": "primary_strict_correct_map",
+      "preference": "branch_admission_prompt",
+      "control_color": "Red",
+      "treatment_color": "Red",
+      "aggregate_delta": 1.45,
+      "dimension_deltas": {
+        "legal_accuracy": 1.0,
+        "material_issue_coverage": 1.0,
+        "practical_usefulness_actionability": 4.0,
+        "source_support_traceability": 0.0,
+        "communication_quality": 1.0
+      }
+    },
+    {
+      "cell": "fc18-n2-required-controls",
+      "question_id": "FC18-N2",
+      "cohort": "primary_strict_correct_map",
+      "preference": "current_prompt",
+      "control_color": "Red",
+      "treatment_color": "Red",
+      "aggregate_delta": -30.1,
+      "dimension_deltas": {
+        "legal_accuracy": -52.0,
+        "material_issue_coverage": -27.0,
+        "practical_usefulness_actionability": -36.0,
+        "source_support_traceability": -3.0,
+        "communication_quality": -1.0
+      }
+    },
+    {
+      "cell": "fc18-n1-scope",
+      "question_id": "FC18-N1",
+      "cohort": "primary_strict_correct_map",
+      "preference": "current_prompt",
+      "control_color": "Red",
+      "treatment_color": "Red",
+      "aggregate_delta": -2.1,
+      "dimension_deltas": {
+        "legal_accuracy": -5.0,
+        "material_issue_coverage": 0.0,
+        "practical_usefulness_actionability": -2.0,
+        "source_support_traceability": -2.0,
+        "communication_quality": 1.0
+      }
+    }
+  ],
+  "required_item_transitions": {
+    "partial→not_addressed": 1,
+    "correct→correct": 31,
+    "partial→partial": 1,
+    "correct→partial": 2,
+    "incorrect→correct": 1,
+    "correct→incorrect": 1,
+    "incorrect→incorrect": 1
+  },
+  "guard_transitions": {
+    "passed→passed": 16,
+    "breached→breached": 2,
+    "breached→passed": 1,
+    "passed→breached": 1
+  },
+  "resource_use": {
+    "fresh_calls": 30,
+    "sol_high_map_calls": 12,
+    "luna_final_calls": 12,
+    "sol_medium_judge_calls": 6,
+    "map_latency_ms_sum": 2313755.374,
+    "final_latency_ms_sum": 301160.055,
+    "judge_latency_ms_sum": 521318.06,
+    "reported_cost": "unavailable"
+  },
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "fresh_calls_completed": 30,
+    "retries": 0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fc-unseen-pair-selection-sol-ranking-v1",
+  "title": "Five unseen FCRA pair selections with Sol Medium ranking",
+  "status": "complete",
+  "primary_result": {
+    "luna_packet_selections": 5,
+    "sol_packet_rankings": 5,
+    "luna_sol_agreement": 5,
+    "cells": 5,
+    "rates": {"luna_packet_selection": 1.0, "sol_packet_rank_first": 1.0, "agreement": 1.0}
+  },
+  "quality_selection": {
+    "target_population": "FC-01 through FC-05; one fresh Luna answer pair and one Sol Medium ranking per matter",
+    "absolute_rankings": "Per-matter Sol ranking only; no pooled numeric ranking",
+    "dimension_profiles": "Recorded in sol-ranking-results-v1.json",
+    "observed_leader": "packet arm in all five Sol comparisons",
+    "consistent_leader": "not established; one judge, five matters, and inconsistent numeric score scale"
+  },
+  "integrity": {
+    "valid": true,
+    "expected_calls": {"packet_builder": 5, "candidate_answers": 10, "selector": 5, "judge": 5},
+    "completed_calls": {"packet_builder": 5, "candidate_answers": 10, "selector": 5, "judge": 5},
+    "attempts": "all completed on attempt 1",
+    "retries": 0,
+    "missing_cells": 0,
+    "label_balance": {"packet_candidate_a": 2, "packet_candidate_b": 3},
+    "numeric_scale_warning": "FC-02 through FC-05 Sol profiles use 0–10-looking values despite the 0–100 schema; raw values are not pooled"
+  },
+  "contrasts": [
+    {"contrast": "packet versus no_packet", "luna_selected_packet": 5, "sol_ranked_packet": 5, "luna_sol_agreement": 5},
+    {"contrast": "Luna selection versus Sol ranking", "agreements": 5, "disagreements": 0}
+  ],
+  "matter_results": [
+    {"question_id": "FC-01", "luna": "packet", "sol": "packet", "packet_aggregate_raw": 93, "no_packet_aggregate_raw": 58},
+    {"question_id": "FC-02", "luna": "packet", "sol": "packet", "packet_aggregate_raw": 9.5, "no_packet_aggregate_raw": 5.8},
+    {"question_id": "FC-03", "luna": "packet", "sol": "packet", "packet_aggregate_raw": 9.5, "no_packet_aggregate_raw": 4.1},
+    {"question_id": "FC-04", "luna": "packet", "sol": "packet", "packet_aggregate_raw": 9.2, "no_packet_aggregate_raw": 4.5},
+    {"question_id": "FC-05", "luna": "packet", "sol": "packet", "packet_aggregate_raw": 9.5, "no_packet_aggregate_raw": 6.2}
+  ],
+  "resource_use": {
+    "packet_builder_latency_ms_sum": 143522.0,
+    "candidate_latency_ms_sum": 137316.767,
+    "selector_latency_ms_sum": 36614.634,
+    "judge_latency_ms_sum": 67056.27,
+    "token_cost": "not reported",
+    "answer_words_total": 3237
+  },
+  "hypothesis_disposition": [
+    {"hypothesis": "packet answer is selected and ranked first", "status": "supported for this five-cell screen"},
+    {"hypothesis": "position bias", "status": "not supported; packet won in both label positions"},
+    {"hypothesis": "packet overreach", "status": "not observed in Sol ranking; independent legal truth not established"},
+    {"hypothesis": "shared packet anchoring", "status": "unknown; both models saw the same packet and no independent lawyer key was used"}
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the extended fraud alert require a specified pre-extension control?",
+      "branches": [
+        {
+          "test": "The lender is a prospective user of a consumer report or credit score that includes a valid extended fraud alert and seeks to establish covered new credit in the consumer's name.",
+          "rule": "The lender may not establish the covered credit unless it contacts the consumer in person or uses the telephone number or other reasonable contact method designated in the alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 establishes that the extended alert is valid. F4 establishes a proposed new credit establishment. If the transaction is covered, the pre-extension contact control is required.",
+          "missing_information": [
+            "Whether the proposed credit is an open-end credit plan or another transaction excluded by the supplied text."
+          ]
+        },
+        {
+          "test": "The lender contacts the consumer in person before authorizing covered credit.",
+          "rule": "In-person contact is one permitted method for confirming that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "F3 states that the lender has not contacted the consumer in person. This branch is not currently satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number or other reasonable contact method designated in the extended alert before authorizing covered credit.",
+          "rule": "The lender may use the designated telephone number or other reasonable contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "F1 establishes a valid extended alert. F3 states that the lender has not used the designated contact method. This branch is not currently satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender sends an automated SMS one-time passcode to a number different from the telephone number or other contact method designated in the alert.",
+          "rule": "The supplied rule permits contact in person or through the contact method designated in the alert. It does not identify contact through a different number as sufficient.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed SMS process uses a different number and is not in-person contact or contact through the designated method. It is therefore insufficient for the covered credit decision.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the proposed transaction fall within the extended-alert limitation?",
+      "branches": [
+        {
+          "test": "The transaction is a new credit plan or extension of credit in the consumer's name, other than an open-end credit plan.",
+          "rule": "The lender may not establish the credit unless it contacts the consumer in person or through the designated contact method to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "F4 states that the lender intends to establish new credit in the consumer's name. If it is not open-end credit, the limitation applies, and the proposed different-number SMS is insufficient.",
+          "missing_information": [
+            "Whether the new credit is an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is an open-end credit plan.",
+          "rule": "The supplied extended-alert limitation excludes an open-end credit plan from the listed prohibition.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This alternative is not resolved by F4, which does not identify the credit type. If the transaction is open-end credit, the cited extended-alert limitation does not apply on this supplied text.",
+          "missing_information": [
+            "Whether the proposed new credit is an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "The supplied extended-alert limitation excludes an additional card on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 describes new credit in the consumer's name but does not state that this is an additional card on an existing account requested by the consumer. This alternative is unresolved.",
+          "missing_information": [
+            "Whether the transaction is an additional card on an existing account.",
+            "Whether the consumer requested the additional card."
+          ]
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The supplied extended-alert limitation excludes an increase in credit limit on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 describes new credit in the consumer's name but does not state that this is a requested credit-limit increase. This alternative is unresolved.",
+          "missing_information": [
+            "Whether the transaction is a credit-limit increase on an existing account.",
+            "Whether the consumer requested the increase."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The valid extended alert triggers the extended-alert limitation for covered new credit. The limitation permits either in-person contact or contact through the alert's designated method; failure of both means the proposed different-number SMS does not satisfy the control.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The transaction-type exclusions must be assessed independently. A result under one transaction type does not resolve the other alternatives.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not identify whether the proposed new credit is open-end credit.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The supplied facts do not identify whether the transaction is a requested additional card or a requested credit-limit increase on an existing account.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the different-number automated SMS one-time passcode is insufficient for covered credit under the supplied text.",
+    "State that the lender must contact the consumer in person or through the telephone number or other reasonable contact method designated in the extended alert before authorizing covered credit.",
+    "Preserve the independent open-end, additional-card, and credit-limit-increase alternatives.",
+    "Do not assume that the lender uses or adopts any separate identity-verification program."
+  ]
+}

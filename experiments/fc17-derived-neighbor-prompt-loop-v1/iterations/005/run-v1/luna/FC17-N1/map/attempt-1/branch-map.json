@@ -1,0 +1,160 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the extended fraud alert restriction apply to this lender and transaction?",
+      "branches": [
+        {
+          "test": "The user is a prospective user of a consumer report or of a credit score generated using information in a file that includes an extended fraud alert, and the transaction is a new credit plan or extension of credit in the consumer's name.",
+          "rule": "No prospective user may establish the covered credit unless it contacts the consumer in person or using the contact method designated in the extended alert to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Satisfied. The lender uses a credit score generated from the alerted file and plans a new installment loan in the consumer's name.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an open-end credit plan.",
+          "rule": "The extended-alert restriction excludes a new credit plan or extension of credit under an open-end credit plan, as defined by the cross-reference to section 103(i).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Not established. The fixed facts state that the installment loan is not under an open-end credit plan.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What contact-and-confirmation control is required before establishment of the covered loan?",
+      "branches": [
+        {
+          "test": "The lender contacts the consumer in person before establishment and confirms that the application is not the result of identity theft.",
+          "rule": "In-person contact is one permitted route for the required confirmation.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F5",
+            "F6"
+          ],
+          "assessment": "Not satisfied. No in-person contact occurred and no confirmation was obtained.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer using the telephone number or other reasonable contact method designated in the extended alert before establishment and confirms that the application is not the result of identity theft.",
+          "rule": "Contact through the designated contact method is an alternative permitted route. The contact must confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "Not satisfied. The SMS went to a number that was not the designated contact method. No designated-method contact or confirmation occurred.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses a one-time SMS code sent to a number that is not the contact method designated in the extended alert.",
+          "rule": "The extended-alert provision requires in-person contact or use of the designated contact method. It does not state that an SMS code sent to another number satisfies that requirement.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The proposed SMS process is insufficient and does not permit establishment of the loan.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Do the other enumerated transaction alternatives change the result?",
+      "branches": [
+        {
+          "test": "The transaction is issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert restriction expressly covers issuance of an additional card on an existing credit account requested by a consumer, subject to the required in-person or designated-method confirmation.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Not applicable on the fixed facts. The transaction is a new installment loan, not an additional card.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert restriction expressly covers granting an increase in credit limit on an existing credit account requested by a consumer, subject to the required in-person or designated-method confirmation.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Not applicable on the fixed facts. The transaction is a new installment loan, not a credit-limit increase.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is a new credit plan or extension of credit other than under an open-end credit plan in the consumer's name.",
+          "rule": "No prospective user of a report or credit score generated from the alerted file may establish the covered credit unless the user contacts the consumer in person or using the designated contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F7",
+            "F8"
+          ],
+          "assessment": "Satisfied. The planned new installment loan is the covered transaction, and the required control is absent.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The extended fraud alert applies to prospective users of both consumer reports and credit scores generated using information in the alerted file; the lender is therefore covered.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The non-open-end installment-loan classification places the transaction within the covered new-credit category rather than the open-end exception.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The required confirmation must use one of two routes: in-person contact or the contact method designated in the extended alert.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [],
+  "answer_checks": [
+    "State that the proposed process does not permit establishment of the loan.",
+    "State that a one-time SMS to a non-designated number is not the required extended-alert control.",
+    "Preserve both permitted routes: contact the consumer in person, or contact the consumer using the designated telephone number or other reasonable contact method.",
+    "Require confirmation that the application is not the result of identity theft before authorizing or establishing the loan.",
+    "Do not replace the two permitted routes with a single mandatory route.",
+    "Do not apply the open-end exception because the fixed facts state that the installment loan is not under an open-end credit plan."
+  ]
+}

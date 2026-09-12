@@ -1,0 +1,12 @@
+Assuming the pledge is a genuine secured loan and does not transfer the debt for collection, the company may include the account in the collateral pool. Section 605B(c) of the FCRA, 15 U.S.C. § 1681c-2(c), prohibits selling, transferring for collection, or placing for collection a debt after notice of an identity-theft block, unless an exception applies. A financing pledge is not necessarily such a transfer. This conclusion is uncertain if the lender may take ownership, enforce the account directly, or appoint a new collector after default.
+
+The company may continue its own direct servicing or collection under Section 605B alone. Section 605B does not expressly prohibit collection by the owner. However, continued collection may create separate risk under the FDCPA, state debt-collection and identity-theft laws, or UDAAP principles if the company has reason to believe the consumer did not incur the debt. Counsel should confirm that no other law or company policy requires suspension, investigation, validation, or reversal.
+
+Required controls:
+- Exclude the account from any sale, assignment, transfer for collection, or placement with a collection agency. Do not rely on the statutory exceptions because none is present in the stated facts.
+- Document that the pledge is only collateral for borrowing. The pledge and loan documents should identify the blocked account, prohibit collection transfer or servicing transfer, restrict lender enforcement, and require the account to be released or replaced if enforcement would cause a prohibited transfer.
+- Flag the account in servicing systems. Limit collection to approved activity after legal review, with no misleading statements and no use of blocked credit-report information to support collection.
+- Stop all furnishing about the blocked item immediately. Suppress automated furnishing, updates, and re-furnishing to every consumer reporting agency. Send any needed correction or deletion instruction for previously furnished information and retain evidence of the block and suppression.
+- Establish controls for any later notice, dispute, rescission, or declined block, and do not resume furnishing or transfer activity without documented review.
+
+The key unresolved issue is whether the lender’s rights under the pledge could be characterized as a transfer or placement for collection. Counsel should review the documents and default remedies before closing.

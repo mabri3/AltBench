@@ -1,0 +1,15 @@
+Product decision: Send one written adverse-action notice using Report A’s corrected replacement report. Use score 626, not 588. Include separate Regulation B and FCRA disclosures. Send the notice when communicating the denial and no later than 30 days after receiving the completed application. (12 C.F.R. § 1002.9(a)(1)(i); 15 U.S.C. § 1681m(a).)
+
+**Regulation B.** Under 12 C.F.R. § 1002.9(a)(1)–(2), the written notice must state the action taken, the creditor’s name and address, the ECOA notice, and the name and address of the Federal enforcement agency. Because the creditor uses the immediate-specific-reasons option, state the specific principal reason: **“Recent delinquent credit obligations.”** This reason was selected by a documented method and was actually scored, satisfying § 1002.9(b)(2) and its official interpretations. Do not use only “credit score too low,” “failed to achieve a qualifying score,” or a general reference to internal standards. The FCRA factors do not automatically become ECOA reasons. The notice need not separately state the right to request reasons because the creditor is providing the specific reason, although the required ECOA notice itself must be substantially similar to § 1002.9(b)(1).
+
+**FCRA.** FCRA duties apply because the denial was based on the replacement consumer report and its score. Under 15 U.S.C. § 1681m(a)(2), disclose the numerical credit score used: **626**, together with the required § 1681g(f)(1)(B)–(E) information:
+- possible score range: **300–850**;
+- score creation date: **June 12**;
+- score provider’s name; and
+- key factors, in reported order: **high revolving utilization; short credit history; too many accounts with balances; recent delinquency; and number of recent inquiries**.
+
+All five factors must be listed. Section 1681g(f)(1)(C) normally limits the factors to four, but § 1681g(f)(9) requires inclusion of the number-of-inquiries factor without regard to that limit. These five FCRA factors do not replace the separate ECOA reason.
+
+Also provide the reporting agency’s name, address, telephone number, and, because it is nationwide, its toll-free telephone number. State that the agency did not make the credit decision and cannot provide the specific reasons for the denial. Provide notice of the consumer’s right to obtain a free report from that agency within 60 days and the right to dispute inaccurate or incomplete information. (15 U.S.C. § 1681m(a)(3)–(4).)
+
+**Report control and next steps.** The replacement report controls every FCRA score disclosure because it was the only report used and caused the denial. Report A’s score, factors, date, and provider do not control. Preserve the replacement report, decision record, threshold comparison, reason-selection method, and notice version. Insert and verify the agency’s actual contact details, the creditor and enforcement-agency details, and the required ECOA notice before release. Do not delay the notice while obtaining missing agency details.

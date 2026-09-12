@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "experiment_id": "v2",
+  "status": "frozen",
+  "authorization": "User authorized the sequential derived-neighbor prompt loop.",
+  "history": {
+    "required": false,
+    "used": true,
+    "path": "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iteration-summary-v1.jsonl"
+  },
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "candidate": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna",
+    "effort": "medium"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "questions": [
+    "W1C-COUNTEROFFER",
+    "W1CCOUNTEROFFER-N1",
+    "W1CCOUNTEROFFER-N2",
+    "W1CCOUNTEROFFER-N3",
+    "W1CCOUNTEROFFER-N4",
+    "W1CCOUNTEROFFER-N5"
+  ],
+  "adaptive_questions": [
+    "W1C-COUNTEROFFER",
+    "W1CCOUNTEROFFER-N1",
+    "W1CCOUNTEROFFER-N2",
+    "W1CCOUNTEROFFER-N3"
+  ],
+  "holdout_questions": [
+    "W1CCOUNTEROFFER-N4",
+    "W1CCOUNTEROFFER-N5"
+  ],
+  "derived_review_status": "experimental_coverage_only",
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map-v36.md",
+      "sha256": "45e3cac983c566fe05db6b741e1e6806613050b0822475702ac39b9a5d436f1f",
+      "characters": 4321,
+      "words": 676
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v24.md",
+      "sha256": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff",
+      "characters": 5133,
+      "words": 790
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "characters": 972,
+      "words": 151
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+      "characters": 191,
+      "words": 14
+    },
+    "judge_rubric": {
+      "path": "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md",
+      "sha256": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+      "characters": 741,
+      "words": 106
+    }
+  },
+  "component": {
+    "path": "src/altbench/jit_branch_map.py",
+    "sha256": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734",
+    "characters": 10192,
+    "words": 915
+  },
+  "stop_rule": {
+    "primary": {
+      "measure": "legal_accuracy",
+      "operator": ">=",
+      "value": 95,
+      "quantifier": "every_adaptive_question"
+    },
+    "additional_constraints": [
+      "zero_material_legal_errors",
+      "all_critical_guards_pass"
+    ],
+    "consecutive_passing_iterations": 3,
+    "maximum_completed_iterations": 100,
+    "holdout_rule": "each held-out question passes the same per-answer constraints once; failure does not reopen adaptive training"
+  },
+  "expected_calls": {
+    "per_adaptive_iteration": 12,
+    "heldout_after_success": 6,
+    "maximum_adaptive": 1200
+  },
+  "frozen_artifacts": {
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt": "68e0b53094a8a4c346717a29d845bd0bd0e125f74da9c58b1414f2dc391b5824",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt": "d786fde48e00fac83ad03580edfa2dd0b96b59ea37e78db8bd7e1a0dc436d657",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt": "216cabd51e90a5c5d0fa48e9b9510bd2e9bd636007dc59900730fcd987e7c716",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-73.txt": "36da56074e0ef60673eac6c7a1b5c07bf908a9f8f349aff82dbbe8ac76ef1381",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt": "44d6b876b79f6a9afb0dbac5ac4d7f84edb422bc2ca03c69a681ccefe6895d1f",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt": "db522cc97c01d5799542f80a39450159b2731f5be30fce6f24275848cd394c51",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt": "681bbf1de8366aaf49b880577b83b698cd7690cac9abeb613dafbe79d3a346f1",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt": "55c6e1c360dd79a3409aa05e56b11a89129d4383e9dca9ee955ff860d4907837",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt": "b8c94a2a51d03cfcdecb2adc09d73ae9b0b2155cf356c557d114c6215992056c",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "experiments/fcra-wave-1c-isolated-question-guide-v2/run-v1/luna/W1C-COUNTEROFFER/draft/attempt-1/answer.md": "bf87e4966fcc15c55beee21363fdee46fb0647e76f164c99e7b6c2a373cba16d",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-build/run-v1/luna/W1CCOUNTEROFFER-N1/draft/attempt-1/answer.md": "22489042bf4b13af5ae75e16962e84200ad0510c4eaab6cd02dc6f3a1080f4a6",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-build/run-v1/luna/W1CCOUNTEROFFER-N2/draft/attempt-1/answer.md": "94e97a26fab7e29a30cc83c469261f1549813003234cd496242de477582e569b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-build/run-v1/luna/W1CCOUNTEROFFER-N3/draft/attempt-1/answer.md": "6295e72eee48631222eabee55957721600c06ee10c7e516efa80c5cc07b6294b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-build/run-v1/luna/W1CCOUNTEROFFER-N4/draft/attempt-1/answer.md": "b6b96eac65d97ade3e268fc3185bdc4251d5f458f722f1cbfb656b0915e13334",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-build/run-v1/luna/W1CCOUNTEROFFER-N5/draft/attempt-1/answer.md": "a13cd9dc95428a56ec703636424b8f2139b0117a7837c5781b660bbf1f23abca",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/draft-manifest-v1.json": "b83c0c5dd9aca8436c0e06d170de227159a066a9e8e98d66149c48a280e701e5",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/seed-config-v1.json": "04c46f4035ad82ec0e7cac8c6c0d1e7dfbec1d967b6edb60b03e9ca3a1a9c54f",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/origin-v1.md": "3bd2c8b76a8586d0ed4a5bc7e3147f53fc4ed91f4a2d6878eb65f7a7330d96ff",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N1.json": "206144f196669b7ffa96445ebcd19077d67a44ba1503ec37c546367a8989fc77",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N2.json": "fac458ac591dac0a35f0dcb3c800f7ef02bf3b8c686648f539a60835c433d21b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N3.json": "3a68a5d8f2ed94816053c7988c2fa28f6ccb652eb53d7753338e0ce129170f7b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N4.json": "a5907ed1f0db96c799c5a6da1784a6f12b7eb70893d51261378e4270e9599562",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N5.json": "b3fa537c9c77485a220886b27dcf869bd85987f0f91b434c2a6d0103b89bd67e",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/source-coverage-v1.md": "4322210ada77cd443db503f6426ed6aba3c8b5f5e8824d0f7ca37c35683b9e4b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/test-protocol-v1.md": "0620a82333ae3438496a81fbd528934f5afbd3bed9e9933d948f16279254455b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/validation/derived-coverage-check-v1.json": "2fda0b811b540f8bbd4c0f58692763d18e4fe2aef209ee2d3f38dbdcc92994a5",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "prompts/jit-branch-map-revision-v24.md": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff",
+    "prompts/jit-branch-map-v36.md": "45e3cac983c566fe05db6b741e1e6806613050b0822475702ac39b9a5d436f1f",
+    "src/altbench/jit_branch_map.py": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734"
+  }
+}

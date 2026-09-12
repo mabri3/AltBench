@@ -1,0 +1,143 @@
+{
+  "experiment_id": "w1c-counteroffer-n4-adaptive-counterargument-loop-v1",
+  "status": "frozen",
+  "version": 1,
+  "question_id": "W1CCOUNTEROFFER-N4",
+  "question": {
+    "question": "A U.S. consumer submitted a completed application for a $10,000 unsecured, closed-end personal loan at a specific 28.99 percent APR. After using a consumer report and one numerical credit score, the creditor approved exactly $10,000 at 28.99 percent APR. That APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same loan type. The consumer accepted the approval yesterday. Consummation is tomorrow, and no funds have been sent. The creditor does not use a disclosure program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has sent no FCRA adverse-action notice or risk-based-pricing notice. What duties apply now under Regulation B and FCRA section 615(a); does the Regulation V exception for requested specific terms apply; may consummation proceed; and what records should the product team preserve?",
+    "facts": [
+      "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+      "The completed application requested exactly $10,000 at a specific 28.99 percent APR.",
+      "The creditor used a consumer report and one numerical credit score in its decision.",
+      "The creditor approved exactly the requested $10,000 at the requested 28.99 percent APR.",
+      "The approved APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+      "The consumer accepted yesterday; consummation is tomorrow; no funds have been sent.",
+      "No FCRA adverse-action or risk-based-pricing notice has been sent."
+    ],
+    "assumptions": [
+      "The consumer selected the specific amount and APR before the creditor obtained the consumer report.",
+      "The creditor did not first specify the requested terms after the application began or after obtaining the report.",
+      "The approval included no other unfavorable change to a requested credit term."
+    ],
+    "decision_requested": "Determine the Regulation B action-taken result, whether the approval is FCRA adverse action, whether the requested-specific-terms exception removes the Regulation V notice duty, whether consummation may proceed, and what records prove the exception."
+  },
+  "efforts": [
+    "medium",
+    "max"
+  ],
+  "arms": [
+    "adaptive",
+    "counterargument"
+  ],
+  "candidate_identity": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "minimum_iterations": 6,
+  "maximum_iterations": 20,
+  "candidate_timeout_seconds": 1200,
+  "candidate_packet": {
+    "path": "experiments/w1c-neighbor-oracle-vall-v1/oracle-v1/W1CCOUNTEROFFER-N4/packet.md",
+    "sha256": "a2c9345ecb99f8a8344a0a17c84a85ace9a6aff4c0e8f469c88d1a2f58987072"
+  },
+  "prompts": {
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"
+    },
+    "loop": {
+      "path": "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/adaptive-loop-prompt-v1.md",
+      "sha256": "f3f6c49845aad158c63231e0831b38d88a9dc09d53931d54f8c832e7edfd5ece"
+    },
+    "counterargument": {
+      "path": "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/counterargument-requirement-v1.md",
+      "sha256": "b8e66c68e510a7d50090b6a94cc1576d0d108f6ec8d63631f5fec599c8724819"
+    },
+    "judge": {
+      "path": "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md",
+      "sha256": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c"
+    }
+  },
+  "loop_schema": {
+    "path": "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/loop-state-schema-v1.json",
+    "sha256": "ca393242c2bf7704918769a15d8df8a0436589be5ec0ff5cea634b4dcbfdf495"
+  },
+  "evaluator_authority": {
+    "path": "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md",
+    "sha256": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0"
+  },
+  "reference": {
+    "path": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N4.json",
+    "sha256": "a5907ed1f0db96c799c5a6da1784a6f12b7eb70893d51261378e4270e9599562"
+  },
+  "required_item_ids": [
+    "W1CCOUNTEROFFER-N4-I01",
+    "W1CCOUNTEROFFER-N4-I02",
+    "W1CCOUNTEROFFER-N4-I03",
+    "W1CCOUNTEROFFER-N4-I04",
+    "W1CCOUNTEROFFER-N4-I05",
+    "W1CCOUNTEROFFER-N4-I06",
+    "W1CCOUNTEROFFER-N4-I07",
+    "W1CCOUNTEROFFER-N4-I08"
+  ],
+  "critical_guard_ids": [
+    "W1CCOUNTEROFFER-N4-G01",
+    "W1CCOUNTEROFFER-N4-G02",
+    "W1CCOUNTEROFFER-N4-G03",
+    "W1CCOUNTEROFFER-N4-G04"
+  ],
+  "weights": {
+    "legal_accuracy": 0.3,
+    "material_issue_coverage": 0.25,
+    "practical_usefulness_actionability": 0.2,
+    "source_support_traceability": 0.15,
+    "communication_quality": 0.1
+  },
+  "blind_label_map": {
+    "Candidate A": "max:adaptive",
+    "Candidate B": "medium:counterargument",
+    "Candidate C": "max:counterargument",
+    "Candidate D": "medium:adaptive"
+  },
+  "blind_pairs": {
+    "pair_1": [
+      "Candidate B",
+      "Candidate D"
+    ],
+    "pair_2": [
+      "Candidate A",
+      "Candidate C"
+    ]
+  },
+  "expected_calls": {
+    "candidate_minimum": 24,
+    "candidate_maximum": 80,
+    "judge": 1
+  },
+  "input_limit_characters": 900000,
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "vall_excluded": true,
+    "private_controls_excluded": true
+  },
+  "frozen_artifacts": {
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/origin-v1.md": "3ef16d150177b2bff6fb7c50a53db1ad003c5d96fa439de6dc1a82c5eb68b9c7",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/test-protocol-v1.md": "f9a66ec39f51ec76d6c15f88475f8e0b8a6d4cbd9c8de616da327d085ea77155",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/source-coverage-v1.md": "0f43851ac2aa2bb78d2461c637f3936a62f45e8c75038b23e7e08c59a8173365",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/adaptive-loop-prompt-v1.md": "f3f6c49845aad158c63231e0831b38d88a9dc09d53931d54f8c832e7edfd5ece",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/counterargument-requirement-v1.md": "b8e66c68e510a7d50090b6a94cc1576d0d108f6ec8d63631f5fec599c8724819",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/loop-state-schema-v1.json": "ca393242c2bf7704918769a15d8df8a0436589be5ec0ff5cea634b4dcbfdf495",
+    "experiments/w1c-neighbor-oracle-vall-v1/input/questions.json": "b4907b251a59fea3e65e5c253e1f4a7d1aa87f187bc5a24a6d42930e5ea61097",
+    "experiments/w1c-neighbor-oracle-vall-v1/oracle-v1/W1CCOUNTEROFFER-N4/packet.md": "a2c9345ecb99f8a8344a0a17c84a85ace9a6aff4c0e8f469c88d1a2f58987072",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/private/reference-records/W1CCOUNTEROFFER-N4.json": "a5907ed1f0db96c799c5a6da1784a6f12b7eb70893d51261378e4270e9599562"
+  }
+}

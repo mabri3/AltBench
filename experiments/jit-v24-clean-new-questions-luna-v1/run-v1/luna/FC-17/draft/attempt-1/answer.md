@@ -1,0 +1,5 @@
+No. On the stated facts, an automated SMS one-time passcode sent to a different number does not satisfy the extended fraud alert requirement. The lender has not contacted the consumer through the telephone number or other contact method designated in the alert. A code sent to an unapproved number may verify access to that number, but it does not establish that the lender contacted the consumer by the required method.
+
+Required pre-extension control: place a hard hold on the application. Do not establish credit until the lender contacts the consumer through the designated telephone number or other contact method specified in the alert and completes reasonable identity verification. Record the method, destination, date, result, and evidence of the verification before releasing the hold.
+
+Assumption: the alert does not separately authorize another contact method or provide an approved alternate number. If it does, counsel should confirm that the proposed SMS process fits that authorization. Product should block attempts to bypass the designated contact method and route exceptions to legal or fraud operations review.

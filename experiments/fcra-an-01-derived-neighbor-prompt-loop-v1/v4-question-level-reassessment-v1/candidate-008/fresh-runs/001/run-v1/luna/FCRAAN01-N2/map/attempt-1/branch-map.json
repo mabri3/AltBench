@@ -1,0 +1,80 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian report permitted for insurance underwriting?",
+      "branches": [
+        {
+          "test": "The communication is information from a consumer reporting agency used or expected to be used as a factor in eligibility for insurance primarily for personal purposes.",
+          "rule": "A consumer report includes information bearing on specified consumer characteristics when used for eligibility for personal, family, or household insurance. 15 U.S.C. §1681a(d)(1)(A).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F8"
+          ],
+          "assessment": "Satisfied. The Experian report is a consumer report for this analysis.",
+          "missing_information": []
+        },
+        {
+          "test": "The agency has reason to believe the recipient intends to use the report in connection with insurance underwriting involving the consumer.",
+          "rule": "A consumer reporting agency may furnish a report for insurance underwriting. 15 U.S.C. §1681b(a)(3)(C).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. The report was obtained for insurance underwriting, and Experian is a consumer reporting agency.",
+          "missing_information": []
+        },
+        {
+          "test": "The report is obtained for an authorized purpose and the prospective user certifies the purpose under 15 U.S.C. §1681e.",
+          "rule": "A person must not use or obtain a consumer report unless the report is obtained for an authorized purpose and the purpose is certified through a general or specific certification. 15 U.S.C. §1681b(f).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The insurance purpose is authorized. The supplied facts do not establish the required certification, so final compliance with this condition is unresolved.",
+          "missing_information": [
+            "Whether the insurer made the required general or specific certification under §1681e."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The insurance-underwriting purpose supports furnishing under §1681b(a)(3)(C), but §1681b(f) separately requires purpose certification.",
+      "source_ids": [
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The report's use in raising the applied-for insurance premium independently triggers the insurance adverse-action definition and user duties.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not establish whether the insurer completed the certification required by §1681b(f)(2).",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not treat the insurance purpose as proof that the required certification was made."
+  ]
+}

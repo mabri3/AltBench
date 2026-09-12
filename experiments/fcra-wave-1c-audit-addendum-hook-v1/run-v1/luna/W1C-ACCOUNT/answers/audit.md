@@ -1,0 +1,6 @@
+Correction ledger:
+- Missing FCRA permissible-purpose step: state and document whether § 1681b(a)(3)(A) or § 1681b(a)(3)(F)(ii) supports the account review.
+- FCRA notice content is incomplete: expressly state the free-report right within 60 days and the right to dispute inaccurate or incomplete information. State the score-factor limit: four factors, or five if inquiries are a key factor. State that score disclosure is written or electronic; the adverse-action notice itself may be oral, written, or electronic. See 15 U.S.C. §§ 1681m(a)(1)-(4), 1681g(f)(1)(B)-(E), (9).
+- Regulation B request-reasons content is less precise than required: identify the contact person or office by name, address, and telephone number, and state the 30-day period for written confirmation after an oral response. See 12 C.F.R. § 1002.9(a)(2).
+- Dropped product control: add a control that blocks generic-only Regulation B reasons and missing FCRA score fields. Also escalate if records cannot prove the unchanged APR or report permissible purpose.
+- No material cross-law collision identified. The answer correctly keeps Regulation B principal reasons separate from FCRA score factors. The Regulation B 30-day timing is correct; the sources do not establish a separate numeric FCRA deadline.

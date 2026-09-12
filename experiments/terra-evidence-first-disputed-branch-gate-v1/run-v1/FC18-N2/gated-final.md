@@ -1,0 +1,11 @@
+The parties may complete the required repurchase. The original creditor may directly collect afterward on the supplied authority, but neither party may place the debt for collection.
+
+Section 1681m(f)(3)(A) expressly permits repurchase when the assignee requires it because the debt resulted from identity theft. The facts satisfy that exception. The other listed transfer exceptions do not apply because F8 excludes them.
+
+Section 1681m(f)(1) prohibits selling, transferring for consideration, or placing the notified debt for collection. It does not list direct collection by the creditor as a prohibited act. Section 1681m(f)(2) applies those listed prohibitions to persons collecting the debt; it does not add a direct-collection prohibition. Therefore, on this complete supplied authority, do not treat § 1681m(f) as barring the original creditor's direct collection after the permitted repurchase. Do not place the account with a third-party collector.
+
+Before closing, mark the account as identity-theft blocked in both parties' transfer, servicing, and collection-placement systems. Preserve the section 605B notice, account identifiers, effective-block status, repurchase basis, and evidence that collection placement is suppressed. Limit the transfer to the permitted repurchase.
+
+The original creditor furnished the blocked information before notice and received the notice. It must maintain reasonable procedures to prevent refurnishing the blocked information. 15 U.S.C. § 1681s-2(a)(6)(A). Suppress automated and manual CRA furnishing for the account, test the suppression before the next furnishing cycle, and retain the test record. If the assignee furnishes or can furnish the account, apply the same control and stop any scheduled furnishing.
+
+A separate furnishing bar in § 1681s-2(a)(6)(B) may apply if the consumer directly gave either furnisher a qualifying identity-theft report at that furnisher's specified address. That fact is not supplied. Confirm it, but implement the independent no-refurnishing control now.

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FC-17",
+  "reasoning_pattern": "Extended-fraud-alert routing: distinguish a rule's exact designated contact-and-confirmation condition from a less demanding related alert procedure.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "d30b07bd2988e58b45fe339e0642094d5ba8ded7b3bd03697c241cfc12d43f98",
+    "output_sha256": "1d868b9e632eaaf65df0af41ae09830995aca94e9f1128dd3cb95f23370500bd"
+  },
+  "questions": [
+    {
+      "id": "FC17-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A valid extended fraud alert is present.",
+        "The transaction would establish new credit in the consumer’s name.",
+        "The SMS goes to a non-designated number.",
+        "Neither permitted contact nor the required confirmation has occurred."
+      ],
+      "changed_facts": [
+        "Unlike the seed, the lender uses only a credit score generated from the alerted file rather than the consumer report itself."
+      ],
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC17-N2",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A prospective report user encounters a valid extended fraud alert.",
+        "The attempted contact uses a method other than the method designated in the alert.",
+        "There is no in-person contact.",
+        "There is no confirmation that the request is not the result of identity theft."
+      ],
+      "changed_facts": [
+        "The proposed action is issuance of an additional card on an existing account instead of establishment of new credit.",
+        "The non-designated verification channel is an emailed approval link instead of an SMS code."
+      ],
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC17-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "A valid extended fraud alert applies to proposed new credit.",
+        "The automated SMS is sent to a non-designated number.",
+        "The lender is a prospective user of the alerted consumer report."
+      ],
+      "changed_facts": [
+        "The single controlling change is that, before extending credit, the lender completes the statutory in-person contact alternative and obtains confirmation that the application is not the result of identity theft."
+      ],
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC17-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A valid extended fraud alert applies.",
+        "The creditor is a prospective user of the consumer report.",
+        "The creditor lacks confirmation that the covered request is not the result of identity theft."
+      ],
+      "changed_facts": [
+        "The covered transaction is a credit-limit increase rather than new credit.",
+        "Unlike the seed, the creditor contacts the consumer through the designated method, but it performs identity verification without obtaining the required identity-theft confirmation."
+      ],
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC17-N5",
+      "split": "holdout",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "A prospective report user encounters a valid extended fraud alert.",
+        "The proposed act is one expressly addressed by the extended-alert rule.",
+        "The decision turns on both the method of contact and confirmation concerning identity theft."
+      ],
+      "changed_facts": [
+        "The proposed act is issuance of an additional card rather than establishment of new credit.",
+        "The designated contact method is a secure-message portal rather than a telephone number.",
+        "Unlike the seed, the issuer uses the designated method and obtains an express confirmation that the specific request is not the result of identity theft."
+      ],
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

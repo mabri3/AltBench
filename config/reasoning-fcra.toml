@@ -1,0 +1,47 @@
+schema_version = 1
+workflow_id = "fcra-credit-notices"
+skill_id = "consumer-credit-notice-analysis"
+workspace_id = "local-demo"
+enabled = false
+[teacher]
+provider = "chatgpt"
+model = "gpt-6-astra"
+effort = "high"
+[[learners]]
+id = "sol-medium"
+provider = "chatgpt"
+model = "gpt-5.6-sol"
+effort = "medium"
+[[learners]]
+id = "luna-medium"
+provider = "chatgpt"
+model = "gpt-5.6-luna"
+effort = "medium"
+[evaluator]
+provider = "chatgpt"
+model = "gpt-5.6-sol"
+effort = "medium"
+source_mode = "frozen_only"
+[corpus]
+profile = "pilot-60"
+target_cases = 60
+family_split = [9, 3, 3]
+[evolution]
+max_proposals_per_learner = 3
+validation_repeats = 3
+stop_after_consecutive_rejections = 2
+failure_trace_sample = 5
+success_trace_sample = 3
+[runtime]
+source_mode = "frozen_packet"
+learner_calls_per_answer = 1
+wiki_access = false
+[execution]
+default_mode = "fixture"
+live_calls_enabled = false
+max_transport_retries = 1
+[limits]
+input_chars = 200000
+learner_chars = 12000
+evaluator_chars = 24000
+teacher_chars = 30000

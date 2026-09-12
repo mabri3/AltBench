@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fc18-derived-neighbor-prompt-loop-v1",
+  "status": "frozen",
+  "authorization": "User authorized the sequential derived-neighbor prompt loop.",
+  "history": {
+    "required": false,
+    "used": true,
+    "path": "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iteration-summary-v1.jsonl"
+  },
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "candidate": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-luna",
+    "effort": "medium"
+  },
+  "judge": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "medium"
+  },
+  "questions": [
+    "FC-18",
+    "FC18-N1",
+    "FC18-N2",
+    "FC18-N3",
+    "FC18-N4",
+    "FC18-N5"
+  ],
+  "adaptive_questions": [
+    "FC-18",
+    "FC18-N1",
+    "FC18-N2",
+    "FC18-N3"
+  ],
+  "holdout_questions": [
+    "FC18-N4",
+    "FC18-N5"
+  ],
+  "derived_review_status": "experimental_coverage_only",
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map-v36.md",
+      "sha256": "45e3cac983c566fe05db6b741e1e6806613050b0822475702ac39b9a5d436f1f",
+      "characters": 4321,
+      "words": 676
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v24.md",
+      "sha256": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff",
+      "characters": 5133,
+      "words": 790
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "characters": 972,
+      "words": 151
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+      "characters": 191,
+      "words": 14
+    },
+    "judge_rubric": {
+      "path": "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md",
+      "sha256": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+      "characters": 741,
+      "words": 106
+    }
+  },
+  "component": {
+    "path": "src/altbench/jit_branch_map.py",
+    "sha256": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734",
+    "characters": 10192,
+    "words": 915
+  },
+  "stop_rule": {
+    "primary": {
+      "measure": "legal_accuracy",
+      "operator": ">=",
+      "value": 95,
+      "quantifier": "every_adaptive_question"
+    },
+    "additional_constraints": [
+      "zero_material_legal_errors",
+      "all_critical_guards_pass"
+    ],
+    "consecutive_passing_iterations": 3,
+    "maximum_completed_iterations": 100,
+    "holdout_rule": "each held-out question passes the same per-answer constraints once; failure does not reopen adaptive training"
+  },
+  "expected_calls": {
+    "per_adaptive_iteration": 12,
+    "heldout_after_success": 6,
+    "maximum_adaptive": 1200
+  },
+  "frozen_artifacts": {
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N1/draft/attempt-1/answer.md": "32f9153156fa89dd1c8e2d59771740902623ef2963ee87d1eb61621b95bd06bb",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N2/draft/attempt-1/answer.md": "961f1e662bde5070fa75baee1314fc7309933a65b45ab3f1c2ef4854c84fd008",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N3/draft/attempt-1/answer.md": "6f11b96748481ef15e64d6f177a542a1866a61a7fd9a62630d783a3fc94a4a84",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N4/draft/attempt-1/answer.md": "bd92b81cc77d7a0b2b76e9c31eb596f9dc514df9441c777dc87edc794394b3bf",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N5/draft/attempt-1/answer.md": "a42cc896af7f57352db9831a77f258694c34da56eee368d6d3600e2bb96db6ff",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-manifest-v1.json": "d110887bb014b6945179772e9a71ed86139c1fac7f007b062c277a088248dea1",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "686941091fb279135dc414901841d82f4cd75a8f57c161fd4b5579d51498345b",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/origin-v1.md": "0c19ab57850b25d0fb67a13c31ad28c2729068f2d8a6f216d08aa0237c915d36",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N1.json": "297845eee16d2cf6a5782c331d712a1105132bf0ea0a91e5c4f0349daedf146d",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N2.json": "06e1a4d6bab3b644e88a1a22d94dfb02a9c5e6ff69b25769abd3255c402d8e0a",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N3.json": "ca75b41ae9bc7053efede2e47d80d7310170a85a4b83f11f9333b6d62d7a09fd",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N4.json": "bf2b86b5d8e32d1e6750c970df1e3e5f20d3843891b554a517c4dd75a68f4843",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N5.json": "e8b3e992c5b43591b39612a223793b9159e29efbebb0ced2169ce2064459517d",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/source-coverage-v1.md": "aace175ebba1cd3608db6a6c2b9509098240c92442cb6a1cc8daff1d23b10ff2",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "89751a2bf4a989ce1ab88c36cb0434b936d879b9c72c69eed37de77cf233dfcc",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/validation/derived-coverage-check-v1.json": "8e899c945efacc7861fb6f8a255b26aa8710831b9a8f6d62e8a208a6d9dc4ddf",
+    "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+    "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+    "experiments/jit-v24-clean-new-questions-luna-v1/run-v1/luna/FC-18/draft/attempt-1/answer.md": "7c96fa3f6356f4e15daecf6fbf141fd5c4558393d317df34fcec61728b9f399e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681c-2.txt": "8bde07a8b66960b56aee2bd9d5fbca929f2e2d4be522930fe3bd8ce1e05dd653",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681m.txt": "138c9a93cde61654c7f3b1338a8a4db56d5f698049a4eda59402ccb0687282cc",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681s-2.txt": "7afd081d124c6c76eae91220232580c63f566acdf2898754ad7aa876e3ac8297",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "prompts/jit-branch-map-revision-v24.md": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff",
+    "prompts/jit-branch-map-v36.md": "45e3cac983c566fe05db6b741e1e6806613050b0822475702ac39b9a5d436f1f",
+    "src/altbench/jit_branch_map.py": "5df6087d65cb0670e385eaa034a7f3cd55fa3c34def2b686d314e203ba1a9734"
+  }
+}

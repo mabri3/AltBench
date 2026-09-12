@@ -1,0 +1,1 @@
+Repair only listed evidence fields in a locked legal classification. Return issue ID, source ID, exact contiguous quote, and fixed fact IDs. Do not alter disposition, selected base, issue status, errors, reasoning, or counsel flag. Return only the required structured object.

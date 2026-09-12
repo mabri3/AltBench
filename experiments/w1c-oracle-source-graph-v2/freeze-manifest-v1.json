@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiment_id": "w1c-oracle-source-graph-v2",
+  "title": "Wave 1C Oracle Source Graph Applicability Probe \u2014 Audit-Driven Repair Loop",
+  "created_on": "2026-08-24",
+  "status": "frozen",
+  "protocol_sha256": "e87f4239353643f8a2b9bb8bc0c99f4b44de3dfec3c05a6bc7898bc753e439ac",
+  "origin_sha256": "d369e80491bbe02d7e5151590a2f0c8035c2b87c6ab85b4c260bb20fe10b6a74",
+  "source_coverage_sha256": "d795c56897c86d0a937931ed8e85642187a13a85d2db1a93d5ef48a84001d544",
+  "models": [
+    {
+      "role": "graph_repair_analysis",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "high"
+    },
+    {
+      "role": "final",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    {
+      "role": "judge",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    }
+  ],
+  "prompts": [
+    "repair_loop_v2.py",
+    "graph-schema-v2.json"
+  ],
+  "inputs": [
+    "graph-authority/W1C-DENIAL.md",
+    "graph-authority/W1C-COUNTEROFFER.md",
+    "graph-authority/W1C-ACCOUNT.md"
+  ],
+  "schedules": [
+    {
+      "question": "W1C-DENIAL",
+      "max_graph_versions": 4,
+      "max_graph_calls": 8,
+      "answer_calls_if_eligible": 5
+    },
+    {
+      "question": "W1C-COUNTEROFFER",
+      "max_graph_versions": 4,
+      "max_graph_calls": 8,
+      "answer_calls_if_eligible": 5
+    },
+    {
+      "question": "W1C-ACCOUNT",
+      "max_graph_versions": 4,
+      "max_graph_calls": 8,
+      "answer_calls_if_eligible": 5
+    }
+  ],
+  "expected_calls": {
+    "graph_max": 24,
+    "answer_max": 15,
+    "paid_calls_before_preflight": 0
+  },
+  "blind_label_balance": {
+    "W1C-DENIAL": {
+      "Candidate A": "treatment"
+    },
+    "W1C-COUNTEROFFER": {
+      "Candidate A": "control"
+    },
+    "W1C-ACCOUNT": {
+      "Candidate A": "treatment"
+    }
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true,
+    "no_model_calls": true
+  },
+  "artifact_hashes": {
+    "graph-authority/W1C-DENIAL.md": "ced41c2b09f15e000fb6eda1d0d0c944b1612d2530aa85d35bec8d0175720e71",
+    "graph-authority/W1C-COUNTEROFFER.md": "30e35ba4009b190b4dc42202569f278c2d3c16c41c784f933396b6f45c370665",
+    "graph-authority/W1C-ACCOUNT.md": "c1c0fbf8a0f62b317817fbe7a2bf4ad84e2a959d9f844d0a7bf778ebf9daf503"
+  }
+}

@@ -1,0 +1,16 @@
+Decision: No. On the fixed facts, the creditor may stop processing. It need not complete cash-flow review or order, obtain, or use the planned bureau report. It also need not send a Regulation B action-taken notice, denial notice, or statement of denial reasons.
+
+The application is a completed application under § 1002.2(f): it was submitted under the creditor’s procedures, and the facts state that it was complete when received. Section 1002.2(f) and its official interpretation require reasonable diligence to obtain information needed to complete an application, but they do not require completion of every planned review stage after a clear, applicant-initiated withdrawal. Separately, the official interpretation of § 1002.9, comment 9-2, states that when an applicant expressly withdraws a credit application, the creditor is not required to comply with § 1002.9 notification requirements. Because withdrawal occurred before any approval, counteroffer, denial, or communicated decline, no action-taken notice or statement of denial reasons is required. The result would differ if the creditor had already taken or communicated adverse action before withdrawal. The supplied facts also show that no bureau report was ordered or used; the product must not treat an unrequested report as obtained, considered, or a basis for a decision.
+
+Product controls should:
+- Record the application-received date and complete-application status.
+- Record fraud-review completion and entry into cash-flow review.
+- Preserve the withdrawal request, its clear applicant-initiated source, and date and time.
+- Record that processing stopped before a decision and that no approval, counteroffer, or denial occurred.
+- Record that no bureau report was ordered, obtained, or used.
+- Block later automated processing or a later decision on the withdrawn application unless the consumer submits a new application. This is a recommended control, not a separate Regulation B duty established by the supplied sources.
+- Suppress adverse-action or denial notices that would inaccurately characterize the withdrawal as a denial.
+
+Retention: Under § 1002.12(b)(3) and its official interpretation, retain for 25 months from the date the creditor received the application all written or recorded information in its possession concerning the applicant, including the application, withdrawal, review status, stop action, and notation of action taken. The rule does not prescribe a field-level schema or storage format. Use a reliable retrievable format that permits reconstruction of the processing history. Retain records beyond 25 months if the creditor has actual notice of a covered investigation or enforcement proceeding, until final disposition unless an agency or court permits an earlier period under § 1002.12(b)(4).
+
+Counsel should validate event logs, deletion rules, vendor records, and notice logic against these controls. Confirm that the system distinguishes withdrawal from denial and does not copy components of an external aggregate output into the creditor’s records as if a bureau report had been obtained or used.

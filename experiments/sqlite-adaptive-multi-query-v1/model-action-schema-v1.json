@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["list_sources", "search_sources", "read_source", "submit_packet"]
+    },
+    "searches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "max_results": {"type": "integer", "minimum": 1, "maximum": 8}
+        },
+        "required": ["query", "source_ids", "max_results"],
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    },
+    "reads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {"type": "string"},
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1}
+        },
+        "required": ["source_id", "start", "end"],
+        "additionalProperties": false
+      },
+      "maxItems": 4
+    },
+    "selections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {"type": "string"},
+          "start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1}
+        },
+        "required": ["source_id", "start", "end"],
+        "additionalProperties": false
+      }
+    },
+    "note": {"type": "string"}
+  },
+  "required": ["action", "searches", "reads", "selections", "note"],
+  "additionalProperties": false
+}

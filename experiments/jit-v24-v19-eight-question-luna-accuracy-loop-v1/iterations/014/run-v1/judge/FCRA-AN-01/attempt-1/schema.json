@@ -1,0 +1,243 @@
+{
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "enum": [
+        "FCRA-AN-01"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "legal_accuracy": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "material_issue_coverage": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "practical_usefulness_actionability": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "source_support_traceability": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "communication_quality": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "legal_accuracy",
+            "material_issue_coverage",
+            "practical_usefulness_actionability",
+            "source_support_traceability",
+            "communication_quality"
+          ],
+          "additionalProperties": false
+        },
+        "required_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "FCRA-AN-01-I01",
+                  "FCRA-AN-01-I02",
+                  "FCRA-AN-01-I03",
+                  "FCRA-AN-01-I04",
+                  "FCRA-AN-01-I05",
+                  "FCRA-AN-01-I06",
+                  "FCRA-AN-01-I07",
+                  "FCRA-AN-01-I08",
+                  "FCRA-AN-01-I09"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "correct",
+                  "partial",
+                  "incorrect",
+                  "not_addressed"
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "explanation"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        "critical_guards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "FCRA-AN-01-G01",
+                  "FCRA-AN-01-G02",
+                  "FCRA-AN-01-G03",
+                  "FCRA-AN-01-G04"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "passed",
+                  "breached"
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "exact_answer_text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "explanation",
+              "exact_answer_text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "material_legal_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "material_omissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "citation_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invented_or_changed_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overall_rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimensions",
+        "required_items",
+        "critical_guards",
+        "material_legal_errors",
+        "material_omissions",
+        "citation_findings",
+        "invented_or_changed_facts",
+        "overall_rationale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "question_id",
+    "candidate"
+  ],
+  "additionalProperties": false
+}

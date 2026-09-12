@@ -1,0 +1,11 @@
+No. The lender must not establish the loan under the proposed process.
+
+**1. Credit-score use.** Under 15 U.S.C. § 1681c-1(h)(2)(B), the restriction applies to a prospective user of a credit score generated using information in a file containing an extended fraud alert. The lender is such a user, so the extended-alert limitation applies.
+
+**2. Covered transaction.** Section 1681c-1(h)(2)(B) covers a new credit plan or extension of credit in the consumer’s name, other than under an open-end credit plan. The stated installment loan is covered because it is not open-end. The additional-card and credit-limit-increase categories are not the transaction presented. The open-end exclusion does not apply.
+
+**3. Contact and confirmation.** Before establishment, § 1681c-1(h)(2)(B) requires the lender to contact the consumer in person or use the telephone number or other reasonable contact method designated in the extended alert, and confirm that the application is not the result of identity theft. Neither path occurred. An SMS sent to a different number does not satisfy the designated-method path on these facts, and no required confirmation was obtained. In-person contact remains an independent available path.
+
+**4. Establishment under the proposed process.** Because the lender is a covered prospective user, the loan is a covered transaction, the alert remains active, and neither permitted contact-and-confirmation path was completed, § 1681c-1(h)(2)(B) does not permit establishment of the loan.
+
+**5. Required control.** Before establishing the loan, the lender must complete either in-person contact or contact through the telephone number or other reasonable contact method designated in the alert, and must confirm that the application is not the result of identity theft. The lender should block establishment until it records evidence of the completed contact and confirmation. Counsel should define acceptable evidence and verify that the implementation matches the alert’s designated method.

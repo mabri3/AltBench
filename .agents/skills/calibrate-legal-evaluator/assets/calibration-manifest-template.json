@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "corpus_mode": "new_question_bootstrap",
+  "corpus_id": "replace-with-versioned-corpus-id",
+  "evaluator_id": "replace-with-exact-evaluator-id",
+  "roles": {
+    "reference_answer_builder": "chatgpt/gpt-5.6-sol/high",
+    "external_package_reviewer": "opus/manual-handoff",
+    "candidate_answer_builder": "replace-with-weaker-model-and-effort",
+    "baseline_judge": "chatgpt/gpt-5.6-sol/medium",
+    "compact_judge": "chatgpt/gpt-5.6-sol/medium"
+  },
+  "answer_root": ".",
+  "score_band_cutoffs": [80, 90],
+  "gates": {
+    "max_mean_absolute_score_error": 5.0,
+    "max_absolute_mean_score_bias": 3.0,
+    "min_score_band_agreement": 0.9,
+    "min_spearman_correlation": 0.9,
+    "min_pairwise_rank_agreement": 0.9,
+    "min_winner_agreement": 1.0,
+    "min_material_finding_recall": 1.0,
+    "max_false_material_findings": 0,
+    "max_repeat_mean_absolute_score_change": 3.0,
+    "min_repeat_score_band_agreement": 0.95,
+    "min_repeat_pairwise_rank_agreement": 0.95,
+    "min_repeat_winner_agreement": 1.0,
+    "min_repeat_finding_set_agreement": 1.0
+  },
+  "questions": [
+    {
+      "question_id": "QUESTION-ID",
+      "evaluator_ready_status": "reviewed",
+      "evaluator_package": {
+        "path": "path/to/reviewed-evaluator-package.md",
+        "sha256": "replace-with-sha256"
+      },
+      "reference_answer": {
+        "path": "path/to/sol-high-reference-answer.md",
+        "sha256": "replace-with-sha256",
+        "model": "gpt-5.6-sol",
+        "effort": "high"
+      },
+      "baseline_ranking": ["answer-high", "answer-middle", "answer-low"],
+      "answers": [
+        {
+          "answer_id": "answer-high",
+          "path": "path/to/exact-answer.md",
+          "sha256": "replace-with-sha256",
+          "baseline_score": 95.0,
+          "generation": {
+            "provider": "replace-with-provider",
+            "model": "replace-with-weaker-model",
+            "effort": "replace-with-effort",
+            "attempt": 1
+          },
+          "material_finding_ids": []
+        }
+      ]
+    }
+  ]
+}

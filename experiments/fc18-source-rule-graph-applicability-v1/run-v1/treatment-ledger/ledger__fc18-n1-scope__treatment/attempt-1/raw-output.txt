@@ -1,0 +1,157 @@
+{
+  "question_id": "FC18-N1",
+  "applicable_nodes": [
+    {
+      "node_id": "c2-a-block",
+      "exact_locator": "15 U.S.C. § 1681c-2(a)",
+      "status": "satisfied",
+      "application": "The information concerns the same debt. The block remains effective."
+    },
+    {
+      "node_id": "c2-b-notify-furnisher",
+      "exact_locator": "15 U.S.C. § 1681c-2(b)",
+      "status": "satisfied",
+      "application": "The company received the consumer reporting agency notice under section 605B."
+    },
+    {
+      "node_id": "m-f1-debt-transfer-prohibition",
+      "exact_locator": "15 U.S.C. § 1681m(f)(1)",
+      "status": "applicable",
+      "application": "After notice, the company cannot sell, transfer for consideration, or place this debt for collection. The proposed ordinary sale for consideration is prohibited. The existing placement occurred before notice."
+    },
+    {
+      "node_id": "m-f2-applicability",
+      "exact_locator": "15 U.S.C. § 1681m(f)(2)",
+      "status": "applicable",
+      "application": "The subsection (f) prohibitions apply to the collector because it will collect the identified debt after the notification date. This node applies the transfer and placement prohibitions to the collector. It does not expressly add collection calls to the prohibited acts listed in paragraph (1)."
+    },
+    {
+      "node_id": "m-f3a-repurchase",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(A)",
+      "status": "exception_not_satisfied",
+      "application": "The proposed transaction is not a required repurchase."
+    },
+    {
+      "node_id": "m-f3b-securitization",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(B)",
+      "status": "exception_not_satisfied",
+      "application": "The proposed transaction is not a securitization or portfolio pledge."
+    },
+    {
+      "node_id": "m-f3c-entity-transfer",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(C)",
+      "status": "exception_not_satisfied",
+      "application": "The proposed transaction does not result from any listed entity transaction."
+    },
+    {
+      "node_id": "m-g1-debt-collector-notify",
+      "exact_locator": "15 U.S.C. § 1681m(g)(1)",
+      "status": "conditional",
+      "application": "If the collector is a debt collector as defined in title VIII and is notified that the debt information may result from identity theft, it must notify the company."
+    },
+    {
+      "node_id": "m-g2-debt-collector-information",
+      "exact_locator": "15 U.S.C. § 1681m(g)(2)",
+      "status": "conditional",
+      "application": "If the subsection (g) collector conditions are met and the consumer requests information, the collector must provide all dispute information described by this node."
+    },
+    {
+      "node_id": "s2-a6a-identity-theft-procedures",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "status": "applicable",
+      "application": "The company furnished the information before receiving the section 605B notice. It must have reasonable procedures that respond to the notice and prevent refurnishing of the blocked information."
+    }
+  ],
+  "applicable_edges": [
+    {
+      "edge_id": "e-c2-block-notify",
+      "exact_locator": "15 U.S.C. § 1681c-2(b)",
+      "status": "satisfied",
+      "application": "The active block produced the furnisher notice received by the company."
+    },
+    {
+      "edge_id": "e-m-f-cross-605b",
+      "exact_locator": "15 U.S.C. § 1681m(f)(1)",
+      "status": "satisfied",
+      "application": "The section 605B notification supplies the trigger for the debt-transfer prohibition."
+    },
+    {
+      "edge_id": "e-m-f-applies-collectors",
+      "exact_locator": "15 U.S.C. § 1681m(f)(2)",
+      "status": "satisfied",
+      "application": "The subsection (f) prohibitions apply to the collector during post-notice collection."
+    },
+    {
+      "edge_id": "e-m-f-repurchase-exception",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(A)",
+      "status": "not_activated",
+      "application": "The required-repurchase exception does not cover the proposed sale."
+    },
+    {
+      "edge_id": "e-m-f-securitization-exception",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(B)",
+      "status": "not_activated",
+      "application": "The securitization and portfolio-pledge exception does not cover the proposed sale."
+    },
+    {
+      "edge_id": "e-m-f-entity-transfer-exception",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(C)",
+      "status": "not_activated",
+      "application": "The listed entity-transaction exception does not cover the proposed sale."
+    },
+    {
+      "edge_id": "e-m-g-duties-concurrent",
+      "exact_locator": "15 U.S.C. § 1681m(g)(1)–(2)",
+      "status": "conditional",
+      "application": "If subsection (g) is triggered, notice to the company and consumer-request information are separate duties."
+    },
+    {
+      "edge_id": "e-s2-a6a-cross-605b",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "status": "satisfied",
+      "application": "The company's refurnishing procedures must respond to the section 605B notice."
+    },
+    {
+      "edge_id": "e-s2-a6a-block-cross",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "status": "satisfied",
+      "application": "The required procedures must prevent refurnishing of the information while it remains blocked."
+    }
+  ],
+  "unresolved_checks": [
+    {
+      "check": "Determine whether the collector is a debt collector as defined in title VIII and whether it has received the identity-theft notification.",
+      "relevance": "This controls whether node m-g1-debt-collector-notify at 15 U.S.C. § 1681m(g)(1) is triggered."
+    },
+    {
+      "check": "Determine whether the consumer requests dispute-related information from the collector.",
+      "relevance": "This controls the request-based duty in node m-g2-debt-collector-information at 15 U.S.C. § 1681m(g)(2)."
+    },
+    {
+      "check": "Determine whether the consumer separately submitted an identity theft report directly to a furnisher at its specified address.",
+      "relevance": "If so, node s2-a6b-identity-theft-report-prohibition at 15 U.S.C. § 1681s-2(a)(6)(B) supplies an additional furnishing prohibition. The current facts establish only a consumer reporting agency notice."
+    },
+    {
+      "check": "Determine whether the company has determined that its earlier furnishing was incomplete or inaccurate.",
+      "relevance": "If so, node s2-a2-correct-update at 15 U.S.C. § 1681s-2(a)(2) requires prompt notice and correction and independently prohibits later furnishing of information that remains incomplete or inaccurate."
+    }
+  ],
+  "conclusion_instructions": [
+    {
+      "issue": "Post-notice collection calls",
+      "instruction": "Conclude that the supplied graph does not expressly prohibit continued calls under the existing pre-notice placement. Node m-f1-debt-transfer-prohibition at 15 U.S.C. § 1681m(f)(1) prohibits sale, transfer for consideration, and placement for collection. It does not list collection or calls. Node m-f2-applicability at 15 U.S.C. § 1681m(f)(2) applies those prohibitions to post-notice collectors but does not add a new prohibited act."
+    },
+    {
+      "issue": "Sale",
+      "instruction": "Conclude that the company cannot complete the proposed sale. It is a post-notice sale or transfer for consideration prohibited by node m-f1-debt-transfer-prohibition at 15 U.S.C. § 1681m(f)(1). None of the exceptions in 15 U.S.C. § 1681m(f)(3)(A)–(C) applies."
+    },
+    {
+      "issue": "Collection and transfer controls",
+      "instruction": "State that the existing pre-notice placement is not made unlawful retroactively by the supplied nodes. During post-notice collection, neither the company nor the collector may sell, transfer for consideration, or newly place the debt for collection under nodes m-f1-debt-transfer-prohibition and m-f2-applicability at 15 U.S.C. § 1681m(f)(1)–(2). Apply the conditional collector duties in 15 U.S.C. § 1681m(g)(1)–(2) if their notice and request conditions are met."
+    },
+    {
+      "issue": "Refurnishing controls",
+      "instruction": "Require the company to maintain reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information under node s2-a6a-identity-theft-procedures at 15 U.S.C. § 1681s-2(a)(6)(A). Do not infer from this node alone a duty to withdraw the pre-notice furnishing. Apply correction duties under 15 U.S.C. § 1681s-2(a)(2) only if the company determines that the earlier information was incomplete or inaccurate."
+    }
+  ]
+}

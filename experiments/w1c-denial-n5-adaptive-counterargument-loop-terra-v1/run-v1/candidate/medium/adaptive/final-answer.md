@@ -1,0 +1,9 @@
+The approval is not adverse action. Regulation B required notice of action within 30 days; the August 8 approval communication can satisfy it. No ECOA adverse-action notice or reasons are required. FCRA § 615(a) also does not apply.
+
+Risk-based pricing applies because the report-based 18% APR is materially less favorable than the 10% APR available to a substantial proportion. The team may use 12 C.F.R. § 1022.74(e) only if it gives that disclosure to every consumer requesting covered nonmortgage credit—not only higher-priced consumers.
+
+If used, send the § 1022.74(e) notice now. It must be sent as soon as reasonably practicable after the August 2 score receipt, and no later than August 20 consummation. It must be clear, conspicuous, written, retainable, and segregated from all other package content. Use Model Form H-4. Include all items in § 1022.74(e)(1)(ii), including score, range, date, provider, and score distribution/comparison. Do not include the five adverse factors or denial reasons.
+
+If program-wide delivery, segregation, or prompt-timing support is not confirmed, send the ordinary § 1022.73 risk-based-pricing notice before August 20. That notice must include all five ranked factors; enquiries permits the fifth factor.
+
+Before release, retain the application, report/score, pricing and decision data, and any written approval notification for 25 months under § 1002.12. Also preserve the rendered notice, delivery evidence, score-distribution source, segregation check, and program-wide control logs. Counsel should confirm the delayed-release explanation and the program-wide substitute process.

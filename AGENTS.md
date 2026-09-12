@@ -128,6 +128,19 @@
 
 ## Engineering Standards
 
+- Use the local Graphify index for repository orientation. At the start of a
+  task, check `graphify-out/graph.json` and use Graphify's structural view to
+  understand the relevant files, modules, and relationships before reading
+  or changing code. If the index is missing, create it with
+  `graphify extract . --code-only --no-cluster`.
+- After each material repository action, refresh the local Graphify index with
+  `GRAPHIFY_FORCE=1 graphify extract . --code-only --no-cluster`. If the action
+  changes the repository structure, inspect the refreshed graph before
+  continuing. Keep Graphify output local and ignored; do not treat the graph
+  as legal evidence or as a substitute for reading the source files. The
+  force rebuild is intentional here because this repository contains many
+  non-source experiment artifacts that make Graphify's incremental `update`
+  path retain an oversized graph.
 - Keep changes scoped to the active goal in `current.md`.
 - Build vertical slices from the user-visible payoff backward.
 - Use simple data contracts at boundaries that already exist. A minimal new contract is allowed for a named set of approved parallel candidates when existing boundaries cannot express their composition cleanly; do not create broad speculative ports, schemas, or extension APIs.
@@ -142,6 +155,11 @@
 
 ## Verification
 
+- For the portable legal skill module, use the headless commands
+  `uv run altbench reasoning test --mode fixture --suite workflow --json` and
+  `uv run altbench reasoning test --mode fixture --suite full --json`.
+  The full command runs repository pytest, the web build, and installed-wheel
+  portability checks. Routine module tests need no browser or running server.
 - Planning checkpoints are verified by a concrete demo script, explicit exclusions, and a named observation that would support or falsify the hypothesis.
 - Implementation checkpoints must directly run the current end-to-end demo; compilation or unit tests alone are insufficient proof.
 - Run `uv run pytest -q` and `npm --prefix web run build`, then verify the literal end-to-end browser demo; passing compilation or isolated tests alone is not completion.

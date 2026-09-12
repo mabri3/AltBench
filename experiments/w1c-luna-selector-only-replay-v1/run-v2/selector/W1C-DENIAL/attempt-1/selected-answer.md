@@ -1,0 +1,13 @@
+Product decision: Send one combined written adverse-action notice now. Use clear, separate Regulation B and FCRA sections. The Regulation B deadline was July 31—30 days after the completed July 1 application. The notice is overdue only if the applicable current date is after July 31. See 12 C.F.R. § 1002.9(a)(1).
+
+Regulation B section: State the denial; creditor name and address; the ECOA nondiscrimination statement; and the name and address of the responsible federal enforcement agency. Provide the specific principal reasons actually used: “four overdrafts in six months” and “verified debt-to-income ratio of 48 percent.” Do not substitute the Experian score factors, number of enquiries, “failed credit standards,” or a generic policy statement. See 12 C.F.R. § 1002.9(a)(2), (b)(1)-(2) and Supplement I, comment 9(b)(2).
+
+Confirm before release whether the decision used a judgmental component, scoring component, or both. The reasons must match the component or components that caused the adverse action. See Supplement I, comment 9(b)(2)-7.
+
+FCRA section: Because the decision used an Experian consumer report and score, provide the adverse-action notice, the numerical score, score range, score creation date, and score provider/source. Disclose all relevant adverse score factors in order of importance. Include the enquiry factor even if it is the fifth factor; the four-factor limit does not apply to an enquiry factor. See 15 U.S.C. §§ 1681m(a)(1)-(2), 1681g(f)(1)(B)-(E), (f)(2)(B), (f)(9).
+
+Also provide Experian’s name, address, telephone number, and toll-free number if applicable; state that Experian did not make the decision and cannot provide its specific reasons; explain the right to obtain a free Experian report within the applicable 60-day period; and explain the right to dispute report accuracy or completeness. See 15 U.S.C. § 1681m(a)(3)-(4).
+
+No separate risk-based-pricing notice is required if this FCRA adverse-action notice is provided. See 12 C.F.R. § 1022.74(b). A residential-collateral valuation notice appears inapplicable because the loan is unsecured, but the supplied authorities do not establish that conclusion; counsel should confirm.
+
+Record and test: application and decision dates; delivery method, date, and evidence; every required Reg B and FCRA field; Experian contact data; score, range, date, source, model/version, and ordered factors; decision evidence; component path; and control approval confirming that the two reason sets remain separate. Counsel should review the notice and generation logic.

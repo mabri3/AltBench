@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "experiment_id": "luna-selector-historical-top-pair-replay-v1",
+  "title": "Luna Selector Historical Top-Pair Replay V1",
+  "created_on": "2026-09-01",
+  "status": "frozen",
+  "protocol_sha256": "46243d3da646fb877e687ff7d5efed45d1551041dc84bf3a942eace2d48c4ef4",
+  "origin_sha256": "d673f4cf430dea698d43309854ebde99b3175a49edbdb8909ed992a1ca7cb06a",
+  "source_coverage_sha256": "986ed801dbe114ee4ea903b7b05f27287b4b4bf5049fba846894f900bec9b22d",
+  "models": [
+    {"role": "selector", "provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+    {"role": "historical_target_judge", "provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium", "new_call": false}
+  ],
+  "prompts": [
+    {"path": "selector-prompt-v1.md", "sha256": "8b35f731cc3ec8d38728e638d6189051844041c7bc598b8b88abd01c9c56fc97"},
+    {"path": "selector-schema-v1.json", "sha256": "e5df17b959a3e8fc3ed76244bcee0086b2e5432fde4656798140a35cf742d591"}
+  ],
+  "inputs": [
+    {"path": "schedule-v1.json", "sha256": "1f6248bd88f05302b9da915ac8965c7bf9c3253ef79f9b2ec3afa0c66cd9b87a", "cells": 56},
+    {"path": "preflight-v1.json", "sha256": "ef8a96aa99b5430bc54a11164da1986331f0cd05026275658e617de7cf44546e"}
+  ],
+  "schedules": [{"path": "schedule-v1.json", "units": "56 non-tied historical primary-judge top pairs"}],
+  "expected_calls": {"selector": 56, "new_candidate_answers": 0, "new_judgments": 0, "total": 56},
+  "blind_label_balance": {"historical_winner_as_candidate_a": 28, "historical_winner_as_candidate_b": 28},
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true
+  }
+}

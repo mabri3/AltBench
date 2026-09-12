@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "experiment_id": "cx17-derived-neighbor-prompt-loop-v1",
+  "title": "CX-17 Derived-Neighbor Prompt Loop",
+  "status": "adaptive_pass_heldout_fail",
+  "primary_result": {
+    "adaptive_stop_iteration": 16,
+    "adaptive_stop_rule_met": true,
+    "heldout_transfer_passed": false,
+    "claim_boundary": "experimental process transfer; derived questions are not lawyer-reviewed",
+    "leader": {
+      "map_prompt": "experiments/cx17-derived-neighbor-prompt-loop-v1/prompts/jit-branch-map-v10.md",
+      "map_sha256": "ce65dc29385047c5c503692fdb6cdf1f2e285f213f74ebbcc283cd22f7ad3132",
+      "revision_prompt": "prompts/jit-branch-map-revision-v24.md",
+      "revision_sha256": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff"
+    }
+  },
+  "quality_selection": {
+    "target_population": ["CX-17", "CX17-N1", "CX17-N2", "CX17-N3", "CX17-N4", "CX17-N5"],
+    "observed_adaptive_leader": "map-v10-plus-revision-v24",
+    "consistent_leader": null,
+    "consistent_leader_reason": "CX17-N4 failed the held-out legal-accuracy threshold",
+    "final_adaptive_iteration": {
+      "minimum_legal_accuracy": 97.0,
+      "mean_legal_accuracy": 98.5,
+      "mean_aggregate": 98.9375,
+      "consecutive_passes": 3
+    },
+    "leader_three_iteration_profile": {
+      "legal_accuracy": 98.08,
+      "material_issue_coverage": 99.67,
+      "practical_usefulness_actionability": 98.33,
+      "source_support_traceability": 97.92,
+      "communication_quality": 98.25,
+      "aggregate": 98.52
+    },
+    "heldout": {
+      "status": "fail",
+      "minimum_legal_accuracy": 92.0,
+      "mean_legal_accuracy": 95.0,
+      "mean_aggregate": 96.35,
+      "questions": {
+        "CX17-N4": {
+          "legal_accuracy": 92,
+          "material_issue_coverage": 100,
+          "practical_usefulness_actionability": 94,
+          "source_support_traceability": 86,
+          "communication_quality": 96,
+          "aggregate": 93.9,
+          "passed": false
+        },
+        "CX17-N5": {
+          "legal_accuracy": 98,
+          "material_issue_coverage": 100,
+          "practical_usefulness_actionability": 99,
+          "source_support_traceability": 98,
+          "communication_quality": 99,
+          "aggregate": 98.8,
+          "passed": true
+        }
+      }
+    }
+  },
+  "integrity": {
+    "valid": true,
+    "completed_model_calls": 209,
+    "missing_scheduled_outputs": 0,
+    "low_score_retries": 0,
+    "technical_recoveries": 1,
+    "errors": [],
+    "limitations": [
+      "derived questions lack lawyer and Opus review",
+      "one candidate and one grading model",
+      "two held-out questions",
+      "token and cost metrics unavailable"
+    ]
+  },
+  "resource_use": {
+    "corpus_and_reference_calls": 6,
+    "draft_calls": 5,
+    "adaptive_candidate_calls": 128,
+    "adaptive_judge_calls": 64,
+    "heldout_calls": 6,
+    "total_completed_calls": 209,
+    "summed_recorded_latency_ms": 10520685.172,
+    "tokens": null,
+    "monetary_cost": null,
+    "baseline_map_words": 676,
+    "leader_map_words": 1190
+  },
+  "hypothesis_disposition": [
+    {
+      "hypothesis": "A domain-general duty-output and causal-input rule can repair the CX-17 family.",
+      "status": "supported_on_adaptive_set",
+      "evidence": "v10 passed all adaptive gates for three consecutive iterations"
+    },
+    {
+      "hypothesis": "The same prompt transfers across the frozen held-out family.",
+      "status": "contradicted",
+      "evidence": "CX17-N4 legal accuracy was 92 and source support was 86"
+    },
+    {
+      "hypothesis": "A changed-result negative control will be forced into the seed result.",
+      "status": "contradicted",
+      "evidence": "CX17-N5 correctly kept the FCRA branch off and scored 98 legal accuracy"
+    }
+  ]
+}

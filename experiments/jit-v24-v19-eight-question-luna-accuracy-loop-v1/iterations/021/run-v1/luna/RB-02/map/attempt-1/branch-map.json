@@ -1,0 +1,427 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the unused bureau stage be run after the automated cash-flow denial?",
+      "branches": [
+        {
+          "test": "The application is complete when the creditor has received all information it regularly obtains and considers for the requested credit.",
+          "rule": "A completed application includes all information regularly obtained and considered, including credit reports and other required reports. The creditor must use reasonable diligence to obtain needed information. The interpretation states that a creditor should request third-party information, such as a credit report, promptly after receiving the application.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 expressly establishes a complete application. The supplied Regulation B text does not require a creditor to run a planned bureau stage after the application has already been finally denied using sufficient information. The diligence point concerns obtaining information needed to complete the application, not reopening a completed application after a final denial.",
+          "missing_information": [
+            "Whether the creditor's stated and actual procedures require a bureau report before any decision for this product."
+          ]
+        },
+        {
+          "test": "The creditor has already taken final action on the completed application.",
+          "rule": "For a completed application, the creditor must notify the applicant of approval, counteroffer, or adverse action within 30 days after receiving the completed application.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application was finally denied at the cash-flow stage. Running the unused bureau stage after final denial is not required by the supplied notification rule and could create an unneeded post-decision inquiry.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor obtains a consumer report for a credit decision.",
+          "rule": "If a consumer report is obtained and used, separate consumer-report disclosures may apply. This map evaluates only Regulation B under F6.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "No consumer report or score was ordered or used. The supplied Regulation B sources therefore do not require a bureau-stage run or a report-use disclosure for this fixed decision.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Is the final denial adverse action requiring a Regulation B notice?",
+      "branches": [
+        {
+          "test": "The creditor refuses to grant credit in substantially the amount or on substantially the terms requested, without an accepted counteroffer.",
+          "rule": "This is adverse action under § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application was finally denied. This branch is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor terminates an account or changes account terms unfavorably, without affecting all or substantially all of a class of accounts.",
+          "rule": "This is adverse action under § 1002.2(c)(1)(ii).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The fixed facts concern a new application denial, not an existing-account termination or term change. This branch is not currently satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor refuses to increase available credit after an application for an increase.",
+          "rule": "This is adverse action under § 1002.2(c)(1)(iii).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The fixed facts do not identify an application for a credit increase. This branch is not currently satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is an agreed change in account terms.",
+          "rule": "An expressly agreed change in account terms is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The fixed facts describe a final application denial, not an agreed account-term change. This exception does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The action relates to account inactivity, default, or delinquency as to that account.",
+          "rule": "An action or forbearance relating to an account taken in connection with inactivity, default, or delinquency as to that account is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The negative balances and nonsufficient-funds events were application factors. The fixed facts do not state that the action concerned an existing account's inactivity, default, or delinquency. This exception does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is to authorize a point-of-sale account transaction or loan, outside the listed exceptions.",
+          "rule": "A refusal or failure to authorize a point-of-sale account transaction or loan is excluded from adverse action, except for the specified account termination, term-change, or credit-increase cases.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The fixed facts describe a completed credit application and final denial, not a point-of-sale authorization refusal. This exclusion does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "Applicable law prohibits the requested credit.",
+          "rule": "A refusal to extend credit because applicable law prohibits it is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "No such legal prohibition is stated. This exception does not apply on the fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor does not offer the requested type of credit or credit plan.",
+          "rule": "A refusal because the creditor does not offer the requested type of credit or credit plan is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The denial was caused by cash-flow factors, not by the creditor's failure to offer the requested credit type. This exception does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The action falls within both an adverse-action paragraph and an exclusion.",
+          "rule": "An action within both § 1002.2(c)(1) and § 1002.2(c)(2) is governed by paragraph (c)(2).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The fixed facts establish an application denial but do not establish any listed exclusion. The precedence rule does not change the result.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the Regulation B adverse-action notice contain and when must it be sent?",
+      "branches": [
+        {
+          "test": "The application is complete and adverse action is taken.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving a completed application. The notice must be written and state the action, creditor identity, ECOA notice, enforcement agency, and either specific reasons or the right to request specific reasons.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "A written Regulation B adverse-action notice is required within 30 days after receipt of the complete application.",
+          "missing_information": [
+            "The date the complete application was received.",
+            "Creditor name, address, and applicable Federal enforcement agency information."
+          ]
+        },
+        {
+          "test": "The creditor provides specific reasons for the adverse action.",
+          "rule": "Specific reasons must state the principal reasons for the adverse action and must relate to factors actually considered or scored. Internal standards, policies, or failure to achieve a qualifying score are insufficient by themselves.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The notice should state recurring negative month-end balances and two recent nonsufficient-funds events, because the fixed facts identify them as the principal causes. Do not state that the application merely failed an internal cash-flow policy or score.",
+          "missing_information": []
+        },
+        {
+          "test": "The decision used a credit scoring system.",
+          "rule": "For a credit-scoring decision, disclosed reasons must be factors actually scored, and no principal reason may be omitted.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The process was automated, but the fixed facts do not establish that the cash-flow system satisfies the supplied definition of an empirically derived, demonstrably and statistically sound credit scoring system. If it does, the notice must identify the actually scored cash-flow factors. The supplied principal-factor facts already identify the reasons to disclose.",
+          "missing_information": [
+            "Whether the cash-flow system satisfies all four § 1002.2(p)(1) scoring-system criteria.",
+            "The exact factor labels and values actually scored."
+          ]
+        },
+        {
+          "test": "The decision used a judgmental system.",
+          "rule": "For a judgmental system, reasons must relate to factors in the applicant's record actually reviewed by the person making the decision.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "There was no manual or judgmental review. This branch is not currently satisfied as a person-reviewed judgmental decision. If the automated system is legally classified as judgmental because it is not an empirically derived scoring system, the record must still show the factors the system actually considered.",
+          "missing_information": [
+            "Whether the automated cash-flow system is classified as judgmental under § 1002.2(t)."
+          ]
+        },
+        {
+          "test": "The decision contains an automatic-denial factor.",
+          "rule": "When denial results from an automatic-denial factor, the creditor must disclose that specific factor.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The two cash-flow conditions caused the automatic denial. The notice must identify those conditions specifically, subject to the stated principal-factor limitation.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses an adverse-action notice with an ECOA notice.",
+          "rule": "The ECOA notice must be substantially similar to the specified notice and identify the Federal agency that administers compliance.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "Include the required ECOA nondiscrimination statement and the applicable enforcement agency information. The sample forms may be used or adapted.",
+          "missing_information": [
+            "The applicable Federal enforcement agency name and address.",
+            "The creditor's legal name and address."
+          ]
+        },
+        {
+          "test": "The application is incomplete and the creditor chooses an incompleteness notice.",
+          "rule": "For an incomplete application, the creditor may provide an incompleteness notice or take action under § 1002.9(a).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This alternative does not apply because the application is expressly complete and the denial was based on sufficient decision data. Do not use “incomplete application” as a denial reason.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product record and control?",
+      "branches": [
+        {
+          "test": "The creditor retains records for a completed consumer application.",
+          "rule": "For 25 months after notifying the applicant of action taken, retain the application, compliance data, other written or recorded information used in evaluating the application, the action notice, and the statement of specific reasons.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F6"
+          ],
+          "assessment": "Retain the complete application, the automated fraud and cash-flow inputs actually entered, the decision path, the denial timestamp, the notice, and the exact reasons supplied to the applicant for at least 25 months.",
+          "missing_information": [
+            "The date on which the action notice is sent."
+          ]
+        },
+        {
+          "test": "The creditor makes the decision mechanically from entered information.",
+          "rule": "A computerized creditor may retain the information actually entered into the system instead of the full written application, if the decision was based only on those entered items.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The product should preserve the entered data and the decision output. Retaining the full application is a stronger product control and avoids loss of context.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must preserve a reproducible adverse-action record.",
+          "rule": "A copy or accurate retrievable version of the action notice and specific reasons must be retained. Recorded information used in evaluation must also be retained.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "Store the exact rule version, model or policy version, stage outcomes, factor values, reason-code mapping, principal-reason ranking, notice payload, delivery time, and bureau-stage status showing that no report or score was ordered or used.",
+          "missing_information": []
+        },
+        {
+          "test": "The product uses the planned bureau stage in a later decision path.",
+          "rule": "The completed-application definition and diligence interpretation address information regularly obtained and considered, including credit reports. The creditor must maintain a process that accurately reflects the information it obtains and considers.",
+          "source_ids": [
+            "FULL01",
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "Add a hard stop after final denial. Do not run the unused bureau stage after the decision. If the bureau stage is required before decisions under the product's actual procedures, enforce that requirement before decisioning rather than ordering a report after denial.",
+          "missing_information": [
+            "The product's actual bureau-stage policy and whether the bureau stage is mandatory before any final decision."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The complete-application classification supports the 30-day adverse-action deadline, while the fixed final denial makes an incompleteness notice inappropriate.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The denial reason must come from the component that caused the denial. The cash-flow factors, not the passed fraud stage or unused bureau stage, control the Regulation B reasons.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The absence of a report or score means the product must not include report-use, score, or bureau-factor language in the Regulation B reasons for this fixed decision.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "Record retention supports storing the exact automated inputs, decision path, notice, and reasons used for the completed application.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not state a separate duty to execute every planned underwriting stage after a final denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "description": "The record does not identify the creditor's applicable Federal enforcement agency or the date the complete application was received.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F1",
+        "F6"
+      ]
+    },
+    {
+      "description": "The record does not establish whether the automated cash-flow method meets the four-part definition of an empirically derived credit scoring system.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The record does not state whether the bureau stage is mandatory under the creditor's actual procedures before a final decision.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State directly that the unused bureau stage need not be run after this final denial under the supplied Regulation B sources.",
+    "State that the written notice is due within 30 days after receipt of the complete application.",
+    "Use recurring negative month-end balances and two recent nonsufficient-funds events as the principal specific reasons.",
+    "Do not cite a credit score, credit report, bureau factor, or bureau stage as a reason because none was ordered or used.",
+    "Do not use “internal policy,” “failed score,” or “incomplete application” as the sole denial reason.",
+    "Require a post-decision hard stop that prevents a bureau order after final denial.",
+    "Retain the application, actual automated inputs, decision path, reason mapping, notice, and delivery record for at least 25 months."
+  ]
+}

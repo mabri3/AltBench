@@ -1,0 +1,335 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian package permitted under the supplied FCRA authority?",
+      "branches": [
+        {
+          "test": "The communication is a consumer report because it is information from a consumer reporting agency bearing on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, and is used, expected to be used, or collected in whole or part as a factor in eligibility for credit primarily for personal, family, or household purposes.",
+          "rule": "A consumer report includes each listed credit-related communication when the stated credit-eligibility purpose is present.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "The package was obtained from Experian for a personal-credit application and contained credit-related information. It is a consumer report even though the decision system did not use it.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication bears on creditworthiness, credit standing, or credit capacity and is used, expected to be used, or collected in whole or part as a factor in credit eligibility for personal, family, or household purposes.",
+          "rule": "Alternative (d)(1)(A): a communication meeting this test is a consumer report for personal-purpose credit.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "This independent definition is satisfied by the report package obtained for the consumer's personal loan application. Non-use in the decision does not defeat the stated collected or expected-purpose test.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used or expected to be used for employment purposes.",
+          "rule": "Alternative (d)(1)(B): employment-purpose communications qualify as consumer reports.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "This alternative is not satisfied. The fixed facts identify consumer-purpose credit, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used or expected to be used for another purpose authorized under section 1681b.",
+          "rule": "Alternative (d)(1)(C): a communication for another section 1681b-authorized purpose qualifies as a consumer report.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "This alternative is not the operative ground. The fixed facts establish the credit-transaction ground in (d)(1)(A).",
+          "missing_information": []
+        },
+        {
+          "test": "Experian is a person that regularly assembles or evaluates consumer information for furnishing consumer reports to third parties, for monetary fees, dues, or on a cooperative nonprofit basis, using interstate commerce.",
+          "rule": "A consumer reporting agency is a person meeting those assembling, evaluating, furnishing, regular-practice, and interstate-commerce elements.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The fixed fact expressly classifies Experian as a nationwide consumer reporting agency. That classification satisfies the matching supplied defined term for this analysis.",
+          "missing_information": []
+        },
+        {
+          "test": "The agency furnishes the report to a person it has reason to believe intends to use the information in connection with a credit transaction involving the consumer and extension of credit.",
+          "rule": "Section 1681b(a)(3)(A) permits furnishing for that credit-transaction purpose.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application was for an unsecured personal loan, and the report was obtained for that application. This purpose is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The prospective user obtains or uses the report for a purpose authorized under section 1681b and certifies that purpose under section 1681e.",
+          "rule": "Section 1681b(f) prohibits obtaining or using a report unless both the authorized-purpose and certification requirements are met.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The authorized credit purpose is established. The supplied facts do not state whether the creditor made the required certification, so acquisition is resolved as permitted on the stated purpose but certification compliance remains unresolved.",
+          "missing_information": [
+            "Whether the creditor provided a general or specific certification under section 1681e."
+          ]
+        },
+        {
+          "test": "The transaction is not initiated by the consumer and therefore requires the additional subsection (c) conditions.",
+          "rule": "Section 1681b(c) adds authorization, firm-offer, election, age, and information limits for certain non-consumer-initiated transactions.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This branch is unavailable on the fixed facts. The consumer initiated the application, so the non-initiated-transaction restriction does not apply.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the denial trigger the supplied FCRA adverse-action notice duties?",
+      "branches": [
+        {
+          "test": "The action is a denial or determination connected with an application made by or transaction initiated by a consumer and is adverse to the consumer's interests.",
+          "rule": "Section 1681a(k)(1)(B)(iv) defines adverse action to include that application-connected adverse action.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The denial followed a consumer-initiated application and was adverse. This definition is satisfied independently of whether the report caused the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The person takes adverse action based in whole or in part on information contained in a consumer report.",
+          "rule": "Section 1681m(a) requires notice, agency information, dispute and free-report rights, and score disclosures only when the adverse action is based in whole or part on report information.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "This causal test is not satisfied. The denial was solely based on verified application income, and the report and score had no direct or indirect causal or decision role. Therefore the supplied section 1681m(a) notice duty does not arise from obtaining the report alone.",
+          "missing_information": []
+        },
+        {
+          "test": "The person uses a consumer report in connection with a credit application and grants credit on materially less favorable material terms than the most favorable terms available to a substantial proportion of consumers, based in whole or part on the report.",
+          "rule": "Section 1681m(h)(1) requires a risk-based-pricing notice when those use, credit, materially-less-favorable-terms, and report-basis elements are satisfied.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "This branch is not satisfied. The report was not used, and the fixed facts describe a denial rather than credit granted on materially less favorable terms.",
+          "missing_information": []
+        },
+        {
+          "test": "The person has provided or will provide a section 1681m(a) notice for the transaction.",
+          "rule": "Section 1681m(h)(3)(B) provides an exception from the subsection (h) notice when the person has provided or will provide a subsection (a) notice.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The exception is not currently satisfied because no section 1681m(a) notice has been sent. It does not independently create a notice duty, and the fixed facts do not establish the underlying subsection (a) causal test.",
+          "missing_information": []
+        },
+        {
+          "test": "Credit for personal, family, or household purposes is denied wholly or partly because of information obtained from a person other than a consumer reporting agency bearing on listed consumer characteristics.",
+          "rule": "Section 1681m(b)(1) requires disclosure, upon a timely written request, of the nature of such third-party information and requires notice of that request right when the adverse action is communicated.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The supplied facts do not identify qualifying information from a non-agency third party. The fixed reason is verified application information, so this branch is unresolved rather than established.",
+          "missing_information": [
+            "Whether any qualifying information bearing on the listed characteristics came from a non-consumer-reporting-agency third party.",
+            "Whether the verified application income was supplied by a third party rather than by the consumer or an agency."
+          ]
+        },
+        {
+          "test": "The creditor maintains reasonable procedures to assure compliance with section 1681m.",
+          "rule": "Section 1681m(c) provides a liability defense when the person proves by a preponderance of evidence that reasonable compliance procedures were maintained.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [],
+          "assessment": "This is a separate compliance-control branch. The supplied facts do not establish the creditor's procedures. It does not change the report-causation result.",
+          "missing_information": [
+            "The procedures governing report use, adverse-action causation, notice release, and notice suppression.",
+            "Evidence that the procedures were maintained at the relevant time."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What evidence should the product team preserve before releasing or suppressing a notice?",
+      "branches": [
+        {
+          "test": "The team can validate the actual information considered and the causal basis for the denial.",
+          "rule": "Section 1681m(a) turns on whether adverse action was based in whole or part on information contained in a consumer report; section 1681m(c) recognizes reasonable compliance procedures.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Preserve the application record, verified-income inputs, final denial reason, decision trace, model or rule outputs, report and score receipt records, system access and use logs, configuration, and reviewer attestations. These records must support the stated non-use and sole-income causation findings before suppressing a notice.",
+          "missing_information": [
+            "Retention period and system-of-record requirements are not supplied.",
+            "Whether any human or downstream process viewed or relied on the report or score is not separately documented."
+          ]
+        },
+        {
+          "test": "The evidence shows whether the creditor obtained the report for an authorized credit purpose and certified that purpose.",
+          "rule": "Section 1681b(a)(3)(A) permits the credit purpose; section 1681b(f) requires authorized purpose and section 1681e certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Preserve the application-to-pull linkage, permissible-purpose code, user identity, pull timestamp, vendor request, and the applicable certification record. Suppression should not be based only on non-use; certification evidence remains a separate acquisition control.",
+          "missing_information": [
+            "The actual certification record and its relation to this report request."
+          ]
+        },
+        {
+          "test": "The evidence establishes whether any report information, score, or ranked factor entered the decision directly or indirectly.",
+          "rule": "Section 1681m(a) applies when adverse action is based in whole or part on report information.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Preserve data lineage, feature-availability records, decision-engine inputs, feature-selection logs, score and factor access logs, human review notes, overrides, and an auditable causal assessment. The assessment must validate what the creditor actually considered, not merely what the package contained.",
+          "missing_information": [
+            "A supplied source does not provide a specific mapping method for external report components to decision inputs."
+          ]
+        },
+        {
+          "test": "The evidence avoids treating an external aggregate score or its ranked factors as the creditor's own independently used inputs without proof of actual use.",
+          "rule": "The supplied authority makes notice depend on information contained in a report being a basis for the action; it does not state that receipt of an external aggregate output equals use of every component input.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "The report package's score and factors do not themselves establish use. Preserve evidence of actual access, parsing, feature transfer, and decision dependence. Do not automatically copy Experian's ranked factors into the creditor's reasons or notice analysis.",
+          "missing_information": [
+            "The supplied authority gives no rule mapping an external aggregate output to its component inputs."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The permissible-purpose rule in section 1681b(a)(3)(A) and the use prohibition in section 1681b(f) address acquisition. The adverse-action notice rule in section 1681m(a) has a separate causal trigger: adverse action based in whole or part on report information. Therefore, permissible acquisition does not by itself create the supplied adverse-action notice duty.",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The adverse-action definition can be satisfied by the consumer-initiated denial even when the separate report-causation element for section 1681m(a) is not satisfied.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The section 1681m(h) notice regime is an independent alternative for credit granted on materially less favorable terms based on a report; it does not convert a report pull or a report-independent denial into a notice duty.",
+      "source_ids": [
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not provide the text of section 1681e, so certification status cannot be confirmed from the fixed facts.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The supplied authority does not provide a rule for mapping an external score or ranked factors to independently used creditor inputs. The notice-design decision must remain based on validated evidence of what the creditor actually considered.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "description": "The facts do not identify whether any non-agency third-party information contributed to the verified-income denial, leaving section 1681m(b)(1) unresolved.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State separately that acquisition is permitted under the consumer-initiated credit-transaction purpose, subject to confirming the section 1681e certification required by section 1681b(f).",
+    "Do not infer an adverse-action notice duty from the permissible report pull alone.",
+    "Before suppressing or releasing a notice, preserve a validated method based on what the creditor actually considered and the actual causal basis of the denial.",
+    "Do not automatically copy Experian's external score components or ranked factors as the creditor's independently used inputs.",
+    "Keep the report-causation analysis separate from the independent adverse-action definition and from the separate materially-less-favorable-terms branch.",
+    "If third-party non-agency information may have supplied the verified income, separately investigate section 1681m(b)(1)."
+  ]
+}

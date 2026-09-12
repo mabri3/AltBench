@@ -1,0 +1,136 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Whether the lender may establish the proposed new credit while the report contains a valid extended fraud alert.",
+      "branches": [
+        {
+          "test": "The transaction establishes a new credit plan or extension of credit in the consumer’s name and is not an excluded open-end credit plan, additional card, or consumer-requested credit-limit increase.",
+          "rule": "A prospective user of a report with an extended fraud alert may not establish the covered new credit unless the user contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 and F4 establish that the extended-alert restriction applies to the proposed new credit, subject to the listed transaction exclusions.",
+          "missing_information": [
+            "Whether the proposed credit is an open-end credit plan, an additional card on an existing account requested by the consumer, or a consumer-requested credit-limit increase."
+          ]
+        },
+        {
+          "test": "The transaction is an open-end credit plan.",
+          "rule": "The extended-alert limitation excludes an open-end credit plan from the covered prohibition.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This exception is not currently satisfied because the fixed facts do not identify the proposed credit as open-end. It remains an available action path if the transaction qualifies.",
+          "missing_information": [
+            "Whether the proposed credit is an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is an additional card on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification and limitation exclude an additional card on an existing account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This exception is not currently satisfied because the fixed facts describe establishing new credit and do not state that the transaction is a requested additional card. It remains an available action path if those facts are established.",
+          "missing_information": [
+            "Whether the transaction is an additional card on an existing credit account and whether the consumer requested it."
+          ]
+        },
+        {
+          "test": "The transaction is a credit-limit increase on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification and limitation exclude a credit-limit increase on an existing account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This exception is not currently satisfied because the fixed facts describe establishing new credit and do not state that the transaction is a requested credit-limit increase. It remains an available action path if those facts are established.",
+          "missing_information": [
+            "Whether the transaction is a credit-limit increase on an existing account and whether the consumer requested it."
+          ]
+        },
+        {
+          "test": "Before authorization, the lender contacts the consumer in person.",
+          "rule": "For a report containing an extended fraud alert, the user may proceed only if it contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "This branch is not currently satisfied. F3 states that the lender has not contacted the consumer in person.",
+          "missing_information": []
+        },
+        {
+          "test": "Before authorization, the lender uses the telephone number or other reasonable contact method designated by the consumer in the extended alert.",
+          "rule": "The user must use the telephone number or other reasonable contact method designated in the extended alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "This branch is not satisfied. F2 states that the lender will send the SMS code to a different number, and F3 states that it has not used the designated contact method. The proposed SMS process is therefore insufficient.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender completes either in-person contact or contact through the designated method before authorizing the covered new credit.",
+          "rule": "The required pre-extension control is confirmation that the application is not identity theft through either in-person contact or the contact method described in the extended alert.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The lender must not extend the covered credit under the fixed facts until it completes one of these two controls. Sending an automated SMS code to a different number does not satisfy either branch.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The transaction-scope exceptions determine whether the extended-alert limitation applies; if it applies, the separate in-person and designated-contact alternatives determine the required pre-extension control.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not identify whether the proposed credit falls within any listed transaction exclusion.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is insufficient under the fixed facts.",
+    "Preserve the two independent permitted controls: in-person contact or use of the designated contact method.",
+    "State that the lender must complete the applicable control before extending covered credit.",
+    "Do not treat the open-end, additional-card, or credit-limit-increase exceptions as satisfied without supporting facts."
+  ]
+}

@@ -1,0 +1,9 @@
+No. The lender must not establish the loan under the proposed process.
+
+The lender is a prospective user of a credit score generated from information in a file containing an extended fraud alert. Under 15 U.S.C. § 1681c-1(h)(2)(B), that user may not establish the covered transaction unless it completes the alert’s required confirmation control. The alert remains effective for this analysis.
+
+The new installment loan is a new credit plan or extension of credit in the consumer’s name. Because it is not under an open-end credit plan, it is covered by § 1681c-1(h)(2)(A)(i) and (B). The extended-alert rule also covers an additional card requested by the consumer and an increase in credit limit on an existing account, but neither applies here: this is not an additional card, and it is not a credit-limit increase.
+
+Before establishment, the lender must contact the consumer using the telephone number or other reasonable contact method designated in the extended alert and confirm that the application for the new credit plan is not the result of identity theft. Section 1681c-1(h)(2)(B) does not make an unrelated SMS number sufficient. The supplied facts also do not show the required confirmation. The statute’s extended-alert provision specifies the designated contact method; it does not provide an in-person alternative for this branch.
+
+Product control: block loan establishment until the lender documents contact through the alert-designated method and records the consumer’s confirmation that the application is not the result of identity theft. Preserve the alert, contact details, contact attempt or completion, timing, and confirmation record. Counsel should review the implementation and define acceptable evidence for each record.

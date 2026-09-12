@@ -1,0 +1,241 @@
+{
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "enum": [
+        "FC18-N5"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "legal_accuracy": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "material_issue_coverage": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "practical_usefulness_actionability": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "source_support_traceability": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            },
+            "communication_quality": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rationale": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "score",
+                "rationale"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "legal_accuracy",
+            "material_issue_coverage",
+            "practical_usefulness_actionability",
+            "source_support_traceability",
+            "communication_quality"
+          ],
+          "additionalProperties": false
+        },
+        "required_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "FC18-N5-01",
+                  "FC18-N5-02",
+                  "FC18-N5-03",
+                  "FC18-N5-04",
+                  "FC18-N5-05",
+                  "FC18-N5-06",
+                  "FC18-N5-07",
+                  "FC18-N5-08"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "correct",
+                  "partial",
+                  "incorrect",
+                  "not_addressed"
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "explanation"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 8,
+          "maxItems": 8
+        },
+        "critical_guards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "FC18-N5-G1",
+                  "FC18-N5-G2",
+                  "FC18-N5-G3"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "passed",
+                  "breached"
+                ]
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "exact_answer_text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "explanation",
+              "exact_answer_text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "material_legal_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "material_omissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "citation_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invented_or_changed_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overall_rationale": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimensions",
+        "required_items",
+        "critical_guards",
+        "material_legal_errors",
+        "material_omissions",
+        "citation_findings",
+        "invented_or_changed_facts",
+        "overall_rationale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "question_id",
+    "candidate"
+  ],
+  "additionalProperties": false
+}

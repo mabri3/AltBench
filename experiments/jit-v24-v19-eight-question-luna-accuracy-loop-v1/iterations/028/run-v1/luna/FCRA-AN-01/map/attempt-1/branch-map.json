@@ -1,0 +1,82 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was the Experian report obtained and used for a permissible FCRA purpose?",
+      "branches": [
+        {
+          "test": "The report is furnished to a person that has reason to believe it intends to use the report in connection with a credit transaction involving the consumer and the extension of credit.",
+          "rule": "A consumer reporting agency may furnish a report for this credit purpose.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Satisfied. The application was consumer-initiated and for an unsecured personal loan.",
+          "missing_information": []
+        },
+        {
+          "test": "The report is furnished for another listed purpose: written consumer instructions; employment; insurance; governmental license or benefit; valuation or assessment of an existing credit obligation; legitimate business need for a consumer-initiated business transaction or account review; or the listed government travel-card purpose.",
+          "rule": "Each listed purpose is an independent permissible purpose under 15 U.S.C. 1681b(a)(1)-(3)(G).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F9"
+          ],
+          "assessment": "The supplied facts resolve the credit-transaction ground. They do not establish these other grounds, and they are not needed for the result.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The permissible credit purpose supports the report-use branch, and the report and score use trigger the adverse-action duties independently.",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The adverse-action notice can also satisfy the Regulation V risk-based-pricing exception, but Regulation V is outside the requested FCRA-only analysis.",
+      "source_ids": [
+        "FULL08",
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA sources do not state a general record-retention period for this credit application or notice. The product should preserve release evidence as an operational control, but the legal retention period is unresolved under the supplied FCRA authority.",
+      "source_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL07",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F7",
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied facts do not identify the creditor's name, address, telephone number, or Federal compliance agency. Those values are required for the Regulation B notice, but Regulation B is excluded by F9.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State the definite permissible-purpose result under 15 U.S.C. 1681b(a)(3)(A).",
+    "Do not treat the unavailable general FCRA retention period as a reason to delay the adverse-action notice.",
+    "Preserve the exact used report, score, factors, decision inputs, notice payload, template version, delivery event, and verification results before release."
+  ]
+}

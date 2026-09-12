@@ -1,0 +1,96 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What is the present Regulation B action-taken result and notice duty?",
+      "branches": [
+        {
+          "test": "The creditor refused the requested amount or terms, but made a counteroffer that the applicant used or expressly accepted.",
+          "rule": "This is not an adverse action under § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The creditor offered different amount and APR terms, and the consumer expressly accepted the counteroffer. The present Regulation B result is not adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The application is complete and concerns approval, a counteroffer, or adverse action.",
+          "rule": "The creditor must notify the applicant of action taken within 30 days after receiving the completed application.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The application was completed and a counteroffer was made. A Regulation B action-taken notice duty applies within the 30-day period. Acceptance yesterday does not create a separate adverse-action result under § 1002.2(c)(1)(i).",
+          "missing_information": [
+            "Date the completed application was received",
+            "Whether a Regulation B action-taken notice covering the counteroffer was already delivered"
+          ]
+        },
+        {
+          "test": "The creditor takes adverse action as defined by § 1002.2(c)(1).",
+          "rule": "An adverse-action notice must be written and include the action, creditor identity, ECOA notice, enforcement-agency identity, and specific reasons or the right to request specific reasons.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This branch is not currently triggered because the accepted counteroffer is excluded from adverse action under the supplied definition.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The accepted-counteroffer exclusion resolves the Regulation B adverse-action classification, but it does not resolve the separate FCRA adverse-action definition or the independent Regulation V risk-based-pricing duty.",
+      "source_ids": [
+        "FULL01",
+        "FULL08",
+        "FULL11"
+      ]
+    },
+    {
+      "description": "A Regulation B notice of action taken and an FCRA adverse-action notice are different duties; an action-taken notice is not automatically an FCRA adverse-action notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not state the required content of a non-adverse approval or accepted-counteroffer action-taken notice.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The completed-application receipt date and delivery status of any Regulation B action-taken notice are not supplied.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State separately that the accepted counteroffer is not Regulation B adverse action.",
+    "Do not treat the absence of an FCRA adverse-action notice as proof that the Regulation B action-taken notice was not sent."
+  ]
+}

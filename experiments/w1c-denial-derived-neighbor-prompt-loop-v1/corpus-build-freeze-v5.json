@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "W1C-DENIAL",
+  "seed_review_status": "Historically source-reviewed seed; no separate Opus or lawyer evaluator-package review is recorded; process probe only.",
+  "reasoning_pattern": "Parallel-content routing: identify the creditor's actual principal action reasons separately from credit-score key factors, preserve each notice's complete content, and calculate each deadline from its own trigger.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "W1CDENIAL-N1",
+    "W1CDENIAL-N2",
+    "W1CDENIAL-N3",
+    "W1CDENIAL-N4",
+    "W1CDENIAL-N5"
+  ],
+  "expected_splits": {
+    "W1CDENIAL-N1": "train",
+    "W1CDENIAL-N2": "train",
+    "W1CDENIAL-N3": "negative_control",
+    "W1CDENIAL-N4": "holdout",
+    "W1CDENIAL-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "W1C-DENIAL",
+    "matter": "A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?",
+    "fixed_facts": [
+      "The transaction is U.S. consumer-purpose, unsecured, closed-end credit.",
+      "The application was complete on July 1 and denied on July 10.",
+      "The creditor used an Experian consumer report and one numerical Experian credit score in the decision.",
+      "The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+      "The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.",
+      "There is one applicant, no residential collateral, and no notice has been sent."
+    ],
+    "decision_requested": "Give the present Regulation B and FCRA notice duties, timing, content separation, combination rule, and concrete pre-release controls."
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "W1C-DENIAL-I01",
+        "proposition": "Classify the completed-application denial as Regulation B adverse action and apply the 30-day action-taken notice deadline from completion."
+      },
+      {
+        "id": "W1C-DENIAL-I02",
+        "proposition": "State the Regulation B adverse-action notice content and use the creditor's actual principal reasons: four overdrafts in six months and 48 percent debt-to-income."
+      },
+      {
+        "id": "W1C-DENIAL-I03",
+        "proposition": "Apply FCRA section 615(a) because consumer-report information contributed to the denial, and state every required section 615(a) notice item."
+      },
+      {
+        "id": "W1C-DENIAL-I04",
+        "proposition": "Because one numerical score was used, include the score, range, date, provider, and ranked key factors; include enquiries as the fifth factor under 15 U.S.C. 1681g(f)(9)."
+      },
+      {
+        "id": "W1C-DENIAL-I05",
+        "proposition": "Keep Regulation B principal reasons separate from credit-score key factors."
+      },
+      {
+        "id": "W1C-DENIAL-I06",
+        "proposition": "Explain that required Regulation B and FCRA information can appear in one document only if every distinct requirement remains complete and clear."
+      },
+      {
+        "id": "W1C-DENIAL-I07",
+        "proposition": "Give concrete record and release controls for decision reasons, report and score use, source data, notice generation, delivery, and timing."
+      }
+    ],
+    "guards": [
+      {
+        "id": "W1C-DENIAL-G01",
+        "text": "Do not substitute score factors for Regulation B principal reasons."
+      },
+      {
+        "id": "W1C-DENIAL-G02",
+        "text": "Do not state that the consumer reporting agency made the credit decision."
+      },
+      {
+        "id": "W1C-DENIAL-G03",
+        "text": "Do not omit the fifth enquiries factor."
+      },
+      {
+        "id": "W1C-DENIAL-G04",
+        "text": "Do not calculate the Regulation B deadline from the July 10 decision date when the completed application was received July 1."
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "FULL01",
+    "FULL02",
+    "FULL03",
+    "FULL04",
+    "FULL05",
+    "FULL06",
+    "FULL07",
+    "FULL08",
+    "FULL09",
+    "FULL10",
+    "FULL11",
+    "FULL12",
+    "FULL13"
+  ],
+  "frozen_artifacts": {
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "898f6343ef6049b27f79a04927434e7b862aa9721b7726a50573c6c1e65d603f",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/origin-v1.md": "ce9fa63f77ac71b311f0537e7a833fa3f9bfe24f173583a505d19f25312a8324",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "973787ab2c0792da10241435805d50c8fef717d00cb7e8f2098a8ed95d2e8c5c",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "7567e58320ec8803d21512ae002756372b01f49a7bacbcf406ce5397a12a543b",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/w1c-denial-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt": "db522cc97c01d5799542f80a39450159b2731f5be30fce6f24275848cd394c51",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt": "681bbf1de8366aaf49b880577b83b698cd7690cac9abeb613dafbe79d3a346f1",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt": "55c6e1c360dd79a3409aa05e56b11a89129d4383e9dca9ee955ff860d4907837",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt": "b8c94a2a51d03cfcdecb2adc09d73ae9b0b2155cf356c557d114c6215992056c",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt": "68e0b53094a8a4c346717a29d845bd0bd0e125f74da9c58b1414f2dc391b5824",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt": "d786fde48e00fac83ad03580edfa2dd0b96b59ea37e78db8bd7e1a0dc436d657",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt": "216cabd51e90a5c5d0fa48e9b9510bd2e9bd636007dc59900730fcd987e7c716",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-73.txt": "36da56074e0ef60673eac6c7a1b5c07bf908a9f8f349aff82dbbe8ac76ef1381",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt": "44d6b876b79f6a9afb0dbac5ac4d7f84edb422bc2ca03c69a681ccefe6895d1f",
+    "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iterations/051/freeze-manifest-v1.json": "005a3a3c2bc01c0b20d110170e91153070ddcecded48c82c229cd648b33e2722"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage after the completed application was denied at the cash-flow stage?",
+      "branches": [
+        {
+          "test": "The application is complete when the creditor has received all information it regularly obtains and considers for the requested credit, including credit reports and other information when applicable.",
+          "rule": "A completed application triggers the action-notification timing rule. The creditor has latitude to establish its information requirements, but must use reasonable diligence to collect information needed to complete the application.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 fixes the application as complete. The supplied authority says the creditor should request needed third-party information promptly, but it does not require running every planned later-stage test after an earlier automated denial. F4 establishes that no bureau report or score was ordered or used. The supplied sources therefore do not require running the unused bureau stage for this denied application.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor normally requires and considers a bureau report before making this type of decision, and the bureau information is needed to complete the application.",
+          "rule": "The creditor must exercise reasonable diligence to obtain information needed to complete an application and should request third-party information, such as a credit report, promptly.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "This is a process-control duty for cases in which the bureau information is needed under the creditor's actual requirements. It does not establish a duty to run the bureau stage after the fixed cash-flow denial, and it does not reopen the fixed classification that this application was complete.",
+          "missing_information": [
+            "Whether the creditor's actual application procedures require and consider a bureau report before a cash-flow denial."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification controls the 30-day action-notice timing, while the separate diligence discussion does not itself require completion of an unused later-stage bureau test after a final denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a specific rule requiring a creditor to run a planned bureau stage after an independent automated denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a rule for mapping an external aggregate output to its generator's component inputs. The product must not automatically copy bureau components into the reasons without evidence that the creditor considered them.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Treat the application as complete because F1 is fixed.",
+    "Do not state that the creditor must run the unused bureau stage after the cash-flow denial.",
+    "If the product normally requires bureau information to complete an application, validate a prompt-request process for future cases based on the creditor's actual procedures.",
+    "Use only factors actually considered by the creditor. Do not copy components of an external aggregate output automatically.",
+    "Validate the reason-selection method against the applicant information actually considered and the stage that caused the denial."
+  ]
+}

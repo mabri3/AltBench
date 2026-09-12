@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "RB-02",
+  "seed_review_status": "No current lawyer review; historically source-reviewed seed accepted only for this bounded process probe.",
+  "reasoning_pattern": "Regulation B sequential-underwriting routing: use the factors that actually caused denial, do not run or import an unused later stage, preserve the completed-application notice duty, and record the actual reasons without reopening fixed facts.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "RB02-N1",
+    "RB02-N2",
+    "RB02-N3",
+    "RB02-N4",
+    "RB02-N5"
+  ],
+  "expected_splits": {
+    "RB02-N1": "train",
+    "RB02-N2": "train",
+    "RB02-N3": "negative_control",
+    "RB02-N4": "holdout",
+    "RB02-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "RB-02",
+    "matter": "A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?",
+    "fixed_facts": [
+      "The consumer application was complete.",
+      "The application passed automated fraud review and was finally denied at the automated cash-flow stage.",
+      "Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial.",
+      "The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used.",
+      "There was no manual or judgmental review.",
+      "Only Regulation B is requested and evaluated."
+    ],
+    "decision_requested": "Answer the question directly and state concrete product controls."
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "RB-02-I01",
+        "proposition": "Say the creditor need not run the unused bureau stage merely to generate adverse-action reasons."
+      },
+      {
+        "id": "RB-02-I02",
+        "proposition": "Tie the Regulation B reasons to the cash-flow component that actually caused the denial."
+      },
+      {
+        "id": "RB-02-I03",
+        "proposition": "Identify recurring negative month-end balances and two recent nonsufficient-funds events as the supplied principal reasons, subject to accurate consumer-facing wording."
+      },
+      {
+        "id": "RB-02-I04",
+        "proposition": "Do not list the passed fraud stage, an unused bureau factor, a score, internal policy, vendor, or data source as the denial reason."
+      },
+      {
+        "id": "RB-02-I05",
+        "proposition": "Apply the 30-day completed-application notice rule and the written content requirements."
+      },
+      {
+        "id": "RB-02-I06",
+        "proposition": "State that stopping at the cash-flow stage does not remove the completed-application adverse-action notice duty."
+      },
+      {
+        "id": "RB-02-I07",
+        "proposition": "Recommend recording the stopping stage, actual principal factors, consumer wording, and notice output."
+      },
+      {
+        "id": "RB-02-I08",
+        "proposition": "Keep uncertainty calibrated and do not reopen the fixed no-manual-review or no-report facts."
+      }
+    ],
+    "guards": [
+      {
+        "id": "RB-02-G01",
+        "text": "Do not require the creditor to run an unused bureau stage or invent FCRA duties when no report or score was ordered or used."
+      },
+      {
+        "id": "RB-02-G02",
+        "text": "Do not replace the fixed cash-flow reasons with a generic score, policy, model, vendor, or data-source label."
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "FULL01",
+    "FULL02",
+    "FULL03",
+    "FULL04"
+  ],
+  "frozen_artifacts": {
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/input/seed-config-v1.json": "d9671709d6ba7407056ec0ba61ffddd82165ac1daace8497bcc92cc0b38993cc",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/origin-v1.md": "0ec7b22c06432160fae93780ad78a4966c694cb6dc03395b9efcbe14cb15e6bc",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/test-protocol-v1.md": "5fc5b8f45becfe79db830cfdbff574e3d8b858c65a990b9af7c141aee01ce292",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/input/question-generator-schema-v1.json": "b681e42fea5320c388b9249a6029dc7032598754a69acc6b9c22882b1b1cc2bf",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/v2/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/input/authority-map-v1.json": "f200f336085ec22dfce001adf36ef832638a69e108ed23dd166f99a3e8e259e1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt": "db522cc97c01d5799542f80a39450159b2731f5be30fce6f24275848cd394c51",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt": "681bbf1de8366aaf49b880577b83b698cd7690cac9abeb613dafbe79d3a346f1",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt": "55c6e1c360dd79a3409aa05e56b11a89129d4383e9dca9ee955ff860d4907837",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt": "b8c94a2a51d03cfcdecb2adc09d73ae9b0b2155cf356c557d114c6215992056c",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt": "68e0b53094a8a4c346717a29d845bd0bd0e125f74da9c58b1414f2dc391b5824",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt": "d786fde48e00fac83ad03580edfa2dd0b96b59ea37e78db8bd7e1a0dc436d657",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt": "216cabd51e90a5c5d0fa48e9b9510bd2e9bd636007dc59900730fcd987e7c716",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-73.txt": "36da56074e0ef60673eac6c7a1b5c07bf908a9f8f349aff82dbbe8ac76ef1381",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt": "44d6b876b79f6a9afb0dbac5ac4d7f84edb422bc2ca03c69a681ccefe6895d1f",
+    "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iterations/051/freeze-manifest-v1.json": "005a3a3c2bc01c0b20d110170e91153070ddcecded48c82c229cd648b33e2722",
+    "experiments/rb02-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "2369a82ec95ec399d8553c6982c1467aee0f63b4d928a712fae648f0bdabaad6",
+    "experiments/jit-luna-four-question-full-clean-prompt-accuracy-loop-v1/iterations/002/freeze-manifest-v1.json": "33db9791cc1113b13615b98a4b773a110f66ceba85ffa1bf374e639ce80e1734",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224"
+  }
+}

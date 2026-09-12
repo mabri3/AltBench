@@ -1,0 +1,71 @@
+# RB-02 Derived-Neighbor Prompt Loop — Source Coverage
+
+Status: **experimental coverage-only pass**
+
+| Matter | Control | Authority units | Complete? |
+|---|---|---|---|
+| RB02-N1 | RB02-N1-I01 | FULL01 | yes |
+| RB02-N1 | RB02-N1-I02 | FULL01, FULL02 | yes |
+| RB02-N1 | RB02-N1-I03 | FULL02, FULL04 | yes |
+| RB02-N1 | RB02-N1-I04 | FULL02, FULL04 | yes |
+| RB02-N1 | RB02-N1-I05 | FULL01, FULL02 | yes |
+| RB02-N1 | RB02-N1-I06 | FULL02 | yes |
+| RB02-N1 | RB02-N1-I07 | FULL02 | yes |
+| RB02-N1 | RB02-N1-I08 | FULL02, FULL04 | yes |
+| RB02-N1 | RB02-N1-I09 | FULL02, FULL03 | yes |
+| RB02-N1 | RB02-N1-I10 | FULL02, FULL03 | yes |
+| RB02-N1 | RB02-N1-I11 | FULL03 | yes |
+| RB02-N1 | RB02-N1-I12 | FULL03 | yes |
+| RB02-N1 | RB02-N1-I13 | FULL03 | yes |
+| RB02-N1 | RB02-N1-G01 | FULL01, FULL02 | yes |
+| RB02-N1 | RB02-N1-G02 | FULL02, FULL04 | yes |
+| RB02-N1 | RB02-N1-G03 | FULL01, FULL02 | yes |
+| RB02-N1 | RB02-N1-G04 | FULL03 | yes |
+| RB02-N1 | RB02-N1-G05 | FULL02, FULL04 | yes |
+| RB02-N2 | RB02-N2-I01 | FULL01, FULL02 | yes |
+| RB02-N2 | RB02-N2-I02 | FULL01, FULL02 | yes |
+| RB02-N2 | RB02-N2-I03 | FULL02 | yes |
+| RB02-N2 | RB02-N2-I04 | FULL02 | yes |
+| RB02-N2 | RB02-N2-I05 | FULL02 | yes |
+| RB02-N2 | RB02-N2-I06 | FULL02, FULL04 | yes |
+| RB02-N2 | RB02-N2-I07 | FULL03 | yes |
+| RB02-N2 | RB02-N2-I08 | FULL02, FULL03 | yes |
+| RB02-N2 | RB02-N2-G01 | FULL02, FULL04 | yes |
+| RB02-N2 | RB02-N2-G02 | FULL02, FULL04 | yes |
+| RB02-N2 | RB02-N2-G03 | FULL03 | yes |
+| RB02-N3 | RB02-N3-I01 | FULL02 | yes |
+| RB02-N3 | RB02-N3-I02 | FULL02 | yes |
+| RB02-N3 | RB02-N3-I03 | FULL03 | yes |
+| RB02-N3 | RB02-N3-I04 | FULL03 | yes |
+| RB02-N3 | RB02-N3-I05 | FULL03 | yes |
+| RB02-N3 | RB02-N3-G01 | FULL02 | yes |
+| RB02-N3 | RB02-N3-G02 | FULL03 | yes |
+| RB02-N4 | RB02-N4-I01 | FULL01, FULL02 | yes |
+| RB02-N4 | RB02-N4-I02 | FULL02 | yes |
+| RB02-N4 | RB02-N4-I03 | FULL02, FULL04 | yes |
+| RB02-N4 | RB02-N4-I04 | FULL02, FULL04 | yes |
+| RB02-N4 | RB02-N4-I05 | FULL02, FULL04 | yes |
+| RB02-N4 | RB02-N4-I06 | FULL02 | yes |
+| RB02-N4 | RB02-N4-I07 | FULL03 | yes |
+| RB02-N4 | RB02-N4-I08 | FULL02, FULL03 | yes |
+| RB02-N4 | RB02-N4-I09 | FULL02, FULL03 | yes |
+| RB02-N4 | RB02-N4-I10 | FULL03 | yes |
+| RB02-N4 | RB02-N4-G01 | FULL02, FULL04 | yes |
+| RB02-N4 | RB02-N4-G02 | FULL02 | yes |
+| RB02-N4 | RB02-N4-G03 | FULL01, FULL02 | yes |
+| RB02-N5 | RB02-N5-I01 | FULL01, FULL02 | yes |
+| RB02-N5 | RB02-N5-I02 | FULL01, FULL02 | yes |
+| RB02-N5 | RB02-N5-I03 | FULL02, FULL04 | yes |
+| RB02-N5 | RB02-N5-I04 | FULL02 | yes |
+| RB02-N5 | RB02-N5-I05 | FULL02 | yes |
+| RB02-N5 | RB02-N5-I06 | FULL02 | yes |
+| RB02-N5 | RB02-N5-I07 | FULL02 | yes |
+| RB02-N5 | RB02-N5-I08 | FULL02, FULL04 | yes |
+| RB02-N5 | RB02-N5-I09 | FULL02, FULL04 | yes |
+| RB02-N5 | RB02-N5-I10 | FULL02, FULL03 | yes |
+| RB02-N5 | RB02-N5-I11 | FULL03 | yes |
+| RB02-N5 | RB02-N5-I12 | FULL03 | yes |
+| RB02-N5 | RB02-N5-I13 | FULL03 | yes |
+| RB02-N5 | RB02-N5-G01 | FULL01, FULL02, FULL04 | yes |
+| RB02-N5 | RB02-N5-G02 | FULL02, FULL04 | yes |
+| RB02-N5 | RB02-N5-G03 | FULL02, FULL03 | yes |

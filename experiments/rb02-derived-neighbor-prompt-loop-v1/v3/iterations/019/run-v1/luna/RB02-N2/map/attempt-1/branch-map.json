@@ -1,0 +1,377 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Which component supplies the Regulation B notice reasons?",
+      "branches": [
+        {
+          "test": "The application uses both credit-scoring and judgmental components, and the applicant passed scoring but was denied after judgmental review.",
+          "rule": "For a combined system, reasons must come from the component the applicant failed. If the applicant passes scoring and is denied after judgmental assessment, reasons must relate to factors reviewed judgmentally. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(b)(2), Supplement I comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The notice reasons must come from the judgmental component. The scoring component is not the source of the denial reasons.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant fails the scoring component.",
+          "rule": "If denial results from scoring, disclosed reasons must relate to factors actually scored in that system, and no principal denial factor may be omitted. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(b)(2), Supplement I comment 9(b)(2)-4 and -7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "This branch is not satisfied because the application passed scoring.",
+          "missing_information": []
+        },
+        {
+          "test": "The application falls into a scoring gray band and is then denied after judgmental assessment.",
+          "rule": "If scoring does not approve or deny and judgmental review then denies, reasons must come from both components. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Supplement I comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied. The fixed facts state that the application passed scoring, not that it entered a gray band.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses a judgmental system for evaluating applicants.",
+          "rule": "A judgmental system is any system other than an empirically derived, demonstrably and statistically sound credit-scoring system. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(t).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The planned judgmental component is the relevant judgmental system for this decision.",
+          "missing_information": []
+        },
+        {
+          "test": "A factor is information about the applicant that the creditor obtains and considers and that has a demonstrable relationship to creditworthiness.",
+          "rule": "Such information is a pertinent element of creditworthiness in a judgmental system. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(y).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed facts state that inability to verify income and insufficient collateral value were actually reviewed and relied on. The supplied facts therefore establish their relevance for this notice analysis.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What principal reasons must the notice state?",
+      "branches": [
+        {
+          "test": "The creditor gives specific reasons in the initial written notice.",
+          "rule": "An adverse-action notice must state the principal reasons for the action. The reasons must be specific and must accurately describe factors actually considered or scored. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2)(i), § 1002.9(b)(2), Supplement I comments 9(b)(2)-1 and -2.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "The notice should state the two principal judgmental reasons: unable to verify income; insufficient collateral value.",
+          "missing_information": []
+        },
+        {
+          "test": "A judgmental denial is based on factors in the applicant's record actually reviewed by the decision-maker.",
+          "rule": "For a judgmental system, reasons must relate to factors in the applicant's record actually reviewed by the person making the decision. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Supplement I comment 9(b)(2)-6.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Both stated judgmental factors satisfy this test and must be included because they were principal factors actually reviewed and relied on.",
+          "missing_information": []
+        },
+        {
+          "test": "A factor affected the score but did not cause failure of the scoring component and was not a principal reason for the final denial.",
+          "rule": "In a combined system where the applicant passes scoring and fails judgmental review, the reasons must come from the judgmental component, even if factors were also considered in scoring. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Supplement I comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "Length of residence and number of credit references should not be stated as the Regulation B denial reasons. They were scoring factors, but the applicant passed that component and the facts do not identify them as causes of the final denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice uses a general statement such as internal standards, policy, or failure to achieve a qualifying score.",
+          "rule": "Such statements are insufficient. The notice must state specific principal reasons. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(b)(2), Supplement I comment 9(b)(2)-2.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The product must not substitute a generic score or policy explanation for the two judgmental reasons.",
+          "missing_information": []
+        },
+        {
+          "test": "A supplied sample form contains a reason that is not the factor actually used.",
+          "rule": "A creditor does not satisfy the notice requirement by checking the closest listed factor when that factor was not actually used. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt, Appendix C interpretation paragraph 4.",
+          "source_ids": [
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F8"
+          ],
+          "assessment": "The product must select or write wording that accurately describes the actual factors. It must not copy “insufficient credit references” merely because that scoring factor was present.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "When must the notice be sent, and what must it contain?",
+      "branches": [
+        {
+          "test": "The application is complete and concerns approval, counteroffer, or adverse action.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving the completed application. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(1)(i), Supplement I comment 9(a)(1)-1.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The denial notice is due within 30 days after receipt of the complete application.",
+          "missing_information": [
+            "The date the completed application was received is not supplied."
+          ]
+        },
+        {
+          "test": "The creditor gives an adverse-action notice.",
+          "rule": "The notice must be in writing and include the action taken, creditor name and address, the § 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the right-to-request-reasons disclosure. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "The initial written notice must identify the denial, include the creditor and agency information, include the ECOA notice, and state the two specific principal reasons.",
+          "missing_information": [
+            "Creditor name and address are not supplied.",
+            "Responsible Federal agency name and address are not supplied.",
+            "The notice delivery method and applicant last known address are not supplied."
+          ]
+        },
+        {
+          "test": "The creditor uses the specific-reasons option rather than the right-to-request-reasons option.",
+          "rule": "The creditor may provide the specific reasons in the initial notice instead of disclosing the right to request reasons. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2)(i)-(ii); Appendix C Forms C-1 through C-5.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "The required path is the specific-reasons notice. The product need not use the request-reasons process for this analysis.",
+          "missing_information": []
+        },
+        {
+          "test": "Notification is delivered or mailed to the applicant's last known address.",
+          "rule": "Notification occurs when the creditor delivers or mails the notice to the last known address, or communicates the decision orally where oral notification is permitted. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Supplement I comment 9-3.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F7"
+          ],
+          "assessment": "For the assumed written notice, the product should record the delivery or mailing event and address. The fixed facts do not establish that event.",
+          "missing_information": [
+            "Delivery or mailing date and time.",
+            "Applicant's last known address.",
+            "Delivery or mailing status."
+          ]
+        },
+        {
+          "test": "The creditor gives an ECOA notice substantially similar to the supplied model language.",
+          "rule": "The ECOA notice must identify the prohibited bases and the Federal agency that administers compliance. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(b)(1), Supplement I comment 9(b)(1)-1; Appendix C Forms C-1 through C-5.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F6",
+            "F7"
+          ],
+          "assessment": "The written notice must include the required ECOA anti-discrimination statement and the applicable agency name and address.",
+          "missing_information": [
+            "Applicable Federal agency name and address."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What records and controls should the product maintain?",
+      "branches": [
+        {
+          "test": "The application is a consumer application for which the creditor gives an action-taken notice.",
+          "rule": "For 25 months after notifying the applicant of action taken, retain the application, compliance-monitoring information, and other written or recorded information used to evaluate the application. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1)(i).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "Retain the completed application, the scoring-stage record, the judgmental review record, and other information used in the decision for at least 25 months after notice.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor furnishes a written action-taken notice and specific-reasons statement.",
+          "rule": "Retain a copy of the action-taken notification and specific-reasons statement for 25 months after notice. A computerized system may omit paper copies only if it can regenerate all pertinent information in a timely manner. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1)(ii), Supplement I comment 12(b)-1.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Store an immutable notice version or a reliable regeneration record containing the denial, the two stated reasons, ECOA text, creditor details, agency details, and notice date.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor makes a mechanical decision based only on information entered into a computerized system.",
+          "rule": "The creditor may retain the information actually entered rather than the complete written application. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, Supplement I comment 12(b)-2.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "This limited rule applies to the mechanical scoring component. Because a judgmental reviewer also made the final decision, the product should retain the judgmental information actually reviewed and the reviewer's recorded reasons as well.",
+          "missing_information": [
+            "The exact information entered into the scoring system is not supplied.",
+            "The exact judgmental review record format is not supplied."
+          ]
+        },
+        {
+          "test": "The creditor has actual notice of an investigation, enforcement proceeding, or civil action concerning an alleged violation.",
+          "rule": "The creditor must retain the information beyond 25 months until final disposition, unless an earlier time is allowed by an agency or court order. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(4).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [],
+          "assessment": "No such proceeding is established. The ordinary 25-month period is the resolved baseline; the extended-retention branch remains conditional.",
+          "missing_information": [
+            "Whether the creditor has actual notice of a covered investigation, proceeding, or action."
+          ]
+        },
+        {
+          "test": "The product records only score-affecting factors or automatically copies all scoring factors into the notice.",
+          "rule": "The notice reasons must accurately describe the factors actually considered and relied on by the applicable failed component. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Supplement I comment 9(b)(2)-2 and -7; Appendix C interpretation paragraph 4.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5",
+            "F8"
+          ],
+          "assessment": "Implement separate component fields, component outcome fields, reviewer-factor fields, principal-reason fields, and a control that prevents scoring-only factors from being copied into a judgmental denial notice.",
+          "missing_information": []
+        },
+        {
+          "test": "The product must prove which factors were actually considered and caused the decision.",
+          "rule": "The record must preserve the written or recorded information used in evaluating the application and the furnished notice and reasons. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Concrete controls should capture component sequence, scoring pass result, judgmental factors reviewed, principal-factor designation, reviewer identity or event record, final decision, notice content, notice version, and send or delivery timestamp.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification activates the 30-day action-notice deadline, while the combined-system rule determines that the judgmental component supplies the reasons because scoring was passed.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The actual-factor rule links the judgmental review record to the required notice wording and prevents automatic copying of scoring factors.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "The notice and decision records must be retained together for the consumer-application retention period, with timely regeneration permitted for computerized records.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The receipt date of the completed application is missing, so the exact notice deadline cannot be calculated.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F1"
+      ]
+    },
+    {
+      "description": "The creditor identity, responsible Federal agency, mailing or delivery details, and notice event timestamp are missing for final notice construction and proof of timely notification.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a mapping rule for transforming an external aggregate score or output into notice reasons. The product must not treat external components as the creditor's independently used inputs without establishing that equivalence.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Require a validated reason-selection method based on the component that actually failed and on what the reviewer actually considered and relied on.",
+    "Do not automatically copy scoring factors, scorecard labels, or external aggregate-output components into the notice reasons.",
+    "Preserve the definite result that the notice reasons are unable to verify income and insufficient collateral value; do not replace them with length of residence, number of credit references, or a generic failure-to-score statement.",
+    "Verify that the written notice is sent within 30 days after receipt of the complete application and contains the denial, both specific principal reasons, creditor details, the ECOA notice, and the responsible Federal agency details.",
+    "Verify retention of the application, decision records, notice, and reasons for at least 25 months after notification, with extended retention if the supplied enforcement condition occurs."
+  ]
+}

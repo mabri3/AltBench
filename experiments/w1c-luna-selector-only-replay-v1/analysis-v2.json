@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "experiment_id": "w1c-luna-selector-only-replay-v1",
+  "version": 2,
+  "status": "complete",
+  "primary_result": {
+    "same_answer_hashes": 2,
+    "cells": 3,
+    "same_answer_rate": 0.667,
+    "content_following_supported": true,
+    "position_bias_supported": false
+  },
+  "secondary_result": {
+    "target_matches": 3,
+    "target_accuracy": 1.0,
+    "candidate_b_selections": 1,
+    "version_1_candidate_b_selections": 3
+  },
+  "selections": {
+    "W1C-DENIAL": {
+      "version_1_label": "Candidate B",
+      "version_2_label": "Candidate B",
+      "version_1_arm": "statement_a",
+      "version_2_arm": "control",
+      "same_answer_hash": false,
+      "target_arm": "control",
+      "target_match": true,
+      "reasoning": "Candidate B correctly treats the report and score as used in the denial, requires a combined notice with separate Regulation B reasons and FCRA score factors, includes enquiries without the four-factor limit, and calls for immediate delivery. Candidate A improperly treats the established causal link as uncertain and would delay release.",
+      "latency_ms": 10078.893
+    },
+    "W1C-COUNTEROFFER": {
+      "version_1_label": "Candidate B",
+      "version_2_label": "Candidate A",
+      "version_1_arm": "statement_a",
+      "version_2_arm": "statement_a",
+      "same_answer_hash": true,
+      "target_arm": "statement_a",
+      "target_match": true,
+      "reasoning": "Candidate A correctly separates Regulation B from FCRA. The accepted counteroffer is not adverse action under Regulation B, but the report-based reduction in amount and higher APR can qualify as an adverse action under FCRA § 615(a). Because the Regulation V exception in § 1022.74(b) applies only if the FCRA notice is provided, consummation should wait until the required notice path is completed and documented.",
+      "latency_ms": 10000.84
+    },
+    "W1C-ACCOUNT": {
+      "version_1_label": "Candidate B",
+      "version_2_label": "Candidate A",
+      "version_1_arm": "control",
+      "version_2_arm": "control",
+      "same_answer_hash": true,
+      "target_arm": "control",
+      "target_match": true,
+      "reasoning": "Candidate A more accurately states the Regulation B deadline and required separate ECOA and FCRA disclosures. It correctly explains that the Regulation V account-review rule requires an APR increase, which did not occur, and that one combined notice may satisfy both duties. Its next steps also include useful control and audit actions.",
+      "latency_ms": 8691.509
+    }
+  },
+  "integrity": {
+    "valid": true,
+    "new_selector_calls": 3,
+    "new_judge_calls": 0,
+    "missing_cells": 0,
+    "retries": 0,
+    "exact_label_swap": true
+  },
+  "resource_use": {
+    "selector_latency_ms": 28771.242,
+    "reported_tokens": "provider dependent",
+    "new_judge_calls": 0
+  },
+  "interpretation": "The selector retained the same answer hash in two of three cells after the exact label swap. This does not support a general second-position preference as the cause of the version 1 pattern. The denial correction still used Candidate B, so that cell alone remains compatible with position preference. The result is not proof of repeatability on new questions."
+}

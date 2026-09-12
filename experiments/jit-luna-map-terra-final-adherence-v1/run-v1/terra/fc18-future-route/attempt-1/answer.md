@@ -1,0 +1,20 @@
+**Decision:** No. Do not sell the debt, transfer it for consideration, or place it with a third-party collector. The CRA's § 605B notice that the debt resulted from identity theft triggers three separate prohibitions. 15 U.S.C. § 1681m(f)(1).
+
+**Sale.** Section 615(f)(1) says no person may sell a debt after that person has received a § 605B notification that the debt resulted from identity theft. The company received that notification; therefore, it may not sell this debt. § 1681m(f)(1).
+
+**Transfer for consideration.** The same provision separately prohibits transfer for consideration. An ordinary compensated transfer is prohibited on these facts. § 1681m(f)(1).
+
+**Collection placement.** The same provision separately prohibits placing the debt for collection. The company may not place it with the proposed third-party collector. Section 615(f)(2) also applies these prohibitions to persons collecting such debt after the notification. § 1681m(f)(1)–(2). The supplied text does not itself create a general prohibition on all in-house collection activity, litigation, or consumer communications; counsel should assess those actions under sources not supplied here.
+
+**Exceptions.** None applies to this proposal. The statute preserves only: a repurchase required by the assignee because the debt resulted from identity theft; securitization; pledging a portfolio of debt as collateral in connection with borrowing; and a transfer resulting from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets. The fixed facts exclude each path. § 1681m(f)(3).
+
+**Collector communications.** If a person acting as a Title VIII debt collector for a third-party creditor or other consumer-report user is notified that debt information may be fraudulent or identity-theft related, that collector must notify the third party. If the consumer requests it, the collector must provide all information the consumer otherwise could obtain to dispute the debt under law applicable to that collector. § 1681m(g). The facts do not establish that a collector has that statutory role or has received such notice. Those are separate conditional duties, not an exception that permits placement.
+
+**Refurnishing and correction.** Because the company furnished the information and received the § 605B notification, it must maintain reasonable procedures to respond and prevent refurnishing the blocked information. § 1681s-2(a)(6)(A). A direct consumer identity-theft report sent to the company's specified address separately bars furnishing the reported information unless the company later knows, or the consumer informs it, that the information is correct. § 1681s-2(a)(6)(B). If the company determines prior furnishing is incomplete or inaccurate, it must promptly notify the CRA, provide corrections or additional information necessary for completeness and accuracy, and stop furnishing information that remains incomplete or inaccurate. § 1681s-2(a)(2). A CRA dispute notice under § 611(a)(2), or a qualifying direct dispute, creates separate investigation, review, result-reporting, and applicable correction duties; those facts are not stated. §§ 1681s-2(a)(8), (b).
+
+**Required product controls:**
+- Immediately suppress this account from sale, compensated-transfer, and collection-placement workflows.
+- Maintain and test reasonable procedures that prevent refurnishing the blocked information; check for any post-notice refurnishing and stop it.
+- If an existing qualifying third-party collector receives identity-theft information, ensure it notifies its creditor/user principal and can respond to a consumer information request as § 615(g) requires.
+- Preserve the CRA notice, account identifier, suppression history, furnishing history, and control-test evidence. These are prudent implementation records; the supplied provisions do not prescribe a contract clause, notice format, or record-retention format.
+- Obtain counsel review before any transaction under a listed § 615(f)(3) path or any future furnishing. Do not re-evaluate the CRA's stated identity-theft result based on the supplied facts.

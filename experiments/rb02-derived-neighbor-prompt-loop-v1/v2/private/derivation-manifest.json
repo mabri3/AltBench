@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "RB-02",
+  "reasoning_pattern": "Regulation B sequential-underwriting routing: use the factors that actually caused denial, do not run or import an unused later stage, preserve the completed-application notice duty, and record the actual reasons without reopening fixed facts.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "029216c7e6b11d260bd88af3e24534d6cdc4f254aa2e28226177b620ad5e3dad",
+    "output_sha256": "49c9e5a03479a9a8d62f9e0aa116e551f32a143ec40ae2da0780ec39e61da142"
+  },
+  "questions": [
+    {
+      "id": "RB02-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A completed consumer application received a final denial in a staged process.",
+        "The decision occurred before a planned later stage.",
+        "The notice analysis must follow the component and principal factors that actually caused the denial.",
+        "The question requests notice timing, consumer-facing reasons, and product records.",
+        "Only Regulation B is evaluated."
+      ],
+      "changed_facts": [
+        "The failed decision component changes from automated cash-flow review to automated bureau scoring.",
+        "The actual principal factors change from negative balances and nonsufficient-funds events to delinquent credit obligations and a prior repossession.",
+        "The unused later component changes from bureau review to manual verification."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N2",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A completed consumer application received a final denial after staged review.",
+        "The notice must identify actual principal factors instead of a generic score, policy, model, or vendor label.",
+        "The question requests notice timing, consumer-facing reasons, and product records.",
+        "Only Regulation B is evaluated."
+      ],
+      "changed_facts": [
+        "The automated stage changes from a conclusive cash-flow failure to a nonconclusive scoring gray band.",
+        "A judgmental review is added and makes the final denial.",
+        "The actual evaluated factors change to limited credit experience, obligations relative to income, and insufficient collateral."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "The same completed consumer application reached the automated cash-flow stage.",
+        "The cash-flow system identified the same negative balances and nonsufficient-funds events.",
+        "No bureau report, credit score, or manual review was used.",
+        "The question requests a Regulation B notice decision and product records.",
+        "Only Regulation B is evaluated."
+      ],
+      "changed_facts": [
+        "The single controlling event changes from a creditor’s final denial to the applicant’s express withdrawal before any final credit decision."
+      ],
+      "authority_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "The staged process stopped with a final cash-flow denial.",
+        "The same two cash-flow factors caused the denial.",
+        "No bureau report, credit score, or manual review was used.",
+        "The notice analysis must follow the factors actually used.",
+        "Only Regulation B is evaluated."
+      ],
+      "changed_facts": [
+        "The application changes from complete to missing applicant-provided information, while still containing enough information for a credit decision.",
+        "The notice-path issue changes from a completed-application denial to the boundary between an incompleteness notice and a merits-based denial notice."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A completed consumer application entered automated underwriting.",
+        "The notice reason must describe the principal factor actually used.",
+        "No manual or judgmental review occurred.",
+        "The question requests notice timing, consumer-facing reasons, and product records.",
+        "Only Regulation B is evaluated."
+      ],
+      "changed_facts": [
+        "The creditor’s response changes from an outright denial to a counteroffer for a lower amount.",
+        "The principal underwriting factor changes to obligations excessive in relation to income.",
+        "The timing issue changes from the 30-day completed-application rule alone to the counteroffer and nonacceptance rules."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

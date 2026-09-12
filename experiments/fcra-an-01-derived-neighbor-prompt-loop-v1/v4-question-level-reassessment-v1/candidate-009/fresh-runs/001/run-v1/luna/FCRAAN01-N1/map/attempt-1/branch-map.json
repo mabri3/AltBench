@@ -1,0 +1,381 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian consumer report permitted?",
+      "branches": [
+        {
+          "test": "The communication is a consumer report: it is information communicated by a consumer reporting agency, bears on creditworthiness, credit standing, or credit capacity, and is used or expected to be used as a factor in credit eligibility or another authorized purpose.",
+          "rule": "A consumer report includes such information when furnished by a consumer reporting agency and used for an authorized purpose. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt, §1681a(d)(1).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Satisfied. Experian is a consumer reporting agency. The report concerned the consumer's credit and contributed to a credit-limit reduction.",
+          "missing_information": []
+        },
+        {
+          "test": "The report is furnished to a person that intends to use it in connection with a credit transaction involving the consumer, including review of an account.",
+          "rule": "A consumer reporting agency may furnish a report to a person that intends to use it in connection with a credit transaction involving the consumer and the extension, review, or collection of the consumer's account. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt, §1681b(a)(3)(A).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Satisfied. The creditor reviewed an existing unsecured personal credit account and obtained the report for that review. This is an independently sufficient permissible-purpose branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The report is obtained for a legitimate business need to review the account and determine whether the consumer continues to meet its terms.",
+          "rule": "A report may be furnished for a legitimate business need to review an account to determine whether the consumer continues to meet the account's terms. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt, §1681b(a)(3)(F)(ii).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Satisfied on the stated facts. The creditor conducted an account review. This branch is independent of §1681b(a)(3)(A).",
+          "missing_information": []
+        },
+        {
+          "test": "The purpose is certified by the prospective user in accordance with §1681e.",
+          "rule": "A person may not use or obtain a consumer report unless the report is obtained for an authorized purpose and the purpose is certified through a general or specific certification. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt, §1681b(f).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The account-review purpose is established, but the supplied facts do not state whether the creditor made the required certification. Obtaining was authorized by the account-review purpose only if this separate certification condition was also satisfied.",
+          "missing_information": [
+            "Whether the creditor provided the required general or specific certification under §1681e."
+          ]
+        },
+        {
+          "test": "The transaction is a credit or insurance transaction not initiated by the consumer, triggering §1681b(c)'s authorization or firm-offer conditions.",
+          "rule": "The definition excludes use by a person with an account for reviewing or collecting that account from the category of a transaction not initiated by the consumer. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt, §1681a(m).",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This prescreening branch does not apply on the stated facts. The creditor's account review is expressly excluded from that category. No consumer authorization or firm offer is required under §1681b(c) for this stated use.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Did the creditor take an adverse action that creates current duties?",
+      "branches": [
+        {
+          "test": "The action is connected with an account review and is adverse to the consumer's interests.",
+          "rule": "Adverse action includes an action or determination made in connection with a review of an account under §1681b(a)(3)(F)(ii) that is adverse to the consumer's interests. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt, §1681a(k)(1)(B)(iv).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F9"
+          ],
+          "assessment": "Satisfied. The credit-limit reduction followed an existing-account review and is expressly assumed to be adverse.",
+          "missing_information": []
+        },
+        {
+          "test": "The adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "A person taking adverse action based in whole or in part on information in a consumer report must give the notices and disclosures in §1681m(a). Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F9"
+          ],
+          "assessment": "Satisfied. The report and one qualifying numerical credit score contributed to the limit reduction. The current §1681m(a) duties therefore apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor has already provided the required §1681m(a) notice or another notice that expressly displaces it.",
+          "rule": "The user must provide the adverse-action notice and required disclosures. The supplied facts show no FCRA adverse-action notice has been sent.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The duties remain outstanding. No supplied fact establishes that a prior compliant notice was sent.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the current adverse-action notice contain?",
+      "branches": [
+        {
+          "test": "The creditor provides oral, written, or electronic notice of the adverse action.",
+          "rule": "The user must provide oral, written, or electronic notice of the adverse action. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(1).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "Required now. The notice has not been sent. The system can support electronic delivery, but the supplied authority does not select a delivery method.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor discloses the numerical credit score used in taking the adverse action.",
+          "rule": "The disclosure must include each numerical credit score, as defined in §1681g(f)(2)(A), used by the person in taking the adverse action based in whole or in part on consumer-report information. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(2)(A).",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Required. One qualifying numerical score was used. The notice must disclose that used score, not a substitute score or an automatically copied score from another source.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor provides the possible score range, all required adverse key factors, the score creation date, and the score provider.",
+          "rule": "The notice must include the information in §1681g(f)(1)(B) through (E): possible score range; adverse key factors; creation date; and the person or entity that provided the score or credit file. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(2)(B), incorporating §1681g(f)(1)(B)-(E).",
+          "source_ids": [
+            "FULL08",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "All four categories are required. The system can retrieve and verify each category.",
+          "missing_information": []
+        },
+        {
+          "test": "The number of enquiries is an adverse key factor, and the ordinary four-factor numerical limit would otherwise exclude it.",
+          "rule": "Key factors are all relevant adverse elements or reasons, listed by importance. An enquiry-count factor must be included without regard to the four-factor numerical limitation. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt, §1681g(f)(2)(B), (f)(9).",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The enquiry factor must be included. The four ranked non-inquiry factors must also be included because they precede the enquiry factor and are the first four relevant adverse factors. The notice therefore contains five factors: the four non-inquiry factors and enquiries as the fifth factor.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor gives the nationwide consumer reporting agency's name, address, telephone number, and toll-free number if established.",
+          "rule": "The user must provide the name, address, and telephone number of the agency that furnished the report, including its nationwide-agency toll-free number. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(3)(A).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "Required. Experian is a nationwide consumer reporting agency, and the system can retrieve its contact details.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor states that the consumer reporting agency did not make the decision and cannot provide the specific reasons for the adverse action.",
+          "rule": "The notice must state that the agency did not make the adverse-action decision and is unable to provide the specific reasons for it. Source locator: experiments/fcra-wave-1b-question-first-v5/clean/usc-15-1681m.txt, §1681m(a)(3)(B).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Required. The notice must identify the creditor as the decision-maker and must not imply that Experian decided the limit reduction.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor gives notice of the consumer's right to obtain a free report during the applicable 60-day period.",
+          "rule": "The notice must state the right to obtain a free copy of a report from the furnishing agency under §1681j and indicate the 60-day period. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(4)(A).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Required. The supplied facts establish that the notice system can deliver the required notice, but the product must include the 60-day-period statement.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor gives notice of the consumer's right to dispute the accuracy or completeness of the furnished report with Experian.",
+          "rule": "The notice must state the right to dispute, under §1681i, the accuracy or completeness of information in the report furnished by the agency. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(4)(B).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F7"
+          ],
+          "assessment": "Required. The notice must identify the dispute right as a right against the furnished report and Experian.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the product team preserve and control before release?",
+      "branches": [
+        {
+          "test": "The release preserves the exact score and source data used for the decision and validates that the notice reproduces those data.",
+          "rule": "The notice must disclose the numerical score actually used and the associated range, factors, creation date, and provider. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(2); experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt, §1681g(f)(1).",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Before release, preserve an immutable decision record linking the reduction to the exact Experian report, exact score, score range, creation date, provider, and ranked factors. Validate that the notice uses the used score and not a later, different, or external score.",
+          "missing_information": []
+        },
+        {
+          "test": "The release preserves all four ranked non-inquiry factors and also preserves the enquiry factor as the fifth factor.",
+          "rule": "All relevant adverse key factors must be listed in importance order, and an enquiry factor must be included without the four-factor limit. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt, §1681g(f)(2)(B), (f)(9).",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The release control must reject a notice with only four factors or with an incorrect order. It must require five factors on these fixed facts: four non-inquiry factors followed by enquiries.",
+          "missing_information": []
+        },
+        {
+          "test": "The release preserves the agency identity and the required consumer rights language.",
+          "rule": "The notice must contain Experian's required contact information, the statement that Experian did not make the decision, the 60-day free-report right, and the dispute right. Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(3)-(4).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "Use a pre-release completeness check for all required fields and statements. Block delivery if any required contact, attribution, free-report, 60-day, or dispute content is missing.",
+          "missing_information": []
+        },
+        {
+          "test": "The release preserves actor, action, and start event for every stated period.",
+          "rule": "The creditor is the actor that must provide the adverse-action notice. The notice duty starts when the creditor takes the adverse action. The consumer's 60-day period starts when the consumer learns of the adverse action for the free-report right stated in §1681m(a)(4)(A). Source locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, §1681m(a)(1)-(4).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "Record the creditor as notice actor, the credit-limit reduction as the action, and the adverse-action communication or learning event as the relevant start event for the consumer's 60-day right. Do not use an Experian request, response, or score-creation event as the creditor's notice deadline or as the consumer's dispute or free-report start event.",
+          "missing_information": [
+            "The supplied sections do not state a separate calendar deadline for the creditor's initial §1681m(a) notice.",
+            "The facts do not state when the consumer learned of the adverse action."
+          ]
+        },
+        {
+          "test": "The release uses a validated method based on what the creditor actually considered and does not automatically copy external aggregate components.",
+          "rule": "The supplied authority requires disclosure of the score and key-factor information actually used by the person, but gives no rule treating an external aggregate output's generator or component inputs as the creditor's own system or independently used inputs.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "Require a validated mapping from the creditor's actual decision inputs to the notice fields. Do not automatically copy components of an external aggregate score or treat them as independently considered inputs. The stated Experian score and its supplied ranked factors remain established; only the notice-design mapping is unresolved if the product has no validated method.",
+          "missing_information": [
+            "The supplied facts do not describe the score aggregation or the creditor's internal mapping method.",
+            "The supplied authority does not provide a mapping rule for external aggregate outputs."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The account-review permissible-purpose branches in §1681b(a)(3)(A) and (F)(ii) independently support the stated use; the result does not depend on the non-initiated-transaction prescreening rules.",
+      "source_ids": [
+        "FULL05",
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The §1681a(k) adverse-action definition connects the account review and adverse limit reduction to the user duties in §1681m(a).",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The notice's score fields are cross-referenced from §1681m(a)(2) to §1681g(f)(1), including the independent enquiry-factor exception in §1681g(f)(9).",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The source and delivery controls support both the agency-contact disclosures and the free-report and dispute-right disclosures.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not establish the required §1681e certification for the report's user purpose.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority does not state a separate calendar deadline for the creditor's initial §1681m(a) adverse-action notice.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F6"
+      ]
+    },
+    {
+      "description": "The supplied authority gives no mapping rule for an external aggregate score output. Notice design must therefore use a validated method based on the creditor's actual considerations and must not copy external components automatically.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that obtaining the report is permitted under the account-review purpose branches, subject to the separate §1681b(f)(2) certification condition.",
+    "State separately that the credit-limit reduction is an adverse action based in part on a consumer report and that §1681m(a) duties are outstanding because no notice was sent.",
+    "Include the exact used numerical score, possible range, creation date, score provider, Experian contact details, agency non-decision statement, 60-day free-report right, and dispute right.",
+    "Include all four ranked non-inquiry factors and enquiries as the fifth factor; do not apply the four-factor limit to exclude enquiries.",
+    "Preserve actor, action, and start event for each period. Do not treat Experian's request or response window as the creditor's notice or performance period.",
+    "Use a validated method based on what the creditor actually considered. Prohibit automatic copying of components from an external aggregate output.",
+    "Block release unless the decision record, source data, factor order, required notice fields, attribution language, rights language, and delivery destination are complete and verified."
+  ]
+}

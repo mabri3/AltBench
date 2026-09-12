@@ -1,0 +1,81 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does Regulation B require an adverse-action notice?",
+      "branches": [
+        {
+          "test": "The applicant requests an extension of credit, the creditor refuses the requested credit, and no accepted counteroffer is made.",
+          "rule": "Adverse action includes refusal to grant credit in substantially the amount or on substantially the terms requested, unless the creditor makes a counteroffer that the applicant uses or expressly accepts.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "Satisfied. The denied unsecured personal-loan application is an adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is consumer credit for personal, family, or household purposes.",
+          "rule": "Consumer credit means credit extended to a natural person primarily for personal, family, or household purposes.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1"
+          ],
+          "assessment": "Satisfied. The Regulation B consumer-credit notification rules apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The application is complete and the creditor has taken action.",
+          "rule": "A completed application is one for which the creditor has received all information it normally obtains and considers. The creditor must notify the applicant within 30 days after receiving a completed application concerning approval, counteroffer, or adverse action.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "Satisfied. The application was complete on July 1 and the decision was made on July 10.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B adverse-action duty and the FCRA consumer-report adverse-action duty apply to the same denial but require different content. The FCRA report disclosure does not replace Regulation B specific denial reasons.",
+      "source_ids": [
+        "FULL02",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not identify the creditor's applicable Federal enforcement agency, creditor address, consumer-reporting-agency address or telephone number, or score provider contact details.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Return one object only.",
+    "Preserve the July 31 Regulation B deadline: 30 days after the July 1 completed application.",
+    "Keep the two actual denial reasons separate from the Experian score key factors.",
+    "Include enquiries as the fifth score factor because it is a key factor.",
+    "State that one combined document is permitted for the Regulation B and FCRA adverse-action disclosures.",
+    "Do not impose the residential-real-property score notice because the loan is unsecured and has no residential collateral."
+  ]
+}

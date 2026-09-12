@@ -1,0 +1,14 @@
+--- sqlite-adaptive-multi-query-v1/adaptive-retrieval-prompt-v1.md
++++ sqlite-adaptive-packet-selection-v1/selection-prompt-v1.md
+@@ -1,7 +1,7 @@
+-Build and submit the most useful exact-source packet for answering the supplied legal question. Do not answer the legal question.
++Create the most complete source packet for answering the question while preserving unique controlling authority already present in the baseline and adaptive packets. Do not answer the legal question.
+ 
+-Use only the supplied source index and the four bounded operations. Search separately when the question raises distinct duties, triggers, timing rules, required contents, exceptions, or recordkeeping issues. Revise search terms when an initial search does not locate useful governing text. Read neighboring source text when a result may omit a definition, condition, exception, cross-reference, or complete rule.
++Cover each distinct legal issue raised by the question. Preserve baseline authority unless another selected passage substantially covers the same rule. Retain unique triggers, definitions, duties, timing rules, required contents, exceptions, and recordkeeping rules. Prefer controlling and complete operative text. Remove duplicate or peripheral text before removing unique authority.
+ 
+-Select only exact source spans. The final packet must contain no more than 8,000 source characters. Before `submit_packet`, check whether every material part of the question has supporting authority. Remove unrelated text when needed to stay within the limit.
++Use only supplied selectable-unit IDs. The selected units together must contain no more than 8,000 source characters. Before returning the IDs, perform a final issue-to-source coverage check.
+ 
+-Return only the structured operation requested by the response schema. Use `submit_packet` to finish. A prose legal answer is not a valid result.
++Return one JSON object containing only `unit_ids`, an ordered list of selectable-unit IDs. Do not include prose, source text, offsets, explanations, or a legal answer.

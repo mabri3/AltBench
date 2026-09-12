@@ -327,6 +327,8 @@ def create_app(
     search_transport_factory: Callable[[], Any] | None = None,
     judge_factory: Callable[[], Any] = BlindedJudge,
     providers_factory: Callable[[], list[dict[str, Any]]] = _discover_providers,
+    reasoning_store_root: Path | None = None,
+    fixture_mode: bool = False,
 ) -> FastAPI:
     project_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
     runs_root = Path(trace_root) if trace_root is not None else project_root / ".altbench" / "runs"
@@ -336,6 +338,8 @@ def create_app(
     )
     history_store = RunHistoryStore(runs_root, annotations_path, project_root)
     prompts = PromptStore(project_root)
+    from .reasoning.api import ChatSkills
+    chat_skills = ChatSkills(project_root, reasoning_store_root)
     plugin_catalog = PluginCatalog(project_root / "plugins")
     entries: dict[str, RunEntry] = {}
     entries_lock = threading.Lock()
@@ -362,6 +366,8 @@ def create_app(
             "model": dict(DEFAULT_MODEL),
             "providers": providers(),
             "prompts": prompts.values(),
+            "reasoning": chat_skills.catalog(),
+            "fixture_mode": fixture_mode,
         }
 
     def entry_for(run_id: str) -> RunEntry:
@@ -442,6 +448,10 @@ def create_app(
             )
         except ValueError as exc:
             raise _plain_error(400, str(exc)) from exc
+        try:
+            selected_skill = chat_skills.resolve(body.get("reasoning_selection"), choice)
+        except (ValueError, FileNotFoundError) as exc:
+            raise _plain_error(400, str(exc)) from exc
         active_harness = supplied_prompts["harness"]
         try:
             config = _validate_harness(active_harness)
@@ -492,6 +502,11 @@ def create_app(
             judge_prompt=supplied_prompts["judge"],
             condition=_frozen_condition(choice, config),
         )
+        if selected_skill:
+            entry.condition = MappingProxyType({**entry.condition, "reasoning_skill": {
+                key: value for key, value in selected_skill.items() if key != "text"
+            }})
+            trace.write_artifact("reasoning-skill.json", json.dumps(selected_skill, indent=2))
         _publish(entry)
         with entries_lock:
             entries[run_id] = entry
@@ -503,6 +518,7 @@ def create_app(
             trace.write_artifact(f"prompt-{name}.md", supplied_prompts[name])
         trace.write_artifact("harness.toml", active_harness)
         trace.append({"type": "run_requested", "run_id": run_id, "question": question.strip(),
+                      "fixture": fixture_mode,
                       "model": asdict(choice), "prompt_hashes": {
                           name: _artifact_hash(supplied_prompts[name]) for name in (*PROMPT_NAMES, "harness")
                       }})
@@ -564,6 +580,7 @@ def create_app(
                     "sources": [asdict(source) for source in loaded.values()],
                     "source_failures": failures,
                     "plugins": frozen_plugins,
+                    "reasoning_skill": selected_skill,
                 }
                 trace.write_artifact("starting-snapshot.json", json.dumps(snapshot_value, indent=2))
                 raw_state.sources = dict(loaded)
@@ -617,6 +634,7 @@ def create_app(
                     plugin_prompts=resolved_plugins.prompt_stages,
                     on_arm_complete=lambda arm: _publish(entry, arm),
                     cancel_check=entry.cancel_signal.is_set,
+                    reasoning_skill=selected_skill,
                 )
                 entry.harness = harness
                 trace.append({"type": "run_started", "run_id": run_id, "question": question.strip(),
@@ -645,6 +663,17 @@ def create_app(
 
         threading.Thread(target=worker, name=f"altbench-run-{run_id[:8]}", daemon=True).start()
         return _snapshot(entry)
+
+    @app.get("/api/reasoning/skills")
+    def reasoning_skills() -> dict[str, Any]:
+        return chat_skills.catalog()
+
+    @app.post("/api/reasoning/drafts")
+    def save_reasoning_draft(body: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        try:
+            return chat_skills.draft(body)
+        except (ValueError, FileNotFoundError) as exc:
+            raise _plain_error(400, str(exc)) from exc
 
     @app.get("/api/runs/{run_id}")
     def get_run(run_id: str) -> dict[str, Any]:

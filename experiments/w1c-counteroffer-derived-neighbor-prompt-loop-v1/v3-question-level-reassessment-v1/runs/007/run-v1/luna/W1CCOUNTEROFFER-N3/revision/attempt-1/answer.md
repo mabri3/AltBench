@@ -1,0 +1,21 @@
+Product decision: Consummation may proceed tomorrow without an FCRA section 615(a) notice or a Regulation V risk-based-pricing notice, assuming the fixed facts and stated assumptions are complete. Complete all other applicable disclosures and controls.
+
+Under Regulation B, the $10,000 loan at 28.99% APR is a counteroffer because it differs substantially from the requested amount and APR. The consumer expressly accepted it. Therefore, it is not adverse action under 12 C.F.R. § 1002.2(c)(1)(i). However, the creditor must notify the applicant of action taken within 30 days after receiving the completed application under § 1002.9(a)(1)(i). The exact deadline cannot be calculated without the receipt date. Confirm whether the communicated offer and acceptance constituted that action-taken notification. The 90-day counteroffer rule does not apply because the consumer accepted. The incomplete-application alternatives are not supported by these facts.
+
+FCRA section 615(a), 15 U.S.C. § 1681m(a), requires adverse-action, credit-score, consumer-reporting-agency, and dispute-rights disclosures when adverse action is based in whole or in part on consumer-report information. The reduced amount and higher APR are adverse in substance, but the fixed facts state that the report and score affected neither those terms nor any other adverse determination. The required report-based causation is absent. Thus, no section 615(a) notice duty is established. The income information came directly from the consumer, not a consumer reporting agency.
+
+Regulation V has the same threshold: the person must use a consumer report and, based in whole or in part on that report, provide materially less favorable material terms. 12 C.F.R. §§ 1022.70(a), 1022.72(a). The personal-purpose loan, same-product comparison, and materially less favorable APR satisfy other elements, but the absence of report-based causation defeats the trigger. The direct-comparison, credit-score-proxy, and tiered-pricing methods cannot create that missing threshold. The specific-terms, section 615(a)-notice, prescreened-firm-offer, non-residential credit-score-disclosure, and no-score alternatives therefore do not change the result; the no-score route also cannot apply because a numerical score was obtained. The § 1022.74(e) credit-score disclosure is an alternative exception route, not an independent requirement here.
+
+Consummation may proceed without either FCRA notice on the supplied materials. Regulation V notices, when required, must precede closed-end consummation under § 1022.73(c)(1)(i), but its trigger is absent. The supplied materials do not establish a separate FCRA pre-consummation deadline for section 615(a). Reassess before funding if the creditor changes the terms, withdraws the accepted offer, or discovers report-based use.
+
+Preserve an immutable decision file, including:
+- the completed application, receipt timestamp, requested amount, APR, and purpose;
+- verified-income data, source, verification method, inputs, and timestamps;
+- the consumer-report request, permissible-purpose certification, report received, score, and access logs;
+- underwriting and pricing rules, tables, model and system versions, exact inputs, outputs, reason codes, and audit logs;
+- records showing income controlled the counteroffer and report and score did not affect amount, APR, eligibility, fraud review, or another adverse determination;
+- the offer, counteroffer, delivery evidence, acceptance, and all communications;
+- the action-taken notification, its delivery evidence, and the completed-application receipt date; and
+- applicable policies, procedures, approvals, exceptions, later changes, and any notices.
+
+Under Regulation B § 1002.12(b)(1), retain these records for 25 months after action-taken notification. If the decision was mechanical, retain the exact entered information and sufficient system configuration to regenerate the decision accurately and timely. Preserve records longer if an investigation or enforcement proceeding requires it.

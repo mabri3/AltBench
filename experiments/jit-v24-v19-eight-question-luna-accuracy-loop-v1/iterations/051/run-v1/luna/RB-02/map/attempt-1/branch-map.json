@@ -1,0 +1,80 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage?",
+      "branches": [
+        {
+          "test": "The request is an application made under the creditor's procedures, and the application is complete when the creditor has received all information it regularly obtains and considers.",
+          "rule": "A creditor may establish its own application process and information requirements. A completed application includes information regularly obtained and considered, including credit reports when applicable. The creditor must exercise reasonable diligence to obtain needed information. Locator: §1002.2(f); Official Interpretation 2(f)-1 and 2(f)-6 in experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The application is expressly complete. The supplied rules do not require the creditor to run every planned stage after a sufficient denial decision. The unused bureau stage is not required on these facts under Regulation B.",
+          "missing_information": []
+        },
+        {
+          "test": "The bureau stage was information needed to complete the application or was information the creditor regularly obtained and considered before deciding.",
+          "rule": "Reasonable diligence applies to information needed to complete the application. A creditor should request needed third-party information promptly. Locator: Official Interpretation 2(f)-6 in experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The fixed complete-application classification controls this analysis. The facts do not establish that the bureau report was needed for the cash-flow decision or that the creditor was required to obtain it before denial. This branch does not require running the unused stage.",
+          "missing_information": [
+            "Whether the creditor's established process required the bureau report before any completed denial."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The complete-application classification under §1002.2(f) connects to the 30-day action-notice rule under §1002.9(a)(1)(i).",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The stage that caused the denial controls which factors must be disclosed; the passed fraud stage and unused bureau stage do not supply denial reasons.",
+      "source_ids": [
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not state a separate requirement to execute every planned underwriting stage before denying a complete application.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    },
+    {
+      "description": "The facts do not identify the creditor's written or actual rule for when a bureau report is required.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that the creditor must run the unused bureau stage on these fixed facts.",
+    "Record and disclose only factors actually considered in the denial process.",
+    "Do not add bureau-report or credit-score reasons when no report or score was ordered or used."
+  ]
+}

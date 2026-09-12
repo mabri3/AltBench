@@ -1,0 +1,316 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What Regulation B adverse-action notice is required for this completed consumer-credit application?",
+      "branches": [
+        {
+          "test": "The application is completed and the creditor denies credit.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving a completed application. The written notice must state the action, creditor name and address, ECOA notice, enforcing Federal agency, and either specific reasons or the right to request specific reasons.",
+          "source_ids": [
+            "cfr-12-1002-9",
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This is a completed application and the creditor took adverse action. The Regulation B notice deadline is 30 days. The fixed facts do not establish that the notice was sent.",
+          "missing_information": [
+            "Whether notice was sent within 30 days",
+            "Creditor name and address",
+            "Applicable Federal enforcing agency name and address"
+          ]
+        },
+        {
+          "test": "The creditor provides specific reasons instead of a right-to-request disclosure.",
+          "rule": "The reasons must be specific, must identify the principal reasons, and must describe factors actually considered or scored. Internal policy, failure to achieve a qualifying score, or a generic credit-report statement is insufficient.",
+          "source_ids": [
+            "cfr-12-1002-9",
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The lower score was the operative cause, but stating only that the applicant failed a score threshold or that a credit report was used would not satisfy the specific-reasons requirement. The actual scored factors that caused the lower score are not supplied. The external bureau score's component explanations cannot be treated as the creditor's ECOA reasons without an established mapping to factors actually considered or scored by the creditor.",
+          "missing_information": [
+            "The actual factors considered or scored by the creditor that were principal reasons for denial",
+            "A validated method that maps the creditor's actual decision reasons to specific notice reasons"
+          ]
+        },
+        {
+          "test": "The creditor discloses the applicant's right to request specific reasons.",
+          "rule": "The disclosure must state that reasons may be requested within 30 days if requested within 60 days after notification, and must provide the name, address, and telephone number of the person or office from which the reasons can be obtained. If reasons are given orally, the applicant must also be told of the right to written confirmation within 30 days after a written request.",
+          "source_ids": [
+            "cfr-12-1002-9"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This is an available Regulation B notice path. The fixed facts do not show whether the creditor selected this path or supplied the required contact details.",
+          "missing_information": [
+            "Whether the notice uses the right-to-request-reasons path",
+            "Required reasons-contact name, address, and telephone number"
+          ]
+        },
+        {
+          "test": "The applicant's denial resulted from a credit-scoring component and no judgmental component affected the decision.",
+          "rule": "Reasons for a credit-scoring denial must relate only to factors actually scored. No principal reason may be excluded. A judgmental-factor rule applies when a judgmental assessment is the denial component.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The denial resulted from the lower score, and no manual or other underwriting factor affected it. Therefore, the ECOA reasons must come from the creditor's actual scoring decision. The facts do not identify those reasons. The higher score and its report were not used and do not supply ECOA reasons.",
+          "missing_information": [
+            "The actual factors scored by the creditor or the validated reason-selection output"
+          ]
+        },
+        {
+          "test": "The notice is combined with FCRA disclosures.",
+          "rule": "FCRA score disclosures and score factors do not satisfy Regulation B's separate requirement to state the specific ECOA reasons.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice must keep the ECOA reasons separate from the FCRA score and key-factor disclosures. The FCRA factors cannot automatically be copied as ECOA reasons because the facts establish only that the creditor used the bureau's aggregate lower score, not that it independently considered each bureau factor.",
+          "missing_information": [
+            "Separate ECOA reason language tied to the creditor's actual considered or scored factors"
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Which credit score and related information must the creditor disclose under the supplied FCRA adverse-action rule?",
+      "branches": [
+        {
+          "test": "Adverse action is based in whole or in part on information in a consumer report.",
+          "rule": "The user must provide adverse-action notice and written or electronic disclosure of each numerical credit score used in taking the adverse action, plus the score information specified by 15 U.S.C. § 1681g(f)(1)(B)-(E).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The denial was based on the lower score and its consumer report. The lower numerical score is the score used and must be disclosed. The higher score was not used, relied on, or considered, so it is not a score used in taking the adverse action and is not required by this supplied branch.",
+          "missing_information": [
+            "The numerical lower score",
+            "The lower score's model score range",
+            "The lower score's key adverse factors",
+            "The lower score creation date",
+            "The name of the person or entity that provided the score or credit file"
+          ]
+        },
+        {
+          "test": "A score's adverse factors are disclosed under the supplied score-disclosure rule.",
+          "rule": "The notice must disclose all key factors that adversely affected the used score, normally no more than four. If the number of inquiries is a key factor, it must be included without regard to that numerical limit.",
+          "source_ids": [
+            "usc-15-1681g",
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice must disclose the key factors for the lower score, in the order of importance based on their effect on that score. The supplied facts do not identify the factors or whether inquiries are a key factor.",
+          "missing_information": [
+            "The lower score's ordered key adverse factors",
+            "Whether inquiries are a key factor"
+          ]
+        },
+        {
+          "test": "The consumer-reporting-agency details are supplied for the agency that furnished the report.",
+          "rule": "The notice must provide the name, address, and telephone number of the consumer reporting agency that furnished the report. For a nationwide agency, it must include the agency's toll-free telephone number. The notice must also state that the agency did not make the adverse-action decision and cannot provide the specific reasons.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The details for the bureau that furnished the used lower-score report belong in the notice. The facts do not identify that bureau or establish whether it is nationwide. The unused higher-score bureau does not belong merely because its report was obtained.",
+          "missing_information": [
+            "The furnishing bureau's name, address, and telephone number",
+            "Whether the furnishing bureau is nationwide and, if so, its toll-free number"
+          ]
+        },
+        {
+          "test": "The notice includes the consumer's FCRA rights.",
+          "rule": "The notice must state the right to obtain a free copy of the report from the furnishing agency, including the 60-day period, and the right to dispute the report's accuracy or completeness with that agency.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F5"
+          ],
+          "assessment": "These rights disclosures are required because the denial used information in the lower-score consumer report.",
+          "missing_information": [
+            "The furnishing agency's contact information needed for the free-report right"
+          ]
+        },
+        {
+          "test": "The numerical scores are within the supplied statutory definition of credit score.",
+          "rule": "A credit score is a numerical value or categorization derived from a statistical tool or modeling system used to predict specified credit behavior. It excludes a mortgage score or automated-underwriting rating that considers additional factors, and excludes other underwriting-process elements or the underwriting decision.",
+          "source_ids": [
+            "usc-15-1681g"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The facts call the two items numerical credit scores and state that the lower one caused the denial. The fixed classification satisfies the matching defined term unless another fact conflicts. No supplied fact shows that either item is an excluded underwriting rating.",
+          "missing_information": []
+        },
+        {
+          "test": "The score was developed by another person or entity and merely distributed by the consumer reporting agency.",
+          "rule": "A consumer reporting agency that distributes a score developed by another person need provide the developer's name, address, and website for contact, and need not provide a further explanation. This limitation does not apply if the agency develops or modifies the score.",
+          "source_ids": [
+            "usc-15-1681g"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The supplied facts do not identify who developed either bureau score or whether a bureau modified it. This branch may affect additional agency-contact content, but it does not change the creditor's duty to disclose the lower score and required related information under § 1681m.",
+          "missing_information": [
+            "Whether the used score was developed by the furnishing bureau or another entity",
+            "If another entity developed it, the developer's name, address, and website"
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What separate ECOA reasons must be stated, and how must they relate to the two bureau scores?",
+      "branches": [
+        {
+          "test": "The creditor states the lower score as the only ECOA reason.",
+          "rule": "A statement that the applicant failed to achieve a qualifying score or that the creditor applied an internal standard or policy is insufficient. Reasons must be specific and state the principal actual factors.",
+          "source_ids": [
+            "cfr-12-1002-9"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "“Lower score,” “score below threshold,” or similar threshold language alone is insufficient as the ECOA reason. The notice must state the actual principal factors that the creditor considered or scored, if those factors are available from the creditor's decision process.",
+          "missing_information": [
+            "Specific principal factors actually considered or scored by the creditor"
+          ]
+        },
+        {
+          "test": "The creditor uses the lower bureau score as an external aggregate output, without established equivalence between bureau components and creditor-considered factors.",
+          "rule": "Reasons must accurately describe factors actually considered or scored by the creditor. A causal link to an external score does not establish that the creditor considered the external generator's component explanations.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The creditor's ECOA reasons cannot automatically be the lower bureau's score factors. The supplied facts establish use of the aggregate lower score, not independent use or consideration of the bureau's component inputs. The required mapping from the external score to the creditor's actual ECOA reasons remains unresolved.",
+          "missing_information": [
+            "Whether the creditor actually considered or scored any specific bureau component",
+            "A validated mapping from the creditor's decision process to the specific ECOA reasons"
+          ]
+        },
+        {
+          "test": "The creditor provides both FCRA score factors and ECOA reasons in one notice.",
+          "rule": "The two disclosures serve separate duties. FCRA key factors do not satisfy the ECOA specific-reasons requirement, and ECOA reasons do not replace the required FCRA score, score information, agency details, and rights disclosures.",
+          "source_ids": [
+            "cfr-12-1002-9-interpretations",
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice must label and preserve the separate FCRA and ECOA content. The FCRA portion concerns the lower used score and its required score information. The ECOA portion must use actual creditor reasons, not automatically copied external score components.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B 30-day completed-application deadline applies to the adverse-action notice, while the FCRA disclosures must be provided with the adverse-action notice. Any unresolved ECOA reason mapping must be resolved and the complete notice delivered by that deadline.",
+      "source_ids": [
+        "cfr-12-1002-9",
+        "usc-15-1681m"
+      ]
+    },
+    {
+      "description": "Only the lower score and its report were used in the denial. The higher score and its report must not be included as a score used for the adverse action merely because they were obtained.",
+      "source_ids": [
+        "usc-15-1681m",
+        "cfr-12-1002-9-interpretations"
+      ]
+    },
+    {
+      "description": "The FCRA lower-score key factors and the Regulation B actual ECOA reasons are separate disclosures. External bureau score components must not be treated as the creditor's reasons without an established mapping.",
+      "source_ids": [
+        "cfr-12-1002-9-interpretations",
+        "usc-15-1681m"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not identify the numerical lower score, its model range, ordered key adverse factors, creation date, or score/file provider.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681g"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplying consumer reporting agency's required name, address, telephone number, and possible nationwide toll-free number are not supplied.",
+      "source_ids": [
+        "usc-15-1681m"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The actual principal ECOA factors considered or scored by the creditor are not supplied, and the mapping from the external aggregate lower score to those reasons is unresolved.",
+      "source_ids": [
+        "cfr-12-1002-9",
+        "cfr-12-1002-9-interpretations"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State separate Regulation B and FCRA sections in the notice.",
+    "Disclose only the lower numerical score because it alone was used in the denial; do not disclose the higher score as a score used merely because it was obtained.",
+    "Include the lower score's required range, ordered key adverse factors, creation date, score or file provider, furnishing-agency details, agency nondecision statement, and consumer rights.",
+    "State actual, specific, principal ECOA reasons tied to factors the creditor actually considered or scored; do not use only a threshold, internal policy, failed qualifying score, or generic credit-report statement.",
+    "Use a validated method based on what the creditor actually considered. Do not automatically copy the external bureau's component explanations as the creditor's ECOA reasons.",
+    "Resolve the ECOA reason mapping and complete the notice by the applicable 30-day Regulation B deadline."
+  ]
+}

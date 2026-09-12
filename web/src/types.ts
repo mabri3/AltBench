@@ -27,6 +27,7 @@ export interface StartRunRequest {
   model: ModelChoice;
   prompts: PromptFiles;
   prompt_baseline?: PromptFiles;
+  reasoning_selection?: { workflow_id: string; skill_id: string; version_id: string };
 }
 
 export interface ArmSnapshot {
@@ -89,6 +90,7 @@ export interface RunSnapshot {
     carry_stage_notes: boolean;
     stages: string[];
     workspace?: WorkspaceCondition;
+    reasoning_skill?: { workflow_id: string; skill_id: string; version_id: string; version: string; status: string; content_hash: string };
   };
   raw: ArmSnapshot;
   staged: ArmSnapshot;
@@ -175,4 +177,13 @@ export interface BootstrapData {
   model: ModelChoice;
   providers: Array<{ name: string; models: string[]; efforts: string[] }>;
   prompts: PromptFiles;
+  reasoning?: ReasoningCatalog;
+  fixture_mode?: boolean;
+}
+
+export interface ReasoningCatalog {
+  enabled: boolean;
+  workflows: string[];
+  status: string;
+  skills: Array<{ id: string; workflow_id: string; skill_id: string; version: string; learner_lane_id: string; status: string; model: ModelChoice; core: string }>;
 }

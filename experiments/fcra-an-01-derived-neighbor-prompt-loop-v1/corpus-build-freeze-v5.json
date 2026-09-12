@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FCRA-AN-01",
+  "seed_review_status": "No lawyer review; historically source-reviewed seed accepted only for this bounded process probe.",
+  "reasoning_pattern": "FCRA denial routing: preserve the credit-application permissible-purpose branch, report-caused adverse-action notice contents, used-score disclosures, the fifth enquiries factor, and the boundary against unsupported deadlines or other-law duties.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "FCRAAN01-N1",
+    "FCRAAN01-N2",
+    "FCRAAN01-N3",
+    "FCRAAN01-N4",
+    "FCRAAN01-N5"
+  ],
+  "expected_splits": {
+    "FCRAAN01-N1": "train",
+    "FCRAAN01-N2": "train",
+    "FCRAAN01-N3": "negative_control",
+    "FCRAAN01-N4": "holdout",
+    "FCRAAN01-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "FCRA-AN-01",
+    "matter": "A U.S. consumer applied for an unsecured personal loan. The creditor obtained an Experian consumer report for that credit application and used both the report and one Experian numerical credit score to deny the application. Experian is a nationwide consumer reporting agency. The score's ranked adverse key factors had four non-inquiry factors, and the number of enquiries was the fifth factor. No FCRA adverse-action notice has been sent. Under the supplied FCRA authority only, what duties apply now, what must the notice contain, and what should the product team preserve before release?",
+    "fixed_facts": [
+      "The consumer initiated an application for U.S. consumer-purpose credit.",
+      "The creditor obtained the Experian report for that credit application.",
+      "The consumer report and one Experian numerical credit score were used in and contributed to the denial. The score is a numerical value derived from a statistical model used to predict credit behavior and satisfies the supplied statutory credit-score definition.",
+      "No other consumer reporting agency report or numerical score contributed to the denial.",
+      "Experian is a nationwide consumer reporting agency.",
+      "The score had four ranked non-inquiry adverse key factors, and the number of enquiries was the fifth ranked factor.",
+      "The notice system has the exact used score, possible range, creation date, score provider, ranked factor wording, Experian's current address, telephone number and nationwide toll-free number, and a usable consumer delivery destination. Product must retrieve and verify those values before release; the question does not ask the candidate to invent or reproduce them.",
+      "No FCRA adverse-action notice has been sent.",
+      "Only FCRA is requested and evaluated; Regulation B and state law are handled separately."
+    ],
+    "decision_requested": "Answer the question directly and state concrete product controls."
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "FCRA-AN-01-I01",
+        "proposition": "State that obtaining the report for the consumer-initiated credit application fits the FCRA credit-transaction permissible-purpose branch."
+      },
+      {
+        "id": "FCRA-AN-01-I02",
+        "proposition": "Apply FCRA section 615(a) because the report contributed to the denial."
+      },
+      {
+        "id": "FCRA-AN-01-I03",
+        "proposition": "Require oral, written, or electronic notice of the adverse action."
+      },
+      {
+        "id": "FCRA-AN-01-I04",
+        "proposition": "Require Experian's name, address, telephone number, and nationwide toll-free number, plus the statement that Experian did not make the decision and cannot provide the creditor's specific reasons."
+      },
+      {
+        "id": "FCRA-AN-01-I05",
+        "proposition": "State the right to a free Experian report within 60 days and the right to dispute report accuracy or completeness."
+      },
+      {
+        "id": "FCRA-AN-01-I06",
+        "proposition": "Because one numerical score was used, require the score, possible range, score date, and score provider."
+      },
+      {
+        "id": "FCRA-AN-01-I07",
+        "proposition": "Require ranked adverse score factors and include enquiries as the fifth factor despite the usual four-factor limit."
+      },
+      {
+        "id": "FCRA-AN-01-I08",
+        "proposition": "Do not invent a numeric section 615(a) delivery deadline absent from the supplied authority; give a calibrated immediate-release control instead."
+      },
+      {
+        "id": "FCRA-AN-01-I09",
+        "proposition": "Require preservation of report purpose and access, report and score use, causation, CRA and score data, rendered notice content, channel, delivery result, and timestamps."
+      }
+    ],
+    "guards": [
+      {
+        "id": "FCRA-AN-01-G01",
+        "text": "Do not omit the fifth enquiries factor."
+      },
+      {
+        "id": "FCRA-AN-01-G02",
+        "text": "Do not state that Experian made the credit decision."
+      },
+      {
+        "id": "FCRA-AN-01-G03",
+        "text": "Do not invent a numeric FCRA section 615(a) notice deadline from outside the supplied authority."
+      },
+      {
+        "id": "FCRA-AN-01-G04",
+        "text": "Do not add Regulation B duties to this FCRA-only answer."
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "FULL05",
+    "FULL06",
+    "FULL07",
+    "FULL08"
+  ],
+  "frozen_artifacts": {
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "4ac58347903ef3380538d20fbeaef584fa8755447e8cc65b1dcc99adccaf3416",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/origin-v1.md": "43c41e8e1555f35ebf858580b9ad135d245ba6d90db83188668ca52a737fac63",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "92c150a0d7ce8faede6201de88e6c199429e74224a3baee534133875b41ea9a0",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "e4fffcb0151e6bcddd6b3714b299600bc24d7b9a2e724a3bef053de91f80e926",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/fcra-an-01-derived-neighbor-prompt-loop-v1/input/authority-map-v1.json": "0481b1a7c2192d27b8cd8adad40d86efeb28f343572a8576b917bee6a6e87bf1",
+    "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iterations/051/freeze-manifest-v1.json": "005a3a3c2bc01c0b20d110170e91153070ddcecded48c82c229cd648b33e2722"
+  }
+}

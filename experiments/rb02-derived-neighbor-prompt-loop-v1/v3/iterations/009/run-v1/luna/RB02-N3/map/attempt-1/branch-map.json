@@ -1,0 +1,91 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor complete cash-flow or bureau review after withdrawal?",
+      "branches": [
+        {
+          "test": "Is the request an application made under the creditor's procedures?",
+          "rule": "An application is an oral or written request for credit made in accordance with creditor procedures. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, §1002.2(f).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The submitted request is an application. F1 also expressly classifies it as complete.",
+          "missing_information": []
+        },
+        {
+          "test": "Has the creditor received all information it regularly obtains and considers for the requested credit?",
+          "rule": "A completed application exists when the creditor has received all information it regularly obtains and considers, including reports and other necessary information. The creditor must use reasonable diligence to obtain needed information. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, §1002.2(f) and Official Interpretation 2(f)-6.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F5"
+          ],
+          "assessment": "The fixed facts state that the application was complete. The planned bureau report was not ordered or used. The supplied rule does not require the creditor to complete pending evaluation after a clear applicant withdrawal.",
+          "missing_information": []
+        },
+        {
+          "test": "Did the applicant expressly withdraw the application before a credit decision?",
+          "rule": "When an applicant expressly withdraws a credit application, the creditor is not required to comply with §1002.9 notification requirements. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Official Interpretation 9-2.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "This test is satisfied. The creditor may stop review. No supplied authority requires completion of the cash-flow or bureau stages after withdrawal.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The application is complete under §1002.2(f), but the express-withdrawal rule independently removes the §1002.9 notification requirement.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The withdrawal rule cross-references the record-retention rule, so stopping review does not remove the retention duty.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a separate post-withdrawal duty to finish cash-flow review or order a bureau report.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied sources do not define a required product-record schema beyond retaining the specified written or recorded information.",
+      "source_ids": [
+        "FULL03"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "Preserve the fixed result that no further evaluation is required after the express withdrawal; do not assume adoption of a process not shown in the facts.",
+    "If any later reason analysis is performed, use a validated method based on information the creditor actually considered. Do not automatically copy components of an external aggregate output as the creditor's own inputs.",
+    "Do not issue an action-taken or denial-reasons notice solely because the application was complete or entered automated review."
+  ]
+}

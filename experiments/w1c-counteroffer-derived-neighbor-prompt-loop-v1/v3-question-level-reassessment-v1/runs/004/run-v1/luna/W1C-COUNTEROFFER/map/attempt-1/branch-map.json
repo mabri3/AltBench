@@ -1,0 +1,108 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What Regulation B action-taken duty applies to the completed application and accepted counteroffer?",
+      "branches": [
+        {
+          "test": "The applicant requested credit in a substantially different amount or on different terms, and the creditor made a counteroffer that the applicant used or expressly accepted.",
+          "rule": "A refusal to grant credit on the requested amount or terms is not adverse action if the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The creditor offered $10,000 at 28.99 percent APR instead of the requested $15,000 at 14.99 percent APR. The consumer expressly accepted the counteroffer. This branch is satisfied. The counteroffer is not Regulation B adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant expressly agrees to a change in account terms.",
+          "rule": "A change in account terms expressly agreed to by an applicant is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The consumer expressly accepted the changed amount and APR. This independent exclusion is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor has made a decision on a completed application.",
+          "rule": "The creditor must notify the applicant of approval, counteroffer, or adverse action within 30 days after receiving the completed application. Approval may be communicated expressly or by implication.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The application is completed because the creditor received and considered the consumer report and score. The creditor must provide action-taken notification within 30 days. The supplied sources do not require that this Regulation B approval notification occur before tomorrow's consummation.",
+          "missing_information": [
+            "The date the completed application was received, to calculate the 30-day deadline.",
+            "Whether the creditor has already provided a clear action-taken or approval communication."
+          ]
+        },
+        {
+          "test": "The creditor takes Regulation B adverse action.",
+          "rule": "An adverse-action notice must be written and state the action, creditor identity, ECOA notice, enforcement-agency identity, and either specific reasons or the right to request specific reasons.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This branch is not currently satisfied because the accepted counteroffer is excluded from Regulation B adverse action. The notice requirements therefore do not apply on the stated facts.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B counteroffer result is independent of the FCRA adverse-action result. Acceptance removes Regulation B adverse action under the supplied definition, but does not remove the separate FCRA test for an action adverse to the consumer's interests.",
+      "source_ids": [
+        "FULL01",
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The Regulation B 30-day action-taken duty remains separate from any FCRA adverse-action notice and any Regulation V risk-based-pricing notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL08",
+        "FULL11"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not state the exact content of an approval notice beyond the timing and express-or-implied approval rule.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "The completed-application receipt date is not supplied, so the exact Regulation B 30-day deadline cannot be calculated.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "State that the present Regulation B result is no adverse action because the consumer expressly accepted the counteroffer, while preserving the separate duty to notify action taken on the completed application within 30 days.",
+    "Do not treat the consumer's acceptance as eliminating the Regulation B action-taken notification duty."
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Which component supplies the Regulation B notice reasons?",
+      "branches": [
+        {
+          "test": "The application passes the credit-scoring stage, then a judgmental component makes the denial after reviewing the applicant's record.",
+          "rule": "For a combined scoring and judgmental system, reasons must come from the component that the applicant failed. If the applicant passes scoring but is denied after judgmental review, the reasons must relate to the factors reviewed judgmentally, even if those factors were also considered in scoring. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The notice reasons must come from the judgmental component. The scoring factors are not notice reasons because the applicant did not fail the scoring component.",
+          "missing_information": []
+        },
+        {
+          "test": "The scoring component alone denies the application.",
+          "rule": "If denial results from credit scoring, disclosed reasons must relate only to factors actually scored, and no principal scoring reason may be omitted. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2)-4.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "This branch is not satisfied because the application passed scoring. It remains a distinct rule but does not control these fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The application enters a gray band and is denied after judgmental assessment, without being approved or denied by scoring.",
+          "rule": "If the application is neither approved nor denied by scoring and is denied after judgmental assessment, reasons must come from both components. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied because the application passed the scoring component rather than entering an unresolved gray band.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the final denial require an adverse-action notice?",
+      "branches": [
+        {
+          "test": "The creditor refuses to grant credit in substantially the amount or on substantially the terms requested, and does not make an accepted counteroffer. Locator: § 1002.2(c)(1)(i), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "A refusal to grant the requested credit is adverse action unless the creditor makes a counteroffer that the applicant uses or expressly accepts.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The final denial is a refusal to grant the requested credit. No counteroffer or acceptance is stated. The adverse-action definition is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a termination or unfavorable change in an existing account that does not affect all or substantially all of a class of accounts. Locator: § 1002.2(c)(1)(ii), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "Such an existing-account termination or unfavorable change is adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This alternative does not fit a completed new consumer application and final denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor refuses to increase available credit after an application for an increase. Locator: § 1002.2(c)(1)(iii), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "A refusal to increase available credit after an application for an increase is adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This alternative is not established. The facts describe a consumer application and final denial, not an application for a credit increase.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a change expressly agreed to by the applicant. Locator: § 1002.2(c)(2)(i), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "An expressly agreed change is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The fixed denial is not an expressly agreed account change. The exclusion is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The action relates to inactivity, default, or delinquency on an existing account. Locator: § 1002.2(c)(2)(ii), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "Action or forbearance relating to account inactivity, default, or delinquency is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "No existing-account inactivity, default, or delinquency is stated. This exclusion is not established and does not displace the application-denial result.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor refuses or fails to authorize an account transaction at point of sale or loan, subject to the listed exceptions. Locator: § 1002.2(c)(2)(iii), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "A point-of-sale or loan transaction refusal is generally excluded, except for the listed termination, unfavorable-change, and credit-increase-application situations.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The facts describe denial of a completed application after review, not a point-of-sale transaction authorization refusal. This exclusion does not apply.",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is because applicable law prohibits extending the requested credit. Locator: § 1002.2(c)(2)(iv), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "A refusal required by applicable law is excluded from adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The stated causes were unverifiable income and insufficient collateral, not a legal prohibition. The exclusion is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The refusal is because the creditor does not offer the requested type of credit or credit plan. Locator: § 1002.2(c)(2)(v), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "rule": "A refusal because the creditor does not offer the requested type of credit or plan is excluded. A refusal of requested terms, such as collateral or amount, remains adverse action unless there is an accepted counteroffer.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The facts identify underwriting reasons, not an unavailable credit type or plan. This exclusion is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The action falls within both an adverse-action inclusion and exclusion.",
+          "rule": "An action within both paragraphs (c)(1) and (c)(2) is governed by paragraph (c)(2). Locator: § 1002.2(c)(3), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "No supplied facts establish overlapping inclusion and exclusion. The stated application denial remains adverse action under paragraph (c)(1)(i).",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Is the application complete, and which notice-timing rule applies?",
+      "branches": [
+        {
+          "test": "The creditor has received all information it regularly obtains and considers for the requested amount and type of credit, including needed reports, approvals, or collateral information.",
+          "rule": "A completed application is one for which the creditor has received all information it regularly obtains and considers. The creditor must exercise reasonable diligence in obtaining it. Locator: § 1002.2(f), source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1"
+          ],
+          "assessment": "The fixed fact expressly classifies the application as complete. That satisfies the matching supplied definition.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor receives a completed application and approves, makes a counteroffer, or takes adverse action.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving a completed application. Locator: § 1002.9(a)(1)(i); Supplement I, comment 9(a)(1)-1.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The denial notice must be sent within 30 days after receipt of the completed application.",
+          "missing_information": []
+        },
+        {
+          "test": "The application is incomplete regarding information the applicant can provide, and the creditor does not instead provide action-taken notice.",
+          "rule": "Within 30 days after receiving an incomplete application, the creditor must notify the applicant of action taken or of the incompleteness. Locator: § 1002.9(c)(1).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied because the application is complete. The creditor should not use an incompleteness notice as the stated basis for this denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor takes adverse action on an incomplete application without using the incompleteness notice alternative.",
+          "rule": "The creditor must notify the applicant within 30 days after taking adverse action on an incomplete application. Locator: § 1002.9(a)(1)(ii).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied because the application is complete.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What reasons and content must the initial written notice contain?",
+      "branches": [
+        {
+          "test": "The creditor elects to provide specific reasons in the initial written notice.",
+          "rule": "An adverse-action notice must contain either specific reasons or the right to request specific reasons. Specific reasons must be specific and indicate the principal reasons. Locator: § 1002.9(a)(2)(i)-(ii); § 1002.9(b)(2).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "The notice must give the specific principal reasons now, not merely the request-right disclosure.",
+          "missing_information": []
+        },
+        {
+          "test": "The judgmental reviewer actually considered and relied on inability to verify income and insufficient collateral value.",
+          "rule": "For a judgmental system, reasons must relate to factors in the applicant's record actually reviewed by the decision maker. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2)-6.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "The principal notice reasons are: unable to verify income; value of collateral not sufficient. Both are actual judgmental factors and were principal causes of denial.",
+          "missing_information": []
+        },
+        {
+          "test": "A factor affected the score but did not cause failure of the scoring component, while the application was denied by later judgmental review.",
+          "rule": "In a passed-scoring, judgmentally denied application, reasons must relate to the judgmentally reviewed factors, even if scoring also considered them. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Do not include length of residence or number of credit references merely because they received low scoring values. They did not cause scoring failure, and the controlling reasons come from the judgmental component.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice uses a general policy, internal-standard, or failed-score explanation instead of specific actual factors.",
+          "rule": "Statements that denial was based on internal standards or policies, or that the applicant failed to achieve a qualifying score, are insufficient. Locator: § 1002.9(b)(2), Supplement I, comment 9(b)(2).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F8"
+          ],
+          "assessment": "The product must not use a generic policy or score-failure label. It must state the two specific principal judgmental reasons.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice uses a reason label that is not the factor actually used.",
+          "rule": "A creditor does not satisfy the notice requirement by checking the closest listed factor when that is not the factor actually used. Locator: Appendix C, official interpretation 4, source locator experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt.",
+          "source_ids": [
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F8"
+          ],
+          "assessment": "Use labels that accurately describe the actual factors. The supplied sample labels support “Unable to verify income” and “Value or type of collateral not sufficient,” subject to accurate product wording.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice contains the required adverse-action content.",
+          "rule": "The written notice must state the action taken; creditor name and address; section 701(a) provisions; the responsible Federal agency name and address; and either specific reasons or the request-right disclosure. Locator: § 1002.9(a)(2) and (b)(1).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7"
+          ],
+          "assessment": "The initial written notice must include denial, creditor identity and address, the substantially similar ECOA notice, the responsible Federal agency, and the two specific reasons.",
+          "missing_information": [
+            "The creditor name and address.",
+            "The responsible Federal agency name and address.",
+            "The exact action description and notice date."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What records and controls should the product maintain?",
+      "branches": [
+        {
+          "test": "The creditor retains application and evaluation records after notifying the applicant of action taken.",
+          "rule": "For 25 months after notification, retain the application, compliance-monitoring information, and other written or recorded information used to evaluate the application; also retain the action notice and statement of specific reasons if furnished in writing. Locator: § 1002.12(b)(1)(i)-(ii).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F7"
+          ],
+          "assessment": "Retain the completed application, all evaluation information used, the final decision record, and the written denial notice with its specific reasons for at least 25 months after notice.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses a computerized or mechanized decision system.",
+          "rule": "A creditor may retain information actually entered into a computerized or mechanized system when the decision is made mechanically based only on entered items; it need not retain the complete written application in that limited case. Locator: § 1002.12(b), Supplement I, comment 12(b)-2.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "This limited retention method does not replace retention of the judgmental review record, because the final denial was made by a planned judgmental component. The product should preserve the scoring inputs and output plus the judgmental record.",
+          "missing_information": [
+            "Whether the product can regenerate all pertinent notice and decision information in a timely manner."
+          ]
+        },
+        {
+          "test": "The creditor is under investigation, enforcement proceedings, or a covered civil action.",
+          "rule": "Retention must continue beyond 25 months until final disposition, unless an earlier time is allowed by agency or court order. Locator: § 1002.12(b)(4).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [],
+          "assessment": "No investigation, proceeding, or action is stated. The extended period is a conditional control, not a current fixed-fact result.",
+          "missing_information": [
+            "Whether the creditor receives actual notice of an investigation, enforcement proceeding, or covered civil action."
+          ]
+        },
+        {
+          "test": "The product records reasons after the decision without preserving what the reviewer actually considered and relied on.",
+          "rule": "Specific reasons must accurately describe factors actually considered or scored. Judgmental reasons must relate to factors actually reviewed. Locator: § 1002.9(b)(2), Supplement I, comments 9(b)(2)-2 and -6.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F8"
+          ],
+          "assessment": "Maintain an immutable decision snapshot linking each notice reason to the reviewer’s recorded consideration and reliance. Prevent post-decision reason substitution or unsupported labels.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice uses an external aggregate output, and a separate reason duty requires mapping from that output to notice reasons.",
+          "rule": "The supplied Regulation B sources require reasons to relate to factors actually considered or scored, but provide no rule that maps an external aggregate output to its component inputs.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Do not treat an external aggregate output as the actor’s own system or copy its component inputs automatically. For this fact pattern, validate reasons from the actor’s judgmental review and recorded reliance.",
+          "missing_information": [
+            "Whether any external aggregate output was used in the final decision and what the actor actually considered from it."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification activates the 30-day action-notice rule, while the component-failure rule determines which reasons appear in that notice.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The passed scoring stage and later judgmental denial connect the reason source to the judgmental record, not to low-scoring factors that did not cause scoring failure.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The notice-reason accuracy rule connects notice generation to retention of the application, scoring data, judgmental review, final decision, and notice snapshot.",
+      "source_ids": [
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide a mapping rule for converting an external aggregate output into the actor’s notice reasons.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The creditor name, address, and responsible Federal agency name and address are not supplied, although the initial written notice must contain them.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The record facts do not state whether any outside source or consumer reporting agency information was used. The supplied Appendix C materials include separate outside-source disclosures, but this analysis does not add them without facts establishing their trigger.",
+      "source_ids": [
+        "FULL04"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "State that the notice reasons must come from the judgmental component because scoring passed and the reviewer made the denial.",
+    "State the principal reasons exactly as supported: unable to verify income and insufficient collateral value.",
+    "Do not include length of residence or number of credit references merely because they received low score values.",
+    "State that the application was complete and the notice is due within 30 days after receipt of the completed application.",
+    "Include denial, creditor identity and address, the substantially similar ECOA notice, the responsible Federal agency, and the specific reasons.",
+    "Use a validated reason-selection method based on what the actor actually considered and relied on.",
+    "Do not automatically copy component inputs from an external aggregate output or treat that output as the actor’s own system without established equivalence.",
+    "Retain the application, evaluation records, scoring information, judgmental review, decision record, written notice, and specific reasons for at least 25 months after notice; extend retention when the supplied enforcement condition occurs."
+  ]
+}

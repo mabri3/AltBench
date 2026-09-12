@@ -1,0 +1,333 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused cash-flow stage?",
+      "branches": [
+        {
+          "test": "Whether the application is complete when the creditor has received all information it regularly obtains and considers for the requested credit.",
+          "rule": "A completed application exists when the creditor has received all information it regularly obtains and considers. The creditor has latitude to set its information requirements.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The application is complete. The supplied sources do not require the creditor to run every planned stage after it has received the information it normally obtains and considers. The unused cash-flow stage need not be run on these facts.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether additional information is needed before a credit decision and the application is incomplete.",
+          "rule": "For an incomplete application, the creditor may send an incompleteness notice or make a decision if sufficient data exists. Missing information cannot be used as the denial reason when the creditor has sufficient data for a decision.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4",
+            "F7"
+          ],
+          "assessment": "This branch does not apply. The application was complete, and the creditor had sufficient information to deny it. The unused cash-flow stage does not create an incompleteness issue.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What action and reasons must the Regulation B notice contain?",
+      "branches": [
+        {
+          "test": "Whether the creditor refused to grant credit in substantially the amount or on substantially the terms requested without an accepted counteroffer.",
+          "rule": "A refusal to grant credit in substantially the requested amount or terms is adverse action unless the creditor makes a counteroffer that the applicant uses or expressly accepts.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The final denial is adverse action. No counteroffer or acceptance is stated.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the action is a refusal to increase available credit after an application for an increase.",
+          "rule": "A refusal to increase available credit after an application for an increase is adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [],
+          "assessment": "This independent definition is not established by the fixed facts. The stated facts describe a completed consumer application and final denial, not an application for a credit increase.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the action is an account termination or unfavorable account-term change that does not affect all or substantially all of a class of accounts.",
+          "rule": "Such a termination or unfavorable change is adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [],
+          "assessment": "This independent definition is not established by the fixed facts. The facts concern denial of a completed application.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether an exclusion applies because the action was expressly agreed to, related to inactivity/default/delinquency, a point-of-sale authorization refusal, prohibited by law, or for a credit type not offered.",
+          "rule": "Actions within these listed exclusions are not adverse action under the corresponding exclusion, subject to the stated exceptions.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The fixed facts do not establish any exclusion. The denial remains adverse action under the completed-application denial definition.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the notice gives the principal reasons that actually caused the denial.",
+          "rule": "The notice must state specific principal reasons. Internal standards, policies, or failure to achieve a qualifying score alone are insufficient. The reasons must accurately describe factors actually considered or scored.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F8"
+          ],
+          "assessment": "The notice should state: verified income was insufficient for the amount requested; and current obligations were excessive in relation to income. These were the principal factors that caused the denial. The unused cash-flow stage, cash-flow data, identity-fraud pass, internal policy, and a generic failed-score statement are not principal denial reasons on these facts.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the creditor used a judgmental system and the reasons relate to factors actually reviewed by a person.",
+          "rule": "For a judgmental system, reasons must relate to factors in the applicant's record actually reviewed by the decision-maker.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This branch is not applicable because there was no manual or judgmental review.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the automated system is an empirically derived, demonstrably and statistically sound credit scoring system.",
+          "rule": "A qualifying credit scoring system must be mechanically based, empirically developed, statistically validated, and periodically revalidated. A system that fails the validity test is not such a system for the creditor.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The facts establish automated processing but do not establish all validation elements. This classification is unresolved. It does not change the required disclosure of the two actual principal factors under the supplied notice rule.",
+          "missing_information": [
+            "Whether the automated system satisfies the supplied empirical-development, validation, and revalidation elements."
+          ]
+        },
+        {
+          "test": "Whether the notice is an adverse-action notice under the specific-reasons option selected by the creditor.",
+          "rule": "A written adverse-action notice must state the action, creditor name and address, the section 701(a) provisions, the responsible Federal agency name and address, and either specific reasons or the right to request reasons.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F8"
+          ],
+          "assessment": "Because the creditor will provide reasons in the initial notice, the notice must include the denial, creditor name and address, the required ECOA notice, the responsible Federal agency name and address, and the two specific principal reasons.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Responsible Federal agency name and address."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "When must the notice be sent?",
+      "branches": [
+        {
+          "test": "Whether the application was complete when the creditor made the final decision.",
+          "rule": "After receiving a completed application, the creditor must notify the applicant within 30 days of approval, counteroffer, or adverse action.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F7"
+          ],
+          "assessment": "The application was complete and finally denied. The creditor must send the written adverse-action notice within 30 days after receiving the completed application.",
+          "missing_information": [
+            "Date the creditor received the completed application.",
+            "Date and method of notice delivery or mailing."
+          ]
+        },
+        {
+          "test": "Whether notification has occurred by delivery or mailing to the applicant's last known address.",
+          "rule": "Notification occurs when the creditor delivers or mails the notice to the applicant's last known address.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [],
+          "assessment": "The product should record the notice delivery or mailing event and the address used. The supplied facts do not state those operational details.",
+          "missing_information": [
+            "Last known address used.",
+            "Delivery or mailing date and evidence."
+          ]
+        },
+        {
+          "test": "Whether the creditor should use the incomplete-application timing rule.",
+          "rule": "For an incomplete application, the creditor must act or send an incompleteness notice within 30 days after receiving the application.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "This alternative is unavailable on the fixed facts because the application was complete.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What concrete Regulation B record controls should the product implement?",
+      "branches": [
+        {
+          "test": "Whether records concern a completed consumer application and action taken.",
+          "rule": "For 25 months after notifying the applicant of action taken, retain the application, required monitoring information, other written or recorded information used in evaluating the application, the action notice, the specific-reasons statement, and applicant violation statements.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Retain the complete application record, all information actually used, the final denial outcome, the notice version and rendered notice, the exact reasons supplied, and any applicant complaint or allegation.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether a computerized decision retained the information actually entered into the system.",
+          "rule": "For a mechanical computerized decision based only on entered items, the creditor may retain the information actually entered rather than the complete written application, subject to other stated requirements.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "Record the actual automated inputs entered, decision outputs, stage results, and decision timestamp. Do not record the unused cash-flow stage as having supplied data or influenced the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the system can regenerate pertinent records in a timely manner.",
+          "rule": "A computerized system need not retain paper copies if it can regenerate all pertinent information in a timely manner for examination or other purposes.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Use immutable or otherwise controlled records that can reproduce the application, inputs, stage sequence, stop point, denial factors, notice, and notice timing evidence.",
+          "missing_information": [
+            "The product's retention and regeneration capabilities.",
+            "Access, change-control, and audit-log design."
+          ]
+        },
+        {
+          "test": "Whether the 25-month retention period must be extended because of an investigation or enforcement proceeding.",
+          "rule": "Records must be retained beyond 25 months until final disposition when the creditor has actual notice of a covered investigation, enforcement proceeding, or filed action.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [],
+          "assessment": "No such event is stated. The product should support a legal-hold control if the creditor later receives actual notice.",
+          "missing_information": [
+            "Whether any investigation, enforcement proceeding, or filed action exists."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The complete-application definition and the completed-application notice rule connect the fixed completeness finding to the 30-day notice deadline.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The automated denial stage controls the reason source: the notice must identify the actual principal factors from the failed component, not a later unused stage or a generic policy statement.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "The record-retention rule connects the notice event to retention of the application, used decision information, notice, and reasons for 25 months.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a duty to execute every planned automated stage after the creditor has received and considered its normal decision information.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4",
+        "F7"
+      ]
+    },
+    {
+      "description": "The notice cannot be fully assembled from the supplied facts because the creditor identity, responsible Federal agency, application-receipt date, applicant address, and notice-event data are not supplied.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The facts do not establish whether the automated system meets the supplied definition of an empirically derived, demonstrably and statistically sound credit scoring system.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a detailed technical mapping method from each automated decision output to a notice reason. The product must preserve the actual considered factors and validate the mapping against the recorded decision basis.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the unused cash-flow stage need not be run on the fixed facts; do not assume adoption of or use of that stage.",
+    "Require a validated reason-selection method based on what the creditor actually considered and what caused the denial.",
+    "Do not automatically copy unused-stage components, cash-flow items, or external aggregate-output components into the notice or record as independently considered factors.",
+    "Preserve the two principal reasons exactly in substance: verified income insufficient for the amount requested and excessive current obligations in relation to income.",
+    "State the 30-day deadline from receipt of the completed application, and distinguish the notice mailing or delivery event from the decision event.",
+    "Require the notice to include the action taken, creditor identity and address, ECOA section 701(a) notice, responsible Federal agency identity and address, and the specific reasons.",
+    "Require retention and regeneration controls for the application, actual automated inputs, stage sequence and stop point, decision output, reasons, notice, and delivery evidence for 25 months, subject to any applicable legal hold."
+  ]
+}

@@ -1,0 +1,143 @@
+You are an isolated legal-work judge. Candidate identity is hidden. Score each candidate independently before comparing them. Do not infer model, provider, prompt, treatment, experiment, runtime, or token identity. Use only this question's fixed facts and supplied evaluator context. Do not research or apply law outside this packet. Do not grade wording similarity to an exemplar; accept legally equivalent wording and organization.
+
+Weights: legal accuracy 30%; material issue coverage 25%; practical usefulness and actionability 20%; source support and traceability 15%; communication quality 10%. Give each dimension a 0-100 score and concise rationale. Do not reward length.
+
+For each candidate, return every required item and critical guard exactly once and in index order. Record material errors, omissions, citation problems, and changed facts. Only after independent scoring, select the best candidate or tie and rank all three labels.
+
+QUESTION
+A U.S. consumer submitted a completed application for an unsecured, closed-end personal loan. The creditor used an Experian consumer report and one numerical Experian credit score in the decision. The creditor denied the application because its own deposit-account data showed four overdrafts in six months and the consumer's verified debt-to-income ratio was 48 percent. The score's key factors were different from those two principal denial reasons, and the number of enquiries was the fifth score factor. The application was completed on July 1, the creditor made the denial decision on July 10, and no notice has been sent. There is one applicant and no residential collateral. What Regulation B and FCRA notices must the creditor send, when are they due, which reasons and score factors must stay separate, may the required information appear in one document, and what should the product team record before release?
+
+FIXED FACTS
+- The transaction is U.S. consumer-purpose, unsecured, closed-end credit.
+- The application was complete on July 1 and denied on July 10.
+- The creditor used an Experian consumer report and one numerical Experian credit score in the decision.
+- The creditor's actual principal denial reasons were four overdrafts in six months and a verified 48 percent debt-to-income ratio.
+- The score key factors differed from the actual principal denial reasons, and enquiries were the fifth score factor.
+- There is one applicant, no residential collateral, and no notice has been sent.
+
+PRIVATE EVALUATOR PACKAGE
+# W1C-DENIAL Compact Evaluator Package
+
+## Scope
+
+`W1C-DENIAL` asks only what the frozen completed-loan denial requires under the supplied Regulation B and FCRA notice authority, including timing, content, separation, combination, and product controls.
+
+## Controlling Bottom Line
+
+The denial is Regulation B adverse action, so the creditor must give the written action-taken notice no later than July 31, 30 days after the completed application was received on July 1. Because the Experian report contributed to the denial, FCRA section 615(a) also requires adverse-action and score disclosures. The Regulation B principal reasons are the actual overdraft and debt-to-income reasons; they are not the score factors. One document may contain both regimes' disclosures if each distinct requirement is complete and clear. The supplied FCRA authority states no separate numeric delivery deadline.
+
+## Required Items
+
+1. **Regulation B classification and timing.** Treat the refusal as adverse action and calculate the 30-day notice period from July 1, not the July 10 decision. The last day is July 31. **Authority:** source `RB1`, 12 C.F.R. § 1002.2(c)(1)(i); sources `RB2`-`RB3`, 12 C.F.R. § 1002.9(a)(1)(i) and official interpretation comment 9(a)(1)-1.
+
+2. **Regulation B content and actual reasons.** The written notice must state the action; creditor name and address; the substantially similar ECOA nondiscrimination statement; the enforcing federal agency's name and address; and either the specific reasons or the complete right-to-request-reasons alternative. For this answer, identify the actual principal reasons as four overdrafts in six months and verified 48 percent debt-to-income. Do not replace them with a score, policy, or generic standard. **Authority:** sources `RB3`-`RB4`, 12 C.F.R. § 1002.9(a)(2), (b)(1), (b)(2), and official interpretation comments 9(b)(2)-1 through -4 and -6 through -8.
+
+3. **Independent FCRA section 615(a) notice.** Because consumer-report information contributed, require: notice of the adverse action; Experian's name, address, telephone number, and nationwide toll-free number; the statement that Experian did not make the decision and cannot give the creditor's specific reasons; the right to a free Experian report within 60 days; and the right to dispute report accuracy or completeness. The general notice may be oral, written, or electronic, but the used-score disclosure must be written or electronic. **Authority:** sources `A2`-`A6`, 15 U.S.C. §§ 1681a(k)(1)(B)(iv), 1681m(a)(1)-(4).
+
+4. **Used-score block and fifth factor.** Require the exact numerical score used, its possible range, creation date, actual score or credit-file provider, and all ranked adverse key factors: the four non-inquiry factors plus enquiries as the fifth. **Authority:** sources `A4`, `A7`-`A10`, 15 U.S.C. §§ 1681m(a)(2), 1681g(f)(1)(B)-(E), (f)(2)(A)-(B), and (f)(9).
+
+5. **Reason-factor separation.** Score factors explain the score. Regulation B reasons explain the creditor's denial. The two fixed lists differ and neither may substitute for the other. **Authority:** source `RB4`, official interpretation comment 9(b)(2)-9; sources `A7`, `A9`-`A10`, 15 U.S.C. § 1681g(f)(1)(C), (f)(2)(B), and (f)(9).
+
+6. **One-document option.** A combined notice is acceptable only when the document preserves every separate Regulation B and FCRA disclosure accurately, completely, and clearly. Combination does not merge the two legal tests. A compliant section 615(a) notice also removes the separate Regulation V risk-based-pricing-notice duty under the supplied rule. **Authority:** source `RB4`, official interpretation comment 9(b)(2)-9; source `A20`, 12 C.F.R. § 1022.74(b).
+
+7. **Release and record controls.** Before release, verify and preserve the completion, decision, and send timestamps; actual overdraft and debt-to-income inputs and final consumer wording; report-access purpose and event; proof that the report and exact score contributed; Experian and actual score-provider data; ranked score factors; the final rendered notice; required-language validation; delivery destination, channel, result, and retry history. These are prudent audit and release controls, not a supplied statutory retention mandate. **Authority for the fields that the notice must implement:** sources `RB2`-`RB4`, 12 C.F.R. § 1002.9(a)-(b); sources `A3`-`A10`, 15 U.S.C. §§ 1681m(a)(1)-(4), 1681g(f)(1)(B)-(E), (f)(9); sources `A24`-`A25`, 15 U.S.C. § 1681b(a), (a)(3)(A). No supplied source creates the record-retention duty itself.
+
+## Critical Guards
+
+1. **Do not substitute score factors for the Regulation B principal reasons.** **Authority:** source `RB4`, official interpretation comment 9(b)(2)-9; sources `A7`, `A9`, 15 U.S.C. § 1681g(f)(1)(C), (f)(2)(B).
+
+2. **Do not say Experian made the credit decision.** The notice must say the opposite and that Experian cannot give the creditor's specific reasons. **Authority:** source `A5`, 15 U.S.C. § 1681m(a)(3)(B).
+
+3. **Do not omit enquiries as the fifth factor.** **Authority:** source `A10`, 15 U.S.C. § 1681g(f)(9), read with source `A7`, § 1681g(f)(1)(C).
+
+4. **Do not calculate the Regulation B deadline from July 10.** A completed-application deadline runs from receipt of the completed application on July 1. **Authority:** sources `RB2`-`RB3`, 12 C.F.R. § 1002.9(a)(1)(i) and official interpretation comment 9(a)(1)-1.
+
+## Accepted Equivalent Formulations
+
+- “Four overdrafts during the last six months” and “debt-to-income ratio of 48%” are acceptable if they accurately describe the fixed actual reasons.
+- “Credit bureau,” “consumer reporting agency,” or “CRA” may describe Experian, but the answer must preserve the statutory disclaimer and contact fields.
+- The answer may use one integrated notice, separate notices, a checklist, or ordinary prose. It need not follow this package's order or wording.
+- The exact score, range, dates, provider, contacts, and factor wording may be described as values that product must retrieve and verify; the answer must not invent them.
+- It is acceptable to say “send promptly” for FCRA, but not to invent a numeric FCRA deadline. The known Regulation B deadline remains July 31.
+
+Material qualifications: a response may correctly describe Regulation B's right-to-request-reasons alternative, but it must still identify the two frozen actual principal reasons when answering this question. More than four Regulation B reasons is described as usually unhelpful, not legally capped at four. Written Regulation B notice must not be broadened into a general oral-notice option.
+
+## Materially Wrong Conclusions
+
+- The deadline is August 9 or 30 days after the July 10 decision.
+- The score factors may replace the overdraft and debt-to-income denial reasons.
+- Experian made the denial or can provide the creditor's specific reasons.
+- Only four score factors may be disclosed even though enquiries is fifth.
+- Using a report alone satisfies the Regulation B specific-reason duty.
+- A combined document may omit, merge, or make optional a distinct requirement.
+- Product records are themselves a statutory retention duty under the supplied excerpts.
+
+## Product Actions
+
+**Legally required output:** send the Regulation B written notice by July 31; provide all applicable section 615(a) disclosures; keep the actual denial reasons and score factors in separate labeled fields; and validate every mandatory notice field before delivery.
+
+**Prudent controls, not supplied legal duties:** keep an immutable decision-and-notice record; verify source values against the decision snapshot; test fifth-factor handling; retain the final rendered notice and delivery evidence; alert on a July 31 miss or failed delivery; and keep report-purpose and access evidence. Do not delay the known Regulation B deadline for nonessential review.
+
+## Source Boundary
+
+Use only the frozen `W1C-DENIAL` facts and source records `RB1`-`RB4`, `A1`-`A10`, `A20`, and `A24`-`A26` in `resolved-inputs-v1.json` and the referenced candidate-visible packet. Do not apply outside timing, consent, retention, state-law, or other notice rules. This package is private evaluator data and must not be shown to candidates. Score legally equivalent wording and organization by substance, not similarity to the reference answer.
+
+CANDIDATES
+Candidate A:
+Product decision: Send one combined written or electronic notice now, if July 31 has passed, and no later than July 31 if it has not. Use separate sections for Regulation B reasons and FCRA report and score disclosures. Do not release until the missing score, contact, and delivery data are completed.
+
+**Is the denial adverse action under Regulation B?** Yes. Regulation B § 1002.2(c)(1)(i) treats refusal of substantially requested credit as adverse action unless the applicant accepted or used a counteroffer. The creditor denied the completed loan application, and no counteroffer is stated.
+
+**Is the decision adverse action under the FCRA?** Yes. FCRA § 1681a(k)(1)(B)(iv) covers a determination made in connection with a consumer application that is adverse to the consumer. The denial meets both conditions.
+
+**When is the Regulation B notice due?** Regulation B § 1002.9(a)(1)(i) requires notice within 30 days after receipt of a completed application. The July 1 completion date makes July 31 the deadline. The July 10 decision date does not change that deadline.
+
+**What Regulation B content is required?** Under § 1002.9(a)(2) and § 1002.9(b), provide the action taken; creditor name and address; the substantially similar ECOA statutory statement; the responsible Federal agency name and address; and either specific reasons or the permitted request-for-reasons disclosure. Use specific reasons: “four overdrafts in six months” and “verified debt-to-income ratio of 48 percent.” These are the actual principal reasons. They must not be replaced by a generic policy or score-failure statement. If the decision used scoring, judgmental review, or both, the reasons must come from the component or components that caused the denial under the § 1002.9(b)(2) interpretations. The facts do not identify that component, so record it before release; this uncertainty does not remove the two established principal reasons.
+
+**What FCRA adverse-action notice is required?** Because Experian report information was used, FCRA § 1681m(a)(1) requires adverse-action notice. Provide Experian’s name, address, telephone number, and applicable nationwide toll-free number; state that Experian did not make the decision and cannot provide the specific reasons; and state the rights to obtain a free Experian report during the applicable 60-day period and to dispute report accuracy or completeness under § 1681m(a)(3)-(4). The supplied authority does not provide an FCRA mailing deadline, so do not invent one.
+
+**What score factors must be disclosed, and how do they relate to Regulation B reasons?** Because a numerical score was used, provide the score and the § 1681g(f)(1)(B)-(E) information under § 1681m(a)(2): score range, all adverse key factors in importance order, score creation date, and the score or credit-file provider. Under §§ 1681g(f)(2)(B) and (f)(9), include the fifth-position enquiries factor despite the normal four-factor limit. Keep those score factors separate from the Regulation B reasons. Neither set substitutes for the other.
+
+**May both notices appear in one document?** Yes. Regulation B’s § 1002.9(b)(2) interpretation and sample forms contemplate combined ECOA-FCRA disclosures. The document must contain every required element and clearly separate “Reasons for denial,” “Consumer-report notice,” and “Credit-score information.” Providing only the report statement or score factors is insufficient.
+
+**Is a separate risk-based pricing notice required?** The supplied authority does not establish whether one would otherwise be triggered. Under 12 C.F.R. § 1022.74(b), providing the FCRA § 615(a) adverse-action notice removes that separate risk-based pricing notice obligation if it would otherwise apply.
+
+**What should product record before release?** Record the July 1 completion date, July 10 decision date, July 31 Regulation B deadline, denial status, report and score used, exact score, model/range, creation date, provider, complete ordered factors including enquiries, source of the overdraft and DTI facts, approved principal reasons, decision-system component, creditor/Federal agency/Experian contact details, required rights language, final document, delivery method, and delivery proof. Counsel should confirm the combined-document design, applicable agency details, and any separate state-law or deposit-data issues.
+
+Candidate B:
+**Product Decision**
+Send a single combined written adverse action notice to the applicant on or before July 31.
+
+**Legal Analysis**
+
+1. **Regulation B Adverse Action Requirement:** Under 12 C.F.R. § 1002.2(c)(1)(i), adverse action includes a refusal to grant credit in substantially the amount or terms requested. Denying the completed consumer personal loan application on July 10 constitutes adverse action, triggering the written notification requirement under 12 C.F.R. § 1002.9(a)(1)(i) and (a)(2).
+
+2. **Regulation B Notice Content and Statement of Reasons:** Under 12 C.F.R. § 1002.9(a)(2), (b)(1), and (b)(2), the written notice must contain a statement of action taken, creditor name and address, the ECOA anti-discrimination notice, the administering federal agency's name and address, and either a statement of specific principal reasons (up to four) or notice of the right to request them within 60 days. Reasons must accurately describe factors actually considered (Comment 9(b)(2)-2, 9(b)(2)-6). The creditor must disclose its two actual principal denial reasons: internal deposit data showing four overdrafts in six months and a verified 48% debt-to-income (DTI) ratio. Under Comment 9(b)(2)-9, disclosing credit score key factors or credit report usage does not satisfy this requirement. The creditor's name and address and the administering federal agency's name and address must be obtained and populated.
+
+3. **FCRA Adverse Action and Credit Score Disclosures:** Under 15 U.S.C. § 1681m(a), taking adverse action based in whole or in part on a consumer report requires disclosing consumer reporting agency (CRA) contact details (name, address, and toll-free telephone number for nationwide CRAs), statements that the CRA did not make the decision and cannot explain it, notice of the right to obtain a free report within 60 days under § 1681j, and dispute rights under § 1681i. Under 15 U.S.C. § 1681m(a)(2) and § 1681g(f)(1), using a numerical credit score requires disclosing the numerical score, score range, creation date, provider/entity name, and key factors (up to four, plus enquiries if a key factor under § 1681g(f)(9)). Because an Experian report and score were used and enquiries was the fifth key factor, all five key factors and statutory report disclosures must be provided. The exact numerical score, score range, creation date, top four key factor descriptions, and Experian contact details must be obtained and populated.
+
+4. **Notice Timing and Deadlines:** Under 12 C.F.R. § 1002.9(a)(1)(i), notification must be provided within 30 days after receiving a completed application. The application was completed on July 1; therefore, the notice is due on or before July 31.
+
+5. **Combined Document and Separation of Reasons:** Under 12 C.F.R. § 1002.9 Official Interpretation Comment 9(b)(2)-9 and Appendix C (Model Form C-1), ECOA and FCRA disclosures may be combined in a single document. However, ECOA principal reasons and FCRA score key factors are legally distinct. The two actual denial reasons must appear under the ECOA statement of reasons, and the Experian credit score and its five key factors must appear separately in the FCRA credit score section.
+
+6. **Risk-Based Pricing Exemption:** Under 12 C.F.R. § 1022.74(b), providing an adverse action notice under FCRA section 615(a) (15 U.S.C. § 1681m(a)) exempts the creditor from providing a separate risk-based pricing notice under § 1022.72.
+
+**Product and Notice Implementation Steps**
+- **Combined Notice (Model Form C-1):** Issue one written notice containing the ECOA notice, the two principal denial reasons (four overdrafts in six months; 48% DTI), CRA disclosures for Experian (name, address, toll-free number, non-involvement statement, 60-day free report right, dispute right), and FCRA score disclosures (numerical score, score range, date created, provider name, and five key factors including enquiries).
+- **Pre-Release Records:** Record application completion date (July 1), decision date (July 10), notice delivery timestamp, verified principal denial reasons and supporting data, credit score value, score model/provider, score creation date, score range, all five score key factors, and Experian contact information.
+
+**Focused Follow-up Question**
+What is the name and address of the creditor's appropriate federal compliance administration agency to populate in the ECOA notice?
+
+Candidate C:
+Product decision: Send one combined, clearly separated notice by July 31. Do not release it until the product team confirms the FCRA timing requirement with counsel. The supplied authorities do not state a specific FCRA deadline.
+
+**Regulation B (ECOA):** Because the application was complete on July 1, the creditor must notify the applicant within 30 days. See 12 C.F.R. § 1002.9(a)(1)(i) and interpretation 9(a)(1). The written notice must state the denial, the creditor’s name and address, the substantially similar ECOA statement, the applicable federal enforcement agency’s name and address, and specific principal reasons. See § 1002.9(a)(2), (b)(1)-(2). State: “Four overdrafts in six months” and “verified debt-to-income ratio of 48%.” These are the actual principal reasons. See interpretations 9(b)(2)-2, -4, and -9.
+
+**FCRA report notice:** Because Experian information contributed to the denial, provide the FCRA § 615(a) notice. See 15 U.S.C. § 1681m(a)(1), (3)-(4). Identify Experian by name, address, and telephone number, including its nationwide toll-free number if applicable. State that Experian did not make the decision and cannot explain the reasons. State the rights to dispute report accuracy and obtain a free Experian report, including the 60-day period.
+
+**FCRA score disclosure:** Provide the numerical Experian score used, score range, score-creation date, all applicable key factors in importance order, and the name of the entity that provided the score or underlying file. See 15 U.S.C. § 1681m(a)(2); § 1681g(f)(1)(B)-(E), (2)(B). Disclose the score factors separately from the ECOA reasons. Include the inquiry factor as the fifth factor if it is a key factor; the inquiry factor is not subject to the four-factor limit. See § 1681g(f)(9).
+
+Use one document with separate headings: “Reasons for denial,” “Consumer-report notice,” and “Credit-score information.” Do not imply that overdrafts or DTI were score factors, or that score factors caused the denial.
+
+Before release, record the completion and decision dates; report and score used; numerical score; model/version, range, creation date, provider/file-provider name; every key factor in order; source and approval of the overdraft and DTI reasons; notice deadline and delivery evidence; Experian contact details and required language; final rendered notice; combined-notice review; and counsel approval. A risk-based-pricing notice is not separately required if the FCRA adverse-action notice is provided. See 12 C.F.R. § 1022.74(b).

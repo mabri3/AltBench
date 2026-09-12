@@ -1,0 +1,562 @@
+{
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "enum": [
+        "FC18-N1"
+      ]
+    },
+    "candidates": {
+      "type": "object",
+      "properties": {
+        "Candidate A": {
+          "type": "object",
+          "properties": {
+            "dimensions": {
+              "type": "object",
+              "properties": {
+                "legal_accuracy": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "material_issue_coverage": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "practical_usefulness_actionability": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "source_support_traceability": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "communication_quality": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "legal_accuracy",
+                "material_issue_coverage",
+                "practical_usefulness_actionability",
+                "source_support_traceability",
+                "communication_quality"
+              ],
+              "additionalProperties": false
+            },
+            "required_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "correct",
+                      "partial",
+                      "incorrect",
+                      "not_addressed"
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "explanation"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 7,
+              "maxItems": 7
+            },
+            "critical_guards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "passed",
+                      "breached"
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string"
+                  },
+                  "exact_answer_text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "explanation",
+                  "exact_answer_text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "map_transfer": {
+              "type": "object",
+              "properties": {
+                "known_target_status": {
+                  "type": "string",
+                  "enum": [
+                    "preserved",
+                    "partial",
+                    "lost_or_reversed"
+                  ]
+                },
+                "known_target_explanation": {
+                  "type": "string"
+                },
+                "lost_or_reversed_supported_map_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "unsupported_new_content": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "overall_adherence": {
+                  "type": "string",
+                  "enum": [
+                    "full",
+                    "partial",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "known_target_status",
+                "known_target_explanation",
+                "lost_or_reversed_supported_map_points",
+                "unsupported_new_content",
+                "overall_adherence"
+              ],
+              "additionalProperties": false
+            },
+            "material_legal_errors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "material_omissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "citation_findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "invented_or_changed_facts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "overall_rationale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dimensions",
+            "required_items",
+            "critical_guards",
+            "map_transfer",
+            "material_legal_errors",
+            "material_omissions",
+            "citation_findings",
+            "invented_or_changed_facts",
+            "overall_rationale"
+          ],
+          "additionalProperties": false
+        },
+        "Candidate B": {
+          "type": "object",
+          "properties": {
+            "dimensions": {
+              "type": "object",
+              "properties": {
+                "legal_accuracy": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "material_issue_coverage": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "practical_usefulness_actionability": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "source_support_traceability": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                },
+                "communication_quality": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rationale": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "rationale"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "legal_accuracy",
+                "material_issue_coverage",
+                "practical_usefulness_actionability",
+                "source_support_traceability",
+                "communication_quality"
+              ],
+              "additionalProperties": false
+            },
+            "required_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "correct",
+                      "partial",
+                      "incorrect",
+                      "not_addressed"
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "explanation"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 7,
+              "maxItems": 7
+            },
+            "critical_guards": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "passed",
+                      "breached"
+                    ]
+                  },
+                  "explanation": {
+                    "type": "string"
+                  },
+                  "exact_answer_text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "explanation",
+                  "exact_answer_text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "map_transfer": {
+              "type": "object",
+              "properties": {
+                "known_target_status": {
+                  "type": "string",
+                  "enum": [
+                    "preserved",
+                    "partial",
+                    "lost_or_reversed"
+                  ]
+                },
+                "known_target_explanation": {
+                  "type": "string"
+                },
+                "lost_or_reversed_supported_map_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "unsupported_new_content": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "overall_adherence": {
+                  "type": "string",
+                  "enum": [
+                    "full",
+                    "partial",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "known_target_status",
+                "known_target_explanation",
+                "lost_or_reversed_supported_map_points",
+                "unsupported_new_content",
+                "overall_adherence"
+              ],
+              "additionalProperties": false
+            },
+            "material_legal_errors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "material_omissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "citation_findings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "invented_or_changed_facts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "overall_rationale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "dimensions",
+            "required_items",
+            "critical_guards",
+            "map_transfer",
+            "material_legal_errors",
+            "material_omissions",
+            "citation_findings",
+            "invented_or_changed_facts",
+            "overall_rationale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "Candidate A",
+        "Candidate B"
+      ],
+      "additionalProperties": false
+    },
+    "preference": {
+      "type": "string",
+      "enum": [
+        "Candidate A",
+        "Candidate B",
+        "tie"
+      ]
+    },
+    "ranking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Candidate A",
+          "Candidate B"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "comparison": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "question_id",
+    "candidates",
+    "preference",
+    "ranking",
+    "comparison"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,6 @@
 import type {
   BootstrapData, HistoryAnnotationPatch, PromptFiles, RunHistory, RunSnapshot, RunTrace, StartRunRequest,
+  ReasoningCatalog,
 } from "./types";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -15,6 +16,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  reasoningSkills: () => request<ReasoningCatalog>("/reasoning/skills"),
+  saveReasoningDraft: (parent_id: string, core: string) =>
+    request<{ status: string; version_id: string; catalog: ReasoningCatalog }>("/reasoning/drafts", { method: "POST", body: JSON.stringify({ parent_id, core }) }),
   bootstrap: () => request<BootstrapData>("/bootstrap"),
   savePrompts: (prompts: PromptFiles) =>
     request<BootstrapData>("/prompts", { method: "POST", body: JSON.stringify(prompts) }),

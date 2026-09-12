@@ -1,0 +1,9 @@
+Regulation B: Treat this as an approval, not adverse action or a counteroffer. The creditor granted the exact requested $10,000 and 28.99% APR. See 12 C.F.R. § 1002.2(c)(1)(i). The approval should be communicated and recorded within the § 1002.9(a)(1)(i) 30-day period.
+
+FCRA § 615(a): The better reading is that no adverse-action notice is required because the exact requested terms were granted and no requested term became less favorable. This remains subject to counsel confirmation because the supplied text omits the incorporated 15 U.S.C. § 1691(d)(6) text and includes a broad adverse-action definition.
+
+Regulation V: The general risk-based-pricing rule would apply to materially less favorable report-based pricing. However, 12 C.F.R. § 1022.74(a)(1) exempts a consumer who requests specific material terms and receives those terms, unless the creditor specified them after obtaining the report. The fixed facts satisfy the exception. Therefore, no risk-based-pricing notice is due. If it were due, § 1022.73(c)(1)(i) requires delivery before consummation.
+
+Consummation: Under the better reading, it may proceed without either notice. Because the FCRA issue has limited interpretive risk, hold funding until counsel or compliance confirms the chronology and exact-term match. If confirmed, proceed. Do not rely on notice suppression without that record check.
+
+Preserve the application; timestamps proving the pre-report request; report and score logs; pricing and underwriting inputs and outputs; approval, acceptance, and consummation records; proof of no later term change; notice-suppression logic; same-product pricing data; and counsel review. Retain these records at least 25 months after action notification under § 1002.12(b)(1), longer for a legal hold or investigation under § 1002.12(b)(4).

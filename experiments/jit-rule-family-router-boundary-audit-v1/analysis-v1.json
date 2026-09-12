@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-rule-family-router-boundary-audit-v1",
+  "title": "JIT rule-family boundary and router audit",
+  "status": "complete",
+  "primary_result": {
+    "decision": "The old family names are too coarse as router destinations. Use a multi-label process router and smaller translators.",
+    "question_count": 48,
+    "legacy_family_count": 8,
+    "cohesive_legacy_families": ["FC-17", "FC-18"],
+    "mixed_legacy_families": ["CX-17", "FC-13", "FCRA-AN-01", "RB-02", "W1C-COUNTEROFFER", "W1C-DENIAL"],
+    "provisional_translator_count": 17,
+    "multi_route_question_count": 18,
+    "singleton_translator_count": 7
+  },
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "question_id_match": "48 of 48",
+    "unknown_routes": 0,
+    "candidate_calls": 0,
+    "judge_calls": 0,
+    "output_sha256": "6298c921ccd527d8a122891bead9d95239f18f0a915d94462aa0cc8c9bc00ed1"
+  },
+  "family_metrics": [
+    {"family":"CX-17","distinct_route_bundles":2,"dominant_bundle_count":5,"question_count":6,"result":"split"},
+    {"family":"FC-13","distinct_route_bundles":2,"dominant_bundle_count":5,"question_count":6,"result":"split"},
+    {"family":"FC-17","distinct_route_bundles":1,"dominant_bundle_count":6,"question_count":6,"result":"cohesive_unvalidated"},
+    {"family":"FC-18","distinct_route_bundles":1,"dominant_bundle_count":6,"question_count":6,"result":"cohesive_and_prior_transfer_pass"},
+    {"family":"FCRA-AN-01","distinct_route_bundles":4,"dominant_bundle_count":3,"question_count":6,"result":"split"},
+    {"family":"RB-02","distinct_route_bundles":4,"dominant_bundle_count":3,"question_count":6,"result":"split"},
+    {"family":"W1C-COUNTEROFFER","distinct_route_bundles":3,"dominant_bundle_count":4,"question_count":6,"result":"split_and_compound"},
+    {"family":"W1C-DENIAL","distinct_route_bundles":5,"dominant_bundle_count":2,"question_count":6,"result":"split_and_compound"}
+  ],
+  "historical_heldout_diagnostic": {
+    "status": "post_hoc_small_sample",
+    "different_route_bundle": {"n":4,"red":3,"green":1,"red_share":0.75},
+    "same_route_bundle": {"n":4,"red":1,"green":3,"red_share":0.25},
+    "interpretation": "Route changes are associated with more stored Reds in this small corpus, but same-route failure and route-change success show that boundary width is not the only cause."
+  },
+  "hypothesis_disposition": [
+    {"hypothesis":"At least one old family contains multiple process signatures.","status":"verified","evidence":"Six of eight families contain two to five route bundles."},
+    {"hypothesis":"Every question needs only one translator.","status":"contradicted","evidence":"18 of 48 questions require two or three independent process translators."},
+    {"hypothesis":"Family width fully explains prior instability.","status":"contradicted","evidence":"FC13-N5 failed on the dominant route, RB02-N5 passed on a different route, and the uniform three-route counteroffer adaptive bundle did not stabilize."}
+  ],
+  "resource_use": {
+    "model_calls": 0,
+    "tokens": 0,
+    "provider_latency_ms": 0,
+    "provider_cost": 0,
+    "artifact_development_effort": "manual review of 48 public questions plus one deterministic validator"
+  },
+  "limits": [
+    "The labels were assigned manually and do not test raw-text route extraction.",
+    "The generated neighbors are experimental coverage only.",
+    "Seven proposed translators have only one example in this corpus.",
+    "The held-out comparison is post hoc and has only eight observations.",
+    "This audit does not test legal answer quality or final integration."
+  ],
+  "next_test": "Test a raw-question multi-label router against these frozen labels without answer generation. If it routes reliably, compare separate Regulation B, FCRA, and Regulation V translators plus one final preservation pass against the old W1C counteroffer family prompt on fresh questions."
+}

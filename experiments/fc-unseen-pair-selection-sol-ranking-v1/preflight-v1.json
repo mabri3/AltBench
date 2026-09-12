@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "checks": {
+    "five_questions": true,
+    "all_packets_complete": true,
+    "source_exists": true,
+    "source_sha_consistent": true,
+    "packet_nonempty": true,
+    "prompt_files": true,
+    "label_balance": true,
+    "expected_calls": true
+  },
+  "question_sha256": "bccc21e52d7b818ecf2895b1d766fa8cbad4787a2cf787aa8c9e435943dd66b1",
+  "source_sha256": "301dd498edf8eda9ea4f5370c411477110b5cd987ca3a7afb1953100bf05cd46",
+  "packet_sha256": {
+    "FC-01": "ec46ed9d7ff497d149d08491eb14180704b13a55f11d853509f600dd1a09fb2e",
+    "FC-02": "278a6a23f8baacf8c437a55517896b1ebdc3d1984806c484faa227581056d1af",
+    "FC-03": "9ed4ce5b1226f51f42ba18a9c843e8a2a9da91a8d3c631ca82343c8bf0bae8bc",
+    "FC-04": "304db143d2a2f0aef9d4f02283eb8e2a656438c09e6669ab9e1991fd37640ffc",
+    "FC-05": "dcf57725cc2d6e8049d2f5b90d5a7eaf01ccabfff4eec34fdc01d8271bb5622c"
+  },
+  "label_map": {
+    "FC-01": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    },
+    "FC-02": {
+      "Candidate A": "packet",
+      "Candidate B": "no_packet"
+    },
+    "FC-03": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    },
+    "FC-04": {
+      "Candidate A": "packet",
+      "Candidate B": "no_packet"
+    },
+    "FC-05": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    }
+  },
+  "models": {
+    "packet_builder": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "low",
+      "requested_name": "Sol Light",
+      "adapter_mapping": "light -> low"
+    },
+    "candidate": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "selector": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "judge": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    }
+  }
+}

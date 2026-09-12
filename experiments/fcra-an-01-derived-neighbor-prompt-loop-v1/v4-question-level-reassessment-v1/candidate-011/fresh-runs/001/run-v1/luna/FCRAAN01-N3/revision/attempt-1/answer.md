@@ -1,0 +1,17 @@
+Product decision: Suppress the FCRA adverse-action notice on the fixed facts, but do not release or suppress it until the team validates the evidence below. The acquisition purpose and adverse-action result are separate questions.
+
+1. Permitted acquisition. Section 1681b(a)(3)(A) permits furnishing a consumer report to a person the agency reasonably believes intends to use it in a credit transaction involving extension of credit. The fixed facts establish a genuine consumer credit application and acquisition for that application. Non-use after delivery does not, by itself, negate that acquisition purpose. However, the formal §1681a(d) “consumer report” definition is not fully proven because the facts do not state that the information was expected to be used or collected as a factor in eligibility. Also, §1681b(f)(1)-(2) requires an authorized purpose and general or specific certification; the authorized credit purpose is established, but the certification is not. Preserve and verify it before finalizing the control decision. Written consumer instructions and legitimate-business-need alternatives are not established and should not be used.
+
+2. FCRA adverse-action notice. The denial is an adverse action under §1681a(k)(1)(B)(iv): it followed a consumer application and was adverse to the consumer. But §1681m(a) applies only when the adverse action is based in whole or in part on information in a consumer report. The fixed facts expressly establish that neither the report nor score was read, considered, or used, and had no direct or indirect causal role. Therefore, the supplied §1681m(a) notice duty is not triggered. The delivered score and ranked factors do not change that result. The separate §1681m(b)(1) third-party-information branch is unresolved because the source and legal character of the verified income information are not fixed. The risk-based-pricing branch under §1681m(h) is not established: the consumer was denied, not granted materially less favorable terms, and report-based use is negated.
+
+3. Evidence before release or suppression. Preserve:
+- The application, consumer-purpose representation, purpose, timestamps, and report-request linkage.
+- Experian request metadata, permissible-purpose code, requester identity, delivery record, access logs, and the §1681b(f) certification.
+- The complete delivered package, including score and ranked factors, with original timestamps and an integrity hash if available.
+- Decision-system policy and code versions, feature maps, input snapshots, execution logs, reason codes, and override records.
+- Verified-income values, source, verification results, minimum-income rule, calculation, and decision timestamp.
+- Records showing whether employees, models, pre-screening, pricing, fraud, or other workflows viewed or used report data.
+- Vendor documentation showing whether report fields were merely delivered or were exposed to or consumed by any decision component.
+- Notice-rule configuration, suppression logic, testing, approvals, exception handling, and a dated product/underwriting attestation.
+
+Release or suppression should remain paused if records conflict, cannot show the report and score were unavailable to decision processes, or suggest any influence. Counsel should review those facts and the unproven certification, §1681a(d) classification point, §1681m(b)(1) source issue, and reasonable-procedures evidence under §1681m(c).

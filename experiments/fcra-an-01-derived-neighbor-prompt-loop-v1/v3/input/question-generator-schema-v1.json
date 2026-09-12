@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "FCRAAN01-N1",
+              "FCRAAN01-N2",
+              "FCRAAN01-N3",
+              "FCRAAN01-N4",
+              "FCRAAN01-N5"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decision_requested": {
+            "type": "string"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "train",
+              "negative_control",
+              "holdout"
+            ]
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "same_result",
+              "changed_result",
+              "boundary_shift"
+            ]
+          },
+          "preserved_features": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "changed_facts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "authority_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "experimental_coverage_only"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "facts",
+          "assumptions",
+          "decision_requested",
+          "split",
+          "relationship",
+          "preserved_features",
+          "changed_facts",
+          "authority_ids",
+          "review_status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "questions"
+  ],
+  "additionalProperties": false
+}

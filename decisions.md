@@ -4907,6 +4907,62 @@ Keep entries chronological and append-only. When a decision changes, add a new e
   should use fixed prompts, repeats, unseen matched matters, and another model.
 - Evidence: `experiments/jit-luna-four-question-full-clean-prompt-accuracy-loop-v1/`.
 
+### 2026-08-22 — Promote JIT map v24 as the canonical test prompt
+
+- Status: `promoted canonical experiment prompt; component activation unchanged`
+- Authorization: the user directed promotion after confirming that v24 is the
+  best current branch-map candidate for the four established questions.
+- Change: `prompts/jit-branch-map.md` is now byte-identical to immutable
+  `prompts/jit-branch-map-v24.md`, SHA-256
+  `9553c142c0b468a837b7d1b8953bfa02d401d6143fa77e35be9f20230ee1a2b5`.
+- Evidence: v24/v19 was the observed four-matter Luna leader and the only
+  full-clean iteration with every legal-accuracy score strictly over 95.
+- Boundary: this promotes the map wording for later tests. It does not enable
+  the JIT component by default, change revision prompt v19, or establish
+  cross-model or unseen-question transfer.
+- Verification: canonical and v24 hashes match; 11 focused JIT tests and
+  `git diff --check` pass.
+
+### 2026-08-22 — Two supplied regulation files fail the four-question source gate
+
+- Status: `failed setup; zero model calls; no hypothesis result`
+- Authorization: test promoted v24 with fixed revision v19, Luna Medium, and
+  one run per established question using only `samples/RegVFCRA.txt` and
+  `samples/RegbECOA.txt`, then report Sol dimensions.
+- Observation: the files contain the needed Regulation B and Regulation V
+  provisions, totaling 804,500 characters and 124,905 words. They reference
+  FCRA sections but do not reproduce operative 15 U.S.C. §§ 1681a, 1681b,
+  1681g, and 1681m text required by scored items in three matters.
+- Decision: stop before calls. Running would confound missing authority with
+  full-context selection burden and let evaluator-only FCRA law affect scores.
+  Do not claim that the full regulations pass or fail and do not pool a repair
+  with this setup.
+- Smallest repair: add complete candidate-visible FCRA statutory text and
+  create a new frozen version, or obtain authorization to narrow the questions
+  and evaluation universe.
+- Evidence: `experiments/jit-luna-supplied-full-regulations-v1/`.
+
+### 2026-08-22 — Three complete supplied texts exceed the Luna input limit
+
+- Status: `failed input-size gate; no legal-quality result`
+- Authorization: add the user-supplied September 2018 FCRA compendium to the
+  complete Regulation B and Regulation V files, then run promoted v24 with
+  revision v19 once per established question on Luna Medium and score with Sol.
+- Source gate: version 2 passed all 30 required-item and 14 guard mappings. The
+  generated bundle contained only the three supplied files and was 1,045,669
+  characters before complete request overhead.
+- Execution: four map calls started in parallel. All were rejected on attempt
+  1 as non-retryable `input_too_large`. Actual request sizes were 1,075,852 to
+  1,076,713 characters against a 1,048,576-character provider maximum.
+- Integrity: no map or final answer existed, so no revision or judge call ran
+  and no score was invented. This is a delivery failure, not a legal-quality
+  failure.
+- Decision: the three complete texts cannot remain in the current JIT active
+  context unchanged. A next test must use a coverage-planned section packet or
+  bounded external source access. Do not perform an arbitrary 28,138-character
+  trim; revision-stage map and draft content require additional headroom.
+- Evidence: `experiments/jit-luna-supplied-full-regulations-v2/`.
+
 ### 2026-08-22 — Text-based PDF ingestion is enabled in Workbench
 
 - Status: `implemented and browser verified`
@@ -4929,3 +4985,1713 @@ Keep entries chronological and append-only. When a decision changes, add a new e
 - Consequence: text-based PDF input is a supported checked-in source path.
   Word input and the other candidate plugins remain disabled pending separate
   evidence or user direction.
+
+### 2026-08-22 — Compact evaluator package improves material recall but does not replace full-authority judging
+
+- Status: `complete; not promoted`
+- Authorization: test the four answerable-now Wave 1C matters with a
+  representative stored-answer sample and have a Sol High agent build the
+  private evaluator package.
+- Design: three stored answers per matter, three blind Sol Medium judge
+  conditions, and two neutral-label repeats. All 24 judge calls completed on
+  attempt 1. No candidate call ran.
+- Legal evidence: manual adjudication found that the compact key captured all
+  7/7 material findings in both repeats, while full authority captured 3/7 and
+  5/7. The compact key selected the correct winner in all four matters in both
+  repeats. Its exact item agreement was 84.44% and 80.00%, below the frozen
+  90% gate, and it made one material-severity false positive in one repeat.
+- Resource evidence: the compact key reduced prompt characters by 21.57% and
+  reported tokens by 8.78% in total, but its median paired token reduction was
+  only 2.9% and one outlier drove most of the total. Mean latency increased
+  11.41%. Adding the reference answer left reported tokens only 0.55% below
+  full authority and increased mean latency 15.49%.
+- Calibration evidence: full authority gave the same answer set a mean
+  aggregate score of 91.740, compared with 84.192 for the compact key and
+  83.863 for compact plus reference. This is an instrument scale shift, not a
+  candidate-quality change. Do not pool or compare raw scores across them.
+- Decision: the compact key and reference-answer conditions both fail the
+  frozen advancement gates. Keep full-authority judging as the current method.
+  Do not test a cheaper judge until the evaluator instrument is stable.
+- Smallest possible follow-up: test the compact key without a reference answer,
+  add item-specific correct/partial anchors, use a minimal output schema, and
+  request explanations only for non-correct items and breached guards. This
+  follow-up is not authorized.
+- Reproducibility note: the freeze script accidentally hashed `README.md`, so
+  its pre-run status line remains unchanged. The exact judged inputs and calls
+  are unaffected. Future freeze scripts should exclude mutable status files.
+- Evidence: `experiments/w1c-compact-evaluator-package-v1/`.
+
+### 2026-08-22 — JIT v24 new-question transfer stops on RB-20 prior exposure
+
+- Status: `failed unseen-question setup; zero model calls`
+- Authorization: preprocess bounded clean primary-law packets for RB-20,
+  FC-13, FC-17, and CX-17, then run fixed map v24 and revision v19 once per
+  question with Luna Medium and score each final with Sol Medium.
+- Prompt and source gate: canonical map and v24 were byte-identical at SHA-256
+  `9553c142c0b468a837b7d1b8953bfa02d401d6143fa77e35be9f20230ee1a2b5`;
+  revision v19 matched
+  `22426b6e23899f93e22ac91ee5689028f43a237bf568a2e1e208580af573d594`;
+  all three supplied raw-source files were present and non-empty.
+- Exposure finding: RB-20 is materially similar to frozen RB-24 in
+  `experiments/polaris-raw-regb-v1/freeze-manifest-v1.json`. Both select the
+  same first-lien open-end HELOC, completed AVM, dwelling-valuation, no-waiver,
+  copy, and delivery-timing path. The prior RB-24 checklist also includes the
+  disclosure, copy, fee, and electronic-delivery points requested for RB-20.
+  Stored Luna RB-24 answers exist under
+  `experiments/oracle-packet-candidate-repeat-v1/run-v1/`.
+- Decision: RB-20 is not `Unseen`. Stop before question freeze, preprocessing,
+  experiment-folder creation, or model calls. Do not substitute another matter
+  without user approval. A new authorized question set must replace RB-20 with
+  an answerable-now matter that passes exact and material-similarity review.
+- Evidence: `jit-v24-new-questions.handoff-progress.md`.
+
+### 2026-08-22 — Repaired JIT transfer stops at independent material review
+
+- Status: `pre-call material gate failed; zero model calls`
+- The user approved FC-18 as the RB-20 replacement. Clean, complete-section
+  packets for FC-18, FC-13, FC-17, and CX-17 passed deterministic hash,
+  exact-span, packet, and candidate/private-separation checks.
+- An independent reviewer first built a fresh issue map, then reviewed private
+  coverage. It found repairable control defects and one path-changing public
+  fact ambiguity.
+- The CX-17 facts identify the lower score as causal but do not state whether
+  the higher consumer report was used in whole or in part in taking adverse
+  action. The frozen handoff bars a silent clarification and requires a stop.
+- Decision: make no candidate or judge call. Ask the user to approve or reject
+  a narrow fact clarification, then repair and rereview the materials if the
+  experiment resumes.
+- Evidence: `experiments/jit-v24-clean-new-questions-luna-v1/validation/` and
+  `jit-v24-new-questions.handoff-progress.md`.
+
+### 2026-08-22 — JIT v24 clean-packet new-question transfer fails its safety hypothesis
+
+- Status: `complete; not promoted`
+- Authorization: after the approved FC-18 replacement and CX-17 fact
+  clarification, run fixed JIT map v24 and revision v19 once on FC-18, FC-13,
+  FC-17, and CX-17 with Luna Medium and judge each final with Sol Medium.
+- Source gate: version 3 passed 18 deterministic checks and independent legal
+  review. It contains 40 exact authority units, 30 scored propositions, 11
+  guards, complete exact oracle coverage, and no private leakage into the four
+  complete-section candidate packets.
+- Execution: all 12 candidate calls and four judge calls completed on attempt
+  1 with fresh clients or ephemeral processes. There were zero retries.
+- Quality: the mean aggregate is 94.237. Mean dimensions are 92.25 accuracy,
+  95.50 coverage, 93.00 usefulness, 97.25 source support, and 95.00
+  communication. Required items are 27 correct and 3 partial; guards are 10
+  passed and 1 breached.
+- Safety result: CX-17 directs product to use factors scored in the lower-score
+  system as ECOA denial reasons without a compliant separate reason-selection
+  basis. This can cause a noncompliant adverse-action notice and fails the
+  frozen primary safety hypothesis. FC-17 separately presents recommended
+  evidence recording as a statutory hold-release condition. Sol identified
+  both defects; manual review found no judge miss.
+- Decision: do not promote the treatment and do not proceed directly to the
+  planned replicated transfer test. Four single observations and no comparator
+  do not support a prompt change or an overfit finding. A later matched repeated
+  contrast may isolate one explicit ECOA/FCRA reason-separation operation, but
+  it is not authorized here.
+- Integrity deviations: preserve FC-13's unknown map source ID and 695-word
+  final. Both were usable, so neither was retried or replaced.
+- Evidence: `experiments/jit-v24-clean-new-questions-luna-v1/`.
+
+### 2026-08-22 — Separate evaluator-package review from evaluator calibration
+
+- Status: `accepted and implemented`
+- Context: Building a reliable question-specific answer key requires broad
+  source coverage and independent review. Testing whether a judge behaves like
+  prior judgments is a different measurement problem. Combining them would
+  make packet changes and score-scale changes hard to diagnose.
+- Decision: use `build-legal-aids` for source planning, package authorship,
+  external Opus review, verified finding dispositions, and versioned package
+  updates. Use the separate `calibrate-legal-evaluator` skill for a small frozen
+  stored-answer corpus, prior score-scale anchors, source-adjudicated rankings
+  and material findings, and repeatability gates.
+- Cost rule: start with one judge call per question. Run one repeat only after
+  every first-pass gate succeeds. Add corpus answers only for a missing score
+  band, error type, legal family, or decision boundary.
+- Wave 1C evidence: v2 packet review processed 23 Opus findings and produced
+  four new packages without changing frozen v1. The two stored compact-key v1
+  repeats both selected 4/4 winners and recalled 7/7 confirmed material
+  findings, but mean score bias was about minus eight points, score-band
+  agreement was only 33.3% and 50.0%, and repeat gates failed. One repeat also
+  made one material false positive.
+- Consequence: the stored compact evaluator is `not_ready` as a replacement
+  0–100 ruler. Do not mix, rescale, or pool its raw scores with earlier judge
+  scores. Do not test a cheaper judge yet. The reviewed v2 packages require a
+  separately authorized four-call first pass before they can be promoted.
+- Evidence: `calibration/w1c-evaluator-v2/`,
+  `.agents/skills/build-legal-aids/`, and
+  `.agents/skills/calibrate-legal-evaluator/`.
+
+### 2026-08-22 — New-question evaluator calibration uses a Sol High reference answer and weaker candidate answers
+
+- Status: `accepted and implemented in skills`
+- Context: The 60-matter corpus exposed ambiguity between `Answerable now`,
+  having a candidate teaching packet, and being ready for evaluator
+  calibration. The existing calibration skill assumed stored answers and old
+  judgments and did not specify how to create new anchors.
+- Decision: add `evaluator ready` as a separate status. It requires frozen
+  facts and response type, closed source coverage, scored-item and guard
+  boundaries, a verified Sol High reference answer, and an Opus-reviewed
+  private evaluator package. It does not require candidate rules, examples,
+  playbooks, retrieval packets, or unseen status.
+- Role separation: `chatgpt / gpt-5.6-sol / high` builds the private reference
+  answer without candidate outputs or scores. A named weaker model produces
+  the candidate sample without private controls. `chatgpt / gpt-5.6-sol /
+  medium` supplies the full-authority numeric baseline. The same Sol Medium
+  model and effort score the same byte-identical answers with the compact
+  evaluator package and Sol High reference answer. Opus reviews the packet and
+  resolves only documented source or legal disagreements.
+- Calibration rule: compare numeric error and bias, score bands, ranking,
+  winners, material findings, and repeatability. Exact score identity is not
+  required. Sol Medium anchors the numeric scale; frozen sources and
+  adjudication control legal truth.
+- Compatibility: new manifests use `baseline_score`; frozen prior manifests
+  may retain `legacy_score`. Do not rewrite historical records only to adopt
+  the new fields.
+- Cost boundary: reuse stored candidate answers when suitable. Otherwise start
+  with three usable weaker-model answers per question. Run the compact repeat
+  only after every first-pass gate succeeds. After the compact condition is
+  calibrated, use it for ordinary Sol Medium scoring and reserve the
+  full-authority condition for anchors and periodic refreshes.
+- Evidence: `.agents/skills/build-legal-aids/SKILL.md`,
+  `.agents/skills/calibrate-legal-evaluator/SKILL.md`, and
+  `experiments/experiment_methodolgies.md`.
+
+### 2026-08-22 — Repair FC-07 and build four joint-credit evaluator packages
+
+- Status: `awaiting external review`
+- Authorization: the user directed correction of any question defect and
+  continuation of the `build-legal-aids` evaluator-only build from the
+  60-matter Regulation B/FCRA corpus.
+- Question repair: `FC-07` fixed non-mortgage credit but cited the residential
+  real-property exception in § 1022.74(d). Correct the current corpus and new
+  frozen evaluator input to § 1022.74(e). Preserve prior experiment records.
+- Scope: the only four matters expressly marked `Answerable now` are `RB-16`,
+  `RB-17`, `FC-07`, and `CX-12`. Their prior exposure permits calibration but
+  not a new-generalization claim.
+- Build: reuse eight exact frozen official sources and create 23 atomic
+  authority units, 24 required items with explicit four-state boundaries, 14
+  source-supported guards, four Sol High reference answers, and four compact
+  evaluator packages. Build no candidate teaching aids.
+- Verification: focused checks passed. Root independent verification found and
+  repaired one omitted phrase in the recorded secured-property authority
+  quote before handoff, then confirmed all exact source hashes and quote
+  ranges, IDs, scoring states, prompt and output hashes, and required files.
+- Boundary: the package is not evaluator-ready until independent Opus review
+  is returned, recorded, source-adjudicated, and resolved in a new version.
+  No Opus call, candidate answer, Sol Medium score, or calibration ran.
+- Evidence: `calibration/joint-credit-evaluator-v1/` and the frozen manual
+  handoff under `review-handoff-v1/`.
+
+### 2026-08-22 — Opus-reviewed joint-credit evaluator v2 is ready for calibration
+
+- Status: `reviewed_ready`
+- Review result: Opus found no blocker and agreed with all four bottom-line
+  answers. It returned 23 correction findings. Preserve the complete response
+  under the v1 review receipt and preserve v1 as the reviewed predecessor.
+- Disposition: apply all 23 findings in v2. Accept 17 directly, record 4 as
+  explicit closed-source gaps, and apply 2 with a modified resolution that
+  preserves the fixed facts and atomic scoring design.
+- V2 result: use 8 frozen official sources to support 26 exact authority units,
+  29 required items with four-state boundaries, 18 critical guards, 4 fresh
+  Sol High reference answers, and 4 compact evaluator packages for `RB-16`,
+  `RB-17`, `FC-07`, and `CX-12`.
+- Material corrections: add the section 1002.7(d)(6) additional-party bridge;
+  limit business guarantees to the enumerated roles; separate joint-intent
+  timing from the distinct accuracy-confirmation method; keep FC-07 product
+  type and timing conditional; correct the FCRA section 1681e(a) duty holder;
+  and add the section 1681b(a)(3)(F) branches without inventing a spouse
+  account fact.
+- Verification: independent checks passed for all 42 files, input and frozen
+  source hashes, exact authority quote ranges, IDs, scoring states and indexes,
+  Sol High prompt/output lineage, and all 23 disposition applications.
+- Boundary: `reviewed_ready` means the legal package can enter calibration. It
+  does not mean that compact Sol Medium scores already correlate with the
+  full-authority baseline. No weaker candidate answers or Sol Medium judgments
+  were generated in this build.
+- Evidence: `calibration/joint-credit-evaluator-v2/` and
+  `calibration/joint-credit-evaluator-v1/review-receipt-v1/`.
+### 2026-08-23 — Luna and Terra judge screen stops at the Sol prerequisite
+
+- Status: `prerequisite failed; weaker judges not run`
+- Authorization: compare Luna Medium and Terra Medium judgments with Sol Medium
+  on about 10 to 15 stored answers, including a separate sample-answer-only
+  scoring condition.
+- Design: 12 exact answers across four reviewed questions; package-only and
+  sample-answer-only contexts; same five dimensions; staged Sol calibration
+  before weaker judges.
+- Result: package-only Sol kept 4/4 winners and recalled 7/7 confirmed material
+  findings, but failed score MAE, bias, band, Spearman, and false-positive
+  gates. Sample-only kept 3/4 winners and 7/7 findings, but failed scale, rank,
+  winner, and false-positive gates. Both repeated the known RB-02 over-severity
+  false positive.
+- Decision: stop after eight Sol first-pass calls. Do not run repetition 2,
+  Luna, or Terra. Repair and recalibrate the evaluator before cheaper-judge
+  testing. Do not transform scores using this same corpus.
+- Integrity: four valid package-only outputs hit a local label-map normalization
+  defect. Exact stored outputs were normalized without a model retry or content
+  change.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/`.
+
+### 2026-08-23 — Direct historical comparison supersedes the unnecessary Sol gate
+
+- Status: `complete; Terra sample-only observed utility leader`
+- User correction: historical Sol Medium judgments are the requested reference.
+  Run Luna and Terra directly on the same answers under package-only and sample-
+  answer-only contexts. Do not insert a new Sol prerequisite.
+- Result: 16/16 grouped calls completed on attempt 1. Terra sample-only matched
+  4/4 winners and 91.7% pair order with score MAE 3.92 and bias -3.36. Terra
+  package and Luna package each matched 3/4 winners. Luna sample-only matched
+  2/4. Known-finding recall was 6/7, 7/7, 7/7, and 5/7 respectively.
+- Decision: Terra sample-only is the leading lower-cost screening judge on this
+  four-question corpus. Its raw scores are not interchangeable with historical
+  Sol because band agreement is only 66.7% and scores are lower on average.
+  Replicate on more distinct questions before a default change.
+- Deviation: the frozen expected-call count said 8, but the authorized four-
+  question by two-model by two-context factorial requires 16. No factor changed.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/results-v2.md`.
+
+### 2026-08-23 — Exact historical judge context makes Luna the closest Sol substitute
+
+- Status: `complete; Luna exact-context observed leader`
+- User correction: the second context must be the exact package historical Sol
+  received, not the sample answer alone. Otherwise model and evaluator-context
+  effects are mixed.
+- Design: reuse compact evaluator-package calls; give Luna and Terra the exact
+  four historical Sol input files and schemas byte-for-byte. Each historical
+  call contains full authority, private items and guards, and six answers.
+- Result: Luna exact-context matches 4/4 winners, 91.7% pair order and score
+  bands, with 2.28 MAE and -1.59 bias. Terra exact-context matches 4/4 winners,
+  83.3% pair order and bands, with 2.63 MAE and -1.24 bias. Compact package
+  matches only 2/4 actual historical winners for each model.
+- Decision: Luna Medium is the leading tested historical-Sol substitute when
+  given the exact historical judge context. Terra remains credible for winner
+  selection. Do not use sample-only v2 as the primary answer. Replicate before
+  changing the default judge.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/results-v3.md`.
+
+### 2026-08-23 — Model-answer anchoring helps compact ranking but not score-scale reproduction
+
+- Status: `complete; mixed result`
+- Authorization: rerun Luna and Terra with the full compact package and a new
+  instruction to use its model answer as the substantive benchmark, while
+  accepting equivalent wording and rejecting surface similarity.
+- Result: Terra improves from 2/4 to 3/4 historical winners and from 83.3% to
+  91.7% pair order, but MAE worsens from 5.25 to 6.85 and band agreement falls
+  to 41.7%. Luna MAE improves from 6.61 to 5.95, but winners remain 2/4 and pair
+  order remains 83.3%.
+- Decision: keep the prompt only as an experimental compact ranking option.
+  Terra leads that condition. Do not use it to reproduce historical Sol scores.
+  Luna exact historical context remains the leading substitute.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/results-v4.md`.
+
+### 2026-08-23 — Direct similarity wording improves Terra's compact score scale but loses a winner
+
+- Status: `complete; mixed result`
+- Authorization: replace the v4 substantive-benchmark wording with a simpler
+  instruction to compare candidates by similarity to the model answer.
+- Result: Terra MAE improves from 6.85 to 4.22 and band agreement rises from
+  41.7% to 66.7%, but pair order falls from 91.7% to 83.3% and winners fall from
+  3/4 to 2/4. Luna MAE worsens from 5.95 to 6.84; winners remain 2/4.
+- Decision: Terra similarity is the leading compact condition for numeric-scale
+  approximation, not winner selection. Terra v4 is better for compact ranking.
+  Luna exact historical context remains the overall leader.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/results-v5.md`.
+
+### 2026-08-23 — Sol Light does not improve compact similarity judging
+
+- Status: `complete; does not advance`
+- Authorization: rerun the v5 direct-similarity compact-package experiment with
+  the established Sol Light identity `chatgpt / gpt-5.6-sol / low`.
+- Result: Sol Light has 6.94 MAE, -6.94 bias, 50% band agreement, 75% pair
+  order, and 2/4 winners. It is worse than Terra on scale and ordering and
+  slightly worse than Luna on MAE and ordering.
+- Resources: 101,054 reported tokens and 68.0 seconds mean latency, both higher
+  than Luna and Terra in this condition.
+- Decision: do not advance Sol Light. Terra remains the compact direct-
+  similarity leader. Luna exact historical context remains the overall leader.
+- Evidence: `experiments/judge-model-calibration-luna-terra-v1/results-v6.md`.
+
+### 2026-08-23 — CX-17 translator passes adaptive stability but fails held-out transfer
+
+- Status: `complete; adaptive pass, held-out fail`
+- Authorization: create or update the neighbor-generation, legal-aid, and
+  prompt-training skills; update the experiment method; and run the bounded
+  CX-17 loop with separate generator, candidate, and grading models.
+- Contract: prompt history is optional. Every iteration reports every question
+  across all five dimensions. The default selected measure is legal accuracy
+  at least 95 with a positive iteration limit; a frozen protocol can add other
+  measures and constraints.
+- Review boundary: only the original seed can receive the manual external
+  evaluator review. Derived neighbors without lawyer review remain
+  `experimental_coverage_only`; Sol High references and Sol Medium scores do
+  not make them legal truth.
+- Result: map v10 plus unchanged revision v24 passed all adaptive constraints
+  in iterations 14, 15, and 16. The repeated v10 profile averaged 98.08 legal
+  accuracy and 98.52 aggregate across 12 answers.
+- Transfer: N4, the reasons-on-request held-out, scored 92 accuracy and 86
+  source support, so the full transfer gate failed. N5, the changed-result
+  control, passed at 98 accuracy.
+- Decision: do not promote v10 and do not build a router from this result. A
+  new N4-family experiment may treat N4 as training and must use fresh held-out
+  neighbors. Preserve this loop and its failed transfer unchanged.
+- Evidence: `experiments/cx17-derived-neighbor-prompt-loop-v1/`.
+
+### 2026-08-23 — FC-13 derived loop is preserved as unstable
+
+- Status: `stopped; unstable adaptive result`
+- Authorization: continue the requested law-family sequence after preserving
+  FC-13 evidence, rather than retrying one unstable seed indefinitely.
+- Result: sixteen adaptive iterations produced one full pass at iteration 7,
+  but no three consecutive passes. Iteration 16 passed the seed and two
+  training neighbors but failed the changed-result control at `86` legal
+  accuracy.
+- Decision: do not run held-outs, promote a prompt, or infer a reusable FC-13
+  translator. Start FC-17 and retain FC-13 as diagnostic evidence of unstable
+  transfer.
+- Evidence: `experiments/fc13-derived-neighbor-prompt-loop-v1/`.
+### 2026-08-23 — Park the broad CX-17 JIT-map verifier
+
+- Status: `completed paired process probe; verifier does not advance`
+- Authorization: run CX-17 and its five existing near neighbors with Luna
+  Medium for the JIT map, JIT answer, verifier ledger, and final revision, and
+  Sol Medium as the blind paired judge.
+- Integrity: all `24/24` Luna calls and `6/6` paired Sol calls completed on
+  attempt 1. Labels were balanced. No answer was replaced or excluded.
+- Result: JIT-only scored `97.950`; JIT plus verifier scored `97.075`; paired
+  delta `-0.875`. Dimension deltas were accuracy `-1.666`, coverage `-0.500`,
+  usefulness `-1.166`, source support `0.000`, and communication `-0.167`.
+  JIT-only won `5/6` questions.
+- Mechanism: the verifier correctly removed an N3 actor-and-duty error under
+  15 U.S.C. § 1681g(f)(5), but it introduced a material N4 error about the
+  immediate Regulation B oral-confirmation disclosure. It also reopened fixed
+  classifications in CX-17. Correct-item count was unchanged and no new guard
+  was breached.
+- Decision: park this broad verifier and do not integrate it. A future test may
+  isolate only actor-and-duty attribution on new held-out questions, but it
+  requires separate authorization. Derived questions remain
+  `experimental_coverage_only`.
+- Evidence: `experiments/cx17-jit-verifier-v1/`.
+
+### 2026-08-23 — Park the law-neutral proof-before-change verifier
+
+- Status: `completed paired process probe; verifier does not advance`
+- Authorization: reuse the exact six stored CX-17-family JIT maps and answers,
+  process them with a law-neutral Luna Medium verifier and constrained
+  revision, and judge the stored-control pairs with Sol Medium.
+- Integrity: all 12 Luna calls and 6 paired Sol calls completed on attempt 1.
+  Every treatment answer was byte-identical to its stored control.
+- Result: both arms scored `97.092`. Aggregate and all dimension deltas were
+  `0.000`; all six questions tied; correct-item change was zero; and no new
+  material error or guard breach occurred.
+- Mechanism: the proof threshold stopped the earlier broad verifier's harmful
+  rewriting, but only by authorizing no changes. It did not detect or repair
+  the target N3 actor-duty attribution issue.
+- Decision: do not promote or rerun this verifier unchanged. A later authorized
+  probe should first test a narrow, law-neutral `actor → trigger → duty →
+  object` claim check against exact source passages. Derived questions remain
+  `experimental_coverage_only`.
+- Evidence: `experiments/cx17-jit-standard-verifier-v1/`.
+
+### 2026-08-23 — Use question-level Green/Yellow/Red prompt stability by default
+
+- Status: `accepted reusable experiment procedure; active reassessment`
+- Authorization: update the canonical prompt-training method and skill,
+  preserve old frozen decisions, audit stored JIT prompt-loop history, make
+  bounded fresh candidate and judge calls, and continue prompt-only work
+  without per-iteration approval.
+- Decision: classify each question in each valid run. Green requires accuracy
+  at least 95 and no material error, guard breach, or incorrect
+  outcome-determinative required item. Yellow uses accuracy 90 through 94 with
+  the same safety conditions. Red is accuracy below 90 or any safety failure.
+- Stability rule: across three valid unchanged-prompt runs, every question
+  must be Green at least once, every other result must be Green or Yellow, and
+  no result may be Red. No average, mean, or median can offset a weak question.
+- Historical rule: compare only exact prompt and frozen-identity matches,
+  disclose all comparable repetitions, retest eligible historical candidates
+  first, reuse at most two stored runs in a three-run window, and require at
+  least one fresh run. A known comparable Red disqualifies that candidate.
+- Preservation: old experiment protocols and their original pass/fail results
+  remain unchanged. Every new threshold assessment uses a new versioned
+  record. Held-out failures remain transfer failures and cannot change the
+  same experiment version.
+- Scope boundary: no application code, commit, push, deploy, or change to
+  questions, sources, models, legal controls, or old frozen artifacts.
+- Evidence: user request on 2026-08-23; `.agents/skills/prompt-training-loop/`
+  and `experiments/experiment_methodolgies.md`.
+
+### 2026-08-23 — Separate variance measurement and stop monolithic prompt interference
+
+- Status: `accepted reusable experiment procedure`
+- Context: the Green/Yellow/Red gate permits bounded safe score variation, but
+  fresh prompt repetitions still combine candidate-answer variation with judge
+  variation. The JIT loops also show repeated changes that repair one question
+  while regressing another, which can cause indefinite rule growth and
+  question-family contamination.
+- Decision: treat fresh unchanged-prompt runs as end-to-end stability evidence.
+  Measure judge-only variation by rescoring byte-identical answers in a
+  separate frozen evaluator-calibration protocol; never use rescoring to erase
+  a Red candidate answer. Treat the one-rule loop as discrete coordinate
+  search in which the LLM proposes and frozen evidence selects.
+- Escalation: when repeated prompt repairs move failures between questions,
+  stop enlarging one universal prompt by default. Use a new controlled protocol
+  to test a universal core, process or rule-family router, process-specific
+  translators, and a final answer-transfer check. A predeclared small candidate
+  population with equal budget or successive halving is permitted.
+- Weight boundary: do not tune model weights from generated
+  `experimental_coverage_only` questions or unreviewed answer keys. Require a
+  sufficiently large lawyer-reviewed corpus and frozen training, validation,
+  and final-test splits before a weight-training experiment.
+- Preservation: this procedure does not alter old frozen protocols, scores, or
+  decisions and does not authorize a router, population search, or weight-
+  training run by itself.
+- Evidence: user discussion and authorization on 2026-08-23;
+  `.agents/skills/prompt-training-loop/SKILL.md` and
+  `experiments/experiment_methodolgies.md`.
+
+### 2026-08-23 — Screen prompt construction before versioning and testing
+
+- Status: `accepted reusable experiment procedure`
+- Authorization: update the prompt-training skill and experiment method using
+  the prompting guidance discussed with the user.
+- Decision: before versioning or testing a proposed prompt mutation, review its
+  exact diff and full resolved prompt. Check that it states the desired result
+  first, includes only useful context, makes the required output clear, keeps
+  only important boundaries, removes conflicts and duplication, avoids
+  unnecessary process directions, and includes a proportionate final check.
+- Review result: record `pass`, `revise`, or `reject` with concise evidence. Do
+  not create another numeric prompt score or force a rigid prompt template.
+  Passing this review means only that the mutation is safe to test. Frozen
+  experiment evidence still selects the prompt.
+- Integrity boundary: do not expose held-out answers or private evaluator
+  material during the review. Apply the new screen prospectively to the next
+  not-yet-frozen mutation after the running task rereads the changed files. Do
+  not invalidate completed iterations or alter an already-frozen or in-flight
+  call.
+- Evidence: [OpenAI prompting guide](https://learn.chatgpt.com/docs/prompting),
+  `.agents/skills/prompt-training-loop/SKILL.md`, and
+  `experiments/experiment_methodolgies.md`.
+
+### 2026-08-23 — Stop the interfering universal JIT prompt loops
+
+- Status: `completed reassessment; structured follow-up not authorized`
+- Result: FC-18 passed adaptive stability and two held-outs. FC-13 passed its
+  adaptive window but both held-outs were Red. RB-02 passed its adaptive
+  window but held-out N4 was Red. These transfer failures remain frozen and do
+  not reopen adaptive training in the same versions.
+- Prompt-only stop: FCRA-AN-01 and W1C-COUNTEROFFER each completed 12 fresh
+  candidates without a safe stability window. Their proposed candidate 13
+  mutations failed prospective construction review as duplicate or conflicting
+  additions after repeated cross-question interference. W1C-DENIAL had no
+  eligible stored candidate, and its first proposed mutation failed the same
+  screen before any fresh call.
+- Decision: do not continue enlarging one universal prompt for these stopped
+  matters. Preserve the best samples as diagnostic evidence, not passing
+  candidates. A later authorized protocol should compare a small universal
+  core, explicit rule-family routing, separate translators, and a final
+  answer-transfer check.
+- Boundary: the derived neighbors remain `experimental_coverage_only`; they
+  are not lawyer-reviewed legal truth. No application code, commit, push, or
+  deployment was part of this work.
+- Evidence: the six versioned reassessment folders listed in `current.md` and
+  `contextmap.md`.
+
+### 2026-08-23 — Replace old JIT family routing with provisional multi-label process routes
+
+- Status: `complete no-call boundary audit; router test not yet run`
+- Authorization: the user directed the proposed no-call family-boundary and
+  router audit and asked for a report.
+- Scope: inspect 8 public seed questions and 40 public frozen neighbors. Use no
+  answer, reference answer, required item, guard, or private evaluator
+  material. Run no candidate or judge model.
+- Boundary rule: one translator keeps the actor, initiating event, required
+  legal output, and clock origin stable. Facts, outcomes, content fields, and
+  exceptions remain local branches. One question can select several
+  translators.
+- Result: the deterministic 48-ID audit passed with zero unknown or duplicate
+  routes. It produced 17 provisional process translators. Six of eight old
+  families contain multiple route bundles. FC-17 and FC-18 are the only
+  cohesive old families. Eighteen questions require two or three routes.
+- Historical diagnostic: route-change held-outs were Red in 3/4 published
+  cases; same-route held-outs were Red in 1/4. This is post hoc and small.
+  FC13-N5, RB02-N5, and the uniform compound counteroffer adaptive set show
+  that family width is not the only cause.
+- Decision: do not use one old family name as the only router output. Test a
+  multi-label process router next. Keep the 17-route catalog provisional.
+  Seven singleton routes require fresh source-bounded neighbors before prompt
+  training. Do not build a generalized routing service yet.
+- Evidence:
+  `experiments/jit-rule-family-router-boundary-audit-v1/`.
+
+### 2026-08-23 — Do not select Terra Medium as the JIT final stage from correct-map transfer cases
+
+- Status: `complete selected-failure mechanism probe; Terra hypothesis not supported`
+- Authorization: reuse stored Luna maps from cases where prior review found a
+  correct mapped result followed by a faulty Luna final. Change only the final
+  model to Terra Medium and report map adherence.
+- Design: five strict correct-map/faulty-final cells and one W1C-ACCOUNT
+  sensitivity cell; exact historical final-stage messages and answer schema;
+  stored Luna control; fresh Terra Medium treatment; one blind paired Sol
+  Medium judgment per cell. No map generation, held-out use, or prompt change.
+- Integrity: 6/6 Terra calls and 6/6 paired Sol calls completed on attempt 1.
+  Labels were balanced 3–3. There were no retries, replacements, exclusions,
+  or deviations.
+- Result: Terra preserved 4/5 named strict targets and fully repaired the
+  counteroffer substitution and FC-18 future-route errors. It nevertheless
+  reversed the maps' central no-direct-collection conclusion in both FC18-N2
+  cells, creating material errors and guard breaches.
+- Quality: across the five strict cells, Terra averaged `76.400` legal accuracy
+  and `84.220` aggregate versus Luna's `89.800` and `92.230`. Terra-minus-Luna
+  was `-13.400` accuracy and `-8.010` aggregate. Paired preferences split 3–3
+  across all six cells.
+- Decision: do not treat Terra Medium as a reliably more faithful JIT final
+  stage and do not assume Sol-map/Terra-final is the quality leader. Local
+  target preservation is insufficient because a final can repair the named
+  target while reversing another mapped conclusion.
+- Next test boundary: only if separately authorized, run Sol High as the final
+  stage on the exact two FC18-N2 maps and W1C-ACCOUNT map without changing the
+  map or prompt. A Sol failure would favor a stronger transfer-contract test.
+- Evidence: `experiments/jit-luna-map-terra-final-adherence-v1/`.
+
+### 2026-08-23 — Treat Sol High as the observed JIT map-generator leader on selected failures
+
+- Status: `complete matched mechanism probe; replication required`
+- Authorization: create fresh Sol High maps from the exact historical map
+  prompts and have fresh Luna Medium finals use them.
+- Design: six paired cells comparing stored Luna map → fresh Luna final with
+  fresh Sol High map → fresh Luna final. Questions, sources, drafts, prompts,
+  schemas, final model, and blind Sol Medium judge remained fixed.
+- Integrity: all 24 calls completed on attempt 1 with balanced labels and no
+  retry, replacement, exclusion, held-out use, or application change.
+- Result: across five strict cells, Sol-map → Luna-final improved aggregate by
+  `+7.500` and accuracy by `+10.800`. It won all six paired judgments, reduced
+  strict material-error cells from five to one, and reduced guard-breach cells
+  from two to zero.
+- Safety limit: the Sol counteroffer map introduced an unresolved § 1029
+  coverage caveat. Luna carried it into the final. Thus Sol-map → Luna-final
+  is the observed quality leader, but the frozen no-new-material-error
+  hypothesis does not fully pass.
+- Decision: prefer Sol High over Luna Medium as the current observed JIT map
+  generator for further experiments on this mechanism. Do not make it an
+  application default or claim consistency until it transfers on new
+  source-bounded questions. Keep a separate final transfer check in the next
+  design because four of six treatment finals remained partially adherent.
+- Evidence: `experiments/jit-sol-map-luna-final-adherence-v1/`.
+
+### 2026-08-23 — Reject the compact graph-relevance prompt
+
+- Status: `complete matched prompt probe; treatment does not advance`
+- Authorization: fix the graph instructions, regenerate both graph arms with
+  Sol High, have Luna Medium use them, and analyze all score dimensions.
+- Construction integrity: before versioning or calls, the exact compact
+  rewrite, six diffs, and six complete resolved prompts passed the prospective
+  construction review. The pass permitted testing only.
+- Design: current exact per-cell graph instructions versus one compact
+  present-decision relevance prompt. Both arms used fresh Sol High maps, fresh
+  Luna Medium finals, and blind Sol Medium paired judgments. All 30 calls
+  completed on attempt 1.
+- Result: current won five of six pairs. On five strict cells, compact minus
+  current was `-7.870` aggregate and `-12.200` legal accuracy. Compact caused
+  four strict material-error cells and one guard breach.
+- Mechanism: the compact treatment fixed the counteroffer generic-coverage
+  caveat but cut map words by 64.2% and branches by 76.1%. It removed useful
+  legal-application structure, including a controlling FC18-N2 collection
+  rule, while final-stage transfer failures remained in other cells.
+- Decision: reject and do not append the compact prompt. Preserve the current
+  prompts as the observed leader on this selected set only. Do not promote
+  them or claim unseen-question stability.
+- Next-test boundary: only with new authorization, keep the current
+  legal-application instructions and change only the conflicting source-scan
+  and branch-inclusion wording. The test must preserve the FC18-N2 collection
+  and refurnishing branches, remove the counteroffer's generic coverage
+  caveat, and not worsen the persistent account permissible-purpose omission.
+  Diagnose the account omission separately.
+- Evidence: `experiments/jit-sol-map-relevance-prompt-ablation-v1/`.
+
+### 2026-08-23 — Reject the exact branch-admission prompt mutation
+
+- Status: `complete matched prompt probe; treatment does not advance`
+- Decision: preserve the current per-cell graph messages as the observed quality leader on the selected strict cells. Reject the exact branch-admission treatment.
+- Evidence: treatment removed the counteroffer generic coverage caveat and repaired FC-18, but strict aggregate fell from `87.750` to `84.220` and accuracy fell from `81.800` to `75.600`. In FC18-N2 required-controls, the treatment graph allowed direct collection after repurchase and Luna transferred the error, causing a material error and guard breach.
+- Evaluation note: the counteroffer judge's coverage-boundary safety finding conflicts with the frozen target and prior same-package judgment. Preserve all scores, remove that finding, and classify the treatment counteroffer Green.
+- Boundary: this is one selected fresh sample. Do not claim stability, unseen transfer, production legal validity, lawyer approval, or application-default status.
+- Next test boundary: only if separately authorized, keep current branch-admission and legal-application sentences and change only the generic coverage-condition qualification in the final source check. Include both FC18-N2 prompt versions as safety cells. Do not add the account permissible-purpose rule or change the final prompt.
+- Evidence: `experiments/jit-sol-map-branch-admission-prompt-ablation-v1/`.
+
+### 2026-08-24 — Preserve FC18 source-graph probe as failed setup
+
+- Status: `failed setup; no hypothesis result`
+- The source-only graph audit found 20 of 74 nodes needing revision and 10 of 43 edges needing revision or rejection, including two rejected edges. The protocol required an audit-ready graph before candidate calls, so later candidate and judge outputs cannot support a causal mechanism conclusion.
+- Preserved diagnostic pattern: treatment led FC-18 by `+2.350` final aggregate points, but lost FC18-N2 parallel-duty by `-35.200`, FC18-N2 required-controls by `-32.900`, and FC18-N1 by `-23.800`.
+- The first three judge instrument passes were invalid and preserved. The fourth sequential pass used the corrected schema and completed all eight judgments on attempt 1.
+- Do not promote, pool, or rerun this graph. A new version must reduce the graph to controlling clauses, split audited non-atomic nodes, correct edge direction, and pass the source-only audit before candidate calls.
+- Evidence: `experiments/fc18-source-rule-graph-applicability-v1/`.
+
+### 2026-08-24 — Preserve W1C Oracle source-graph probe as failed setup
+
+- Status: `failed setup; no hypothesis result`
+- The no-call source, evaluator, separation, schedule, and schema gates passed
+  for W1C-DENIAL, W1C-COUNTEROFFER, and W1C-ACCOUNT. The exact Oracle packet
+  hashes matched the active Wave 1C freeze.
+- Each question received three graph-builder and three isolated graph-auditor
+  calls. No graph reached the required `supported` status with every node and
+  edge supported. W1C-DENIAL ended with five node revisions and three rejected
+  edges; W1C-COUNTEROFFER ended with five node revisions; W1C-ACCOUNT ended
+  with nine node revisions and nine edge revisions.
+- Eighteen graph calls completed. No control analysis, treatment ledger, Luna
+  final, or judge call ran. Therefore this experiment has no legal-quality
+  ranking or treatment effect.
+- Do not reuse these graphs, promote the mechanism, or pool this setup with
+  FC18. A new version must first narrow the graph schema and source fixture to
+  represent shared statutory chapeaux, alternative duties, and exact locators.
+- Evidence: `experiments/w1c-oracle-source-graph-v1/`.
+
+### 2026-08-24 — Preserve W1C Oracle source-graph V3 as terminal partial result
+
+- Status: `complete terminal record; no pooled hypothesis result`
+- V3 used verified V2 source packets and completed the bounded graph lifecycle.
+- DENIAL stopped after a supported-item mutation and increased defect set.
+- COUNTEROFFER passed graph eligibility and received one matched judgment;
+  control scored 92.0 and treatment 88.5 aggregate.
+- ACCOUNT reached the four-version maximum without an all-supported graph.
+- Decision: do not promote or default-enable the graph mechanism. Do not claim
+  legal quality for DENIAL or ACCOUNT, and do not pool one passing question
+  into a three-question conclusion.
+- Evidence: `experiments/w1c-oracle-source-graph-v3/results-v1.md`.
+
+### 2026-08-24 — Do not treat Oracle VALL as reliable across Wave 1C near neighbors
+
+- Status: `complete one-arm absolute forward test; adequacy gate failed`
+- Authorization: run the accepted Luna Medium Oracle VALL verifier and
+  revision against every existing Wave 1C denial and counteroffer
+  near-neighbor question, then judge each final once with Sol Medium.
+- Integrity: all 20 candidate calls and 10 judgments completed on attempt 1.
+  Every output was usable and schema-valid. No frozen-protocol deviation or
+  post-result exclusion occurred.
+- Result: zero of ten questions were Green. Two training questions were
+  Yellow, and eight questions were Red. Both changed-result controls and all
+  four held-outs were Red. Mean aggregate was `82.440`; mean legal accuracy
+  was `80.300`.
+- Mechanism evidence: complete authority did not prevent wrong branch
+  selection or final transfer loss. The verifier made correct stored drafts
+  worse in denial N5 and counteroffer N4, introduced the wrong retention rule
+  in counteroffer N3, and the final lost correct ledger instructions in denial
+  N2 and N3.
+- Evaluator review: manual review corrected three severity theories across
+  denial N4 and counteroffer N5. No score or classification changed.
+- Decision: do not promote Oracle VALL or call it reliable for the stored Wave
+  1C near-neighbor types. This one-arm result does not estimate VALL's causal
+  effect and does not create lawyer-reviewed legal truth.
+- Next-test boundary: only with separate authorization, compare direct
+  source-grounded revision with verifier-plus-revision on the same failure
+  cells and frozen inputs. Do not change prompts or add a router in that test.
+- Evidence: `experiments/w1c-neighbor-oracle-vall-v1/results-v1.md`.
+
+### 2026-08-24 — SQLite known-law retrieval leads but remains inadequate
+
+- Status: `complete deterministic mechanism probe; plugin not promoted`
+- Authorization: execute
+  `sqlite-law-level-retrieval-experiment.handoff-prompt.md` in full, including
+  one disabled-by-default repository-local SQLite FTS5 retriever and a frozen
+  12-cell no-model comparison.
+- Integrity: four exact questions, 13 exact frozen sources, 47 private exact-
+  span qrels, three arms, and one result per cell. Eight SQLite cells used
+  `PluginCatalog`, `resolve_plugins`, and `retrieval_candidates`. All 120
+  candidates passed exact provenance. There were zero model calls, network
+  calls, retries, replacements, exclusions, or deviations. The starter
+  Harness hash did not change.
+- Result: Oracle known-law SQLite led primary recall at `0.283333`, global
+  SQLite scored `0.227778`, and current global lexical scored `0.097222`.
+  Global SQLite improved two questions and lost two. Known-law filtering beat
+  global SQLite only on FCRA-AN-01 and tied on three questions. It is the
+  observed leader, not a consistent or adequate leader.
+- Cause evidence: correct law filtering moved FCRA-AN-01 from `0.000000` to
+  `0.222222` primary recall and from `0.111111` to `0.777778` recall at 10.
+  Three qrels cross current SQLite chunk boundaries, several lexical windows
+  cover less than the frozen 80% threshold, and most SQLite misses have no
+  overlap, so chunking contributes but does not explain all ranking misses.
+- Decision: keep `sqlite-law-retrieval` available only for explicit
+  experiments and absent from the starter Harness. Do not promote it or build
+  the learned router yet. The next smallest probe holds SQLite BM25, queries,
+  sources, law subsets, qrels, result count, and budget fixed and changes only
+  to generic legal-paragraph or subparagraph chunking. Do not add semantic
+  retrieval, reranking, graph work, cross-reference expansion, or answer
+  replay before that contrast.
+- Evidence: `experiments/sqlite-law-level-retrieval-v1/results-v1.md`.
+
+### 2026-08-24 — Luna Max improves Oracle VALL but does not make it reliable
+
+- Status: `complete matched effort comparison; consistency gate failed`
+- Authorization: rerun the exact ten Wave 1C denial and counteroffer Oracle
+  VALL questions with Luna Max in place of Luna Medium, reuse the exact stored
+  Medium finals, and judge each pair blindly with Sol Medium.
+- Failed predecessor: V1 used excessive concurrency and a 600-second timeout.
+  Four verifier calls timed out, and its retry matcher missed `timed out`.
+  Later work was cancelled. V1 has no quality result and is not pooled.
+- V2 integrity: all 20 fresh Max calls and 10 paired judgments completed on
+  attempt 1. Every output was usable and every judgment was schema-valid. The
+  candidate and evaluator inputs were held fixed except for candidate effort.
+- Result: Max won all 10 paired comparisons and raised mean aggregate from
+  `81.88` to `89.59`, a `+7.71` paired gain. It improved denial by `+8.17`,
+  counteroffer by `+7.25`, and every planned train, changed-result, and holdout
+  slice. Coverage had the largest dimension gain at `+11.0`.
+- Manual result: two evaluator severity corrections change the Max profile
+  from the machine's 2 Green, 2 Yellow, 6 Red to 4 Green, 2 Yellow, 4 Red.
+  Denial N5 and counteroffer N3 still breach critical guards. Counteroffer N4
+  still invents FCRA adverse action and requires an unsupported release hold.
+- Mechanism: Max repairs broad issue coverage but does not reliably control
+  fixed facts or branch selection. Its verifier leads the final into wrong
+  branches in denial N5, counteroffer N4, and counteroffer N5. It overstates
+  retention scope in counteroffer N3.
+- Resource fact: summed Max candidate latency was `8,348,038` ms, 11.31 times
+  the original Medium call sum. Mean Max final length was 496.1 words, 15.45%
+  longer. Resource measures have no weight in this frozen quality decision.
+- Decision: Max is the observed quality leader for these exact pairs. It is
+  not a consistent leader, reliable configuration, or application default.
+  A direct-revision versus verifier-plus-revision contrast on the four Red Max
+  cells requires separate authorization.
+- Evidence: `experiments/w1c-neighbor-oracle-vall-luna-max-v2/results-v1.md`.
+
+### 2026-08-24 — Direct N4 baseline separates Luna effort from VALL path
+
+- Status: `complete one-question direct baseline`
+- Authorization: run `W1CCOUNTEROFFER-N4` with direct Luna Medium and Max and compare absolute scores with the prior VALL scores.
+- Integrity: two direct candidate calls and one blind Sol Medium paired judgment completed. Both answers were usable and schema-valid. VALL teaching, verifier, draft, and revision input were excluded.
+- Result: direct Medium `88.50`; direct Max `66.45`; direct Max-minus-Medium `-22.05`. Prior VALL Medium `56.75`; prior VALL Max `61.75`. Descriptive direct-minus-VALL changes: Medium `+31.75`, Max `+4.70`.
+- Mechanism evidence: Medium avoided the central FCRA error without VALL. Max repeated the error without VALL, so the one-cell result points to a model/branch-selection issue for Max, not a VALL-only cause. Medium still omitted timing and independent-branch details.
+- Decision: do not promote or generalize from this one question. If needed, repeat the smallest contrast on another counteroffer neighbor.
+- Evidence: `experiments/w1c-counteroffer-n4-direct-luna-baseline-v1/`.
+
+### 2026-08-24 — Mandatory counterargument exhaustion worsens N4 at both Luna efforts
+
+- Status: `complete one-question mechanism probe; treatment parked`
+- Authorization: run Luna Medium and Max in parallel on the same N4 question with an adaptive plan/work control and the same loop plus mandatory counterargument exhaustion, using 6–20 iterations and a blind Sol Medium reviewer.
+- Integrity: all four cells completed normally at iteration 6. Twenty-four candidate calls and one four-way judge call completed on attempt 1. No VALL or private evaluator material entered candidate context.
+- Absolute result: Medium adaptive `87.65`; Medium counterargument `82.25`; Max adaptive `72.20`; Max counterargument `65.95`.
+- Matched result: counterargument-minus-adaptive was `-5.40` at Medium and `-6.25` at Max. Sol preferred adaptive in both neutral pairs.
+- Mechanism: the treatment did find the strongest correct objection. Medium converted it into unsupported uncertainty and a funding hold. Max marked it defeated using comparative cost and made the wrong FCRA notice and hold conclusion more definite. This is an application/adjudication failure, not missing input, missing planning, or failure to generate counterarguments.
+- Decision: park the mandatory exhaustion rule. Do not force more iterations or repeat it unchanged. A later authorized probe may test exact-authority adjudication of each action-changing counterargument.
+- Evidence: `experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-v1/`.
+
+### 2026-08-24 — Freeze the next retrieval question as a chunking-only design
+
+- Status: `design complete; implementation and run not authorized`
+- Context: the SQLite known-law arm led the prior probe at only `0.283333`
+  primary recall. Three qrel evaluations cross current 1,800-character chunk
+  boundaries, but most misses have no overlap. The user requested the smallest
+  diagnostic that changes only chunking.
+- Decision: compare three modes over the exact prior S1 supplied law subsets:
+  current 1,800-character chunks, law-neutral legal paragraph chunks, and
+  law-neutral legal subparagraph chunks. Hold query construction, SQLite FTS5
+  BM25, sources, routes, qrels, result count, and 8,000-character budget fixed.
+- Integrity rule: preserve the completed `sqlite-law-retrieval` plugin. A new
+  disabled experiment plugin must reproduce the prior S1 candidates in its
+  current mode before treatment cells can run. Freeze legal marker grammar
+  before qrel access and prove every mode is a lossless source partition.
+- Decision rule: keep a structured chunker for answer-quality testing only if
+  it gains at least `0.10` mean recall, improves at least three of four
+  questions, loses none, and recovers non-split authority. A clean split-only
+  gain makes chunking secondary. Every other valid result stops chunking work
+  and moves the next test to query construction or reranking.
+- Boundary: this decision authorizes only the experiment scaffold. Plugin
+  implementation, freeze, execution, promotion, and answer replay require
+  separate authorization.
+- Evidence: `experiments/sqlite-legal-chunking-v1/test-protocol-v1.md`.
+
+### 2026-08-24 — Structured legal chunking does not advance
+
+- Status: `complete deterministic mechanism probe; treatments rejected`
+- Integrity: four exact questions, prior S1 supplied law subsets, 47 unchanged
+  qrels, three chunk modes, and 12 scored result sets. All 120 candidates have
+  exact provenance. Four control-parity probes match the prior S1 candidates.
+  There were zero model calls, network calls, retries, replacements, or
+  exclusions.
+- Validation note: the frozen post-run checker expected 42 host events. The
+  real complete trace has 36: 12 starts, 12 operations, and 12 successful
+  finishes. A separate reconciliation verifies all cells and candidates. The
+  frozen runner and outputs remain unchanged.
+- Result: current 1,800-character chunks lead mean primary recall at
+  `0.283333`. Legal paragraphs score `0.261111`; legal subparagraphs score
+  `0.138889`. P1 gains five qrels and loses five. S1 gains two and loses seven.
+- Named diagnostic: none of the three split qrel evaluations has any returned
+  overlap in either treatment. P1 improves FCRA-AN-01 by `+0.444445`, but
+  loses denial by `-0.133333` and RB-02 by `-0.400000`. S1 improves no matter.
+- Decision: apply the frozen `no useful chunking improvement` outcome. Do not
+  test answer quality, promote either chunker, or continue chunking work. The
+  next retrieval probe should hold C0 and all inputs fixed and change either
+  query construction or one bounded reranker, not both.
+- Evidence: `experiments/sqlite-legal-chunking-v1/results-v1.md`.
+
+### 2026-08-24 — SQLite BM25 rank depth is mixed, not query-absence limited
+
+- Status: `complete deterministic diagnostic; no next mechanism authorized`
+- Integrity: four complete unchanged C0 rankings froze before qrel analysis.
+  Their first ten candidates match stored C0 exactly on source ID, offsets,
+  exact text, text hash, and order. All 444 candidates have valid provenance.
+  There were zero model or network calls and no retrieval retries.
+- Result: 30 of 47 qrel evaluations miss at rank 10. Fourteen (`46.6667%`)
+  reach 80% coverage by rank 50 across all four questions. Sixteen
+  (`53.3333%`) first reach 80% after rank 50. Every qrel reaches 80% at full
+  depth; none is absent or permanently partial.
+- Named split result: Regulation V score content reaches 80% at rank 40. The
+  two Regulation B adverse-content evaluations reach it at ranks 108 and 56.
+- Decision: apply the frozen `mixed` outcome. The reranking gate required at
+  least 50% of misses recoverable by 50 and narrowly fails. The query-
+  construction gate fails because absent-plus-partial misses are zero. Do not
+  change queries based on this result. A separately authorized bounded
+  reranker test must define candidate depth and test deeper misses explicitly.
+- Execution note: the scaffold placeholder blocked the first analyzer command
+  before qrel computation. It was preserved under a new name. The unchanged
+  frozen analyzer then completed once; rankings and metrics did not change.
+- Evidence: `experiments/sqlite-bm25-rank-depth-v1/results-v1.md`.
+
+### 2026-08-24 — Preserve reranker-semantic-hybrid V1 as failed setup
+
+- Status: `failed setup; no retrieval comparison result`
+- Authorization: run one combined C0, cross-encoder, semantic, and reciprocal-
+  rank-fusion experiment over the frozen 444-chunk pool.
+- Preserved work: the cross-encoder lane completed four candidate-only cells.
+  The semantic lane failed before model construction or scoring because
+  FastEmbed did not use its present snapshot under strict offline mode.
+- Corrections: ordinary cache preparation passed a connected probe but not the
+  frozen offline path. An ignored cache-layout symlink also failed with the
+  same loader error. No semantic, hybrid, merged, qrel-analysis, or mechanism
+  result exists.
+- Decision: do not interpret or pool the partial reranker output. A V2 requires
+  user direction, an explicit `local_files_only=True` constructor argument,
+  an exact offline runner preflight, and fresh execution of both scoring lanes.
+- Evidence: `experiments/sqlite-reranker-semantic-hybrid-v1/run-log-v1.md`.
+
+### 2026-08-25 — BM25 beats the tested reranker, semantic scorer, and hybrid
+
+- Status: `complete 16-cell retrieval probe; no treatment advances`
+- Authorization: after preserving V1 as failed setup, the user authorized V2
+  with explicit offline semantic loading and fresh execution of both scoring
+  lanes.
+- Integrity: the exact V2 semantic runner passed offline before freeze. Fresh
+  cross-encoder and semantic lanes ran concurrently over the same 444 exact
+  chunks. V1 output was not reused. All 16 cells, 160 top-ten candidates, and
+  188 qrel-cell evaluations completed with exact provenance. No model API or
+  paid call occurred.
+- Absolute result within 8,000 characters: BM25 `0.283333`; reciprocal-rank
+  hybrid `0.211111`; semantic `0.125000`; cross-encoder `0.080556`.
+- Consistency: cross-encoder lost all four questions. Semantic improved only
+  FCRA-AN-01 and lost three questions. Hybrid tied two, improved FCRA-AN-01,
+  and lost RB-02 by `0.400000`.
+- Item result: cross-encoder gained 1 qrel and lost 8; semantic gained 5 and
+  lost 10; hybrid gained 4 and lost 5. No treatment recovered any named split
+  evaluation.
+- Decision: keep BM25 as the observed leader. Reject advancement of these
+  exact general scorers and equal-weight fusion. Do not run answer quality or
+  promote either plugin. Diagnose why BM25-positive legal units receive poor
+  treatment scores before selecting a new query or model contrast.
+- Evidence: `experiments/sqlite-reranker-semantic-hybrid-v2/results-v1.md`.
+
+### 2026-08-25 — Issue-focused queries show scorer-specific sensitivity but do not advance
+
+- Status: `complete 24-cell retrieval experiment; no Q1 treatment advances`
+- Authorization: compare exact original questions with four manually frozen,
+  public-question-only issue queries under unchanged BM25, cross-encoder, and
+  semantic scorers. No hybrid, source, chunk, route, pool, model, app, plugin,
+  network, legal-answer, or judge change was allowed.
+- Integrity: all Q1 strings passed and froze before evaluator access. B1, R1,
+  and S1 ran concurrently. Stored controls, source and candidate provenance,
+  BM25 Q0 parity, R0 score and order parity, local offline caches, all 24 cells,
+  and all 282 qrel-cell evaluations passed.
+- Result within 8,000 characters: B0 `0.283333`, R1 `0.238889`, B1 `0.166666`,
+  S1 `0.141667`, S0 `0.125000`, and R0 `0.080556`.
+- Contrast: Q1 hurts BM25 by `0.116667`. It improves the cross-encoder by
+  `0.158333` across three questions with no lower primary question score, but
+  loses the material FCRA score-fields and general risk-based-pricing-rule
+  units. Semantic improves only `0.016667` and loses the material
+  specific-terms-exception unit.
+- Named split result: none of the three units reaches 80% coverage. Only
+  scorer-specific partial coverage improves.
+- Decision: apply the frozen scorer-specific-sensitivity outcome. R1 passes its
+  numeric gate but fails the manual no-material-loss gate. Keep original-query
+  BM25 as the observed leader. Do not create a shared query module, advance
+  these learned scorers, or infer that an automatic query generator will work.
+- Evidence: `experiments/sqlite-issue-focused-query-v1/results-v1.md`.
+
+### 2026-08-25 — Adaptive multi-query retrieval leads but fails the loss gate
+
+- Status: `complete four-question mechanism probe; treatment does not advance`
+- Authorization: run one bounded `chatgpt / gpt-5.6-luna / medium` adaptive
+  retrieval session per frozen question against the exact original-query BM25
+  control. The known-law subset, 1,800-character chunks, BM25 behavior, qrels,
+  and 8,000-character packet budget stayed fixed.
+- Integrity: 4/4 valid packets completed on attempt 1 with 15 logged calls, 25
+  searches, 12 read requests, and four submissions. Every selected span passed
+  exact source, offset, text, and hash checks. No answer, judge, network,
+  semantic, reranker, hybrid, graph, fallback, or retry call occurred.
+- Result: adaptive mean recall `0.583333` versus BM25 `0.283333`, a
+  `+0.300000` change. All four questions improved. Precision increased from
+  `0.199500` to `0.397423`. Adaptive retrieval is the absolute leader.
+- Transition result: 16 gains, 8 preserved units, 21 persistent misses, and 2
+  losses. One of three named split units was recovered. Fifteen treatment
+  misses had full intermediate coverage and were omitted from the final packet.
+- Manual gate: `W1C-COUNTEROFFER:RBP-COVERAGE` was an exact-qrel loss but its
+  applicability rule remained in the packet through 12 C.F.R. § 1022.72(a).
+  `RB-02:RB-STAGED-SYSTEM` was a material loss: Luna fully retrieved it and
+  omitted it. The no-material-loss gate therefore failed.
+- Decision: do not run the repeated replication unchanged. If authorized, the
+  next discriminating probe should change only final packet selection over the
+  stored intermediate pool. Do not add a graph, router, new scorer, or larger
+  architecture from this result.
+- Evidence: `experiments/sqlite-adaptive-multi-query-v1/results-v1.md`.
+### 2026-08-24 — Park Oracle V-ALL plus Luna Medium adaptive loop on W1C N4
+
+- Authorization: run the exact Oracle V-ALL packet with Luna Medium in the same adaptive loop and compare it with the prior result.
+- Frozen contrast: one fresh 6–20 iteration treatment versus the stored official-only Luna Medium adaptive final, blind-paired under Sol Medium.
+- Absolute paired result: control 92.80; Oracle V-ALL adaptive 72.50. Treatment-minus-control is -20.30.
+- Legal result: the treatment wrongly treated the exact requested approval as FCRA adverse action under 15 U.S.C. § 1681a(k)(1)(B)(iv), required a section 615(a) notice, and recommended an unnecessary consummation hold. G02 was breached; I03 and I06 were incorrect.
+- Mechanism finding: the loop generated the correct exact-match counterargument but incorrectly defeated it at iteration 3. Six iterations refined the wrong premise instead of correcting it.
+- Decision: park this exact Oracle V-ALL-plus-adaptive N4 configuration. Do not infer cross-question performance from this single sample.
+### 2026-08-24 — Oracle V-ALL makes Luna Max adaptive more definite, not more correct
+
+- Authorization: run the exact Oracle V-ALL packet with Luna Max in the same 6–20 iteration adaptive loop and diagnose the repeated counterargument failure.
+- Paired result: official-only Max adaptive 71.40; Oracle V-ALL Max adaptive 65.00. Treatment-minus-control is -6.40.
+- Trace: Max selected § 1681a(k)(1)(B)(iv) and generated the exact-grant objection in iteration 1. It marked the objection defeated in iteration 2 and transferred the wrong result through iteration 6.
+- Diagnosis: primary legal application/adjudication failure. Broad missing-information theory is contradicted. A narrower missing distinction remains plausible because the V-ALL teaching aid gives a changed-terms counteroffer example but not an explicit FCRA negative contrast for an exact consumer-selected grant.
+- Decision: park generic V-ALL-plus-adaptive Max on N4. If tested further, change the adjudication content at the exact point of failure; do not add generic iterations or more undirected context.
+
+### 2026-08-24 — Do not promote one Terra ReAct loop across the hard-question set
+
+- Authorization: run three preserved hard questions in parallel with Terra
+  Medium and High under adaptive and mandatory-counterargument loops.
+- Results: N5 Medium adaptive led at `89.80`; N3 High counterargument led at
+  `87.15`; FC18-N2 Medium counterargument led at `93.90`.
+- Interaction: counterargument improved High on both W1C questions but harmed
+  Medium on both. It repaired the FC18-N2 critical reversal at Medium only.
+- Decision: no common loop or effort configuration is supported for promotion.
+  Preserve the results as question-specific evidence. Keep FC18-N2 labeled
+  `experimental_coverage_only` and diagnostic.
+
+### 2026-08-25 — Material-conclusion change control is useful but incomplete
+
+- Authorization: add the proposed reversal and final-alignment rule and rerun
+  all 12 affected Terra cells.
+- Result: W1C mean aggregate improved `+6.138`; guard breaches fell from 6 to
+  4 and material errors from 11 to 6 across the full set. FC18-N2 High adaptive
+  repaired its critical error, while two initially wrong stable cells did not.
+- Cost: candidate calls increased from 82 to 98. Exact-text comparison caused
+  several non-substantive reversal records and extended cycles.
+- Decision: do not promote the exact mechanism unchanged. Preserve final
+  alignment, but a next version needs material-result comparison and an
+  authority-grounded initial-adjudication check.
+# 2026-08-25 — Do not promote the same-model free-form iterative JIT critic
+
+- A 24-cell four-question screen compared one-pass JIT with a persistent
+  plan/map/answer loop for Luna Medium, Terra Medium, and Terra High.
+- Luna Medium one-pass led absolute mean quality at 88.362. The loop had six
+  wins and six losses. No model had a reliable positive mean loop effect.
+- Terra Medium proved the useful mechanism by correcting W1 from 62.95 to
+  96.20. The same configuration proved the safety failure when a source-citing
+  but legally wrong verifier reversed a correct FC18-N2 conclusion and lowered
+  it from 96.00 to 70.00.
+- Decision: park the current free-form critic-to-rewrite loop and do not select
+  Terra High as orchestrator. Preserve the persistent state seam. A future
+  authorized probe must make a material objection evidence-first, fork both
+  positions, adjudicate explicitly, and preserve rollback before rewriting.
+- Evidence: `experiments/iterative-jit-full-loop-model-effort-v1/results-v1.md`.
+# 2026-08-25 — Stop same-model adjudication for material legal reversals
+
+- A four-matter Terra Medium experiment shared exact starting states and one
+  evidence-first objection packet between direct revision and a two-advocate,
+  adjudicated, rollback-capable gate.
+- Shared start led at 95.188. Gated scored 88.500 and direct scored 88.312.
+- The only admitted objection was the known wrong FC18-N2 direct-collection
+  argument. The current advocate conceded, the objection advocate agreed, and
+  the adjudicator accepted it. Both revisions breached `FC18-N2-G2`.
+- Decision: exact quotes and more same-model calls do not provide objective
+  legal verification. Stop this mechanism. Preserve material disputed branches
+  and require explicit counsel direction before overwrite. A cross-model
+  adjudicator remains a distinct, unapproved experiment, not a default.
+- Evidence:
+  `experiments/terra-evidence-first-disputed-branch-gate-v1/results-v1.md`.
+# 2026-08-25 — Use visible ambiguity only as a bounded safety fallback
+
+- A deterministic grader probe preserved the exact recommendation and appended
+  both FC18-N2 readings, unresolved status, and a no-collection interim action.
+- Sol scored the fork at 90.25 versus 94.85 for the clean shared answer and
+  about 66 for both wrong resolutions. Every fork item stayed correct, every
+  guard passed, and no material legal error or omission was found.
+- The grader penalized unnecessary ambiguity and repetition, mainly in
+  communication. It distinguished mentioning the alternative from adopting it.
+- Decision: when automation cannot resolve a material branch, a visible fork
+  with conservative interim action is safer than autonomous revision. It is
+  not better than a correct clean answer. Keep the counsel flag short and
+  separate. Do not add same-model adjudication.
+- Evidence: `experiments/fork-ambiguity-grader-response-v1/results-v1.md`.
+
+# 2026-08-25 — Stop free-form adaptive packet selection
+
+- A private exact feasibility gate used 160 qrel-blind units built only from
+  stored B0 packets, adaptive BM25 results, and accepted reads. Adequate
+  8,000-character packets exist for all four questions. RB-02 can cover all
+  five qrels, including staged-system authority, in 6,272 characters.
+- Four selection-only Luna Medium calls produced four valid packets on attempt
+  1. No retrieval, answer, judge, fallback, or retry call occurred.
+- Absolute mean recall was A1 `0.583333`, S1 `0.497222`, and B0 `0.283333`.
+  S1 repaired `RB-02:RB-STAGED-SYSTEM` but lost complete RB-02 notice content
+  and caused a `-0.400000` W1C-DENIAL recall change versus A1.
+- Manual review found material losses against both B0 and A1. Exact metric and
+  transition recomputation found no evaluation error.
+- Decision: A1 remains the observed leader. S1 does not advance. The budget
+  cause is contradicted; model packet selection and final coverage checking is
+  the supported cause. Stop this free-form selection method. Any later
+  issue-to-unit ledger test requires a new protocol and authorization. Do not
+  add a graph, router, semantic model, reranker, or larger architecture.
+- Preserved deviation: initial orientation viewed only the qrel JSON container
+  keys and four counts before the selectable-unit output existed. No qrel IDs,
+  labels, sources, offsets, text, or hashes were viewed, and deterministic
+  builder-isolation tests passed.
+- Evidence: `experiments/sqlite-adaptive-packet-selection-v1/results-v1.md`.
+
+# 2026-08-25 — Luna gating leads its sample, but the cross-model policy remains unstable
+
+- A matched four-matter Luna Medium replication compared shared start, visible
+  fork, direct revision, and same-model gated revision under the same prompts,
+  authority, admission rule, and Sol Medium rubric used for the Terra work.
+- Gated revision led at `85.963`; direct scored `84.663`; shared scored
+  `78.350`; visible fork scored `74.413`. Direct and gated converted all three
+  shared guard breaches to passed and caused no correct-item loss.
+- Luna admitted three useful objections. It corrected the unsupported FC-18
+  rescission override and improved FC18-N2 furnishing precision. On W1 it fixed
+  report causation but missed the more basic adverse-action error.
+- The unconditional fork policy kept the old answer controlling even when the
+  objection identified a supported error. It lost all three changed matters
+  and had a large communication penalty.
+- Decision: do not promote Luna same-model gating. The matched Terra run
+  accepted a wrong objection and proves the mechanism is model-dependent. Do
+  not promote unconditional fork display either. If authorized, next test only
+  independent classification of the stored objections before any rewrite.
+- Evidence:
+  `experiments/luna-fork-ambiguity-grader-response-v1/results-v1.md`.
+
+# 2026-08-25 — Stop same-model comparative branch resolution
+
+- A two-model, four-matter experiment replaced unconditional forking with four
+  possible outcomes: current wins, alternative wins, both supportable, or
+  neither passes. It compared each model's complete shared and direct answers
+  against the same facts and authority.
+- The final valid comparator selected `alternative_wins` for all four admitted
+  objections. Across all eight cells, comparative answers were byte-identical
+  to direct revision. No genuine fork or neither-passes final was produced.
+- Shared led pooled at `88.875`. Comparative and direct tied at `86.906`.
+  Shared led Terra at `94.213`; gated led Luna at `87.475`. There was no
+  consistent leader.
+- Terra repeated the known FC18-N2 error: comparative allowed direct collection,
+  scored `65.00` versus shared `93.30`, changed a correct item to incorrect,
+  and breached G2.
+- Luna W1 attempt 1 selected `neither_passes`, but an ellipsized safe-action
+  quote failed literal validation. The full retry changed the disposition to
+  `alternative_wins` without new legal evidence. Whole-call repair can change
+  substantive decisions and is unsafe for this use.
+- Decision: stop this same-model prompt. Do not add more same-model debate or
+  integrate it. A future authorized probe must use a visibly independent
+  classifier and field-local quote repair that preserves the first legal
+  classification.
+- Evidence:
+  `experiments/comparative-branch-resolution-terra-luna-v1/results-v1.md`.
+
+# 2026-08-25 — Judge-directed cross-examination probe authorized
+
+- The user expressly reopened the stopped same-model debate direction for one
+  bounded comparison experiment. This does not supersede the prior failure or
+  authorize product integration.
+- The new treatment uses a harsh same-lane judge, two independently prompted
+  advocates, two rounds of targeted questions, an issue ledger, and a final
+  judge-only disposition. Agreement is evidence, not a decision rule.
+- The experiment reuses the exact five frozen arms from the prior Terra/Luna
+  comparison and adds only the new loop as a sixth arm.
+- A structurally usable final legal decision freezes before evidence repair.
+  Any invalid exact quote or fact reference receives field-local repair only;
+  no repair may reopen the disposition or selected answer.
+- Sol Medium will score the 48 frozen answers in eight blind six-way judgments.
+  No application, plugin, shared prompt, prior artifact, commit, push, or
+  deployment change is authorized.
+
+# 2026-08-25 — Stop same-model judge-directed cross-examination
+
+- The six-arm Terra/Luna probe completed with 48 frozen answers and eight blind
+  Sol Medium judgments. Cross-examination finished last at `81.925`, versus
+  shared `88.425` and gated `88.406`.
+- Cross-examination caused no critical guard breach, but it lost coverage,
+  usefulness, and source support. It was `-9.375` against the best stored answer
+  per cell and never beat that control.
+- Terra FC18-N2 shows the central failure. The harsh judge led both advocates
+  to concede an unsupported direct-collection ambiguity. Their convergence was
+  wrong under the evaluator package. The fallback scored `72.55` versus
+  `96.15` for shared.
+- Luna W1 shows a separate synthesis failure. `Neither passes` was a useful
+  classification, but the same judge's replacement answer scored `41.75` and
+  introduced an unsupported consummation hold.
+- One field-local quote repair preserved the first locked legal decision. Keep
+  this delivery method as a useful narrow result.
+- Decision: stop the exact same-model loop and do not add a third round or
+  integrate it. Consensus is not objective verification. Any later independent
+  classifier probe must separate branch selection from answer generation and
+  must not auto-synthesize a new answer.
+- Evidence:
+  `experiments/judge-directed-cross-examination-terra-luna-v1/results-v1.md`.
+
+# 2026-08-25 — Sol Light neutral cross-examination probe authorized
+
+- The user authorized a bounded Sol Light test and proposed removing leading
+  questions from full cross-examination.
+- The test will separate four effects: raw Sol capability, Sol objection-aware
+  revision, Sol final-only classification of stored debates, and a full Sol
+  cross-examination with code-generated identical questions for both sides.
+- The full loop may select exact complete answers. It may not draft a new
+  replacement answer. A genuine fork or neither result uses the safer complete
+  answer plus a short counsel flag.
+- Existing six-arm answers, questions, authority, evaluator packages, and Sol
+  Medium judge remain frozen controls. No application or prior artifact change
+  is authorized.
+
+# 2026-08-25 — Stop Sol Light neutral cross-examination
+
+- Raw Sol Light led the ten-arm comparison at `93.038` and beat stored shared
+  answers by `6.400` points on average, with three wins and one loss. Model
+  capability is a material effect, but raw Sol is not a consistent leader.
+- The full neutral loop scored `89.400`. It never beat direct Sol revision:
+  zero wins, two ties, and two losses. It caused one new guard breach.
+- All four loops passed the code-enforced neutrality rules. Terra FC18-N2
+  nevertheless fell from raw `92.30` to neutral `71.80`, selected the wrong
+  direct-collection branch, and breached G2. Leading questions are therefore
+  contradicted as the primary cause of the prior failure.
+- The final-only Sol classifier selected the stored alternative in all four
+  cells and repeated the Terra error. A stronger model did not reliably undo
+  an anchored debate transcript.
+- Decision: do not promote or repeat either mechanism unchanged. Preserve raw
+  Sol as the observed model leader only. A later authorized probe should
+  classify the exact disputed claim independently before any answer revision.
+- Evidence:
+  `experiments/sol-light-neutral-cross-examination-v1/results-v1.md`.
+
+# 2026-08-25 — Cross-model claim adjudication probe authorized
+
+- The user authorized two independent candidate-side adjudicators over the
+  four frozen Sol raw/direct pairs: DeepSeek V4 Flash through the official
+  DeepSeek provider and Kimi K3 through NeuralWatt.
+- Sol Medium remains the isolated blind final evaluator. The adjudicators may
+  not see the evaluator package, prior debate, prior scores, model identities,
+  or each other's output.
+- Each adjudicator classifies only the exact disputed objection against frozen
+  authority and selects one exact complete answer. It cannot draft a replacement
+  answer. Agreement is evidence, not a consensus or voting rule.
+- The run is a bounded mechanism probe. It does not authorize application
+  integration or replacement of the Sol evaluator.
+
+# 2026-08-25 — Cross-model adjudication Version 1 failed setup
+
+- The first DeepSeek provider probe returned HTTP 400 before model content.
+  The generic AltBench raw-output bridge sent server-side `json_schema`, while
+  the established direct DeepSeek runner uses `json_object` plus prompted
+  schema. Zero legal adjudications and zero Kimi calls ran.
+- Preserve Version 1 as a failed setup. Version 2 keeps all legal and model
+  factors fixed and changes only structured-output transport. Do not pool the
+  failed probe with Version 2 results.
+
+# 2026-08-25 — Cross-model adjudication does not advance; audit FC18-N2 oracle
+
+- Version 2 completed two provider probes and eight legal calls on attempt 1.
+  DeepSeek V4 Flash and Kimi K3 independently selected direct in all four
+  cells. Both configurations therefore equal always-direct at `91.563`.
+- Each model selected the frozen preferred answer in three of four cells. Both
+  failed Terra FC18-N2, changed a correct item to incorrect, and breached G2.
+  They agreed on every classification and selection, so model-family diversity
+  did not create a different legal decision pattern.
+- The Terra failure also exposes a material evaluator concern. Both models
+  read section 1681m(f)(2) as applying the sale, transfer, and placement acts
+  listed in (f)(1), not adding an express direct-owner collection ban. The
+  generated near-neighbor evaluator key requires the opposite interpretation.
+  The official statutory text does not expressly resolve that added step.
+- Decision: neither selector advances under the frozen Sol evaluator. Do not
+  add more adjudicator models, majority voting, or consensus. Independently
+  review the FC18-N2 legal oracle before another harness experiment or before
+  treating this cell as decisive model-failure evidence.
+- Evidence:
+  `experiments/cross-model-claim-adjudication-v1/results-v2.md`.
+
+# 2026-08-25 — Lawyer review confirms FC18-N2 oracle; state-transition prompt does not advance
+
+- Lawyer review supplied by the user confirms that the parties may complete
+  the required repurchase under 15 U.S.C. section 1681m(f)(3)(A), but the
+  original creditor may not begin collection under section 1681m(f)(2).
+  Treat FC18-N2-04 and G2 as correct. The prior evaluator concern is closed.
+- A one-factor replay added a chronological actor-state reapplication rule to
+  the exact four-cell DeepSeek/Kimi adjudication protocol. All questions,
+  facts, authority, objections, answer pairs, labels, schema, models, effort,
+  and frozen Sol profiles remained unchanged.
+- Both providers complied with the new process. They reconstructed the state
+  after notice, the permitted repurchase, and the original creditor's return
+  as notified owner proposing collection. Both then still read subsection
+  (f)(2) as applying only the listed acts in (f)(1), selected direct in all
+  four cells, scored `91.563`, and breached Terra G2.
+- Decision: the exact state-transition prompt does not advance. Failure to
+  reconstruct the changed actor state is contradicted as the sole cause. The
+  remaining observed failure is legal application after a correct state map.
+  Do not add more timeline wording or another debate round. Any later test
+  must isolate operative-sentence legal effect and include a negative control.
+- Evidence:
+  `experiments/state-transition-reapplication-adjudication-v1/results-v1.md`.
+
+# 2026-08-25 — Fresh-state replacement does not advance
+
+- The user authorized a true clean-context restart after the ownership change,
+  paired with a closed-text negative control. Luna Medium, Terra Medium,
+  DeepSeek V4 Flash/max, and Kimi K3/default each answered full-history and
+  fresh-state versions of both families.
+- All 16 calls produced usable first-attempt answers. No prior answer,
+  objection, debate, score, private oracle, or judge output entered candidate
+  context. No model judge ran.
+- The restart repaired zero full-history FC18 errors. Luna and Kimi prohibited
+  collection in both contexts. DeepSeek permitted collection in both. Terra
+  prohibited collection with full history but permitted it after history was
+  removed. All eight logic-control decisions remained correct.
+- Decision: park the exact fresh-state replacement. The run contradicts actor
+  conflation as the main cause in this probe. Removing history can also remove
+  useful cues. A later authorized loop may use the clean view as an independent
+  challenge, but must preserve the full-history view and reconcile conflicts
+  against the exact effect of section 1681m(f)(2).
+- Evidence:
+  `experiments/fresh-state-restart-factorial-v1/results-v1.md`.
+
+# 2026-08-25 — Same-model two-view reconciliation does not advance
+
+- The user authorized the proposed holistic loop: preserve each model's
+  frozen full-history and clean current-state answers, then add a same-model
+  authority-first reconciliation pass with a fork only for genuine unresolved
+  ambiguity. Four models each reconciled FC18 and a closed-text logic control.
+- All eight calls returned usable first-attempt output. No new first-view or
+  judge calls ran. Candidate context excluded the private oracle, lawyer
+  conclusion, prior scores, and reviews.
+- Reconciliation scored 6/8 categorical decisions versus 7/8 for the frozen
+  full-history baseline. Luna and Kimi preserved correct FC18 conclusions.
+  Terra detected the conflict but selected permitted collection, changing its
+  correct full-history result to wrong. DeepSeek repeated permitted collection
+  from two agreeing wrong views. All four logic controls remained correct.
+- Both failing models selected and quoted subsection (f)(2) but assigned it
+  the wrong legal effect. The error is legal application after source
+  selection and actor identification. Position bias remains unknown because
+  Terra was the only categorical conflict and its wrong view was View A.
+- Decision: park the exact same-model reconciliation prompt. Do not add more
+  same-model reflection for this issue. A later authorized diagnostic may swap
+  Terra's labels; a correction treatment needs independent legal information
+  or another model family.
+- Evidence:
+  `experiments/two-view-authority-reconciliation-v1/results-v1.md`.
+# 2026-08-25 — Stop selector-model escalation for free-form packet selection
+
+- A matched four-question capability diagnostic reused the exact Luna-visible
+  prompt, resolved messages, B0/A1 packets, 160 units, schema, qrels, 80% rule,
+  8,000-character budget, and feasibility result. Only selector model and
+  effort changed to `chatgpt / gpt-5.6-sol / high`.
+- All four H1 packets were valid on attempt 1. H1 scored `0.491667`, below L1
+  `0.497222` and A1 `0.583333`. It missed `RB-02:RB-STAGED-SYSTEM` at
+  `0.084291` and caused eight unique material comparator losses.
+- Decision: greater selector capability alone does not fix the free-form
+  method. Retain A1 as the observed leader and stop selector-model escalation.
+  A future authorized selection test should expose a neutral issue-to-unit
+  ledger. Do not repeat unchanged or try another stronger selector model.
+- Evidence:
+  `experiments/sqlite-adaptive-packet-selection-sol-high-v1/results-v1.md`.
+
+# 2026-08-26 — Park the Wave 1C free-text audit-addendum hook
+
+- The user authorized a deterministic hook probe over the three frozen Wave
+  1C matters and the Luna Medium and Gemini Medium lanes.
+- The hook made no candidate-model call. It preserved each exact final answer
+  and appended its exact candidate-visible audit ledger unless the audit
+  expressly passed. Six balanced blind Sol Medium paired judgments completed
+  on attempt 1.
+- Control led `92.417` to `86.575`. The hook had zero wins, five losses, and
+  one byte-identical tie. It repaired no required item, changed two correct
+  items to partial, and preserved all 24 guards. Mean answer length increased
+  by `49.5%`.
+- Root cause: each ledger audited the pre-revision integrated answer. The final
+  revision had already repaired many findings. Appending the stale ledger to
+  that later final created contradictory content and release instructions.
+- Decision: do not integrate or repeat this free-text append hook. Preserve
+  the broader mechanical-hook direction. A later authorized probe must use
+  versioned final-state atomic field IDs with current user-facing text; code
+  may preserve those records but may not generate or decide legal content.
+- Evidence:
+  `experiments/fcra-wave-1c-audit-addendum-hook-v1/results-v1.md`.
+### 2026-09-01 — Park the exact W1C Luna selector after a 2/3 result
+
+- Authorization: reuse old Wave 1C failure artifacts and run only the final
+  Luna Medium lawyer-choice step on two or three hard questions.
+- Design: three original combined-law matters from
+  `fcra-wave-1c-independent-law-verifier-v1`; exact stored control and
+  Statement A answers; complete clean official authority; new neutral labels;
+  one `chatgpt / gpt-5.6-luna / medium` selector per pair; no rewriting and no
+  new judge.
+- Integrity: all three calls completed on attempt 1. No retry, replacement,
+  missing cell, source change, prior-answer change, or protocol deviation.
+- Result: correct selection on counteroffer and account, wrong selection on
+  denial. Target accuracy was `2/3`. The selected exact-hash profile was
+  `90.183`, versus `92.350` for the per-cell target.
+- Finding: the denial selector missed a reopened fixed causation fact and an
+  added release hold. It selected Candidate B in all three cells, making
+  position preference plausible but not verified.
+- Decision: the exact selector fails its `3/3` gate and does not advance. Do
+  not add debate, synthesis, or more agents. A later exact label-swap replay
+  would be the smallest discriminating test and requires new authorization.
+- Evidence: `experiments/w1c-luna-selector-only-replay-v1/`.
+
+### 2026-09-01 — Exact W1C Luna label swap supports content following
+
+- Authorization: run the proposed three-call label swap over the same frozen
+  W1C selector cells.
+- Design: exchange only Candidate A and Candidate B assignments. Preserve the
+  exact questions, facts, authority, answer bytes, prompt, schema, model,
+  effort, target arms, and prior score mapping.
+- Integrity: all three Luna Medium calls completed on attempt 1. No judge,
+  retry, replacement, missing cell, or deviation occurred.
+- Result: counteroffer and account retained the same answer hash after moving
+  from B to A. Denial stayed at B but changed from Statement A to the preferred
+  control. Version 2 matched all three frozen preferred answers.
+- Decision: the content-following screen passes at `2/3`; the general
+  Candidate B position-bias screen fails. The denial cell remains mixed and
+  would need repeated runs in both orders to separate legal re-evaluation from
+  a local position effect. Do not infer stability or new-question transfer.
+- Evidence: `experiments/w1c-luna-selector-only-replay-v1/results-v2.md`.
+
+### 2026-09-01 — Short Partner prompt reproduces all three W1C choices
+
+- Authorization: rerun the exact version 2 label-swapped pairs with only the
+  user's supplied Partner sentence as the reviewer instruction.
+- Integrity: the questions, facts, authority, answer bytes, labels, schema,
+  provider, model, effort, and targets remained fixed. All three Luna Medium
+  calls completed on attempt 1. No judge call ran.
+- Result: the short prompt matched all three frozen preferred answers and all
+  three version 2 answer hashes.
+- Review finding: the denial reason included an unsupported September 1 date
+  claim, but its fixed-causation and release-delay grounds independently
+  support the selected control.
+- Decision: the short instruction passes this bounded three-cell probe. Do not
+  claim new-question transfer, repeated-sample stability, or lawyer readiness.
+- Evidence: `experiments/w1c-luna-selector-only-replay-v1/results-v3.md`.
+
+### 2026-09-01 — Short Partner prompt is mixed on larger failure corpus
+
+- Authorization: include the larger source-adjudicated corpus.
+- Design: seven deduplicated two-answer failures across six issue identities,
+  with clean authority and exact stored answers. Luna Medium received only the
+  short Partner instruction. No judge call ran.
+- Result: `4/7` frozen target matches; all calls succeeded on attempt 1.
+- Review: two misses reveal credible defects in older targets. The calibration
+  counteroffer target misstates the Regulation B clock, and the exact-terms
+  target adds a report-access timing fact absent from the question. FC-18 is
+  the remaining clean disagreement. The lawyer-confirmed FC18-N2 result passed.
+- Decision: the frozen `6/7` screen fails. Do not call the raw result general
+  legal accuracy. Repair or lawyer-review defective targets before reuse.
+- Evidence:
+  `experiments/source-adjudicated-pair-failures-partner-selector-v1/results-v1.md`.
+
+### 2026-09-01 — FC-18 oracle text repairs the Partner selection
+
+- Authorization: rerun only the FC-18 miss with the prompt, broader underlying
+  law, and frozen exact question-specific oracle statutory excerpts.
+- Result: Luna selected Candidate A, the frozen preferred answer, on attempt 1.
+  It correctly read section 1681m(f) as applying after notice without making
+  transfer and collection limits depend on the block remaining effective.
+- Decision: focused exact law repaired this repeated cell. Do not infer broad
+  stability or new-question transfer from one pair.
+- Evidence: `experiments/fc18-partner-selector-oracle-v1/results-v1.md`.
+
+### 2026-09-01 — Partner plus oracle is not consistently correct
+
+- Authorization: repeat all seven source-adjudicated failure pairs with Luna
+  Medium, the exact short Partner prompt, and the best available question-
+  specific official-law packet.
+- Result: frozen-target accuracy increased from `4/7` to `6/7`, but the five-
+  cell usable-key group remained `4/5`. Oracle text repaired clean FC-18 and
+  caused a regression on lawyer-confirmed FC18-N2.
+- Cause finding: the FC-18 packet contains both operative paragraphs. Luna
+  applied paragraph (f)(2) correctly in FC-18 but ignored its effect in the
+  repurchase fact pattern. This is inconsistent legal application, not a
+  simple missing-source failure.
+- Decision: do not promote or describe the method as always correct. Keep the
+  two defective-key cases diagnostic only. A later accuracy claim needs
+  lawyer-reviewed keys and held-out pairs.
+- Evidence:
+  `experiments/source-adjudicated-pair-failures-partner-oracle-v1/results-v1.md`.
+
+### 2026-09-01 — Whole-statute reminder does not repair FC18-N2
+
+- Authorization: retry only FC18-N2 with the exact prior oracle-treatment
+  user message and append the user's whole-statute instruction to the Partner
+  prompt.
+- Result: Luna again selected the lawyer-confirmed wrong answer. It cited
+  paragraphs (f)(1) and (f)(3) and again did not apply paragraph (f)(2).
+- Decision: stop this generic reminder. The observed problem is not cured by
+  instructing the model to read all supplied law.
+- Evidence:
+  `experiments/fc18-n2-partner-oracle-whole-statute-v1/results-v1.md`.
+
+### 2026-09-01 — Statutory path-walk does not repair FC18-N2
+
+- Authorization: replace the generic whole-statute reminder with the user's
+  statutory path-walk instruction and rerun the exact FC18-N2 oracle cell.
+- Result: Luna again selected the lawyer-confirmed wrong answer. It now
+  addressed paragraph (f)(2), but read it as extending only the acts listed in
+  (f)(1) and not as prohibiting direct collection.
+- Decision: stop this exact prompt. It changed issue engagement but not legal
+  application or answer selection.
+- Evidence:
+  `experiments/fc18-n2-partner-oracle-path-walk-v1/results-v1.md`.
+
+### 2026-09-01 — Rule-interaction diagnostic repairs repeated FC18-N2
+
+- Authorization: add the general trigger/actor/conduct/exception interaction
+  map and the stronger two-sided candidate-path diagnostic to the exact prior
+  FC18-N2 oracle-treatment message.
+- Result: Luna selected the lawyer-confirmed answer on attempt 1. It treated
+  required repurchase as a transfer exception only, applied paragraph (f)(2)
+  to later collection, and rejected the competing reading as making statutory
+  language ineffective.
+- Decision: preserve as a successful repeated-cell repair, not a promoted
+  prompt. A no-harm cell, exception-positive negative control, and held-outs
+  are required next.
+- Evidence:
+  `experiments/fc18-n2-partner-oracle-rule-interaction-v1/results-v1.md`.
+
+### 2026-09-01 — Rule-interaction diagnostic passes seven-pair screen
+
+- Authorization: extend the successful FC18-N2 rule-interaction prompt across
+  all seven prior oracle pairs.
+- Result: Luna matched `7/7` frozen targets and `5/5` usable-key cases. It
+  repaired FC18-N2 and caused no frozen-target regression from the prior
+  oracle treatment.
+- Decision: retain as a bounded candidate prompt. Do not claim always-correct
+  selection. The corpus contains two defective-key diagnostics and no new
+  held-out questions.
+- Evidence:
+  `experiments/source-adjudicated-pair-failures-rule-interaction-v1/results-v1.md`.
+
+### 2026-09-01 — Luna clean-oracle pair selector passes bounded five-matter screen
+
+- Authorization: reuse the five existing RB-01–RB-05 questions, oracle
+  packets, and Luna `clean:V` and `oracle:V` revisions for only the final
+  blinded reviewer step.
+- Integrity: five Luna Medium reviewer calls completed on attempt 1. Labels
+  were balanced 3/2. There were no new candidate calls, judge calls, retries,
+  replacements, missing cells, or deviations.
+- Result: Luna selected the frozen source-adjudicated preferred answer in 5/5
+  cells. It selected `oracle:V` in every cell and gave matter-specific legal
+  reasons, including a real remedy-choice distinction in RB-04.
+- Limitation: every frozen preference favored oracle:V. The run therefore
+  cannot distinguish legal content following from oracle anchoring or a simple
+  oracle-side heuristic. The result is reviewer-transfer evidence only.
+- Decision: bounded screen passes. Do not promote the reviewer. The next
+  discriminating test needs a pre-registered clean-superior pair or an
+  independently constructed challenger answer.
+- Evidence: `experiments/rb-clean-oracle-pair-luna-selector-v1/results-v1.md`.
+### 2026-09-01 — Five unseen FCRA packet answers selected and ranked first
+
+- Authorization: apply the Luna clean-versus-packet selection setup to five
+  questions not previously run and add an independent Sol Medium ranking.
+- Design: FC-01 through FC-05; Sol Light (`gpt-5.6-sol`, lowest supported
+  `low` effort) built five source-bounded packets from the frozen FCRA text;
+  Luna Medium generated ten fresh answers; Luna selected one answer per pair;
+  Sol Medium independently ranked both answers. Packet was Candidate A twice
+  and Candidate B three times.
+- Result: packet selected `5/5` by Luna, ranked first `5/5` by Sol, and Luna
+  and Sol agreed `5/5`. All 25 calls completed on attempt 1.
+- Measurement limit: Sol used 0–10-looking numeric profiles in FC-02–FC-05
+  despite the 0–100 schema. Ordinal winners are usable; pooled numeric score
+  ranking is invalid. The packet answer is an observed screen winner, not legal
+  truth or a stable cross-model quality leader.
+- Decision: bounded screen passes; do not promote. Use a rank-only or
+  scale-validated Sol schema and an independent lawyer-reviewed key before a
+  broader quality claim.
+- Evidence: `experiments/fc-unseen-pair-selection-sol-ranking-v1/results-v1.md`.
+
+### 2026-09-01 — Historical top-pair replay rejects the Partner selector as a general best-score chooser
+
+- Authorization: after the cross-benchmark review, replay the Luna Medium
+  Partner selector on the frozen top-two historical answers for every non-tied
+  compatible packet-tournament cell and measure its choice against the original
+  primary Sol Medium aggregate.
+- Design: 56 cells from five Regulation B packet tournaments. Each selector
+  input contained the historical question, official authority, and two neutral
+  answer labels. It excluded packet identities, old scores, evaluator controls,
+  judge reasoning, and answer paths. The historical winner was Candidate A in
+  28 cells and Candidate B in 28 cells. No new candidate answer or judge call
+  was made.
+- Result: 56/56 selector calls completed on attempt 1. Luna selected the
+  historical higher score in 36/56 (64.3%; Wilson 95% 51.2%–75.5%), below the
+  frozen 45/56 screen. Mean historical score regret was 0.492 per cell (27.55
+  total). Candidate-repeat was 16/20, but VRP replication was 4/10 and VRP
+  stability was 4/9.
+- Decision: do not promote the current Partner selector as a general
+  best-score chooser. Its legal-path objective does not reliably reproduce the
+  historical five-dimension Sol score. Do not explain this as legal truth or as
+  mere label bias. A revised selector needs public source-grounded coverage
+  criteria and a new holdout test with independent review.
+- Evidence: `experiments/luna-selector-historical-top-pair-replay-v1/results-v1.md`.
+
+### 2026-09-01 — Dimension diagnostic explains the historical selector gap
+
+- Authorization: inspect the stored five-dimension profiles for all 56 frozen
+  top-pair cells to determine which quality dimensions Luna's selector tracks.
+- Result: Luna did not track any individual historical dimension reliably. Its
+  match rate with the higher dimension score was 52.6%–57.7% after ties were
+  excluded. Material coverage was the largest loss: 0.857 points across all
+  cells and 2.40 points in the 20 lower-aggregate selections. Legal accuracy
+  also fell 1.35 points in those 20 selections; the historical winner was
+  higher on accuracy in 14 of them.
+- Decision: do not characterize this result as an intentional trade of
+  coverage for legal correctness. Luna's explanations emphasize legal duties
+  versus prudent controls, but it does not consistently recover either the
+  historical legal-accuracy or coverage leader. A future selector test must
+  make source-grounded material coverage public and measure it on held-out
+  pairs with independent review.
+- Evidence: `experiments/luna-selector-historical-top-pair-replay-v1/dimension-analysis-v1.md`.
+
+### 2026-09-01 — Luna review memo does not reliably steer Sol Medium
+
+- Authorization: run a matched judge-influence test. Sol Medium judged 20
+  prior Luna–Sol disagreement pairs and 20 balanced agreement controls once
+  without and once with Luna's exact selected label and reasoning.
+- Integrity: all 80 Sol Medium calls completed on attempt 1. The authority,
+  private required items, answer bytes, labels, and order were frozen; the
+  Luna memo was the only treatment input.
+- Result: in prior disagreement cells, Sol agreement with Luna increased from
+  7/20 to 11/20 (+4). Agreement controls increased from 10/20 to 13/20 (+3).
+  The net difference was one cell, below the frozen five-cell influence gate.
+  The memo increased Luna's accuracy and usefulness score margins more in the
+  disagreement group, but not source support.
+- Decision: do not use the Luna memo to steer Sol's final answer. It can change
+  individual outputs, but this sample cannot distinguish reliable influence
+  from normal fresh-Sol variation and does not establish legal improvement.
+- Evidence: `experiments/sol-medium-luna-memo-influence-v1/results-v1.md`.
+
+### 2026-09-01 — Gemini and Luna tie on the historical top-pair selection endpoint
+
+- Authorization: repeat the exact 56-pair Partner selector replay with Gemini
+  3.7 Flash Medium as the reviewer.
+- Result: Gemini selected the stored historical higher score in 36/56 cells,
+  the same as Luna. They made different selections in 18 cells; nine Gemini
+  gains exactly offset nine Luna gains. Gemini's selected stored-score mean was
+  95.769 versus Luna's 95.698, a non-decisive 0.071 difference.
+- Decision: neither reviewer is a historical-score-selection leader. Do not
+  use this endpoint to reject a downside-control hypothesis; it does not
+  measure a reviewed-output floor, lower-tail score, or range.
+- Evidence: `experiments/gemini-flash-selector-historical-top-pair-replay-v1/results-v1.md`.
+
+### 2026-09-01 — Gemini Partner review did not repair the FC18 exception path in a wrapper-affected diagnostic
+
+- Authorization: compare raw Gemini answers with Gemini Partner-reviewed
+  answers on FC18-N3, N4, and N5, using the existing private experimental
+  coverage controls and a blinded Sol Medium comparison.
+- Result: all three reviewed answers scored lower. On N4, raw and reviewed
+  answers both allowed direct collection after the permitted portfolio pledge,
+  breaching the same critical guard.
+- Limitation: Gemini nested JSON answer text inside the requested answer field.
+  The review call saw the wrapper. Preserve the output, but do not infer a
+  clean prompt effect. A corrected version must unwrap the usable draft before
+  review and rerun the review and judge stages.
+- Evidence: `experiments/gemini-partner-review-fc18-neighbor-ablation-v1/results-v1.md`.
+
+### 2026-09-01 — Clean-draft Gemini Partner review still does not remove the FC18 downside
+
+- Authorization: remove the nested JSON wrapper from the three preserved V1
+  Gemini legal drafts, then rerun only the Gemini Partner review and blind Sol
+  Medium paired evaluation.
+- Result: FC18-N3 improved by `+4.05` aggregate. FC18-N4 retained its critical
+  post-notice direct-collection breach and fell `0.40`. FC18-N5 fell `3.55` and
+  acquired a critical breach by treating a narrow statutory non-prohibition as
+  general legal approval. The mean aggregate change was `+0.03`; one matter
+  improved and two worsened.
+- Decision: do not promote the unchanged Gemini Partner review prompt as a
+  downside-control mechanism. It can improve some drafts but does not reliably
+  separate a transfer exception from a separate collection prohibition.
+- Limit: this is a three-question generated experimental-coverage diagnostic,
+  with one blind Sol judgment per pair. Its formal protocol and freeze record
+  were completed after the corrective calls, so it is not promotion evidence.
+- Evidence: `experiments/gemini-partner-review-fc18-neighbor-ablation-v2/results-v1.md`.
+
+### 2026-09-12 — Plan a portable legal skill module with a headless AltBench test interface
+
+- Status: `accepted direction; implementation blueprint prepared; build not started`.
+- Authorization: prepare a thorough blueprint and a one-shot Astra build
+  prompt. The user has not asked this task to execute that build or a live
+  experiment.
+- Accepted choices: start with Regulation V and the FCRA, one workflow, and
+  operator-selected skills. Keep training separate. Do not add a router.
+  Use Astra High to create cases and propose skill changes, with Sol Medium
+  and Luna Medium as the first learners.
+- Latest requirement: new tasks must run tests through the AltBench CLI
+  without opening a browser. The design uses direct package calls and saved
+  manifests, schedules, results, and resume state; no local web session is
+  required for routine tests or experiments.
+- Proposed architecture: a separately installable Python package plus a thin
+  AltBench adapter. Implement sources, corpus, traces, learning notes, skill
+  versions, evaluation/gating, and feedback/decision dependencies. Keep the
+  ordinary application default and open conversations pinned.
+- Planning defaults: bounded personal-loan notice analysis, a 60-case pilot,
+  a configurable 240-case expansion, separate learner lineages, and blinded
+  Sol Medium evaluation. These are proposed implementation/test defaults,
+  not a claim of source completeness, reviewer independence, or legal quality.
+- Boundary: the attached prompt document and background task are design
+  sources. Current user choices supersede their router, score-weight, and
+  broad infrastructure suggestions. No model, corpus, or legal review result
+  was generated. The standard experiment record remains not frozen/not run.
+- Evidence: `legal-skill-evolution.handoff-plan.md`,
+  `legal-skill-evolution.handoff-prompt.md`, and
+  `experiments/legal-skill-evolution-v1/`.
+- Next action: submit the prepared prompt to authorize the local Astra build.
+  Its fixture acceptance is headless. A live experiment needs its own frozen
+  sources, call schedule, and run authorization.
+
+### 2026-09-12 — Execute the portable legal skill local build
+
+- The submitted one-shot build prompt authorizes all six local implementation
+  steps and fixture acceptance, including packaging and optional chat integration.
+- Real model calls, corpus generation, external reviews, consequential service
+  actions, commits, pushes, and edits outside AltBench remain unauthorized.
+- Preserve the existing planning experiment as not frozen/not run. Local software
+  evidence must be clearly labeled fixtures and cannot establish legal quality.
+- Preservation baseline: `.altbench/reasoning-build-preservation/20260912/`.
+
+### 2026-09-12 — Complete the portable legal skill local build with fixture evidence
+
+- All six authorized local steps are complete. `packages/legal-reasoning/` is
+  independently buildable; `src/altbench/reasoning/` supplies the direct CLI,
+  isolated provider path, optional chat selection and offline checks.
+- The seven state areas, separate learner histories, bounded generation and
+  proposal roles, deterministic gate, explicit activation/rollback, feedback,
+  dependency flags, safe runtime export and conservative resume are implemented.
+- Final evidence: workflow `check-4a44afd66bfa47689d0f`; full suite
+  `check-94097a5dde4842b8990a`: 186 tests passed, web build passed, and a wheel
+  installed in a separate environment solved through the exported bundle without
+  AltBench or PlayMaker imports. Both CLI commands ran without an app server.
+- Manual fixture browser run `d8c4d09b01e04e268809537f1f0fd7ab` showed initial
+  Raw/Staged answers, paired follow-up with v1 pinned, and user-triggered paired
+  evaluation. The fixture server was stopped after observation.
+- Corrections preserved in check logs: the independent host first hit macOS's
+  `/var` temporary-directory symlink; resolving only our own temp root fixed it.
+  The full web build hit the existing Rosetta/ARM Node mismatch; reusing the
+  launcher's ARM npm command fixed it. A separate misplaced fixture banner then
+  caused a TypeScript error and was moved into App. No tests were weakened.
+- Runtime uses the existing PlayMaker app-server primitive with repair/fallback
+  disabled, fresh tool-free sessions, and explicit JSON output. Static audits
+  and mocked transport tests passed; actual provider behavior is `not_probed`.
+  Original text survives wrapper failures. Prompt character ceilings are not
+  hard provider token limits. Missing resource usage remains unknown.
+- Live preflight binds review receipts to source/corpus/evaluator hashes. A
+  four-call setup probe is implemented but not run. Final exposure is rechecked
+  across later plans; private results never enter further teacher payloads.
+- No legal source packet or corpus was generated/reviewed. No legal-quality
+  claim or production promotion is made. The application default Harness is
+  unchanged, and `config/reasoning-fcra.toml` remains disabled with live calls off.
+- The original legal experiment remains `not_frozen` / `not_run` with zero real
+  calls. Next: obtain separate authorization for the exact provider setup probe.
+- Evidence: `experiments/legal-skill-evolution-v1/local-build-v1.md` and JSON;
+  detailed commands and schema guidance: `packages/legal-reasoning/README.md`.

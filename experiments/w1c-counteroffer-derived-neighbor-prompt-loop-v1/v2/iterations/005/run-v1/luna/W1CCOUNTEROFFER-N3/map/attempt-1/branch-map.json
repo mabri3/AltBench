@@ -1,0 +1,136 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What is the Regulation B action-taken result?",
+      "branches": [
+        {
+          "test": "The creditor refuses the amount or terms requested, but makes a counteroffer that the applicant expressly accepts or uses.",
+          "rule": "Adverse action includes refusal to grant credit in substantially the amount or on substantially the terms requested, unless the creditor makes a counteroffer and the applicant uses or expressly accepts the credit offered. Locator: § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The $10,000 loan at 28.99 percent APR differs from the requested $15,000 loan at 14.99 percent APR. It is a counteroffer. The consumer expressly accepted it yesterday. This branch is not adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a change in account terms expressly agreed to by the applicant.",
+          "rule": "Adverse action does not include a change in account terms expressly agreed to by an applicant. Locator: § 1002.2(c)(2)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "The consumer expressly accepted the offered amount and APR. This independent exclusion applies. The action is not adverse action under this branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an application for consumer credit and the application is complete.",
+          "rule": "A completed application exists when the creditor has received all information it regularly obtains and considers for the requested amount and type of credit. Locator: § 1002.2(f).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The question states that the application was completed. The transaction is consumer credit. This establishes the Regulation B application context.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must notify the applicant within 30 days after receiving a completed application of approval, counteroffer, or adverse action.",
+          "rule": "For a completed application, notification is due within 30 days after receipt of the completed application. Locator: § 1002.9(a)(1)(i).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F7"
+          ],
+          "assessment": "The creditor has made and communicated a counteroffer that the consumer accepted. The supplied facts do not state the application-receipt date, so the exact 30-day deadline cannot be calculated. The acceptance does not turn the accepted counteroffer into Regulation B adverse action.",
+          "missing_information": [
+            "Date the completed application was received, if exact 30-day timing must be calculated."
+          ]
+        },
+        {
+          "test": "If adverse action were present, the notice would need the action taken, creditor information, ECOA notice, and either specific reasons or the right to request reasons.",
+          "rule": "An adverse-action notification must be written and contain the listed action, creditor, ECOA, and reason information. Locators: § 1002.9(a)(2), § 1002.9(b)(1)-(2).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F8"
+          ],
+          "assessment": "This content branch is not currently activated because the accepted counteroffer is not adverse action under the supplied Regulation B definitions.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The accepted-counteroffer and express-agreement branches independently resolve the Regulation B classification as not adverse action. That result does not resolve the separate FCRA and Regulation V causation tests.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The same $10,000 and 28.99 percent offer can be materially less favorable for Regulation V, but Regulation V separately requires that the consumer report cause the terms. The fixed no-causation fact defeats that separate trigger.",
+      "source_ids": [
+        "FULL09",
+        "FULL10",
+        "FULL11",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Regulation V timing would require a risk-based pricing notice before consummation if its current trigger were satisfied. The current no-causation fact means that timing rule is not activated.",
+      "source_ids": [
+        "FULL12",
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not include the text of 15 U.S.C. 1691(d)(6), which Regulation V incorporates for one definition. The supplied Regulation B adverse-action definition and fixed accepted-counteroffer facts independently resolve the Regulation B result.",
+      "source_ids": [
+        "FULL10",
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F4",
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a separate FCRA rule stating that consummation may proceed without a notice when the section 615(a) and Regulation V triggers are not satisfied. The supplied timing and trigger provisions show only that no notice duty is activated on these facts.",
+      "source_ids": [
+        "FULL08",
+        "FULL11",
+        "FULL12",
+        "FULL13"
+      ],
+      "fact_ids": [
+        "F5",
+        "F7",
+        "F8"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Preserve the independent Regulation B result: the accepted counteroffer is not adverse action under § 1002.2(c)(1)(i), and express acceptance independently supports § 1002.2(c)(2)(i).",
+    "Do not transfer the Regulation B result to the FCRA or Regulation V. Apply each law's own trigger and causation test.",
+    "Use a validated decision method based on information the creditor actually considered. Do not automatically copy report or score components into the decision record or any reason notice."
+  ]
+}

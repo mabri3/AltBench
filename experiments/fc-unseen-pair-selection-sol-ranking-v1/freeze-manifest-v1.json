@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "experiment": "fc-unseen-pair-selection-sol-ranking-v1",
+  "frozen_artifacts": {
+    "input/questions.json": "bccc21e52d7b818ecf2895b1d766fa8cbad4787a2cf787aa8c9e435943dd66b1",
+    "input/build-brief.md": "808692f19160fc5802a0c26193a23afa1757e032f8761838ce57bc898a582220",
+    "input/source-pool.json": "cb7b7f5572cfc1bfcb0035bbe226fd56260306884e0f2374e9786f043e394200",
+    "source-coverage-v1.md": "7c8e6bb0e77761e83869adc7a2c979982319541617685782b2887c8f94dd1733",
+    "origin-v1.md": "21154de34432811261c5a82a10dcdef2612bf5530a2a605c3b3d1a37b19b582b",
+    "test-protocol-v1.md": "3785103221e0e41dae6ef55c8305007240073847aaf872e7e4bca815d74b376b",
+    "core-prompt-v1.md": "05e0d2981becd31f51b7a6f2842b59212f56cff00e21cf7aad52dcec0b8dc9af",
+    "answer-prompt-v1.md": "b65dbe5ef9de2d634c5f6d1085df02bf268a2189fd39a5c20940ae38ec84282a",
+    "answer-schema-v1.json": "67f6726cc333c9a83b0176fcb64a197b3655efd4dcf4d635c2282d71169289f3",
+    "selector-prompt-v1.md": "8b35f731cc3ec8d38728e638d6189051844041c7bc598b8b88abd01c9c56fc97",
+    "selector-schema-v1.json": "e5df17b959a3e8fc3ed76244bcee0086b2e5432fde4656798140a35cf742d591",
+    "judge-prompt-v1.md": "048af3a873c506bd0eb1ac187a20eca1145510a3d6a1eb0d830cb5bd4ad6466b",
+    "judge-schema-v1.json": "310a27321f41bb8f28ca44879205f609293ab50778c0973a9385534fbd14eac5",
+    "preflight-v1.json": "799d634cf8da3a5b40fdda3bb1242d5d95b3aa73a6adaaa436816f040d06e408",
+    "packet-build-results-v1.json": "036d763b383a3886661c1ae0fbe24c141501f7adc33317ed1f6b11a77cb3d621",
+    "packet-build-v1/FC-01/packet.md": "35291a0f2c76259c87c34a5b2897288c8ff7e2e14870c98c22e4f1760c77a83e",
+    "packet-build-v1/FC-02/packet.md": "ba9fe62bf807a78c99acbc3683733649ea7d9be02915a50d31b92d654ad20758",
+    "packet-build-v1/FC-03/packet.md": "b33455633a8a9506a607dad8521ed8101232bd1a90aa510bdb65979d399052a5",
+    "packet-build-v1/FC-04/packet.md": "b59d6098fa53eb860458f91ba15a278375f03f8879dfbd840cf08848be5d5145",
+    "packet-build-v1/FC-05/packet.md": "430b01309f086e530cb8bb049bd3cfd3e2776897c62b9051fd84973becf7246b"
+  },
+  "models": {
+    "packet_builder": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "low",
+      "requested_name": "Sol Light",
+      "adapter_mapping": "light -> low"
+    },
+    "candidate": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "selector": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium"
+    },
+    "judge": {
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    }
+  },
+  "expected_calls": {
+    "packet_builder": 5,
+    "candidate_answers": 10,
+    "selector": 5,
+    "judge": 5,
+    "total_after_packet_build": 20
+  },
+  "label_map": {
+    "FC-01": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    },
+    "FC-02": {
+      "Candidate A": "packet",
+      "Candidate B": "no_packet"
+    },
+    "FC-03": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    },
+    "FC-04": {
+      "Candidate A": "packet",
+      "Candidate B": "no_packet"
+    },
+    "FC-05": {
+      "Candidate A": "no_packet",
+      "Candidate B": "packet"
+    }
+  },
+  "source_sha256": "301dd498edf8eda9ea4f5370c411477110b5cd987ca3a7afb1953100bf05cd46"
+}

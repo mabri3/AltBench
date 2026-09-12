@@ -1,0 +1,9 @@
+Risk-based pricing governs. The 18% closed-end APR is materially less favorable than the 10% APR available to a substantial proportion of consumers. FCRA section 615(a) does not apply on these stated approval facts. Regulation B requires approval notification within 30 days; the August 8 communication can satisfy it if sent to the applicant. No ECOA adverse-action reasons are required.
+
+Use the §1022.74(e) substitute only if the creditor gives it to every covered nonmortgage-credit consumer. If that cannot be documented, use the standard risk-based pricing notice before August 20.
+
+For the substitute, use Model Form H-4. Include the required consumer-report and score statements, score, range, score distribution graph or comparison, score date and provider, dispute statement, annual-report information, centralized-source contact information, and Bureau website. It must be clear and conspicuous, written, retainable, and segregated from all other package information. Send it immediately; it was due as soon as reasonably practicable after August 2 and no later than August 20. Preserve the delay explanation for lawyer review.
+
+The substitute does not require the five score factors or ECOA denial reasons. If using the standard notice, use Model Form H-1 and include all five factors if the fifth is the number of enquiries. The supplied rule does not require segregation for that notice.
+
+Before release, preserve the application, Equifax report and score used, pricing and underwriting inputs, August 8 approval-delivery proof, final notice and delivery proof, and proof of program-wide substitute controls. Retain the Regulation B application, evaluation information, and written approval notification for 25 months after notification.

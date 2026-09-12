@@ -1,0 +1,5 @@
+# FC-13 Corrected Derived-Neighbor Prompt Loop — Test Protocol
+
+Use the corrected FC-13 seed and the same frozen official authority, private controls, candidate identity, judge identity, prompt-only change boundary, adaptive schedule, and stop rule as version 1. Sol High generates five fresh source-bounded neighbors and private reference records. Luna Medium produces source-free drafts and JIT map-and-revision answers. Sol Medium independently scores the five dimensions.
+
+The adaptive set is the corrected seed, two training neighbors, and one changed-result control. Every adaptive question must have legal accuracy at least 95, no material legal error, and no critical-guard breach for three consecutive iterations with identical prompts. Maximum: 100 completed adaptive iterations. Run the two held-outs only after that adaptive stop. Report all five dimensions for every question after every completed loop. Generated questions and the corrected seed are experimental coverage only pending lawyer review.

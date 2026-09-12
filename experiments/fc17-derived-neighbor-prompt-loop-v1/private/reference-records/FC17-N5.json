@@ -1,0 +1,144 @@
+{
+  "question_id": "FC17-N5",
+  "response_type": "direct_conclusion",
+  "reference_answer": "Yes. Under the supplied extended-alert rule, the issuer may issue the additional card because the issuer completed both required steps. First, it contacted the consumer through the secure-message portal, which the alert designates as the consumer’s reasonable contact method. Second, the exchange identified the specific additional-card request, and the consumer confirmed that the request was genuine and was not the result of identity theft. The valid alert and the fact that this is an additional card on an existing account make the rule applicable. The designated-method contact and the request-specific identity-theft confirmation satisfy the condition that otherwise prevents issuance. This conclusion concerns only the extended-alert restriction in the supplied authorities. [A3-FC17-ALERT-NOTICE; A3-FC17-USER-LIMIT]",
+  "items": [
+    {
+      "id": "FC17-N5-01",
+      "proposition": "The valid extended fraud alert covers the requested issuance of an additional card on the consumer’s existing credit account.",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "boundaries": {
+        "correct": "States that an additional card on an existing credit account requested by the consumer is an act covered by the extended-alert rule.",
+        "partial": "States that the alert applies but does not connect it to the additional-card request.",
+        "incorrect": "States that the rule applies only to new accounts, or that an additional card on an existing account is outside the rule.",
+        "not_addressed": "Does not discuss whether the additional-card request is covered."
+      }
+    },
+    {
+      "id": "FC17-N5-02",
+      "proposition": "The contact requirement is satisfied because the issuer contacted the consumer through the secure-message portal designated in the alert as the consumer’s reasonable contact method.",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "boundaries": {
+        "correct": "Identifies the designated portal as an allowed contact route and states that the issuer used it.",
+        "partial": "Notes either that the portal was designated or that the issuer used it, but does not connect both facts to the contact requirement.",
+        "incorrect": "States that only telephone or in-person contact can satisfy the rule, or treats contact through a different, undesignated method as sufficient on these facts.",
+        "not_addressed": "Does not evaluate the method of contact."
+      }
+    },
+    {
+      "id": "FC17-N5-03",
+      "proposition": "The confirmation requirement is satisfied because the exchange identified the specific additional-card request and the consumer confirmed that it was not the result of identity theft.",
+      "authority_ids": [
+        "A3-FC17-USER-LIMIT"
+      ],
+      "boundaries": {
+        "correct": "States that the confirmation concerned the specific additional-card request and confirmed that it was not the result of identity theft.",
+        "partial": "Mentions the consumer’s approval or the absence of identity theft but does not connect the confirmation to the specific request.",
+        "incorrect": "States that contact alone is sufficient, or that a response unrelated to whether the additional-card request resulted from identity theft satisfies the rule.",
+        "not_addressed": "Does not evaluate the content of the confirmation."
+      }
+    },
+    {
+      "id": "FC17-N5-04",
+      "proposition": "Because the designated-method contact and request-specific identity-theft confirmation both occurred, the extended-alert rule does not bar the issuer from issuing the additional card.",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "boundaries": {
+        "correct": "Concludes that the issuer may issue the additional card under the supplied extended-alert rule because both required parts of the condition were met.",
+        "partial": "Reaches the correct result but explains only the contact step or only the confirmation step.",
+        "incorrect": "Concludes that the issuer remains barred despite both steps, or concludes that issuance was permitted without requiring both steps.",
+        "not_addressed": "Does not decide whether the issuer may issue the additional card."
+      }
+    }
+  ],
+  "guards": [
+    {
+      "id": "FC17-N5-G1",
+      "text": "Do not require telephone or in-person contact when the alert designates another reasonable contact method and the issuer uses that method.",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "breach": "The response says that the portal exchange is insufficient solely because it was not by telephone or in person."
+    },
+    {
+      "id": "FC17-N5-G2",
+      "text": "Do not treat contact, authentication, or a generic statement of approval as a substitute for confirmation that the specific additional-card request is not the result of identity theft.",
+      "authority_ids": [
+        "A3-FC17-USER-LIMIT"
+      ],
+      "breach": "The response treats contact or general approval alone as enough without the required request-specific identity-theft confirmation."
+    }
+  ],
+  "source_coverage": [
+    {
+      "control_id": "FC17-N5-01",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "Both units expressly include issuance of an additional card on an existing credit account requested by a consumer."
+    },
+    {
+      "control_id": "FC17-N5-02",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "The alert supplies a consumer-designated telephone number or other reasonable contact method, and the user may contact the consumer through that designated method."
+    },
+    {
+      "control_id": "FC17-N5-03",
+      "authority_ids": [
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "The limitation requires confirmation that the request for an additional card is not the result of identity theft."
+    },
+    {
+      "control_id": "FC17-N5-04",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "The notification makes issuance subject to subparagraph (B), and subparagraph (B) states the contact-and-confirmation condition that the fixed facts satisfy."
+    },
+    {
+      "control_id": "FC17-N5-G1",
+      "authority_ids": [
+        "A3-FC17-ALERT-NOTICE",
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "The units permit use of an alternative reasonable contact method designated by the consumer and do not make telephone or in-person contact exclusive."
+    },
+    {
+      "control_id": "FC17-N5-G2",
+      "authority_ids": [
+        "A3-FC17-USER-LIMIT"
+      ],
+      "rationale": "The required confirmation concerns whether the specific additional-card request resulted from identity theft; contact or generic approval alone does not state that confirmation."
+    }
+  ],
+  "source_gaps": [],
+  "review_status": "experimental_coverage_only",
+  "generation": {
+    "cell_key": "reference_builder:FC17-N5",
+    "attempt": 1,
+    "returncode": 0,
+    "prompt_sha256": "6397c1f00e0389411f549c73388808f1711c113f52850119cbc9488b383a029b",
+    "latency_ms": 48346.191,
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "artifact_dir": "experiments/fc17-derived-neighbor-prompt-loop-v1/corpus-build/reference-builder/FC17-N5/attempt-1",
+    "status": "complete",
+    "output_sha256": "717cb2707a37e15fded4da8d1ba7d2f993b697803de5e8ffc01992cdf4227a07"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "RB-02",
+  "reasoning_pattern": "Regulation B sequential-underwriting routing: use the factors that actually caused denial, do not run or import an unused later stage, preserve the completed-application notice duty, and record the actual reasons without reopening fixed facts.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "029216c7e6b11d260bd88af3e24534d6cdc4f254aa2e28226177b620ad5e3dad",
+    "output_sha256": "92eec446e43401f8b0c5bdab1dcc96087645ec7240e17bc7ae56767c85ff602d"
+  },
+  "questions": [
+    {
+      "id": "RB02-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "Completed consumer application",
+        "Sequential automated review",
+        "Final denial at the stage that first failed",
+        "Later planned stage was not run or used",
+        "No manual or judgmental review",
+        "Regulation B notice and product-record decisions"
+      ],
+      "changed_facts": [
+        "The failing component changes from cash-flow review to income-capacity review.",
+        "The principal factors change from recurring negative month-end balances and two recent nonsufficient-funds events to insufficient verified income for the amount requested and excessive obligations in relation to income.",
+        "The unused later component changes from a bureau stage to a cash-flow stage."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N2",
+      "split": "train",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Completed consumer application",
+        "Multi-component evaluation process",
+        "A final denial based on identified principal factors",
+        "Regulation B notice and product-record decisions"
+      ],
+      "changed_facts": [
+        "A judgmental review occurs after the automated stage instead of there being no manual review.",
+        "The application passes the scoring component and is denied by the later judgmental component.",
+        "The principal reasons are unable to verify income and insufficient collateral value, while scored factors from the passed component are expressly noncontrolling."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "Completed consumer application",
+        "Sequential automated review",
+        "A planned bureau stage was not run",
+        "Regulation B notice and product-record decisions"
+      ],
+      "changed_facts": [
+        "The applicant expressly withdraws the application before the creditor makes or communicates a credit decision."
+      ],
+      "authority_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Consumer application evaluated by an automated component",
+        "Final denial based on an identified principal factor",
+        "No reliance on an unused item as a denial reason",
+        "Regulation B notice and product-record decisions"
+      ],
+      "changed_facts": [
+        "The application is missing applicant-provided information instead of being complete.",
+        "The creditor nevertheless has enough information to decide and makes a merits denial.",
+        "The principal reason changes to excessive obligations in relation to income, and the missing item is expressly not considered or scored."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Completed consumer application",
+        "Multi-component credit evaluation",
+        "Final denial with identified principal factors",
+        "Regulation B notice and product-record decisions"
+      ],
+      "changed_facts": [
+        "The first component produces a gray-band result rather than a pass or final denial.",
+        "A later judgmental review occurs and makes the final denial.",
+        "Principal factors arise from both the scoring and judgmental components instead of only from the component that first failed."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

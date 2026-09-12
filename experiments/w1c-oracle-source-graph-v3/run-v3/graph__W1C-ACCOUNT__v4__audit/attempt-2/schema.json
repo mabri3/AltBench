@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_reviews",
+    "edge_reviews",
+    "required_additions",
+    "overall_status"
+  ],
+  "properties": {
+    "node_reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "edge_reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "required_additions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proposed_id",
+          "item_kind",
+          "reason",
+          "authority_anchors",
+          "existing_item_id"
+        ],
+        "properties": {
+          "proposed_id": {
+            "type": "string"
+          },
+          "item_kind": {
+            "type": "string",
+            "enum": [
+              "node",
+              "edge"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "authority_anchors": {
+            "type": "array"
+          },
+          "existing_item_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "revise",
+        "reject"
+      ]
+    }
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "finding_id",
+        "reason",
+        "required_change",
+        "authority_anchors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "revise",
+            "reject"
+          ]
+        },
+        "finding_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "required_change": {
+          "type": "string"
+        },
+        "authority_anchors": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

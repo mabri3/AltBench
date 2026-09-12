@@ -1,6 +1,6 @@
 ---
 name: build-legal-aids
-description: Build a bounded, lawyer-usable legal-material package from frozen official sources. Use when AltBench needs clean source text, exact question-specific oracle excerpts, a source-grounded rule summary, Regulation B-quality worked casebook, ordered product-counsel playbook, authority and packet indexes, or private source-coverage review for a defined legal issue family. Enforce coverage planning, matched contrast examples, source-limit gates, substantive authored-aid validation, and independent legal review. Do not use it to claim complete coverage of an entire law.
+description: Build a bounded, lawyer-usable legal-material or evaluator-only package from frozen official sources. Use when AltBench needs clean source text, exact question-specific oracle excerpts, a source-grounded Sol High reference answer, private required items and guards, evaluator source coverage, a rule summary, worked casebook, playbook, or authority and packet indexes for a defined legal issue family. Enforce source limits, artifact separation, substantive review, and independent Opus evaluator-package audit. Do not use it to claim complete coverage of an entire law.
 ---
 
 # Build Legal Aids
@@ -24,6 +24,17 @@ Require:
 - a frozen raw-source pool manifest with provenance and hashes; and
 - an empty output directory.
 
+The build brief must select one mode:
+
+- `candidate_aids`: build candidate-visible rules, examples, playbooks, and
+  retrieval packets, with optional private evaluator materials; or
+- `evaluator_only`: build only the closed sources, private scoring controls,
+  Sol High reference answer, source coverage, and external review evidence.
+
+A separate derived-question package may use status
+`experimental_coverage_only` under the bounded process below. It is not a
+third general build mode and it is never equivalent to `evaluator_ready`.
+
 The question set is the start of the build. The source pool is only a pool. Do
 not treat every supplied page, section, or branch as part of the requested
 answer. Copy the public inputs without changes to `input/questions.json` and
@@ -31,10 +42,10 @@ answer. Copy the public inputs without changes to `input/questions.json` and
 Use the bundled question and build-brief templates when the caller has not
 already supplied these two frozen input files. Freeze them before source work.
 
-Require a private required-item map only when creating oracle excerpts or
-evaluator source coverage. A public-only build may omit `oracle/` and
-`private/` when the build brief says so. Never use private controls to author
-candidate aids.
+Require a private required-item map when creating oracle excerpts, evaluator
+source coverage, or an evaluator-only package. A public-only candidate-aid
+build may omit `oracle/` and `private/` when the build brief says so. Never use
+private controls to author candidate aids or weaker-model calibration answers.
 
 Before authoring, read both:
 
@@ -46,6 +57,95 @@ Before authoring, read both:
 Start authored aids from the templates in `assets/`. Replace every placeholder.
 Each rule, example, and playbook module is one small Markdown file. Do not
 combine all rules, examples, or modules into one large file.
+
+## Evaluator-only mode
+
+Use this mode to make a question `evaluator_ready` for judge calibration. It
+does not build a candidate teaching packet and does not require the question to
+be unseen.
+
+A question is evaluator-ready only when:
+
+1. its exact facts and requested task are frozen;
+2. the closed official sources support every scored proposition and guard;
+3. the correct response type is fixed: direct conclusion, qualified
+   conclusion, or one focused clarification with safe interim direction;
+4. private required items define correct, partial, incorrect, and not-addressed
+   boundaries where reasonable judges could otherwise differ;
+5. critical guards identify only material errors supported by the closed
+   sources; and
+6. the reference answer and evaluator package have passed source-grounded
+   review.
+
+`Answerable now` is a question property, not a packet status. A question can be
+answerable now before aids exist. An evaluator-only build can also cover a
+frozen clarification-detection task, but the evaluator must score the expected
+clarification behavior rather than assume the missing fact.
+
+For this mode, do the question-readiness and source-selection work in steps
+1-5, then skip candidate rules, casebook, playbook, guide, relations, and
+retrieval packets. Create instead:
+
+- `private/required-items.json`;
+- `private/critical-guards.json`;
+- `private/source-coverage.md`;
+- `private/reference-answer.md`;
+- `private/evaluator-package.md`; and
+- `validation/` records for source, fact, scoring-state, leakage, and external
+  review checks.
+
+### Derived-question coverage-only process
+
+Use this process only for generated near-neighbor questions in a bounded
+prompt-training or mechanism probe. The original seed question must have a
+frozen source package and a recorded independent review. Prefer status
+`reviewed_ready`. A protocol may expressly accept an older source-reviewed
+seed for a process probe, but it must record the missing Opus or lawyer review
+and may not claim production legal validity.
+
+Require the generated question set and its private derivation manifest from
+`build-neighbor-question-set`. Freeze the exact changed facts, preserved legal
+features, expected same-result or changed-result relationship, split, source
+boundary, and generation provenance before candidate calls.
+
+For every derived question:
+
+1. run the readiness gate against the frozen facts;
+2. reuse only seed authority that remains material, or record a source gap;
+3. create atomic required items, critical guards, source coverage, and a Sol
+   High source-grounded reference draft in isolated calls;
+4. verify facts, authority IDs, citations, item boundaries, guard support,
+   leakage, hashes, and nonempty artifacts; and
+5. set status `experimental_coverage_only`.
+
+Do not require a separate manual Opus handoff for every derived question in
+this process probe. Do not label a derived question `evaluator_ready`, use it
+to calibrate an evaluator, treat its model judgment as legal truth, or count it
+as lawyer-reviewed. If a derived question will support promotion, production
+use, or a legal-validity claim, create a new version and complete the ordinary
+external package review and human legal review first.
+
+The question generator, reference-answer builder, candidate, and judge are
+separate roles. Private derivation metadata, reference answers, required
+items, and guards may not enter candidate context. A prompt optimizer may use
+scored failure categories, but it may not copy question-specific private
+content into a candidate prompt.
+
+### Sol High reference answer
+
+After the facts, scored universe, and closed sources are frozen, use exactly
+`chatgpt / gpt-5.6-sol / high` to draft one reference answer per question from
+[sol-high-reference-answer-template.md](assets/sol-high-reference-answer-template.md).
+Give it the question, fixed facts, closed sources, required items, guards, and
+source boundary. Do not give it candidate answers, candidate scores, prior
+judge outputs, rankings, provider identities, or treatment labels.
+
+Freeze the resolved prompt, model, effort, raw output, usage evidence, and
+hashes. The reference answer is a source-grounded draft, not legal truth and
+not a candidate calibration answer. Verify every material proposition and
+citation before putting it in the evaluator package. Then send the complete
+private package through the Opus review process below. A material Sol High or
+Opus disagreement remains unresolved until checked against the frozen sources.
 
 ## Build sequence
 
@@ -86,12 +186,12 @@ combine all rules, examples, or modules into one large file.
    authority, an interaction rule, an integrated worked example, an
    integration playbook module, and a small interaction packet. A result under
    one regime may not decide another unless cited authority says so.
-7. Create `candidate/guide.md`. Then create one file per item under
+7. In `candidate_aids` mode, create `candidate/guide.md`. Then create one file per item under
    `candidate/rules/`, `candidate/casebook/`, and `candidate/playbook/`. Follow
    the Regulation B-level method. Use a matched contrast pair for each fact or
    boundary that can materially change a frozen answer. Keep legal
    requirements, analogy, and product recommendations separate.
-8. Create `packet-index.json` from the bundled template and create
+8. In `candidate_aids` mode, create `packet-index.json` from the bundled template and create
    `relations.json`. A packet is the smallest
    sufficient set for one question or one independently loadable issue in that
    question. The index must list question IDs, search terms, exact file paths,
@@ -114,14 +214,16 @@ combine all rules, examples, or modules into one large file.
 10. When evaluator coverage is requested, create `source-coverage.md` as
    evaluator-only material. Map every scored proposition and guard to
    candidate-visible clean or oracle authority.
-11. Run `scripts/validate_legal_aids.py --profile complete` when oracle and
+11. In `candidate_aids` mode, run `scripts/validate_legal_aids.py --profile complete` when oracle and
    evaluator controls are in scope. Use `--profile public` only for a scope
    that expressly omits them. Treat its result as structural and
    provenance validation only. It cannot certify legal completeness,
    contradiction absence, or substantive accuracy. Then run
    `scripts/validate_authored_aids.py`. Do not continue while either validator
-   reports an error.
-12. Give an independent reviewer the public question set, build brief, clean
+   reports an error. In `evaluator_only` mode, do not fabricate omitted
+   candidate artifacts merely to satisfy those profiles; run focused source,
+   control-index, state-vocabulary, reference-answer, and leakage checks.
+12. For `candidate_aids`, give an independent reviewer the public question set, build brief, clean
     sources, authority
     map, candidate aids, and the rubric in `reg-b-quality-standard.md`. Require
     the reviewer to make a fresh question-to-issue map before
@@ -131,7 +233,67 @@ combine all rules, examples, or modules into one large file.
     or an unfollowed limiting cross-reference. Open private
     coverage only after the reviewer records an independent issue inventory.
     Correct every automatic failure and repeat focused review. Store the final
-    review from `assets/authored-aids-review-template.md` under `validation/`.
+   review from `assets/authored-aids-review-template.md` under `validation/`.
+   For `evaluator_only`, use the external evaluator-package review below.
+
+## External evaluator-package review
+
+Keep this review separate from candidate-aid review. Use it when a private
+evaluator package, required-item map, guard set, or reference answer needs an
+independent model-family audit before freeze.
+
+The original seed package uses this review. The bounded derived-question
+coverage-only process above is the only exception. That exception changes the
+claim and status, not the source, fact, leakage, or provenance checks.
+
+### Prepare the handoff
+
+Run from the repository root:
+
+```bash
+uv run python .agents/skills/build-legal-aids/scripts/external_review.py prepare \
+  --questions <questions.json> \
+  --packages-dir <draft-evaluator-packages> \
+  --source <resolved-sources.json> \
+  --coverage <source-coverage.md> \
+  --output-dir <new-review-handoff-dir>
+```
+
+The output directory must be new or empty. Give the operator the generated
+`opus-review-prompt.md` and the exact files listed in
+`review-input-manifest.json`. Stop with status `awaiting_external_review`.
+Do not call an external reviewer automatically.
+
+Do not include candidate answers, scores, rankings, model identities, run
+results, or treatment labels. The reviewer audits the question, facts, closed
+sources, evaluator key, item boundaries, guards, and internal consistency.
+
+### Record the returned review
+
+When the operator returns the complete response, run:
+
+```bash
+uv run python .agents/skills/build-legal-aids/scripts/external_review.py record \
+  --handoff-dir <review-handoff-dir> \
+  --response <returned-review.txt> \
+  --output-dir <new-review-receipt-dir>
+```
+
+The script verifies that every reviewed input still matches its recorded hash,
+preserves the response byte for byte, and creates an unresolved disposition
+record. Review every finding against the frozen facts and sources. Set each
+finding to `accepted`, `modified`, `rejected`, or `source_gap`, with exact
+authority and package locations. Never accept a proposed edit only because the
+reviewer is stronger or different.
+
+Create corrected evaluator packages in a new versioned directory. Never edit a
+frozen predecessor. Re-run source coverage, package-index, source-ID, fact,
+state-vocabulary, and leakage checks. Leave the package unready while any
+material finding or source gap is unresolved.
+
+Use `assets/external-review-disposition-template.json` when the returned text
+contains no machine-detectable finding IDs. The operator's raw response and the
+final disposition are both durable review evidence.
 
 ## Artifact boundaries
 

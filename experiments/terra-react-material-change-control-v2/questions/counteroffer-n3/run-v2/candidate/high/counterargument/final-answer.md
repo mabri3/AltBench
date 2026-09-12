@@ -1,0 +1,8 @@
+Result: Funding may proceed tomorrow without an FCRA adverse-action notice or a Regulation V risk-based-pricing notice, if the stated facts are accurate.
+
+- Regulation B: This is an accepted counteroffer, not adverse action. The consumer accepted $10,000 at 28.99% after requesting $15,000 at 14.99%. See 12 C.F.R. §1002.2(c)(1)(i). No §1002.9(a)(2) adverse-action or specific-reasons notice is due.
+- Confirm the counteroffer was communicated within 30 days after receipt of the completed application. That communication ordinarily satisfies the action-taken notice requirement. See §1002.9(a)(1)(i).
+- FCRA §615(a): No notice is due. Its trigger requires an adverse action based, in whole or part, on consumer-report information. The report and score did not affect a term or other adverse determination. See 15 U.S.C. §1681m(a).
+- Regulation V: No risk-based-pricing notice is due. The 28.99% APR is materially less favorable, but §§1022.70(a) and 1022.72(a) also require report-based pricing. Verified consumer-supplied income alone set the terms. Section 1022.74(e) is not an independent disclosure duty.
+
+Preserve the application, income verification, underwriting-rule version, decision inputs and outputs, cause log proving income-only pricing, report/score receipt and non-use metadata, counteroffer and delivery record, acceptance, and funding timestamps. Retain required application and evaluation records for 25 months after action-taken notification under §1002.12(b)(1).

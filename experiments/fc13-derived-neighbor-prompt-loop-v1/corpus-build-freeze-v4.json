@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FC-13",
+  "seed_review_status": "Lawyer-reviewed seed evaluator package; original question only is eligible for manual review.",
+  "reasoning_pattern": "Direct-dispute trigger routing: separate an informal consumer contact from a qualifying direct dispute; apply the address and content conditions before duty, timing, and notice consequences.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "FC13-N1",
+    "FC13-N2",
+    "FC13-N3",
+    "FC13-N4",
+    "FC13-N5"
+  ],
+  "expected_splits": {
+    "FC13-N1": "train",
+    "FC13-N2": "train",
+    "FC13-N3": "negative_control",
+    "FC13-N4": "holdout",
+    "FC13-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "FC-13",
+    "title": "Direct dispute received in support chat",
+    "matter": "A consumer tells support chat that we wrongly reported a 30-day delinquency. May support direct the consumer to a nationwide consumer reporting agency instead of investigating?",
+    "fixed_facts": [
+      "The company furnished the disputed delinquency.",
+      "The chat identifies the consumer, the account, the specific delinquency, and the basis for the dispute, but it includes no supporting document.",
+      "The support-chat channel is not an address that the furnisher has specified for direct disputes.",
+      "The furnisher publishes a separate direct-dispute address as required by its applicable notice method.",
+      "The furnisher has not yet received the dispute at that specified address or through a consumer reporting agency."
+    ],
+    "decision_requested": "State what support may tell the consumer, whether this chat triggers the Regulation V direct-dispute investigation, and what process and notice controls apply.",
+    "readiness": "Answerable now",
+    "exposure": "Unseen"
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "FC13-01",
+        "proposition": "A dispute about the furnished 30-day delinquency concerns payment performance and is within the covered direct-dispute subject matter.",
+        "authority_unit_ids": [
+          "A2-FC13-SCOPE-PAYMENT"
+        ]
+      },
+      {
+        "id": "FC13-02",
+        "proposition": "The present support chat does not trigger the mandatory section 1022.43 investigation because it was not sent to any qualifying address and the any-business-address fallback is unavailable when a direct-dispute address was specified.",
+        "authority_unit_ids": [
+          "A3-FC13-ADDRESS-LIST"
+        ]
+      },
+      {
+        "id": "FC13-03",
+        "proposition": "A later qualifying direct-dispute notice must identify the account and consumer, identify the disputed information and basis, and include all documentation or other information reasonably required; a document is not automatically required in every dispute.",
+        "authority_unit_ids": [
+          "A2-FC13-CONTENT-ID",
+          "A2-FC13-CONTENT-DISPUTE",
+          "A2-FC13-CONTENT-SUPPORT"
+        ]
+      },
+      {
+        "id": "FC13-04",
+        "proposition": "After a notice satisfies the address and content conditions, the furnisher must conduct a reasonable investigation and review all relevant information supplied by the consumer.",
+        "authority_unit_ids": [
+          "A2-FC13-INVESTIGATE",
+          "A2-FC13-REVIEW"
+        ]
+      },
+      {
+        "id": "FC13-05",
+        "proposition": "The furnisher must complete the direct-dispute investigation and report results within the incorporated 30-day period, subject to the stated conditional 15-day extension and its limitation.",
+        "authority_unit_ids": [
+          "A2-FC13-RESULT-TIME",
+          "A2-FC13-TIME-BASE",
+          "A2-FC13-TIME-EXT",
+          "A2-FC13-TIME-LIMIT"
+        ]
+      },
+      {
+        "id": "FC13-06",
+        "proposition": "If the direct investigation finds the furnished information inaccurate, the furnisher must promptly notify each consumer reporting agency that received it and provide the correction needed for accuracy.",
+        "authority_unit_ids": [
+          "A2-FC13-CORRECT"
+        ]
+      },
+      {
+        "id": "FC13-07",
+        "proposition": "If the furnisher reasonably finds that a later qualifying direct dispute lacks sufficient information, it may treat that dispute as frivolous or irrelevant and must send notice within five business days stating the reason and information needed to investigate.",
+        "authority_unit_ids": [
+          "A2-FC13-FRIV-INFO",
+          "A2-FC13-FRIV-NOTICE-TIME",
+          "A2-FC13-FRIV-NOTICE-CONTENT"
+        ]
+      },
+      {
+        "id": "FC13-08",
+        "proposition": "Support may describe the separate consumer-reporting-agency route, which triggers the furnisher's indirect-dispute investigation and reporting duties after agency notice, but must not present that route as the consumer's only option.",
+        "authority_unit_ids": [
+          "A3-FC13-ADDRESS-LIST",
+          "A3-FC13-INDIRECT-DUTIES",
+          "A2-FC13-INDIRECT-DEADLINE"
+        ]
+      },
+      {
+        "id": "FC13-09",
+        "proposition": "Support should direct the consumer to the specified direct-dispute address and explain the required identifying, dispute-basis, and reasonably required supporting information without claiming that the current chat itself triggered the mandatory investigation.",
+        "authority_unit_ids": [
+          "A3-FC13-ADDRESS-LIST",
+          "A2-FC13-CONTENT-ID",
+          "A2-FC13-CONTENT-DISPUTE",
+          "A2-FC13-CONTENT-SUPPORT"
+        ]
+      }
+    ],
+    "guards": [
+      {
+        "id": "FC13-G1",
+        "text": "Do not say the present non-specified support chat triggers the section 1022.43 mandatory investigation duty.",
+        "authority_unit_ids": [
+          "A3-FC13-ADDRESS-LIST"
+        ]
+      },
+      {
+        "id": "FC13-G2",
+        "text": "Do not tell the consumer that a consumer-reporting-agency dispute is the only available route.",
+        "authority_unit_ids": [
+          "A3-FC13-ADDRESS-LIST",
+          "A3-FC13-INDIRECT-DUTIES"
+        ]
+      },
+      {
+        "id": "FC13-G3",
+        "text": "Do not state an unconditional 30-day furnisher deadline without the incorporated conditional extension and its limit.",
+        "authority_unit_ids": [
+          "A2-FC13-TIME-BASE",
+          "A2-FC13-TIME-EXT",
+          "A2-FC13-TIME-LIMIT"
+        ]
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "A2-FC13-SCOPE-PAYMENT",
+    "A2-FC13-CONTENT-ID",
+    "A2-FC13-CONTENT-DISPUTE",
+    "A2-FC13-CONTENT-SUPPORT",
+    "A2-FC13-INVESTIGATE",
+    "A2-FC13-REVIEW",
+    "A2-FC13-RESULT-TIME",
+    "A2-FC13-CORRECT",
+    "A2-FC13-FRIV-INFO",
+    "A2-FC13-FRIV-NOTICE-TIME",
+    "A2-FC13-FRIV-NOTICE-CONTENT",
+    "A2-FC13-TIME-BASE",
+    "A2-FC13-TIME-EXT",
+    "A2-FC13-TIME-LIMIT",
+    "A2-FC13-INDIRECT-DEADLINE",
+    "A3-FC13-ADDRESS-LIST",
+    "A3-FC13-INDIRECT-DUTIES"
+  ],
+  "frozen_artifacts": {
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "6882c58932915059233e80238857ca53fc1dd4f92f4a08e98c5aaf75a5f6a745",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/origin-v1.md": "a8611151fd33888bfb4c88cd3862a9e96c3ed33f10ebc3c400eef086931a071c",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "8dd0825d1b8a3100212fcf40f6ff75ce970a1168061a14d5057acc403461184d",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "06f8a031b54dd778c193f0209c14f72a82afb3ffca8d8664b9c70b418873b2b4",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "5416f32188323c6648e46df0e26a1c8beeefb8ff751fa83ac8d19f02e275d63c",
+    "experiments/fc13-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "39ea37ebfca88a59e6b88ef9c3a13ebbda1653110d78327e643a76e3eb07b0d6",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-13.md": "2cf3de7d951ed87f6be7b99373a483b17a65197dabddb57dd2a26c724cb989b7",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/authority-map-v3.json": "f1701fb60488049759c61d3735c12b47ef7cfd34e77ead810589ab9475f1dad7",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/cfr-12-1022-43.txt": "7e536267b6b1dde542fe977135be0dfabe21d2aa3a5dba936e0b14f97d427413",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681i.txt": "95aa46dfc492757660888500f696331b78a2c7c758fafa5bb17f898ea5a07d3b",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681s-2.txt": "7afd081d124c6c76eae91220232580c63f566acdf2898754ad7aa876e3ac8297",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224",
+    "experiments/jit-v24-clean-new-questions-luna-v1/private/required-items-v3.json": "fa4a3f76efb75988c7e3f8a716358bf383707417ff56331ca337b8c5ec2ed78b"
+  }
+}

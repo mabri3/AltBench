@@ -1,0 +1,137 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the proposed automated SMS one-time passcode satisfy the valid extended fraud alert before the lender establishes new credit?",
+      "branches": [
+        {
+          "test": "The transaction is the establishment of a new credit plan or extension of credit in the consumer's name.",
+          "rule": "Under 15 U.S.C. § 1681c-1(h)(2)(B), a prospective user of a report containing an extended fraud alert may not establish a new credit plan or extension of credit in the consumer's name unless the user contacts the consumer in person or uses the designated contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 establishes that the extended-alert rule applies. F4 establishes the covered transaction. The lender therefore must satisfy the contact condition before extension, subject to the stated open-end and other listed transaction limits.",
+          "missing_information": [
+            "Whether the proposed transaction is an open-end credit plan, an additional card requested by the consumer, or a credit-limit increase requested by the consumer."
+          ]
+        },
+        {
+          "test": "The transaction is not an open-end credit plan, an additional card on an existing account requested by the consumer, or an increase in an existing credit limit requested by the consumer.",
+          "rule": "The extended-alert notification states that the consumer does not authorize establishment of any new credit plan or extension of credit, other than under an open-end credit plan, issuance of an additional card on an existing credit account requested by a consumer, or any increase in credit limit on an existing credit account requested by a consumer, except as provided in subparagraph (B). 15 U.S.C. § 1681c-1(h)(2)(A)(i).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 states an intent to establish new credit. It does not state that an exception applies. If no listed exception applies, the pre-extension contact requirement governs.",
+          "missing_information": [
+            "Whether the proposed credit is open-end credit or falls within the additional-card or credit-limit-increase alternatives."
+          ]
+        },
+        {
+          "test": "The lender contacts the consumer in person.",
+          "rule": "A prospective user may proceed under the extended-alert rule if it contacts the consumer in person to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "F3 states that the lender has not contacted the consumer in person. This alternative is not currently satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number designated by the consumer in the extended alert.",
+          "rule": "An extended alert must provide a telephone number or other reasonable contact method designated by the consumer, and the user must contact the consumer using that contact method to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "F2 states that the lender will use a different number. F3 states that the designated method has not been used. This alternative is not satisfied. An SMS code sent to the different number does not satisfy this designated-telephone-number branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the other reasonable contact method designated by the consumer in the extended alert.",
+          "rule": "An extended alert must provide a telephone number or other reasonable contact method designated by the consumer, and the user must contact the consumer using the contact method described in subparagraph (A)(ii) to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "F2 states that the proposed SMS goes to a number different from the designated telephone number or other designated contact method. F3 states that no designated contact method has been used. This alternative is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an additional card on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification excludes issuance of an additional card on an existing credit account requested by a consumer from the stated prohibition, subject to subparagraph (B). 15 U.S.C. § 1681c-1(h)(2)(A)(i).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 describes establishment of new credit, not issuance of an additional card on an existing account. This exception is not shown by the fixed facts.",
+          "missing_information": [
+            "Whether the transaction is actually an additional card on an existing account requested by the consumer."
+          ]
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification excludes any increase in credit limit on an existing credit account requested by a consumer from the stated prohibition, subject to subparagraph (B). 15 U.S.C. § 1681c-1(h)(2)(A)(i).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 describes establishment of new credit, not a requested increase in an existing credit limit. This exception is not shown by the fixed facts.",
+          "missing_information": [
+            "Whether the transaction is actually a requested increase in an existing credit limit."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The valid extended alert creates the applicable pre-extension control. The contact alternatives are independent: in-person contact or contact through the consumer-designated telephone number or other reasonable contact method. Using a different number does not satisfy the designated-contact alternative.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The transaction-scope exceptions must be resolved separately from the identity-verification control. Establishing new credit is subject to the control unless a listed transaction exception applies.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not identify whether the proposed credit is open-end credit or falls within the additional-card or credit-limit-increase alternatives.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is not sufficient under the supplied extended-alert rule.",
+    "State that the lender must contact the consumer in person or through the telephone number or other reasonable contact method designated in the alert before authorizing covered new credit.",
+    "Preserve the separate open-end, additional-card, and credit-limit-increase transaction exceptions."
+  ]
+}

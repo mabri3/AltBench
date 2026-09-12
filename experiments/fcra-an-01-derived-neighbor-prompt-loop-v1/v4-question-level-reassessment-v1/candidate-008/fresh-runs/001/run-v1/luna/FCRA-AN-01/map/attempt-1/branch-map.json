@@ -1,0 +1,107 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does FCRA adverse-action notice duty apply?",
+      "branches": [
+        {
+          "test": "The communication bears on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living and is used or expected to be used, in whole or in part, to establish eligibility for credit primarily for personal, family, or household purposes.",
+          "rule": "A consumer report includes such a communication when used for credit eligibility.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "Satisfied. The Experian report was obtained and used for a consumer-purpose credit application.",
+          "missing_information": []
+        },
+        {
+          "test": "The actor is a person that regularly engages, for monetary fees, dues, or on a cooperative nonprofit basis, in assembling or evaluating consumer credit or other consumer information for furnishing consumer reports to third parties and uses interstate commerce.",
+          "rule": "A consumer reporting agency is a person meeting those conditions.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Satisfied by the fixed classification that Experian is a nationwide consumer reporting agency.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is made in connection with an application made by, or transaction initiated by, a consumer and is adverse to the consumer's interests.",
+          "rule": "This is an adverse action under the supplied independent adverse-action definition.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Satisfied. The consumer initiated the application and the creditor denied it.",
+          "missing_information": []
+        },
+        {
+          "test": "A person takes adverse action based in whole or in part on information contained in a consumer report.",
+          "rule": "The person must notify the consumer of the adverse action and provide the disclosures in 15 U.S.C. 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F8"
+          ],
+          "assessment": "Satisfied. The report and one numerical score contributed to the denial, and no notice has been sent. The creditor must send the FCRA notice now. The supplied section gives no specific deadline for this credit-denial notice.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The report and score independently support the adverse-action notice duty because the statute covers action based in whole or in part on report information and separately requires disclosure of each numerical score used.",
+      "source_ids": [
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score-factor disclosure uses the score-disclosure fields in section 1681g(f)(1)(B) through (E), including the special enquiry rule in section 1681g(f)(9).",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not state a specific delivery deadline for the credit adverse-action notice under section 1681m(a).",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    },
+    {
+      "description": "The fixed facts state that notice values exist and must be retrieved and verified, but do not provide the values themselves. The product must not release until the values are validated.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Require a validated method based on what the creditor actually considered. Do not automatically copy components of an external aggregate output as the creditor's own inputs.",
+    "Treat the adverse-action notice as required now; do not wait for a consumer request.",
+    "Include the exact used numerical score, possible score range, score creation date, score provider, and all required adverse key factors.",
+    "Include the number of enquiries even though it is the fifth ranked factor; do not apply the four-factor limit to that factor.",
+    "Include Experian's name, current address, telephone number, and nationwide toll-free number.",
+    "Include that Experian did not make the adverse decision and cannot provide the specific reasons for it.",
+    "Include the consumer's right to obtain a free Experian report under section 1681j, including the 60-day period, and the right to dispute report accuracy or completeness under section 1681i.",
+    "Block release if any required field is absent, stale, mismatched to the actual application decision, or not verified."
+  ]
+}

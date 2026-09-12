@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "experiment_id": "w1c-oracle-source-graph-v3",
+  "status": "frozen",
+  "artifacts": {
+    "origin-v1.md": "2302e168818a2372e450a7025f963883e0cabdfcaf2d5e7acd1f16f430d839f2",
+    "test-protocol-v1.md": "c5fb8d064fbec7d840a9ab343b8fba4454d623dc71ae8161fc7475eb2d76b0b5",
+    "source-coverage-v1.md": "bcf558780e2a9ffe7643d59c0bbafd3360f8f0211d9b4b21983ae740360ca799",
+    "v3-config.json": "3855e7daddf1a825087a4fd397cc83e228d5388d2aa59b1ce3ee9dbff76c41e0",
+    "graph-schema-v3.json": "816a680b26c78413b2bf9cbe55b613cd0af10d5108a9549cff939b640375b163",
+    "audit-schema-v3.json": "3ce54a4e84122f59bb12aa0936c96b6e8129349a2f1c7392b033daf53785f7e9",
+    "graph-builder-prompt-v3.md": "ce2f3d57f2b24ce7082eeb2e917c94bc1dbe6f07ac627c3f5503ef45161cb4bf",
+    "graph-audit-prompt-v3.md": "112fc07752271d2f2db9e14af571f8a75786f5de026a7067f64077e1f44a529d",
+    "control-analysis-prompt-v3.md": "ffb3eb765629a738fd339fb9c00255bd9e07dc8ec03cba8ed11e5f6f2a87bf8a",
+    "treatment-ledger-prompt-v3.md": "82a088ee972506ef7d87965e722dd689652c8eaedaf849e8d3c80b455911a286",
+    "final-prompt-v3.md": "448cf779052e2b44bcf86c7acf66ad2711677e9ce1dffef75749ca2b1744a353",
+    "final-schema-v3.json": "af7258400bd252faf512bb19fbbc5b1736ed537f2ae30a7338eb601fae136a4e",
+    "judge-prompt-v3.md": "00f64677d12576796c49ee4fd378e48ff1f8c148b0aa7431c375562e9d8cdacb",
+    "judge-schema-v3.json": "96a242954225f95678463b8e7044e01548b4cad32d244e8d42a9d105773aa097",
+    "ledger-schema-v3.json": "0dd6b4f7703f56fa3da18226105e8da6e559520a2d3a2b868e02208c6dc4f7de",
+    "schedule-v1.json": "44cfa5ab6a79059bebf1c01b28c3a4e122dd4ffa79542342afe641bb0e17ac32",
+    "runner_v3.py": "bf758f855d8b1dec1280ec9550b04e54341d8ea0baf6c11649b46d02d9c28d7e",
+    "test_v3_no_call.py": "2c5e368746dca469d608013f313ab26c482756c6b8c01d42ada7bd5f38f3447d",
+    "preflight_v3.py": "618804142f80973a562e3704cd99bc89ac25059fcc707c85fae12a25f379eba8",
+    "experiments/w1c-oracle-source-graph-v1/inputs/questions-v1.json": "90f8bcb2ab371574162b00cb950cfdd96e6403d5be550bea1eaeedbf90d26960",
+    "experiments/w1c-oracle-source-graph-v1/inputs/evaluator-controls-v1.json": "2510cad2d05c95b75deefcfbe6dd8a318a55e9c63000c4c40c138924d9f751f2",
+    "experiments/w1c-oracle-source-graph-v2/graph-authority/source-selection-audit-v1.json": "7e59dde38ae655971d24b5f7fa721a5a7c024f593acb7753e76e0c71b80c4aa9",
+    "experiments/w1c-oracle-source-graph-v2/graph-authority/W1C-DENIAL.md": "ced41c2b09f15e000fb6eda1d0d0c944b1612d2530aa85d35bec8d0175720e71",
+    "experiments/w1c-oracle-source-graph-v2/graph-authority/W1C-COUNTEROFFER.md": "30e35ba4009b190b4dc42202569f278c2d3c16c41c784f933396b6f45c370665",
+    "experiments/w1c-oracle-source-graph-v2/graph-authority/W1C-ACCOUNT.md": "c1c0fbf8a0f62b317817fbe7a2bf4ad84e2a959d9f844d0a7bf778ebf9daf503",
+    "preflight-test-output.txt": "bb694b324b4319c91905d69899df9d978b64574c7f7a4facbb9d0c4f432e021b"
+  },
+  "models": [
+    {
+      "role": "graph",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "verified": true
+    },
+    {
+      "role": "final",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "verified": true
+    },
+    {
+      "role": "judge",
+      "provider": "chatgpt",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "verified": true
+    }
+  ],
+  "schedule": {
+    "max_graph_versions": 4,
+    "max_graph_calls_per_question": 8,
+    "max_answer_calls_per_passing_question": 5,
+    "max_total_graph_calls": 24,
+    "max_total_answer_calls": 15,
+    "retryable": [
+      "timeout",
+      "connection failure",
+      "rate limit",
+      "provider unavailable",
+      "empty output",
+      "malformed output"
+    ],
+    "emergency_timeout_seconds": 900,
+    "blind_labels": {
+      "W1C-DENIAL": {
+        "Candidate A": "control",
+        "Candidate B": "treatment"
+      },
+      "W1C-COUNTEROFFER": {
+        "Candidate A": "treatment",
+        "Candidate B": "control"
+      },
+      "W1C-ACCOUNT": {
+        "Candidate A": "control",
+        "Candidate B": "treatment"
+      }
+    }
+  },
+  "preflight": {
+    "source_closure": true,
+    "candidate_evaluator_separation": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "tests_passed": true,
+    "paid_calls_before_freeze": 0
+  }
+}

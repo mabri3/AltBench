@@ -1,0 +1,437 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What is the Regulation B action-taken result?",
+      "branches": [
+        {
+          "test": "The applicant requested credit, the creditor refused substantially the requested amount or terms, and the creditor made a counteroffer that the applicant did not expressly accept or use.",
+          "rule": "A refusal is adverse action unless the creditor makes a counteroffer and the applicant expressly accepts or uses the offered credit.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The creditor did not offer the requested amount or APR, but it made a counteroffer and the consumer expressly accepted it. This branch is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant expressly accepts or uses the counteroffer.",
+          "rule": "An accepted counteroffer is excluded from the Regulation B definition of adverse action.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "The consumer accepted yesterday. The accepted counteroffer is not adverse action under Regulation B.",
+          "missing_information": []
+        },
+        {
+          "test": "The application is complete and the creditor must notify the applicant of approval, counteroffer, or adverse action within 30 days.",
+          "rule": "For a completed application, the creditor must notify the applicant of action taken within 30 days. Approval may be communicated expressly or by implication.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The application is completed on the fixed facts. The accepted counteroffer is not an adverse-action event, but the creditor remains subject to the Regulation B action-taken timing rule. The supplied sources do not require a separate adverse-action notice after acceptance.",
+          "missing_information": []
+        },
+        {
+          "test": "An adverse-action notice is required and must state the action, creditor information, ECOA notice, and specific reasons or the right to request reasons.",
+          "rule": "Those content requirements apply when adverse action is taken.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Because the accepted counteroffer is not adverse action, the adverse-action notice content rule is not triggered on these facts.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does FCRA section 615(a) require a notice?",
+      "branches": [
+        {
+          "test": "A person takes an adverse action with respect to a consumer, and the action is based in whole or in part on information contained in a consumer report.",
+          "rule": "The user must give the section 615(a) notice and related consumer-report, agency, score, and dispute disclosures when adverse action is based in whole or in part on a consumer report.",
+          "source_ids": [
+            "FULL05",
+            "FULL08",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F5",
+            "F9"
+          ],
+          "assessment": "The creditor obtained a consumer report and score, but the fixed facts establish that neither affected the amount, APR, or any other adverse determination. The required consumer-report causation element is absent. No section 615(a) notice duty applies.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer report was obtained for a permissible credit purpose.",
+          "rule": "A consumer reporting agency may furnish a report for a credit transaction involving the consumer, and a person may not use or obtain a report unless the purpose is authorized and certified.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The application is for consumer credit, so the supplied facts establish a permissible credit purpose. This does not create a section 615(a) notice duty without report-based adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor's action is adverse to the consumer's interests, even if the action is not adverse action under Regulation B.",
+          "rule": "FCRA adverse action includes an action or determination connected to a consumer application that is adverse to the consumer's interests.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The FCRA definition is broader than Regulation B's counteroffer rule. However, the supplied section 615(a) duty still requires report-based adverse action, and F5 and F9 establish that report causation is absent. The different Regulation B result does not change this independent FCRA causation result.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does Regulation V require a risk-based pricing notice or another notice before consummation?",
+      "branches": [
+        {
+          "test": "The person uses a consumer report in connection with consumer-purpose credit and, based in whole or in part on that report, provides credit on materially less favorable material terms than the most favorable terms available to a substantial proportion of consumers.",
+          "rule": "Regulation V applies only when both report use and report-based provision of materially less favorable credit are present.",
+          "source_ids": [
+            "FULL09",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The consumer-purpose and less-favorable-term elements are satisfied, and APR is the material term for closed-end credit. The report-based causation element is not satisfied because income alone set the amount and APR. Regulation V does not apply on these facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The credit is closed-end credit and APR is the applicable material term.",
+          "rule": "For closed-end credit, material terms include the APR required to be disclosed for closed-end credit.",
+          "source_ids": [
+            "FULL10",
+            "locator: experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The transaction is unsecured closed-end credit. The APR is the applicable material-term comparison. The amount and APR difference does not itself establish Regulation V coverage because report causation remains absent.",
+          "missing_information": []
+        },
+        {
+          "test": "The person uses a direct comparison, credit-score proxy, or tiered-pricing method to identify consumers receiving materially less favorable terms.",
+          "rule": "Regulation V permits these methods only within the general requirement that the material terms be based in whole or in part on a consumer report.",
+          "source_ids": [
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "No supplied fact establishes that the creditor uses any of these methods. The creditor must not assume a proxy or tiered process that it does not use. In any event, no method can create report causation where F5 and F9 establish that the report and score played no part.",
+          "missing_information": [
+            "Whether the creditor actually uses direct comparison, credit-score proxy, or tiered pricing is not supplied, but this does not change the fixed no-causation result."
+          ]
+        },
+        {
+          "test": "The consumer applies for specific material terms and receives those exact terms.",
+          "rule": "No risk-based pricing notice is required under this exception when the consumer applies for specific material terms and is granted those terms, unless the creditor specified them after the application and after obtaining the report.",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The consumer requested $15,000 at 14.99 percent APR but received $10,000 at 28.99 percent APR. The exception is not currently satisfied. It is unnecessary to rely on this exception because the general Regulation V trigger is independently absent.",
+          "missing_information": []
+        },
+        {
+          "test": "The person provides an FCRA section 615(a) adverse-action notice.",
+          "rule": "Providing an adverse-action notice under section 615(a) is an exception to the Regulation V risk-based pricing notice requirement.",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F8",
+            "F5",
+            "F9"
+          ],
+          "assessment": "No section 615(a) notice has been sent, so this exception is not currently satisfied. It does not create a notice duty where the independent section 615(a) trigger is absent.",
+          "missing_information": []
+        },
+        {
+          "test": "For non-residential-property credit, the person provides the Regulation V credit-score disclosure before consummation.",
+          "rule": "For credit other than credit secured by one to four units of residential real property, a person may avoid the risk-based pricing notice by providing the specified written credit-score disclosure as soon as reasonably practicable and no later than consummation.",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F7",
+            "F8"
+          ],
+          "assessment": "The transaction is nonmortgage credit and one score was obtained, but the required disclosure has not been provided on the fixed facts. This alternative is not currently satisfied. It is an available compliance path only if the creditor actually provides the required disclosure; it is not needed to resolve the fixed no-causation result.",
+          "missing_information": []
+        },
+        {
+          "test": "A risk-based pricing notice is required for closed-end credit and must be provided before consummation after the approval decision is communicated.",
+          "rule": "If Regulation V applies, the risk-based pricing notice for closed-end credit must be provided before consummation and not earlier than communication of the approval decision.",
+          "source_ids": [
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "The timing rule would require notice before tomorrow's consummation if the Regulation V trigger were satisfied. The trigger is not satisfied because the report did not affect the offered terms. Consummation may proceed without a Regulation V risk-based pricing notice on the fixed facts.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May consummation proceed without either FCRA notice?",
+      "branches": [
+        {
+          "test": "FCRA section 615(a) is triggered by report-based adverse action.",
+          "rule": "Section 615(a) notice is required only for adverse action based in whole or in part on consumer-report information.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F5",
+            "F9"
+          ],
+          "assessment": "The fixed facts negate report causation. No section 615(a) notice is required.",
+          "missing_information": []
+        },
+        {
+          "test": "Regulation V coverage is triggered by report-based materially less favorable credit.",
+          "rule": "Regulation V requires report use plus report-based provision of materially less favorable credit.",
+          "source_ids": [
+            "FULL09",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F5",
+            "F6"
+          ],
+          "assessment": "The less-favorable-term comparison is satisfied, but report causation is not. No Regulation V risk-based pricing notice is required.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction reaches consummation before a required notice is delivered.",
+          "rule": "A required Regulation V notice for closed-end credit must be delivered before consummation.",
+          "source_ids": [
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "Because neither notice duty is triggered on the fixed facts, consummation may proceed without either FCRA section 615(a) or Regulation V risk-based-pricing notice. This conclusion does not remove any separate Regulation B action-taken notification duty.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What records should the product team preserve to prove the decision path?",
+      "branches": [
+        {
+          "test": "The creditor must retain the application and written or recorded information used to evaluate it.",
+          "rule": "For 25 months after action-taken notification, retain the application, required applicant information, and other written or recorded information used in evaluating the application. Accurate electronic retrieval is sufficient.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7"
+          ],
+          "assessment": "Preserve the completed application, requested terms, verified-income submission and verification record, report and score receipt records, underwriting inputs, decision logs, pricing and amount outputs, and the accepted counteroffer.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must preserve the action-taken record and any notice furnished.",
+          "rule": "Retain the action-taken notification and any statement of specific reasons furnished in writing, or an oral-notice memorandum.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F7",
+            "F8"
+          ],
+          "assessment": "Preserve the counteroffer, acceptance, approval or action-taken communication, delivery records, timestamps, and a record that no adverse-action or risk-based-pricing notice was generated or sent.",
+          "missing_information": []
+        },
+        {
+          "test": "The records must establish what factors actually affected the decision.",
+          "rule": "Reasons and disclosures must relate to factors actually considered or scored; a notice or record cannot substitute a consumer-report factor for the actual reason.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5",
+            "F9"
+          ],
+          "assessment": "Preserve an immutable decision trace showing verified income as the sole reason for the amount and APR, plus system configuration, rules, overrides, model inputs, audit logs, and personnel attestations showing that the report and score were not used in any adverse determination.",
+          "missing_information": []
+        },
+        {
+          "test": "External aggregate output must be distinguished from the creditor's own system and inputs.",
+          "rule": "The supplied authorities do not provide a rule that makes an external aggregate output the creditor's own system or makes the output's component inputs independently used by the creditor.",
+          "source_ids": [
+            "FULL09",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F9"
+          ],
+          "assessment": "If the product team used any external aggregate output, preserve the output, source, calculation, transmission, and mapping records separately. Do not automatically treat the external generator or its components as the creditor's system or inputs used in this decision.",
+          "missing_information": [
+            "Any external aggregate output, its generator, and its component data are not identified."
+          ]
+        },
+        {
+          "test": "A separate reason duty requires a valid mapping from considered factors to notice content.",
+          "rule": "The supplied authority gives no mapping rule for converting an external aggregate output into the factors actually considered by the creditor.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F5",
+            "F9"
+          ],
+          "assessment": "The notice-design and record-mapping issue is unresolved if such an external output exists. It does not reopen the established facts that income caused the offer and the report and score did not.",
+          "missing_information": [
+            "Whether any external aggregate output was used and how the creditor mapped it to its actual decision inputs."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "Regulation B treats an accepted counteroffer as not adverse action, while FCRA independently defines adverse action and still requires report-based causation for section 615(a). The Regulation B result does not resolve the FCRA result.",
+      "source_ids": [
+        "FULL01",
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Regulation V uses an independent report-based coverage test. The materially less favorable APR satisfies the comparison element, but the fixed no-causation fact defeats coverage.",
+      "source_ids": [
+        "FULL09",
+        "FULL10",
+        "FULL11"
+      ]
+    },
+    {
+      "description": "Regulation V timing would require a notice before consummation only if its coverage test were satisfied. The credit-score disclosure alternative is not currently used and is not needed on the fixed facts.",
+      "source_ids": [
+        "FULL12",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "Regulation B action-taken notification and record-retention duties remain separate from FCRA notice duties.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide the full Regulation B general notification text beyond the quoted action-taken timing and adverse-action provisions; the map does not infer additional notice content for an accepted counteroffer.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied sources do not identify the creditor's internal pricing method or establish that it uses a credit-score proxy, tiered pricing, or any other risk-based pricing process.",
+      "source_ids": [
+        "FULL11"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "No external aggregate output, mapping method, or component-input record is supplied.",
+      "source_ids": [
+        "FULL09",
+        "FULL11"
+      ],
+      "fact_ids": [
+        "F5",
+        "F9"
+      ]
+    },
+    {
+      "description": "The supplied facts do not identify the exact date the completed application was received, so the calendar deadline for the Regulation B 30-day action-taken notification cannot be calculated.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the $10,000 at 28.99 percent APR offer is an accepted Regulation B counteroffer, not adverse action.",
+    "State that Regulation B still requires action-taken notification for the completed application within 30 days, while no separate adverse-action notice is required on these fixed facts.",
+    "State that FCRA section 615(a) is not triggered because the consumer report and score did not cause the amount, APR, or any other adverse determination.",
+    "State that Regulation V is not triggered because its report-based credit condition is absent, even though the APR is materially less favorable than the best terms for a substantial proportion of consumers.",
+    "State that consummation may proceed without either the FCRA section 615(a) notice or Regulation V risk-based-pricing notice on the fixed facts.",
+    "State that the Regulation V nonmortgage credit-score disclosure alternative was not provided and is not currently satisfied, but it is unnecessary because Regulation V coverage is independently absent.",
+    "Preserve the completed application, requested and offered terms, verified-income evidence, report and score receipt records, decision inputs, underwriting and pricing logs, overrides, acceptance records, timestamps, notice-generation and delivery logs, and records proving that the report and score were not considered.",
+    "If an external aggregate output exists, require a validated method based on what the creditor actually considered and prohibit automatic copying of the external generator's component inputs into the creditor's decision record."
+  ]
+}

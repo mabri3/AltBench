@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "jit-luna-supplied-full-regulations-v1",
+  "title": "Luna JIT with supplied full Regulation B and Regulation V texts",
+  "created_on": "2026-08-22",
+  "status": "failed_source_coverage_preflight",
+  "authorization": "Promote JIT map v24 and run one Luna Medium JIT answer and one Sol score for each of four questions using only the two supplied full-text files.",
+  "record_hashes": {
+    "origin_sha256": "da01db73e56beb71797c145aff3a31ef8cc66f4eaac5ad961de843c85f00b402",
+    "protocol_sha256": "fccef945eed0bf2ad7d2c2220dc57e8653c1ecf03f4382ad4dd843f0710f816b",
+    "source_coverage_sha256": "ff43f0dee652a363796d9c6e0b46f153e5152ea9020a0d297f280e2dfe1f373e"
+  },
+  "candidate": {"provider": "chatgpt", "model": "gpt-5.6-luna", "effort": "medium"},
+  "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"},
+  "prompts": {
+    "map": {"path": "prompts/jit-branch-map.md", "version": "v24", "sha256": "9553c142c0b468a837b7d1b8953bfa02d401d6143fa77e35be9f20230ee1a2b5"},
+    "revision": {"path": "prompts/jit-branch-map-revision-v19.md", "sha256": "22426b6e23899f93e22ac91ee5689028f43a237bf568a2e1e208580af573d594"}
+  },
+  "candidate_sources": [
+    {"path": "samples/RegVFCRA.txt", "sha256": "4a7dbbfab0271ef9ec5b95c4f78403fcc887866e7af59b1dc832de892f7de2f9", "characters": 259572, "words": 41009},
+    {"path": "samples/RegbECOA.txt", "sha256": "78aece24201ba9c23e390d4bdc5c3188ec06c9c908d15cb4e10890e35aad362f", "characters": 544928, "words": 83896}
+  ],
+  "questions": ["W1C-DENIAL", "W1C-COUNTEROFFER", "RB-02", "FCRA-AN-01"],
+  "planned_calls": {"maps": 4, "revisions": 4, "judges": 4, "total": 12},
+  "completed_calls": {"maps": 0, "revisions": 0, "judges": 0, "total": 0},
+  "preflight": {
+    "source_coverage_passed": false,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": false,
+    "schemas_verified": false,
+    "paths_verified": true,
+    "counts_verified": true
+  },
+  "failure": "Operative FCRA statutory sections required by scored items are absent from the allowed two-file candidate packet."
+}

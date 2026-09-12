@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "RB-02",
+  "reasoning_pattern": "Regulation B sequential-underwriting routing: use the factors that actually caused denial, do not run or import an unused later stage, preserve the completed-application notice duty, and record the actual reasons without reopening fixed facts.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "029216c7e6b11d260bd88af3e24534d6cdc4f254aa2e28226177b620ad5e3dad",
+    "output_sha256": "bcb046f7038bd74f0b17708a6b062a43fe25af69232cff4afa2e0c37b0f1c43d"
+  },
+  "questions": [
+    {
+      "id": "RB02-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "Completed consumer application",
+        "Automated final denial at a stopping stage",
+        "Later bureau stage was unused",
+        "No manual review",
+        "Need to identify actual principal reasons and product records"
+      ],
+      "changed_facts": [
+        "The automatic-denial factor is an applicant-declared bankruptcy, and the process stops before both cash-flow and bureau review."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N2",
+      "split": "train",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Completed consumer application",
+        "Fraud stage passed",
+        "Cash-flow information controlled the outcome",
+        "Bureau stage was unused",
+        "Need for a timely Regulation B notice and product records"
+      ],
+      "changed_facts": [
+        "The cash-flow score produces a gray band, and a later judgmental cash-flow review makes the final denial."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "Completed consumer application",
+        "Fraud stage passed",
+        "Negative cash-flow findings",
+        "Process stopped before bureau review",
+        "No manual review"
+      ],
+      "changed_facts": [
+        "The seed's final denial is replaced by an express withdrawal before the creditor adopts or communicates a final decision."
+      ],
+      "authority_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Consumer credit request",
+        "Automated staged process",
+        "Fraud stage passed",
+        "Cash-flow information is central to the next decision",
+        "Bureau and manual review were not used",
+        "Need for concrete notice and record controls"
+      ],
+      "changed_facts": [
+        "The application lacks applicant-provided information needed for a decision, so no final denial has occurred."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "RB02-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "Completed consumer application",
+        "Fraud stage passed",
+        "Cash-flow factors controlled the inability to approve requested terms",
+        "Bureau stage was unused",
+        "No manual review",
+        "Need for specific reasons and product records"
+      ],
+      "changed_facts": [
+        "Instead of a direct final denial, the creditor makes a lower-amount counteroffer that the applicant does not accept or use."
+      ],
+      "authority_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL03",
+        "FULL04"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

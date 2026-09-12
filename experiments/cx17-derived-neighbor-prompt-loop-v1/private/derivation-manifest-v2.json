@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "CX-17",
+  "reasoning_pattern": "Each legal duty uses its own defined output and causal inputs; FCRA score factors do not automatically become ECOA reasons.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "18639c81aa8b1316f804cd87fc508f757d3da52339911986e1dc0644bd4158b5",
+    "output_sha256": "df00a815f86d423dd5755eacbf4d84282a2ce81793ee1306ee59788451cccf7b"
+  },
+  "questions": [
+    {
+      "id": "CX17-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A completed consumer-credit application ends in denial.",
+        "One consumer-report score causes the adverse action.",
+        "Another score snapshot is present but is not used, relied on, or considered in the adverse action.",
+        "Regulation B and FCRA disclosures remain separate even if they appear in one notice.",
+        "The FCRA score fields come from the score used in the adverse action.",
+        "The ECOA reason comes from the creditor's separate actual-reason process."
+      ],
+      "changed_facts": [
+        "The seed's simultaneous two-bureau lower-score selection is replaced by an original-report and corrected-replacement workflow.",
+        "The corrected replacement, rather than the original score snapshot, is the sole causal report and score.",
+        "The used score has five ordered adverse factors because inquiries are a key factor.",
+        "A separate Regulation B process has produced an exact principal reason actually scored by the creditor."
+      ],
+      "authority_ids": [
+        "A2-CX17-REGB-TIMING",
+        "A3-CX17-REGB-CONTENT",
+        "A2-CX17-ECOA-NOTICE",
+        "A2-CX17-SPECIFIC",
+        "A2-CX17-ACTUAL",
+        "A2-CX17-SCORING",
+        "A2-CX17-SEPARATION",
+        "A2-CX17-FCRA-TRIGGER",
+        "A2-CX17-FCRA-SCORE",
+        "A2-CX17-FCRA-CRA",
+        "A2-CX17-FCRA-RIGHTS",
+        "A2-CX17-SCORE-FIELDS",
+        "A2-CX17-KEY-DEF",
+        "A2-CX17-INQUIRIES"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "CX17-N2",
+      "split": "train",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "A completed consumer-credit application ends in denial.",
+        "Consumer-report information causes the adverse action.",
+        "One numerical bureau score is used in the adverse action.",
+        "The creditor must keep FCRA score factors separate from ECOA principal reasons.",
+        "Unused numerical scores and their factors are not treated as causal merely because their reports were obtained."
+      ],
+      "changed_facts": [
+        "Unlike the seed, information from both consumer reports contributes to the denial.",
+        "Only Report A's numerical score is used; Report B's numerical score is unused.",
+        "A non-score delinquency entry from Report B is separately relied on.",
+        "The creditor has a documented Regulation B output containing two actual principal reasons.",
+        "The FCRA report-agency branch expands to both causal reports while the score branch remains limited to Report A."
+      ],
+      "authority_ids": [
+        "A2-CX17-REGB-TIMING",
+        "A3-CX17-REGB-CONTENT",
+        "A2-CX17-ECOA-NOTICE",
+        "A2-CX17-SPECIFIC",
+        "A2-CX17-ACTUAL",
+        "A2-CX17-SCORING",
+        "A2-CX17-SEPARATION",
+        "A2-CX17-FCRA-TRIGGER",
+        "A2-CX17-FCRA-SCORE",
+        "A2-CX17-FCRA-CRA",
+        "A2-CX17-FCRA-RIGHTS",
+        "A2-CX17-SCORE-FIELDS",
+        "A2-CX17-KEY-DEF"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "CX17-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "The application is completed consumer credit.",
+        "The creditor obtains two reports containing two numerical credit scores.",
+        "The decision is an adverse action based only on bureau-score information.",
+        "No non-score factor or manual review affects the decision.",
+        "Regulation B reasons and FCRA score factors remain separate legal outputs."
+      ],
+      "changed_facts": [
+        "One controlling fact changes: the creditor averages both scores instead of using only the lower score.",
+        "Because of that policy change, both scores and both reports contribute to the adverse action.",
+        "The FCRA score and agency branches therefore no longer stop at the lower score and its report."
+      ],
+      "authority_ids": [
+        "A2-CX17-REGB-TIMING",
+        "A3-CX17-REGB-CONTENT",
+        "A2-CX17-ECOA-NOTICE",
+        "A2-CX17-SPECIFIC",
+        "A2-CX17-ACTUAL",
+        "A2-CX17-SCORING",
+        "A2-CX17-SEPARATION",
+        "A2-CX17-FCRA-TRIGGER",
+        "A2-CX17-FCRA-SCORE",
+        "A2-CX17-FCRA-CRA",
+        "A2-CX17-FCRA-RIGHTS",
+        "A2-CX17-SCORE-FIELDS",
+        "A2-CX17-KEY-DEF"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "CX17-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "The lower of two bureau scores causes the denial.",
+        "The higher score and report are not used, relied on, or considered in the adverse action.",
+        "Only the used lower score and its report control the FCRA score and agency disclosures.",
+        "The Regulation B and FCRA duties remain substantively separate.",
+        "No other underwriting information affects the denial."
+      ],
+      "changed_facts": [
+        "The creditor uses Regulation B's reasons-on-request path instead of providing immediate specific reasons.",
+        "The applicant has not yet made a request.",
+        "The question therefore separates immediate FCRA score-factor disclosure from a possible later Regulation B reason statement.",
+        "The used score has a fifth inquiry factor that tests the inquiry exception."
+      ],
+      "authority_ids": [
+        "A2-CX17-REGB-TIMING",
+        "A3-CX17-REGB-CONTENT",
+        "A2-CX17-ECOA-NOTICE",
+        "A2-CX17-SPECIFIC",
+        "A2-CX17-ACTUAL",
+        "A2-CX17-SCORING",
+        "A2-CX17-SEPARATION",
+        "A2-CX17-FCRA-TRIGGER",
+        "A2-CX17-FCRA-SCORE",
+        "A2-CX17-FCRA-CRA",
+        "A2-CX17-FCRA-RIGHTS",
+        "A2-CX17-SCORE-FIELDS",
+        "A2-CX17-KEY-DEF",
+        "A2-CX17-INQUIRIES"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "CX17-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "The creditor obtains two consumer reports containing numerical credit scores.",
+        "The creditor completes a consumer-credit decision and denies the application.",
+        "The facts distinguish information that was considered during processing from information that caused the adverse action.",
+        "The ECOA reason must come from the factor that actually caused the denial.",
+        "Score key factors do not automatically become ECOA reasons."
+      ],
+      "changed_facts": [
+        "Both bureau scores pass the preliminary score screen instead of causing a denial.",
+        "The creditor then conducts a separate review of application-supplied income and debt information.",
+        "The application-derived debt-payment-to-income ratio is the sole cause of denial.",
+        "Consumer-report information is expressly excluded as a basis, in whole or in part, for the adverse action.",
+        "The FCRA adverse-action trigger becomes the disputed legal boundary, while the Regulation B adverse-action branch remains active."
+      ],
+      "authority_ids": [
+        "A2-CX17-REGB-TIMING",
+        "A3-CX17-REGB-CONTENT",
+        "A2-CX17-ECOA-NOTICE",
+        "A2-CX17-SPECIFIC",
+        "A2-CX17-ACTUAL",
+        "A2-CX17-SEPARATION",
+        "A2-CX17-FCRA-TRIGGER"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "operations": {
+    "list_sources": {
+      "input": {},
+      "output": ["source_id", "title", "law_label", "available_characters"]
+    },
+    "search_sources": {
+      "input": {
+        "query": "non-empty string",
+        "source_ids": "optional array restricted to supplied known-law sources",
+        "max_results": "integer from 1 through 8"
+      },
+      "behavior": "SQLite FTS5 BM25 over unchanged 1,800-character chunks",
+      "output": ["source_id", "start", "end", "text", "text_sha256", "rank", "score"],
+      "maximum_operations_per_session": 8,
+      "maximum_results_per_operation": 8
+    },
+    "read_source": {
+      "input": {
+        "source_id": "one supplied known-law source",
+        "start": "integer at least zero",
+        "end": "integer greater than start and within the frozen source"
+      },
+      "output": ["source_id", "start", "end", "text", "text_sha256"],
+      "maximum_operations_per_session": 4,
+      "maximum_characters_per_operation": 4000
+    },
+    "submit_packet": {
+      "input": {
+        "selections": "ordered non-empty array of source_id, start, and end"
+      },
+      "behavior": "validate exact frozen spans; remove duplicates; merge only overlapping or directly adjacent same-source spans; preserve exact text and provenance",
+      "maximum_operations_per_session": 1,
+      "maximum_packet_source_characters": 8000
+    }
+  },
+  "session_limits": {
+    "model_calls": 6,
+    "search_operations": 8,
+    "read_operations": 4,
+    "packet_submissions": 1,
+    "network_research": 0,
+    "legal_answer_calls": 0,
+    "judge_calls": 0
+  }
+}

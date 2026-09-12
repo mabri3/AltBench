@@ -1,0 +1,82 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the denial trigger a Regulation B adverse-action notice?",
+      "branches": [
+        {
+          "test": "The applicant submitted a completed application and the creditor refused the requested credit without an accepted counteroffer.",
+          "rule": "Adverse action includes refusal to grant credit in substantially the amount or on substantially the terms requested, unless the creditor makes a counteroffer that the applicant accepts or uses. Locator: 12 CFR 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "Satisfied. The completed unsecured, closed-end loan application was denied, and no counteroffer or acceptance is stated. The refusal is adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The application was complete when the creditor received all information it normally considers.",
+          "rule": "A completed application is one for which the creditor has received all information it regularly obtains and considers. Locator: 12 CFR 1002.2(f).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "Satisfied by the fixed classification that the application was complete on July 1.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B adverse-action duty and the FCRA user notice are triggered independently by the denial and use of the consumer report. The FCRA report disclosure does not replace the Regulation B specific-reasons disclosure.",
+      "source_ids": [
+        "FULL02",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The FCRA score disclosure and key-factor disclosure are separate from the Regulation B principal-reasons disclosure, even when delivered in one document.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA sources do not state a separate deadline for the section 615(a) user notice. They state its required content but not its timing.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The creditor's name, address, applicable Federal enforcement agency, Experian address and telephone number, score range, score date, score provider details, and exact score key factors are not supplied.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Preserve July 31 as the Regulation B 30-day deadline, calculated from the July 1 completed application date.",
+    "Do not substitute Experian report language or score factors for the actual Regulation B denial reasons.",
+    "Include the fifth score factor when enquiries are a key factor.",
+    "State that one combined document is permitted, but its Regulation B and FCRA content must remain distinct."
+  ]
+}

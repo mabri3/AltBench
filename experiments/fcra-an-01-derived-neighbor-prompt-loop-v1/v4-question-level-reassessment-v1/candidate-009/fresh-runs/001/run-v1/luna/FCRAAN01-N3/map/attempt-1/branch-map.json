@@ -1,0 +1,130 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian package a permissible acquisition?",
+      "branches": [
+        {
+          "test": "The communication is a consumer report: it is information from a consumer reporting agency that bears on creditworthiness, credit standing, or credit capacity and is used, expected to be used, or collected in whole or in part as a factor in credit eligibility for primarily personal, family, or household purposes. Locator: FULL05 §1681a(d)(1)(A).",
+          "rule": "A consumer report includes qualifying CRA information connected to personal-purpose credit eligibility.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The package was obtained from Experian for a U.S. consumer-purpose loan application and contained a qualifying score. It is a consumer report for this analysis. The fact that the system did not use it does not erase the stated acquisition purpose.",
+          "missing_information": []
+        },
+        {
+          "test": "The source is a consumer reporting agency: a person regularly assembles or evaluates consumer information for furnishing consumer reports to third parties and uses interstate commerce. Locator: FULL05 §1681a(f).",
+          "rule": "A CRA is an entity meeting those assembly, furnishing, and interstate-commerce conditions.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The fixed fact expressly classifies Experian as a nationwide CRA. No conflicting fact is supplied.",
+          "missing_information": []
+        },
+        {
+          "test": "The CRA furnishes the report to a person it has reason to believe intends to use it in a credit transaction involving the consumer and extension of credit. Locator: FULL06 §1681b(a)(3)(A).",
+          "rule": "A CRA may furnish a report for this credit-transaction purpose.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The consumer initiated the application, and the creditor obtained the report for that application. This satisfies the supplied credit-transaction purpose even though the report and score had no decision role.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer gave written instructions to the CRA. Locator: FULL06 §1681b(a)(2).",
+          "rule": "Written consumer instructions are an independent permissible purpose.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts do not establish written instructions. This alternative is unproven, but that does not defeat the independently satisfied §1681b(a)(3)(A) ground.",
+          "missing_information": [
+            "Whether the consumer gave written instructions to Experian."
+          ]
+        },
+        {
+          "test": "The person did not use or obtain the report unless the report was obtained for a purpose authorized under §1681b and the prospective user certified the purpose under §1681e. Locator: FULL06 §1681b(f)(1)-(2).",
+          "rule": "Both an authorized purpose and purpose certification are required for use or obtaining.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F7"
+          ],
+          "assessment": "The credit-transaction purpose is established under §1681b(a)(3)(A). The supplied facts do not establish the required certification. The acquisition is therefore permitted on the supplied record only if the certification existed.",
+          "missing_information": [
+            "The creditor's general or specific FCRA purpose certification.",
+            "The certification date and its connection to this report request."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The §1681b(a)(3)(A) permissible-purpose result is independent of whether the creditor later used the report in its decision.",
+      "source_ids": [
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The §1681b(f) certification requirement applies in addition to the permissible-purpose ground; a permissible purpose alone does not resolve certification.",
+      "source_ids": [
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The §1681a(k)(1)(B)(iv) adverse-action definition and §1681m(a) notice duty are separate from the acquisition rules. A permitted acquisition does not itself create a §1681m(a) duty.",
+      "source_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide the text of §1691(d)(6), which §1681a(k)(1)(A) incorporates. That parallel definition cannot be resolved from the supplied authority.",
+      "source_ids": [
+        "FULL05"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The supplied sources give no required retention period or exhaustive evidence list for this fact pattern. Preservation recommendations must therefore support the supplied legal tests, not be treated as an independent FCRA recordkeeping duty.",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "Preserve the actor, action, and start event for each period. Do not describe the creditor's request for a report as a notice deadline.",
+    "Use a validated method based on what the creditor actually considered. Do not automatically copy Experian's score factors or other external components into the creditor's decision basis.",
+    "Preserve evidence of the report request, its stated credit-application purpose, the consumer's application, the creditor's §1681e certification, and the report delivery.",
+    "Preserve immutable decision logs showing that the report and score were not read, considered, or used, including direct and indirect causal traces.",
+    "Preserve the verified income data, the internal minimum, the denial rule, and the decision record showing that verified application information was the sole stated basis.",
+    "Before suppressing a notice, validate the no-use conclusion against access logs, feature inputs, model and rule traces, overrides, manual review records, and downstream data flows.",
+    "Before releasing a notice, identify evidence that the adverse action was based in whole or in part on information contained in the report. Do not release a §1681m(a) notice solely because the report was obtained."
+  ]
+}

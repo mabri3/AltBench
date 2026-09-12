@@ -1,0 +1,184 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the company sell, transfer for consideration, or place the debt for collection after receiving the identity-theft notice?",
+      "branches": [
+        {
+          "test": "The person was notified under 15 U.S.C. § 1681c-2 that the debt resulted from identity theft, and the action is a sale, transfer for consideration, or placement for collection after notification.",
+          "rule": "15 U.S.C. § 1681m(f)(1) prohibits the action. Section 1681m(f)(2) applies the prohibition to all persons collecting the debt after notification.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The company received the notice, the block remains effective, and the proposed ordinary sale or third-party collection placement would occur after notice. The company may not sell, transfer the debt for consideration, or place it for collection. The prohibition applies to all persons collecting the debt after notice.",
+          "missing_information": []
+        },
+        {
+          "test": "The proposed action is a required repurchase because the assignee requires repurchase due to identity theft.",
+          "rule": "15 U.S.C. § 1681m(f)(3)(A) states that the prohibition does not prohibit such a repurchase.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This exception does not apply to the proposed ordinary sale or placement. The fixed facts rule out a required repurchase. It is unavailable for the current proposal.",
+          "missing_information": []
+        },
+        {
+          "test": "The proposed action is securitization of the debt or pledging of a debt portfolio as collateral for borrowing.",
+          "rule": "15 U.S.C. § 1681m(f)(3)(B) states that the prohibition does not prohibit such securitization or portfolio pledge.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This exception does not apply. The fixed facts state that the proposal is not securitization or a portfolio pledge. It is unavailable for the current proposal.",
+          "missing_information": []
+        },
+        {
+          "test": "The transfer results from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets.",
+          "rule": "15 U.S.C. § 1681m(f)(3)(C) states that the prohibition does not prohibit such a transfer.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This exception does not apply. The fixed facts rule out each listed transaction. It is unavailable for the current proposal.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What collection controls apply if a person attempts to collect the debt for a third party?",
+      "branches": [
+        {
+          "test": "A person acting as a debt collector on behalf of a third-party creditor or other user of a consumer report is notified that information relating to the debt may be fraudulent or may result from identity theft.",
+          "rule": "15 U.S.C. § 1681m(g)(1) requires the debt collector to notify the third party that the information may be fraudulent or may result from identity theft.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "A third-party collector would be subject to this notice duty if it receives the required notification and acts on behalf of a third-party creditor or other consumer-report user. The current facts do not establish those conditions for the collector.",
+          "missing_information": [
+            "Whether the third-party collector is acting as a debt collector on behalf of a third-party creditor or other user of a consumer report.",
+            "Whether the collector receives notification that the information may be fraudulent or may result from identity theft."
+          ]
+        },
+        {
+          "test": "A consumer requests information from a debt collector covered by 15 U.S.C. § 1681m(g).",
+          "rule": "15 U.S.C. § 1681m(g)(2) requires the debt collector, upon the consumer's request, to provide all information the consumer would otherwise receive to dispute the debt under applicable law.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [],
+          "assessment": "This duty is conditional on a covered debt collector and a consumer request. Neither condition is established by the fixed facts.",
+          "missing_information": [
+            "Whether a covered debt collector is involved.",
+            "Whether the consumer requests the specified information."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What refurnishing controls apply to the company?",
+      "branches": [
+        {
+          "test": "A person furnishes information to a consumer reporting agency and receives a notification from the agency under 15 U.S.C. § 1681c-2 concerning information resulting from identity theft.",
+          "rule": "15 U.S.C. § 1681s-2(a)(6)(A) requires reasonable procedures to respond to the notification and prevent refurnishing the blocked information.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The company received the notice and previously furnished the blocked information. It must maintain and use reasonable procedures to prevent refurnishing that blocked information.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer submits an identity-theft report to the furnisher at the address specified for receiving such reports, stating that information maintained by the furnisher purports to relate to the consumer and resulted from identity theft.",
+          "rule": "15 U.S.C. § 1681s-2(a)(6)(B) prohibits furnishing that information to a consumer reporting agency unless the furnisher later knows or is informed by the consumer that the information is correct.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [],
+          "assessment": "The fixed facts establish a notice from a consumer reporting agency, not a consumer submission of an identity-theft report to the furnisher at the specified address. This separate condition is not established.",
+          "missing_information": [
+            "Whether the consumer submitted an identity-theft report directly to the company at its specified address.",
+            "Whether the consumer later stated that the information is correct."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The sale, transfer, and collection prohibition applies independently of the refurnishing controls. Blocking refurnishing does not permit a prohibited sale, transfer for consideration, or collection placement.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681s-2"
+      ]
+    },
+    {
+      "description": "The statutory exceptions permit only the listed transaction types. The fixed facts identify an ordinary sale or third-party placement and exclude every listed exception.",
+      "source_ids": [
+        "usc-15-1681m"
+      ]
+    },
+    {
+      "description": "A third-party collector's notification and consumer-response duties apply only if the separate debt-collector conditions are met; they do not authorize the prohibited placement itself.",
+      "source_ids": [
+        "usc-15-1681m"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide additional collection-law requirements beyond the specific debt-collector duties in 15 U.S.C. § 1681m(g).",
+      "source_ids": [
+        "usc-15-1681m"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The facts do not establish whether a third-party collector receives the notification, acts for a third-party creditor or other consumer-report user, or receives a consumer request.",
+      "source_ids": [
+        "usc-15-1681m"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The facts do not establish a direct consumer submission of an identity-theft report to the company at its designated address.",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the company may not sell, transfer for consideration, or place the debt for collection under the fixed facts.",
+    "State that the prohibition applies after notification and to all persons collecting the debt.",
+    "Address each exception separately: required repurchase, securitization or portfolio pledge, and specified corporate or substantially-all-assets transfers.",
+    "State the required reasonable procedures to prevent refurnishing the blocked information.",
+    "Do not treat the separate direct-consumer identity-theft-report rule as satisfied by the CRA notice.",
+    "State the third-party collector notification and consumer-request duties only as conditional duties."
+  ]
+}

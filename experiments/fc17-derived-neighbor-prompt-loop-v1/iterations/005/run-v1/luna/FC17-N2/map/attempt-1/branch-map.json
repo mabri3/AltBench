@@ -1,0 +1,253 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the extended fraud alert apply to the requested additional card?",
+      "branches": [
+        {
+          "test": "The transaction is an issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "An extended alert restricts issuing an additional card on an existing credit account requested by a consumer, unless the user completes the required confirmation under 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F8",
+            "F9"
+          ],
+          "assessment": "Yes. The fixed facts expressly classify the request as an additional-card request on an existing credit account, and the extended alert remains effective.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is a new credit plan or extension of credit, other than under an open-end credit plan, in the consumer's name.",
+          "rule": "The extended-alert restriction also covers establishing a new credit plan or extension of credit, other than under an open-end credit plan, under 15 U.S.C. § 1681c-1(h)(2)(A)(i) and (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F8",
+            "F9"
+          ],
+          "assessment": "This alternative is stated in the source but is not the transaction fixed by the facts. The fixed transaction is an additional card on an existing account.",
+          "missing_information": [
+            "Whether the proposed transaction also constitutes a new credit plan or extension of credit beyond the fixed additional-card classification."
+          ]
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert restriction also covers granting an increase in credit limit on an existing credit account requested by a consumer, under 15 U.S.C. § 1681c-1(h)(2)(A)(i) and (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F8",
+            "F9"
+          ],
+          "assessment": "This alternative is stated in the source but is not the transaction fixed by the facts.",
+          "missing_information": [
+            "Whether the request includes an increase in credit limit."
+          ]
+        },
+        {
+          "test": "The transaction is made under an open-end credit plan.",
+          "rule": "The notification and limitation text excludes a new credit plan or extension of credit under an open-end credit plan from the specified new-plan or extension category; the text separately lists issuance of an additional card and a credit-limit increase.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F9"
+          ],
+          "assessment": "The open-end-credit alternative does not remove the separately listed additional-card requirement on the supplied facts.",
+          "missing_information": [
+            "Whether the existing credit account is an open-end credit plan, although that fact would not eliminate the separately listed additional-card condition."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What pre-issuance control must the issuer complete for the additional card?",
+      "branches": [
+        {
+          "test": "The user contacts the consumer in person before issuing the additional card and confirms that the request is not the result of identity theft.",
+          "rule": "For an extended alert, a user may issue an additional card only if the user contacts the consumer in person or uses the designated contact method to confirm that the request is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6",
+            "F7",
+            "F9"
+          ],
+          "assessment": "This permitted route was not completed. The issuer did not contact the consumer in person, and it did not obtain the required confirmation.",
+          "missing_information": []
+        },
+        {
+          "test": "The user contacts the consumer using the telephone number or other reasonable contact method designated in the extended alert before issuing the additional card and confirms that the request is not the result of identity theft.",
+          "rule": "For an extended alert, a user may issue an additional card only if the user contacts the consumer using the contact method designated in the alert to confirm that the request is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F9"
+          ],
+          "assessment": "This permitted route was not completed. The designated method was a telephone number, but the issuer used email. The link click does not establish contact through the designated method or confirmation that the request was not identity theft.",
+          "missing_information": []
+        },
+        {
+          "test": "The user uses an email link sent to an address already associated with the account, without using the designated telephone number or contacting the consumer in person.",
+          "rule": "The source permits only the two stated routes for an extended-alert transaction: in-person contact or contact using the designated contact method, in each case to confirm that the request is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4",
+            "F5",
+            "F6",
+            "F7",
+            "F9"
+          ],
+          "assessment": "The email-link process does not satisfy either permitted route. The issuer may not issue the additional card on these fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The user has confirmed that the additional-card request is not the result of identity theft.",
+          "rule": "Confirmation that the request is not the result of identity theft is an express condition of the extended-alert limitation exception.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F7",
+            "F9"
+          ],
+          "assessment": "The condition is not satisfied because the fixed facts state that the issuer did not obtain the confirmation.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the extended alert require a designated contact method?",
+      "branches": [
+        {
+          "test": "The extended alert includes a telephone number or other reasonable contact method designated by the consumer.",
+          "rule": "Each extended alert must provide prospective users with a telephone number or other reasonable contact method designated by the consumer. 15 U.S.C. § 1681c-1(h)(2)(A)(ii).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F9"
+          ],
+          "assessment": "Yes. The alert designates a telephone number, which is the applicable contact method on the fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The issuer uses a contact method different from the method designated in the alert.",
+          "rule": "The extended-alert exception requires contact in person or using the contact method described in 15 U.S.C. § 1681c-1(h)(2)(A)(ii).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The issuer used email instead of the designated telephone number. The source does not authorize substitution of an associated email address for the designated method.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the initial-or-active-duty-alert rule provide a separate applicable route?",
+      "branches": [
+        {
+          "test": "The report contains an initial fraud alert or active duty alert rather than an extended fraud alert.",
+          "rule": "For an initial or active duty alert, the user must use reasonable policies and procedures to form a reasonable belief that the user knows the identity of the person making the request; if a telephone number was specified, the user must contact that number or take reasonable steps to verify identity and confirm the application is not identity theft. 15 U.S.C. § 1681c-1(h)(1)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F9"
+          ],
+          "assessment": "This branch is not the controlling alert category because the fixed facts state that the report contains a valid extended fraud alert.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What operational action must the later answer preserve?",
+      "branches": [
+        {
+          "test": "The issuer has completed either permitted extended-alert route and obtained the required confirmation.",
+          "rule": "The two express routes are in-person contact or use of the designated contact method, and both require confirmation that the additional-card request is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F6",
+            "F7",
+            "F9"
+          ],
+          "assessment": "Neither route is complete on the fixed facts. The issuer must not issue the additional card unless it first completes one permitted route and obtains the required confirmation.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The additional-card request is expressly listed within the extended-alert restriction, and the exception requires either in-person contact or use of the alert's designated contact method plus confirmation against identity theft.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The extended-alert rule is distinct from the initial and active-duty alert rule; the fixed extended-alert classification controls this transaction.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied source does not define whether an email address already associated with an account can qualify as an alternative reasonable contact method when the alert designates a telephone number.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F2",
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the email-link process does not permit issuance on the fixed facts.",
+    "State that the issuer must first contact the consumer in person or using the telephone number designated in the extended alert.",
+    "State that the issuer must confirm that the additional-card request is not the result of identity theft.",
+    "Preserve both permitted routes; do not treat the designated telephone route as the only legally permitted route.",
+    "Do not extend the source's contact-method carveout to email merely because the email address is associated with the account.",
+    "Do not audit earlier conduct or apply law outside 15 U.S.C. § 1681c-1."
+  ]
+}

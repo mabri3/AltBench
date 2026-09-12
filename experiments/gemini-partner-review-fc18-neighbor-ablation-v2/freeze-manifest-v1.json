@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "gemini-partner-review-fc18-neighbor-ablation-v2",
+  "title": "Gemini Partner Review FC18 Neighbor Ablation V2",
+  "created_on": "2026-09-01",
+  "status": "post_run_recorded_not_prefrozen",
+  "protocol_sha256": null,
+  "origin_sha256": null,
+  "source_coverage_sha256": null,
+  "models": [
+    {"role": "reviewer", "provider": "antigravity", "model": "gemini-3.7-flash-medium", "effort": "medium"},
+    {"role": "judge", "provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"}
+  ],
+  "prompts": [{"path": "run_v2.py", "sha256": "7d7c8ff3242a3b9c892b740e77f9e65742ae31369c14f49abbde24ec9db2ccb8"}],
+  "inputs": [
+    {"path": "../gemini-partner-review-fc18-neighbor-ablation-v1/results.json", "sha256": "87928082d9710f03dcfab06ed5d70c906ba29371b4e8e7746506e97d72ad0876"},
+    {"path": "../fc18-derived-neighbor-prompt-loop-v1/input/questions.json", "sha256": "e671f981880368cf2859b37a5af679b1f0fa349d1345f2af6bdf221ffd886cc4"},
+    {"path": "../jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md", "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"},
+    {"path": "../fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N3.json", "sha256": "ca75b41ae9bc7053efede2e47d80d7310170a85a4b83f11f9333b6d62d7a09fd"},
+    {"path": "../fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N4.json", "sha256": "bf2b86b5d8e32d1e6750c970df1e3e5f20d3843891b554a517c4dd75a68f4843"},
+    {"path": "../fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N5.json", "sha256": "e8b3e992c5b43591b39612a223793b9159e29efbebb0ced2169ce2064459517d"}
+  ],
+  "schedules": [{"matters": ["FC18-N3", "FC18-N4", "FC18-N5"], "reviewer_calls": 3, "judge_calls": 3}],
+  "expected_calls": {"reviewer": 3, "judge": 3, "total": 6},
+  "blind_label_balance": {"reviewed_as_candidate_a": 2, "reviewed_as_candidate_b": 1},
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified": true,
+    "schemas_verified": true,
+    "paths_verified": true,
+    "counts_verified": true,
+    "timing_passed": false
+  }
+}

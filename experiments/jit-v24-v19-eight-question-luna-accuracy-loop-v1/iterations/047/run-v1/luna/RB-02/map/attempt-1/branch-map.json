@@ -1,0 +1,386 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage before denying the completed application?",
+      "branches": [
+        {
+          "test": "Whether the request is an application and whether it is complete under § 1002.2(f).",
+          "rule": "An application is an oral or written request made under the creditor's procedures. A completed application has all information the creditor regularly obtains and considers for the requested credit, and the creditor must use reasonable diligence to obtain needed information. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(f), Official Interpretation 2(f)-1 and 2(f)-6.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The application is expressly fixed as complete. That classification satisfies the matching defined term. The source gives the creditor latitude to establish its information requirements, but says it should request needed third-party information, such as a credit report, promptly. The source does not expressly require completion of every planned stage before a denial when the application is complete and the creditor has made a decision.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the bureau report was information the creditor needed to obtain for this decision under its actual application process.",
+          "rule": "A creditor may establish its own application process and information requirements. It must exercise reasonable diligence to obtain information needed to complete the application. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(f), Official Interpretation 2(f)-1 and 2(f)-6.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "The fixed facts establish a complete application and a final denial based on the cash-flow stage. They do not establish that the bureau report was needed to reach that decision. The unused bureau stage is therefore not shown to be a required decision step under the supplied Regulation B text. A control should prevent a later bureau pull after final denial unless a new, separately authorized process begins.",
+          "missing_information": [
+            "Whether the creditor's actual application process requires a bureau report for every completed application or treats it as needed information before any final decision."
+          ]
+        },
+        {
+          "test": "Whether the creditor denied the application based on a completed application rather than treating it as incomplete.",
+          "rule": "Once the creditor has obtained all information it normally considers, it has 30 days to notify the applicant of the decision. If missing information exists but the creditor has sufficient data to decide, it may decide and must give specific denial reasons; it may not use incompleteness as the reason. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(1)(i) and Official Interpretation 9(a)(1)-1 and -4.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The application was complete, and the creditor had sufficient data to make and communicate a final denial. The notice should not state that the application was incomplete or that the bureau stage was missing.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What belongs in the Regulation B adverse-action notice?",
+      "branches": [
+        {
+          "test": "Whether the final denial is adverse action under the refusal-of-credit definition.",
+          "rule": "Adverse action includes a refusal to grant credit in substantially the amount or on substantially the terms requested, unless the creditor makes an accepted counteroffer. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The final denial is a refusal to grant the requested credit. No counteroffer or acceptance is fixed. This branch is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether an exception removes the action from adverse action because the refusal was based on a listed exception.",
+          "rule": "The definition excludes, among other things, an agreed change in account terms, action involving inactivity, default, or delinquency on an existing account, a point-of-sale transaction refusal, a refusal because law prohibits the credit, and a refusal because the creditor does not offer the requested type of credit. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(c)(2)(i)-(v).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "The fixed facts describe a completed consumer application and final denial. They do not establish any listed exception. The refusal remains adverse action under the independent refusal branch. The exceptions are unproven and do not qualify that result.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the notice must be sent within 30 days after the completed application.",
+          "rule": "For a completed application, the creditor must notify the applicant of approval, counteroffer, or adverse action within 30 days. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(1)(i) and Official Interpretation 9(a)(1)-1.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application was complete and adverse action occurred. The product must start and monitor the 30-day notice clock from receipt of the completed application.",
+          "missing_information": [
+            "The date the completed application was received.",
+            "The date and delivery method of the notice."
+          ]
+        },
+        {
+          "test": "Whether the notice gives the principal reasons actually considered or scored.",
+          "rule": "The notice must state specific reasons or disclose the right to request them. Reasons must be specific, principal, and related to factors actually considered or scored. Internal standards, policies, or failure to achieve a qualifying score are insufficient. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2) and (b)(2), Official Interpretation 9(b)(2)-1 through -4.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The notice should identify recurring negative month-end balances and two recent nonsufficient-funds events, because the facts identify them as the principal factors that caused the denial. It should not merely state an internal policy, an automated-stage failure, or an insufficient score. The passed fraud stage is not a denial reason because it did not cause the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the reasons must come from the failed component of a combined automated process.",
+          "rule": "For a combined scoring and judgmental system, reasons must come from the component the applicant failed. If the applicant is denied by scoring, reasons must relate to factors scored in that system; if denied after judgmental review, reasons must relate to factors reviewed judgmentally. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Official Interpretation 9(b)(2)-7.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The application passed fraud review and failed the automated cash-flow stage. There was no manual or judgmental review. The notice reasons therefore belong to the cash-flow component and should match the recorded cash-flow factors.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether a credit-score or consumer-report disclosure is triggered.",
+          "rule": "The supplied Regulation B interpretation requires reasons tied to actual scored factors. The combined ECOA-FCRA interpretation requires separate outside-source and score disclosures when a report or score was obtained and used; disclosure of such information does not replace specific ECOA reasons. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, Official Interpretation 9(b)(2)-9; experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt, Appendix C, Official Interpretation 2.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "No bureau report or credit score was ordered or used. Under the requested Regulation B analysis, the notice should not identify a consumer reporting agency, report, or credit score, and should not include a score or score factors. FCRA consequences are outside the requested evaluation.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the notice includes the required action statement, creditor information, ECOA statement, and agency information.",
+          "rule": "A written adverse-action notice must state the action taken, creditor name and address, the section 701(a) statement, the responsible Federal agency name and address, and either specific reasons or the right to request them. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2)(i)-(ii) and (b)(1).",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "The product should use a Regulation B denial template with these required fields and the two cash-flow reasons. The supplied facts do not provide the creditor identity, address, or responsible agency details.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Responsible Federal agency name and address.",
+            "Notice delivery date, method, and consumer address."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product record for the decision and notice?",
+      "branches": [
+        {
+          "test": "Whether the application is an application for which the creditor must retain records after notice.",
+          "rule": "For 25 months after notifying an applicant of action taken, the creditor must retain the application, required monitoring information, and other written or recorded information used in evaluating the application, plus the action notice and specific-reasons statement if furnished. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1)(i)-(iii).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "This is a completed application followed by a denial. The product must retain the application, the information used by fraud and cash-flow stages, the final decision, the principal reasons, and the notice record for at least 25 months after notice.",
+          "missing_information": [
+            "Whether the application is consumer credit rather than business credit for the retention-period classification; the question describes a consumer application, but the credit purpose is not separately stated."
+          ]
+        },
+        {
+          "test": "Whether computerized-decision retention may be limited to information actually entered into the system.",
+          "rule": "For a computerized decision made mechanically from entered information, the creditor may retain the information actually entered rather than the complete written application, subject to stated monitoring-data requirements. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, Official Interpretation 12(b)-1.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The decision was automated and had no manual review. The product may use a reproducible decision record containing the data actually entered, but it must preserve enough information to regenerate the pertinent decision and notice information.",
+          "missing_information": [
+            "Whether any required applicant-characteristic or monitoring data was collected under another provision.",
+            "Whether the system can regenerate the original inputs, rules, outputs, and notice from the retained record."
+          ]
+        },
+        {
+          "test": "Whether the retained record must identify the actual principal reasons rather than a generic score or policy result.",
+          "rule": "Specific reasons must relate to and accurately describe factors actually considered or scored. A generic policy statement or failure to achieve a qualifying score is insufficient. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(b)(2), Official Interpretation 9(b)(2)-2 and -4.",
+          "source_ids": [
+            "FULL02",
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The decision record must preserve the cash-flow inputs, the two nonsufficient-funds events, the rule or threshold that produced the denial, the stage that failed, and the ranked principal reasons used in the notice. It must not store only “cash-flow fail,” “policy,” or “score below threshold.”",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the record must preserve the unused bureau-stage status.",
+          "rule": "The creditor must retain other written or recorded information used in evaluating the application. A computerized decision record may retain information actually entered. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1)(i) and Official Interpretation 12(b)-1.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The record should expressly show that the bureau stage was planned but not reached, that no report or score was ordered or used, and that no bureau-derived factor affected the denial. This supports accurate notice generation and prevents a later record from implying bureau use.",
+          "missing_information": []
+        },
+        {
+          "test": "Whether the product needs controls for notice timing, reason accuracy, and post-denial bureau suppression.",
+          "rule": "The supplied rules require timely notice, specific actual reasons, and retention of the application and decision records. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(1)-(2) and (b)(2); experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1).",
+          "source_ids": [
+            "FULL02",
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Concrete controls: (1) stop the workflow when a final denial is issued; (2) block any bureau request after that stop; (3) store stage status and source-use flags; (4) generate reasons only from the failed cash-flow stage's actual factors; (5) reject generic policy or score-only reasons; (6) calculate and monitor the 30-day deadline; (7) retain the application, inputs, rules, outputs, reasons, notice, and delivery proof for at least 25 months; and (8) test that the notice contains no bureau or score disclosure when the source-use flags are false.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the automated cash-flow process qualify as an empirically derived credit scoring system or a judgmental system for Regulation B reason selection?",
+      "branches": [
+        {
+          "test": "Whether the system evaluates creditworthiness mechanically and determines creditworthiness alone or with additional information.",
+          "rule": "A credit scoring system mechanically evaluates an applicant's creditworthiness based on key attributes and transaction aspects and determines whether the applicant is creditworthy. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(p)(1).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The cash-flow stage was automated, and no judgmental review occurred. The facts support mechanical evaluation, but do not establish whether the stage itself determined creditworthiness or operated only as fraud or identity screening.",
+          "missing_information": [
+            "Whether the cash-flow stage determined creditworthiness under the product's credit decision process."
+          ]
+        },
+        {
+          "test": "Whether the system satisfies each empirical, legitimate-business, statistical-development, and periodic-revalidation criterion.",
+          "rule": "To qualify as empirically derived, demonstrably and statistically sound, the system must satisfy § 1002.2(p)(1)(i)-(iv): empirical comparison data; development for legitimate business interests; accepted statistical development and validation; and periodic revalidation and adjustment as needed. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(p)(1)(i)-(iv).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "The supplied facts do not establish these four criteria. The system should therefore not be described in the product record as an empirically derived, demonstrably and statistically sound credit scoring system solely because it is automated.",
+          "missing_information": [
+            "Empirical development data.",
+            "Legitimate-business purpose documentation.",
+            "Statistical development and validation documentation.",
+            "Periodic revalidation and adjustment records."
+          ]
+        },
+        {
+          "test": "Whether a system obtained from another person satisfies the same validity requirements.",
+          "rule": "A scoring system obtained from another person must satisfy § 1002.2(p)(1)(i)-(iv); if the creditor cannot initially validate it with its own experience, it must validate it when sufficient experience becomes available. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(p)(2).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "No fact states that the system was obtained from another person. This is an available classification path only if that fact exists; it is not established for this application.",
+          "missing_information": [
+            "Whether the cash-flow system was supplied by another person.",
+            "Validation and later own-experience validation records, if applicable."
+          ]
+        },
+        {
+          "test": "Whether the system is instead a judgmental system.",
+          "rule": "A judgmental system is any system for evaluating an applicant's creditworthiness other than an empirically derived, demonstrably and statistically sound credit scoring system. Locator: experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(t).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "No person reviewed or judged the application. The facts do not establish that the automated cash-flow stage is an empirically derived qualifying system, so its legal classification is unresolved on the supplied facts. Regardless, the notice must state the actual cash-flow factors that caused the denial.",
+          "missing_information": [
+            "The system's qualification under § 1002.2(p)(1) or (p)(2)."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application classification supports the 30-day adverse-action clock, while the reasonable-diligence interpretation separately supports a control to request information that the creditor actually needs. Neither rule expressly requires running every planned stage after a sufficient automated denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The passed fraud stage and failed cash-flow stage determine reason provenance: the notice and record should use the failed cash-flow factors, not a passed-stage result or an unused bureau factor.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "No bureau report or score was ordered or used, so the Regulation B notice should contain no bureau, consumer-report, or credit-score disclosure. This conclusion is independent of the Regulation B requirement to state specific denial reasons.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "Automated processing may support a compact computerized-decision record, but the retained record must still preserve the information used, action notice, and specific reasons for the required period.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not expressly answer whether a creditor must complete every planned underwriting stage before making a final denial. They provide only the application-process latitude and reasonable-diligence guidance.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    },
+    {
+      "description": "The creditor's actual policy is not supplied. It is unknown whether the bureau stage is information normally considered or information needed for every completed application.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The facts do not establish whether the automated cash-flow system meets the independent qualification criteria for an empirically derived credit scoring system.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The facts do not provide notice timing, creditor identity, responsible Federal agency, delivery proof, or the system's exact reason labels and thresholds.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Treat the application as complete; do not call the denial an incomplete-application denial.",
+    "Do not state that the unused bureau stage must be run as an express Regulation B requirement; distinguish the reasonable-diligence control from an absolute stage-completion rule.",
+    "Use recurring negative month-end balances and two recent nonsufficient-funds events as the principal Regulation B reasons.",
+    "Do not include fraud-pass, bureau-report, credit-score, or generic policy/score-failure reasons.",
+    "Record that no bureau report or score was ordered or used.",
+    "Apply the 30-day notice deadline and retain the application, decision information, notice, and reasons for at least 25 months, subject to the supplied business-credit qualification issue."
+  ]
+}

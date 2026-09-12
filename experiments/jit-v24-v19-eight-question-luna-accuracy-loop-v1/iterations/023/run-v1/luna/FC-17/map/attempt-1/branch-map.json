@@ -1,0 +1,124 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Is the proposed automated SMS one-time passcode sufficient before the lender establishes new credit under a valid extended fraud alert?",
+      "branches": [
+        {
+          "test": "The consumer report includes a valid extended fraud alert, and the lender is a prospective user establishing a new credit plan or extension of credit in the consumer's name.",
+          "rule": "A prospective user may not establish the covered credit unless the user contacts the consumer in person or uses the telephone number or other reasonable contact method designated in the extended alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The extended-alert control applies because the alert is valid and the lender intends to establish new credit. An SMS sent to a different number is not the designated contact method. The proposed process is therefore insufficient.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer in person.",
+          "rule": "In-person contact is one permitted method for confirming that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "This branch is not currently satisfied because the lender has not contacted the consumer in person. It remains an available action path because the supplied rule permits in-person contact.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer using the telephone number designated in the extended alert.",
+          "rule": "The user may satisfy the extended-alert control by using the telephone number designated by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "This branch is not currently satisfied. The proposed SMS goes to a different number, and the lender has not used the designated contact method. It remains an available action path.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer using another reasonable contact method designated in the extended alert.",
+          "rule": "An extended alert may designate a telephone number or other reasonable contact method, and the user must use the contact method described in the alert.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "This branch is not currently satisfied. The proposed SMS uses a different contact method from the method designated in the alert. It remains an available action path only if the lender uses the method actually designated in the alert.",
+          "missing_information": []
+        },
+        {
+          "test": "The proposed credit is an open-end credit plan.",
+          "rule": "The extended-alert limitation excludes an open-end credit plan from the stated prohibition on establishing new credit in the consumer's name.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The facts do not identify whether the proposed new credit is open-end. This branch cannot be resolved from the supplied facts.",
+          "missing_information": [
+            "Whether the proposed new credit is an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification and limitation separately address issuance of an additional card on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed facts describe establishing new credit in the consumer's name, not issuing an additional card on an existing account. This alternative is not currently implicated. The facts do not establish that it is unavailable in another transaction.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert notification and limitation separately address an increase in credit limit on an existing credit account requested by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed facts describe establishing new credit in the consumer's name, not increasing an existing credit limit. This alternative is not currently implicated. The facts do not establish that it is unavailable in another transaction.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The valid extended alert triggers the specific pre-extension control. The control is satisfied by either in-person contact or contact through the method designated in the alert; failure of one path does not make the other path unavailable.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not state whether the proposed new credit is an open-end credit plan, which is a separate statutory exception.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is insufficient on the fixed facts.",
+    "State that, before extending covered new credit, the lender must contact the consumer in person or through the telephone number or other reasonable contact method designated in the extended alert.",
+    "Do not treat a different-number SMS as the designated contact method.",
+    "Preserve the separate open-end credit exception without assuming that the proposed credit is open-end."
+  ]
+}

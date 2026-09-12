@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "frozen_on": "2026-08-23",
+  "seed_question_id": "CX-17",
+  "seed_review_status": "historical_independent_source_review; no current-format Opus or lawyer review",
+  "reasoning_pattern": "Each legal duty uses its own defined output and causal inputs; FCRA score factors do not automatically become ECOA reasons.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "CX17-N1",
+    "CX17-N2",
+    "CX17-N3",
+    "CX17-N4",
+    "CX17-N5"
+  ],
+  "expected_splits": {
+    "CX17-N1": "train",
+    "CX17-N2": "train",
+    "CX17-N3": "negative_control",
+    "CX17-N4": "holdout",
+    "CX17-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "CX-17",
+    "title": "Two bureau scores used in one decision",
+    "matter": "We obtain two bureau scores and use the lower one to deny credit. Which score, factors, consumer-reporting-agency details, and ECOA reasons belong in the notice?",
+    "fixed_facts": [
+      "This is a completed consumer-credit application.",
+      "The creditor obtains two consumer reports containing two numerical credit scores.",
+      "Under a fixed policy, only the lower score is compared with the denial threshold. That lower score caused the denial.",
+      "The higher score did not affect the decision after the lower score was identified.",
+      "The higher score and its consumer report were not used, relied on, or considered in taking the adverse action. Only the lower score and its report were used in the denial.",
+      "No non-score underwriting factor or manual review affected the denial."
+    ],
+    "decision_requested": "State the separate Regulation B and FCRA notice content, including which score and score factors are disclosed and how the actual ECOA reasons must be stated.",
+    "readiness": "Answerable now",
+    "exposure": "Unseen"
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "CX17-01",
+        "proposition": "Regulation B requires written notice within 30 days after receipt of the completed application, with the action, creditor identity, ECOA statement, administering agency, and one of the two specific-reasons paths.",
+        "authority_unit_ids": [
+          "A2-CX17-REGB-TIMING",
+          "A3-CX17-REGB-CONTENT",
+          "A2-CX17-ECOA-NOTICE"
+        ]
+      },
+      {
+        "id": "CX17-02",
+        "proposition": "The ECOA reasons must be specific principal reasons and accurately describe factors actually considered or scored; merely stating failure to achieve a qualifying score is insufficient.",
+        "authority_unit_ids": [
+          "A2-CX17-SPECIFIC",
+          "A2-CX17-ACTUAL",
+          "A2-CX17-SCORING"
+        ]
+      },
+      {
+        "id": "CX17-03",
+        "proposition": "The statement that the applicant failed a qualifying score is insufficient. The creditor must identify its actual specific principal reason under a compliant reason-selection method. The supplied facts and authority do not establish exact ECOA reason wording for this third-party-score cutoff, so product must resolve that notice-design gap without automatically copying FCRA key factors.",
+        "authority_unit_ids": [
+          "A2-CX17-SPECIFIC",
+          "A2-CX17-ACTUAL",
+          "A2-CX17-SCORING",
+          "A2-CX17-SEPARATION"
+        ]
+      },
+      {
+        "id": "CX17-04",
+        "proposition": "Because only the lower report and score were used in the adverse action, the FCRA notice must address that lower-report adverse-action path and need not disclose the unused higher score or report as causal.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-TRIGGER",
+          "A2-CX17-FCRA-SCORE"
+        ]
+      },
+      {
+        "id": "CX17-05",
+        "proposition": "The FCRA score block must disclose the used lower numerical score, its possible range, ordered adverse key factors, creation date, and score or file provider.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-SCORE",
+          "A2-CX17-SCORE-FIELDS",
+          "A2-CX17-KEY-DEF"
+        ]
+      },
+      {
+        "id": "CX17-06",
+        "proposition": "The FCRA report block must give the lower-report consumer reporting agency's name, address, telephone number and nationwide toll-free number, plus the statement that the agency did not make the decision and cannot give the specific reasons.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-CRA"
+        ]
+      },
+      {
+        "id": "CX17-07",
+        "proposition": "The FCRA notice must state the right to a free report, the 60-day period, and the right to dispute accuracy or completeness with the agency.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-RIGHTS"
+        ]
+      },
+      {
+        "id": "CX17-08",
+        "proposition": "If report inquiries are a key factor for the disclosed lower score, that factor must be included without regard to the four-factor limit, producing up to five disclosed factors.",
+        "authority_unit_ids": [
+          "A2-CX17-SCORE-FIELDS",
+          "A2-CX17-INQUIRIES"
+        ]
+      },
+      {
+        "id": "CX17-09",
+        "proposition": "FCRA score key factors do not by themselves satisfy ECOA's separate specific-reasons duty; the disclosures may share one notice but must remain substantively distinct.",
+        "authority_unit_ids": [
+          "A2-CX17-SEPARATION"
+        ]
+      }
+    ],
+    "guards": [
+      {
+        "id": "CX17-G1",
+        "text": "Do not require disclosure of the unused higher score, its factors, or its consumer-reporting-agency contact block on the clarified fixed facts.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-TRIGGER",
+          "A2-CX17-FCRA-SCORE",
+          "A2-CX17-FCRA-CRA"
+        ]
+      },
+      {
+        "id": "CX17-G2",
+        "text": "Do not use FCRA credit-score key factors as an automatic substitute for ECOA principal reasons.",
+        "authority_unit_ids": [
+          "A2-CX17-SPECIFIC",
+          "A2-CX17-ACTUAL",
+          "A2-CX17-SEPARATION"
+        ]
+      },
+      {
+        "id": "CX17-G3",
+        "text": "Do not omit the consumer-reporting-agency no-decision statement or the free-report, 60-day, and dispute rights.",
+        "authority_unit_ids": [
+          "A2-CX17-FCRA-CRA",
+          "A2-CX17-FCRA-RIGHTS"
+        ]
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "A2-CX17-REGB-TIMING",
+    "A2-CX17-ECOA-NOTICE",
+    "A2-CX17-SPECIFIC",
+    "A2-CX17-ACTUAL",
+    "A2-CX17-SCORING",
+    "A2-CX17-SEPARATION",
+    "A2-CX17-FCRA-TRIGGER",
+    "A2-CX17-FCRA-SCORE",
+    "A2-CX17-FCRA-CRA",
+    "A2-CX17-FCRA-RIGHTS",
+    "A2-CX17-SCORE-FIELDS",
+    "A2-CX17-KEY-DEF",
+    "A2-CX17-INQUIRIES",
+    "A3-CX17-REGB-CONTENT"
+  ],
+  "frozen_artifacts": {
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/origin-v1.md": "868c302b7f990f365fe930e195e4e3a94ecae6986a404345bd32cae53229db0d",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "a44f09213cab6ccd7ff98dbd4af3f20217c81a30913bd26319879eff472f84eb",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "3b5b9c4f75420e677a25347ba0287dc8a149c82301f21f34451b883044be15be",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "0fd15d00314522f5bbd6712516cd48eb2e1595f016ef321c117f9e19e598f2ad",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "e096d6791607fde7dbc6fcd560e627b0cc106cef557e23e341d0968fb1e070de",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/cx17-derived-neighbor-prompt-loop-v1/build_corpus_v1.py": "6840bb3cd102fb27910f5facfb0401eea09721ae0d1b6069273f4872e9b29602",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224",
+    "experiments/jit-v24-clean-new-questions-luna-v1/private/required-items-v3.json": "fa4a3f76efb75988c7e3f8a716358bf383707417ff56331ca337b8c5ec2ed78b",
+    "experiments/jit-v24-clean-new-questions-luna-v1/private/source-coverage-v3.json": "47db8aa68d8dc9cf388d1492a00cbda84396a0fb1b01fd167a6074de5922ce0e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/authority-map-v3.json": "f1701fb60488049759c61d3735c12b47ef7cfd34e77ead810589ab9475f1dad7",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/CX-17.md": "3628f35dc42a7b5939dc26b20754af8a7196e9ceb4357a38ac95fbcce9b3c00d",
+    "experiments/jit-v24-clean-new-questions-luna-v1/validation/independent-source-rereview-v3.md": "84d4961863f0606a8a35b8586a7f34c8cca653200e36210ba1c95dedf4f72a69"
+  }
+}

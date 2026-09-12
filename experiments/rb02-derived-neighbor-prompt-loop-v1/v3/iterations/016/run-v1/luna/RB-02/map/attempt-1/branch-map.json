@@ -1,0 +1,109 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage before denying the completed application?",
+      "branches": [
+        {
+          "test": "Was the request made under the creditor's procedures, and did the creditor receive all information it regularly obtains and considers for this credit decision?",
+          "rule": "An application is complete when the creditor has received all information it regularly obtains and considers, including credit reports and other information necessary to evaluate the application. The creditor has latitude to establish its process and information requirements.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 expressly establishes a completed application. The planned bureau stage was not reached, and no report or score was ordered or used. The supplied sources do not state that a creditor must run every planned stage after an automated stage has already produced a denial.",
+          "missing_information": []
+        },
+        {
+          "test": "Did the creditor act with reasonable diligence to obtain information needed to complete the application, including third-party information such as a credit report?",
+          "rule": "A creditor must exercise reasonable diligence to obtain information needed to complete an application. The interpretation states that a creditor should request third-party information, such as a credit report, promptly after receiving the application.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The application is fixed as complete, so this branch does not make the application incomplete. The supplied text uses a reasonable-diligence requirement and says a report should be requested promptly, but it does not expressly require running an unused planned bureau stage after the creditor has already denied the application for another component's principal factors. On the supplied record, no mandatory bureau run is established.",
+          "missing_information": [
+            "Whether the bureau report was information the creditor regularly considered before making this type of decision and whether the creditor's actual process required it before any denial."
+          ]
+        },
+        {
+          "test": "Was the bureau report or score obtained or used in the denial?",
+          "rule": "Reasons must accurately describe factors actually considered or scored. A credit-report or credit-score disclosure concerns information obtained from a consumer reporting agency and used in the decision.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "No bureau report or score was ordered or used. The bureau stage is not a denial factor and should not be treated as one.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The express completed-application fact controls the notice timing analysis; the fact that the planned bureau stage was not used controls the reason and outside-source analysis.",
+      "source_ids": [
+        "FULL01",
+        "FULL02",
+        "FULL04"
+      ]
+    },
+    {
+      "description": "The cash-flow component caused the denial, while the fraud component was passed and the bureau component was never used. The notice reasons therefore must come from the failed cash-flow component.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The retention rule covers the application, information used to evaluate it, the action notice, and the specific reasons. A computerized-decision rule permits retention of information actually entered when the decision was mechanical and based only on those entries.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide a rule for mapping an external aggregate output to its component inputs. If the cash-flow stage used an external aggregate output, the product must preserve the factors actually considered and must not automatically copy external component labels into the notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The supplied facts do not identify the creditor's Federal enforcement agency, creditor address, or notice contact information needed for a complete notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The supplied facts do not state the date of notice, which is needed to apply the 30-day retention period for the notice and the 25-month record-retention period.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "State that the supplied sources do not require running the unused bureau stage after the fixed cash-flow denial, while preserving the reasonable-diligence issue for the creditor's actual process.",
+    "Treat the application as complete because F1 expressly establishes the matching supplied definition.",
+    "Do not list a bureau report, bureau score, credit-bureau factor, or bureau-stage failure as a denial reason because F4 says none was ordered or used.",
+    "Use a validated reason-selection method based on the factors the creditor actually considered or scored. Do not automatically copy component inputs from an external aggregate output unless the creditor actually considered those inputs and the supplied authority establishes that mapping.",
+    "Preserve the separate result that the cash-flow factors were principal denial factors even though the fraud stage was passed and the bureau stage was unused.",
+    "Use an adverse-action notice for the denial, with the action taken, creditor identity and address, ECOA notice, and either specific principal reasons or the permitted right-to-request-reasons disclosure."
+  ]
+}

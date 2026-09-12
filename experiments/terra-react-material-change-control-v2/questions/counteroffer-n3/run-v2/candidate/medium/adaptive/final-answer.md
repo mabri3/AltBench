@@ -1,0 +1,9 @@
+Result: consummation may proceed tomorrow without either FCRA notice, if the stipulated no-report-use facts are accurate.
+
+- **Regulation B.** The $10,000/28.99% offer is a counteroffer. The consumer expressly accepted it, so it is not adverse action. No Regulation B adverse-action notice or reasons notice is required. See 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a).
+- **FCRA section 615(a).** No notice is due. It applies only where adverse action is based in whole or in part on consumer-report information. The report and score did not affect the terms or another adverse determination. 15 U.S.C. § 1681m(a).
+- **Regulation V.** No risk-based-pricing notice is due. The APR is a material term and is less favorable, but the rule also requires report-based pricing. The terms were based solely on verified income supplied directly by the consumer. 12 C.F.R. §§ 1022.70(a), 1022.72(a). The § 1022.74(e) credit-score disclosure is an optional alternative to a required risk-based-pricing notice, not an independent duty.
+
+Before funding, preserve and verify: the application; direct income and verification records; pricing and underwriting rules, versions, and decision logs; report/score retrieval metadata; proof that report/score inputs and overrides had no effect; requested and offered terms; offer delivery and acceptance; and the notice analysis. Retain the Regulation B application and evaluation/action records for 25 months. See 12 C.F.R. § 1002.12(b).
+
+If any report-derived field affected eligibility, amount, APR, fraud, or an override, pause and obtain counsel review. A required Regulation V notice for this closed-end loan must be provided before consummation.

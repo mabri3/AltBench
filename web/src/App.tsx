@@ -413,12 +413,17 @@ export default function App() {
   const [trace, setTrace] = useState<RunTrace | null>(null);
   const [traceLoading, setTraceLoading] = useState(false);
   const [traceError, setTraceError] = useState("");
+  const [skillVersion, setSkillVersion] = useState("");
+  const [skillDraft, setSkillDraft] = useState("");
   const runGeneration = useRef(0);
   const pollRequestSequence = useRef(0);
   const traceRequestSequence = useRef(0);
   const activeRunId = useRef<string | null>(null);
 
   const provider = useMemo(() => bootstrap?.providers.find((item) => item.name === model.provider), [bootstrap, model.provider]);
+  const compatibleSkills = bootstrap?.reasoning?.skills.filter((item) =>
+    item.model.provider === model.provider && item.model.model === model.model && item.model.effort === model.effort) ?? [];
+  const selectedSkill = compatibleSkills.find((item) => item.id === skillVersion);
   const inFlight = run?.action_running === true || run?.evaluation.status === "running";
   const historyRefreshKey = `${page}:${run?.run_id ?? ""}:${run?.turn ?? ""}:${run?.evaluation.status ?? ""}`;
 
@@ -533,7 +538,8 @@ export default function App() {
         }
       }
       setBootstrap(fresh); setPrompts(active); setPromptBaseline(fresh.prompts);
-      const snapshot = await api.startRun({ question, sources, model, prompts: active, prompt_baseline: promptBaseline ?? undefined });
+      const snapshot = await api.startRun({ question, sources, model, prompts: active, prompt_baseline: promptBaseline ?? undefined,
+        reasoning_selection: selectedSkill ? { workflow_id: selectedSkill.workflow_id, skill_id: selectedSkill.skill_id, version_id: selectedSkill.id } : undefined });
       acceptActionSnapshot(snapshot);
     }
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not start the run."); }
@@ -558,12 +564,23 @@ export default function App() {
     catch (error) { setNotice(error instanceof Error ? error.message : "Could not request an answer now."); }
     finally { setBusy(false); }
   }
+  async function saveSkillDraft() {
+    if (!selectedSkill) return;
+    setBusy(true);
+    try {
+      const value = await api.saveReasoningDraft(selectedSkill.id, skillDraft);
+      setBootstrap((current) => current ? { ...current, reasoning: value.catalog } : current);
+      setNotice(`Saved draft ${value.version_id}. Select it for a future run. It has not been evaluated.`);
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Could not save skill draft."); }
+    finally { setBusy(false); }
+  }
 
   return <main>
     <header className="masthead"><div><p className="eyebrow">AltBench · local experiment</p><h1>Compare legal answers, not promises.</h1></div><p>Raw and Staged begin from the same question and starting sources.</p></header>
     <nav className="top-nav" aria-label="Main"><button className={page === "new" ? "active" : "secondary"} onClick={() => setPage("new")}>New Run</button><button className={page === "history" ? "active" : "secondary"} onClick={() => setPage("history")}>Run History</button></nav>
     {page === "history" ? <RunHistoryPage refreshKey={historyRefreshKey} /> : <>
     {notice && <p className="notice" role="status">{notice}</p>}
+    {bootstrap?.fixture_mode && <p className="notice">Fixture demonstration. Answers and scores are invented test data. No model or search service is called.</p>}
     {!bootstrap || !prompts ? <p className="loading">Preparing controls…</p> : <>
       <section className="setup card"><div className="section-heading"><div><p className="eyebrow">Starting snapshot</p><h2>Matter and configuration</h2></div><div className="actions"><button className="secondary" onClick={() => { setQuestion(""); setSources([]); }}>Clear matter</button><button onClick={start} disabled={busy || inFlight}>Run comparison</button></div></div>
         <label>Question<textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={4} placeholder="Describe the product question…" /></label>
@@ -571,7 +588,16 @@ export default function App() {
         <ul className="sources">{sources.map((source, index) => <li key={`${sourceKey(source)}-${index}`}><span><strong>{source.kind === "url" ? "Web" : source.name}</strong><small>{source.kind === "url" ? source.value : source.kind === "local_document" ? "Text PDF" : `${source.value.length.toLocaleString()} characters`}</small></span><button className="icon-button" aria-label={`Remove ${source.name ?? source.value}`} onClick={() => setSources((items) => items.filter((_, itemIndex) => itemIndex !== index))}>×</button></li>)}{!sources.length && <li className="empty">No starting sources selected.</li>}</ul>
         <div className="selectors"><label>Provider<select value={model.provider} onChange={(event) => selectProvider(event.target.value)}>{bootstrap.providers.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label><label>Model<select value={model.model} onChange={(event) => setModel((current) => ({ ...current, model: event.target.value }))}>{(provider?.models ?? []).map((item) => <option key={item}>{item}</option>)}</select></label><label>Reasoning effort<select value={model.effort} onChange={(event) => setModel((current) => ({ ...current, effort: event.target.value }))}>{(provider?.efforts.length ? provider.efforts : ["default"]).map((item) => <option key={item}>{item}</option>)}</select></label></div>
       </section>
+      {bootstrap.reasoning?.enabled && <section className="editor card" aria-label="Experimental legal skill">
+        <p className="eyebrow">Experimental · explicit selection</p><h2>Legal procedure skill</h2>
+        <label>Workflow / skill / version<select value={selectedSkill?.id ?? ""} onChange={(event) => {
+          setSkillVersion(event.target.value); setSkillDraft(compatibleSkills.find((item) => item.id === event.target.value)?.core ?? "");
+        }}><option value="">No skill selected</option>{compatibleSkills.map((item) => <option key={item.id} value={item.id}>{item.workflow_id} / {item.skill_id} / {item.version} · {item.status}</option>)}</select></label>
+        <p className="hint">The selected procedure goes to both Raw and Staged. Each conversation keeps its starting version. Run skill learning from the CLI.</p>
+        {selectedSkill && <><label>Skill Markdown draft<textarea className="code-editor" rows={8} spellCheck={false} value={skillDraft} onChange={(event) => setSkillDraft(event.target.value)} /></label><button onClick={saveSkillDraft} disabled={busy}>Save a new draft version</button></>}
+      </section>}
       <section className="editor card"><div className="section-heading"><div><p className="eyebrow">Editable instructions</p><h2>Prompts and harness</h2></div><button onClick={savePrompts} disabled={busy}>Save {tabs.find(([key]) => key === tab)?.[2]}</button></div><div className="tabs">{tabs.map(([key, name]) => <button className={tab === key ? "active" : ""} onClick={() => setTab(key)} key={key}>{name}</button>)}</div><label className="editor-label">{tabs.find(([key]) => key === tab)?.[1]} {tabs.find(([key]) => key === tab)?.[2]}<textarea className="code-editor" value={prompts[tab]} onChange={(event) => setPrompts({ ...prompts, [tab]: event.target.value })} rows={12} spellCheck={false} /></label><p className="hint">TOML errors are shown plainly and leave the last valid saved configuration in place.</p></section>
+      {run?.condition.reasoning_skill && <p className="notice" aria-label="Frozen skill version">Experimental skill: {run.condition.reasoning_skill.workflow_id} / {run.condition.reasoning_skill.skill_id} / {run.condition.reasoning_skill.version}</p>}
       {run && <aside className="run-strip" aria-label="Frozen run condition"><span><b>Run</b> <code>{run.run_id}</code></span><span><b>Turn</b> {run.turn}</span><span><b>Model</b> {run.condition.provider} / {run.condition.model} / {run.condition.effort}</span><span><b>Memory</b> {run.condition.memory_strategy}</span><span><b>Selection</b> {run.condition.research_selection}</span>{isWorkspaceCondition(run.condition) && <span><b>Workspace</b> {workspaceSettingsText(run.condition.workspace)}</span>}<span><b>Stage notes</b> {isWorkspaceCondition(run.condition) ? "not used" : run.condition.carry_stage_notes ? "carried" : "withheld"}</span></aside>}
       {run?.diagnostics.length ? <section className="notice"><b>Run diagnostics</b><ul>{run.diagnostics.map((diagnostic, index) => <li key={index}>{diagnostic}</li>)}</ul></section> : null}
       <section className="comparison"><div className="section-heading"><div><p className="eyebrow">Current turn {run ? `· ${run.turn}` : ""}</p><h2>Parallel answers</h2></div>{run && <div className="actions">{(run.raw.status === "running" || run.staged.status === "running") && <button className="secondary cancel" onClick={cancel} disabled={busy}>Answer now</button>}<button onClick={evaluate} disabled={busy || inFlight || run.evaluation.status === "running" || (run.raw.status === "no_answer" && run.staged.status === "no_answer")}>Evaluate both</button></div>}</div><div className="arms">{(["raw", "staged"] as Arm[]).map((arm) => <ArmPanel key={arm} arm={arm} condition={run?.condition} snapshot={run?.[arm] ?? { status: "idle", messages: [], calls: 0, latency_ms: 0, diagnostics: [] }} />)}</div>

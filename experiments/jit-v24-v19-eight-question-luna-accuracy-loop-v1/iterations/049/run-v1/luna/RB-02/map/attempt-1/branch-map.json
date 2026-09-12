@@ -1,0 +1,80 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage before denying the complete application?",
+      "branches": [
+        {
+          "test": "Was the application complete under the creditor's actual information requirements, and did the creditor receive all information it normally considers for this credit decision?",
+          "rule": "A completed application is one for which the creditor received all information it regularly obtains and considers. The creditor may establish its own application process and information requirements. Exact locator: § 1002.2(f); Official Interpretation 2(f)-1.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. The application was complete, and the denial was made at the automated cash-flow stage. The supplied facts do not establish that the unused bureau stage was required information for this decision.",
+          "missing_information": []
+        },
+        {
+          "test": "Did the creditor exercise reasonable diligence to obtain information needed to complete the application, including third-party information such as a credit report?",
+          "rule": "The creditor shall exercise reasonable diligence in obtaining information needed to complete an application. The interpretation states that the creditor should request third-party information, such as a credit report, promptly after receiving the application. Exact locator: § 1002.2(f); Official Interpretation 2(f)-6.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The application was already complete under the fixed facts. The supplied text does not state that Regulation B requires the creditor to run every planned evaluation stage after a complete application is otherwise resolved. The interpretation supports prompt collection when the third-party information is needed to complete the application, not a requirement to run an unused bureau stage after a separate automated stage finally denies the application.",
+          "missing_information": [
+            "Whether the creditor's stated and actual procedures require a bureau report for every completed application before any final denial."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application analysis determines the applicable 30-day action-notice path. The bureau stage's unused status does not change the established cash-flow denial factors.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The principal-reason rule requires reasons tied to factors actually considered or scored. It therefore links the notice to the cash-flow stage, not to the unrun bureau stage.",
+      "source_ids": [
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied Regulation B sources do not state a general requirement to complete every planned underwriting stage before a final denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The creditor's actual bureau-stage policy is not supplied. That policy may affect product procedure, but the supplied facts resolve the Regulation B notice analysis.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not state that Regulation B requires the unused bureau stage to be run on these fixed facts.",
+    "Treat the application as complete because F1 is an express fixed-fact classification matching § 1002.2(f)."
+  ]
+}

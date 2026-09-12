@@ -1,0 +1,320 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian package permitted under the supplied FCRA authority?",
+      "branches": [
+        {
+          "test": "The communication is a consumer report bearing on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, and is used, expected to be used, or collected in whole or part as a factor in eligibility for credit primarily for personal, family, or household purposes.",
+          "rule": "15 U.S.C. §1681a(d)(1)(A) defines a consumer report for credit eligibility for primarily personal, family, or household purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "This independent credit-purpose alternative is satisfied. The package was obtained for a U.S. consumer-purpose loan application. Actual use is not required by this alternative because collection in whole or part for use as a factor is included in the definition.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used, expected to be used, or collected as a factor in eligibility for employment purposes.",
+          "rule": "15 U.S.C. §1681a(d)(1)(B) is the employment-purpose alternative to the consumer-report definition.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This alternative is not satisfied. The fixed facts concern consumer credit, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used, expected to be used, or collected as a factor for another purpose authorized under 15 U.S.C. §1681b.",
+          "rule": "15 U.S.C. §1681a(d)(1)(C) is the other-authorized-purpose alternative to the consumer-report definition.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This alternative is not needed to resolve the credit-purpose branch. The supplied facts do not identify another purpose.",
+          "missing_information": []
+        },
+        {
+          "test": "Experian regularly assembles or evaluates consumer credit or other consumer information for furnishing consumer reports to third parties, for monetary fees, dues, or on a cooperative nonprofit basis, using interstate commerce.",
+          "rule": "15 U.S.C. §1681a(f) defines a consumer reporting agency.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "The fixed fact expressly classifies Experian as a nationwide consumer reporting agency. That classification satisfies the matching consumer-reporting-agency term, absent a conflicting fact.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor has reason to believe it intends to use the information in connection with a credit transaction involving the consumer and extension of credit.",
+          "rule": "A consumer reporting agency may furnish a report to a person it has reason to believe intends to use it in connection with a credit transaction involving the consumer and extension of credit. 15 U.S.C. §1681b(a)(3)(A).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "This permissible-purpose branch is satisfied. The report was obtained for the consumer's pending personal loan application. The rule does not require that the report or score ultimately be used in the decision.",
+          "missing_information": []
+        },
+        {
+          "test": "The prospective user certifies the purpose through a general or specific certification, and the report is obtained for a purpose authorized under §1681b.",
+          "rule": "A person may not use or obtain a consumer report unless the report is obtained for an authorized purpose and the purpose is certified by the prospective user. 15 U.S.C. §1681b(f)(1)-(2).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2",
+            "F7"
+          ],
+          "assessment": "The credit purpose is authorized under §1681b(a)(3)(A), but the fixed facts do not establish the required certification. Acquisition is therefore permitted only if the creditor made the required certification; that element remains unresolved.",
+          "missing_information": [
+            "Whether the creditor made a general or specific §1681e certification for this acquisition."
+          ]
+        },
+        {
+          "test": "The consumer initiated the credit transaction, so the non-consumer-initiated transaction restrictions apply or do not apply.",
+          "rule": "The supplied §1681b(c) restrictions address credit or insurance transactions not initiated by the consumer.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Those restrictions are not applicable. The consumer initiated the loan application.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the denial trigger the supplied FCRA adverse-action notice duties?",
+      "branches": [
+        {
+          "test": "The action is a denial or other determination made in connection with an application initiated by a consumer and adverse to the consumer's interests.",
+          "rule": "Under 15 U.S.C. §1681a(k)(1)(B)(iv), adverse action includes an action taken or determination made in connection with a consumer-initiated application that is adverse to the consumer's interests.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "This independent adverse-action definition is satisfied. The consumer initiated the application and the creditor denied it.",
+          "missing_information": []
+        },
+        {
+          "test": "The denial is based in whole or in part on information contained in a consumer report.",
+          "rule": "If a person takes adverse action based in whole or in part on information contained in a consumer report, §1681m(a) requires adverse-action and related disclosures.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "This trigger is not satisfied. The fixed facts state that neither the report nor score had any direct or indirect causal or decision role, and the denial was based solely on verified application information. Obtaining the report alone does not satisfy the causation test.",
+          "missing_information": []
+        },
+        {
+          "test": "The person uses a consumer report in connection with credit on materially less favorable terms than the most favorable terms available to a substantial proportion of consumers, based in whole or part on the report.",
+          "rule": "Section 1681m(h)(1) requires a notice for that report-based materially less favorable credit decision.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "This trigger is not satisfied. The facts show a denial based solely on verified application information and no report use.",
+          "missing_information": []
+        },
+        {
+          "test": "Credit for personal, family, or household purposes is denied wholly or partly because of information obtained from a person other than a consumer reporting agency bearing on specified consumer characteristics.",
+          "rule": "Section 1681m(b)(1) requires disclosure of the nature of such third-party information upon a timely written request and requires notice of that right when the adverse action is communicated.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The supplied facts identify verified application information, not information obtained from a person other than a consumer reporting agency. This supplied alternative duty is not established on the fixed facts.",
+          "missing_information": [
+            "Whether any verified application information was obtained from a third party other than the consumer or a consumer reporting agency."
+          ]
+        },
+        {
+          "test": "A report-based §1681m(a) duty applies, and a §1681m(h) notice exception or substitution changes the result.",
+          "rule": "Section 1681m(h)(3)(B) addresses an exception where a §1681m(a) notice is provided, and §1681m(h)(4) states that an h notice cannot satisfy an a duty.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F6",
+            "F8"
+          ],
+          "assessment": "No cross-effect changes the result because the fixed facts do not establish either report-based trigger. The absence of a notice under F6 does not create a duty when the report-causation element is absent.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What evidence should the product team preserve before releasing or suppressing a notice?",
+      "branches": [
+        {
+          "test": "The preserved record must show whether the report or score was actually considered or used, directly or indirectly, in the adverse decision.",
+          "rule": "Section 1681m(a) applies only when the adverse action is based in whole or part on information contained in a consumer report; §1681m(h)(1) likewise requires report-based use.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Preserve decision-system logs, feature-input records, score and factor access records, rule evaluations, overrides, model or workflow versions, and reviewer attestations sufficient to validate the stated no-use and no-causation facts.",
+          "missing_information": []
+        },
+        {
+          "test": "The preserved record must show the operative denial reason and its source.",
+          "rule": "The report-based notice duties turn on whether the adverse action was based on report information. The supplied facts identify verified application income as the sole reason.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Preserve the verified income values, verification source and time, minimum-income rule version, calculation, pass/fail result, denial code, and approval or denial event record.",
+          "missing_information": []
+        },
+        {
+          "test": "The preserved record must show the lawful acquisition purpose and required certification.",
+          "rule": "Section 1681b(a)(3)(A) supplies the credit-transaction purpose, and §1681b(f)(1)-(2) requires an authorized purpose and certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Preserve the application linkage, permissible-purpose code, request metadata, user identity, certification, and report request and delivery timestamps. This evidence is needed even if the notice is suppressed because permissible acquisition and notice causation are separate questions.",
+          "missing_information": [
+            "The actual certification record, if any."
+          ]
+        },
+        {
+          "test": "If the product releases a notice, its contents must correspond to a validated finding that the adverse action was based in whole or part on the report.",
+          "rule": "Section 1681m(a) requires the adverse-action notice and specified disclosures when the report-based trigger is met.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "On the fixed facts, the supplied FCRA authority supports suppressing the §1681m(a) report-based notice, subject to preserving evidence that validates the fixed no-use and no-causation facts.",
+          "missing_information": []
+        },
+        {
+          "test": "If the product suppresses a notice, the suppression decision must be based on what the creditor actually considered, not merely on package contents or external score components.",
+          "rule": "The supplied notice duties require report-based causation or use. The supplied authority does not make mere receipt, a qualifying score, or ranked factors sufficient by itself.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "Use a validated method that checks the creditor's actual decision inputs and reasoning. Do not automatically copy the external score's components into the creditor's considered factors or adverse-action reasons.",
+          "missing_information": [
+            "The product's validated method for distinguishing receipt from consideration and causal use."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The report can be a consumer report and its acquisition can satisfy the credit-transaction permissible-purpose branch even when the report and score are not used. The separate §1681m(a) notice trigger still requires that the adverse action be based in whole or part on report information.",
+      "source_ids": [
+        "FULL05",
+        "FULL06",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The consumer-initiated application independently satisfies the adverse-action definition for the denial, but that classification does not itself establish the separate report-based notice trigger.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The nationwide-agency classification affects the content of a notice if a report-based duty is triggered, including the nationwide agency toll-free number; it does not by itself create the duty.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority requires a §1681b(f) certification for obtaining the report, but the fixed facts do not state whether the creditor made one.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority gives no mapping rule for converting an external score's ranked factors into the creditor's own considered reasons when the creditor did not use the score or report.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "description": "The facts do not identify whether any verified application information came from a third party other than a consumer reporting agency, which could implicate §1681m(b)(1).",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Keep permissible acquisition and adverse-action notice causation as separate tests.",
+    "Do not infer report use, consideration, or causation from receipt of the report, score, or ranked factors.",
+    "Validate suppression or release using the creditor's actual decision inputs, rules, logs, and reasons.",
+    "Do not automatically copy external score components or ranked factors into the creditor's notice analysis.",
+    "Preserve the §1681b permissible-purpose certification evidence before finalizing the acquisition conclusion."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "experiment_id": "state-transition-reapplication-adjudication-v1",
+  "title": "State-Transition Reapplication Adjudication V1",
+  "created_on": "2026-08-25",
+  "status": "frozen",
+  "prior_freeze": {
+    "path": "experiments/cross-model-claim-adjudication-v1/freeze-manifest-v2.json",
+    "sha256": "bd435e36b23e122584fb25e14e34d81f6b7bcdc7a63b30457eb81e131234a450"
+  },
+  "treatment_prompt": {
+    "path": "experiments/state-transition-reapplication-adjudication-v1/adjudicator-prompt-v1.md",
+    "sha256": "b2346dcb59a794c3d3b926e44ee2a31f1c0ea9d7e533282ff141a21b1bcbf322"
+  },
+  "models": [
+    {"provider": "deepseek", "model": "deepseek-v4-flash", "effort": "max"},
+    {"provider": "neuralwatt", "model": "kimi-k3", "effort": "default"}
+  ],
+  "cells": [
+    "luna_medium:FC-18",
+    "luna_medium:FC18-N2",
+    "luna_medium:W1CCOUNTEROFFER-N4",
+    "terra_medium:FC18-N2"
+  ],
+  "expected_calls": {
+    "base_adjudications": 8,
+    "maximum_attempts": 24,
+    "new_judge_calls": 0
+  },
+  "changed_factor": "adjudicator prompt only",
+  "frozen_artifacts": {
+    "experiments/state-transition-reapplication-adjudication-v1/origin-v1.md": "0b5ab36778b006faca0d8ef196e2e481df32a8e9b880cbefd271652eb3b96485",
+    "experiments/state-transition-reapplication-adjudication-v1/test-protocol-v1.md": "0fc896c79a5fa0e2b32c15efed7c5f26deb45af391b9b4e0c153df3d4d60977d",
+    "experiments/state-transition-reapplication-adjudication-v1/source-coverage-v1.md": "e96a81ebed7f927c3575c5e29be106d3c58669a45a8b62c1b764462b14dfdc99",
+    "experiments/state-transition-reapplication-adjudication-v1/adjudicator-prompt-v1.md": "b2346dcb59a794c3d3b926e44ee2a31f1c0ea9d7e533282ff141a21b1bcbf322",
+    "experiments/state-transition-reapplication-adjudication-v1/run_adjudicators_v1.py": "cb92ef63c786f048b828f58e6584cf8d7efe5e5a91fc22fc5421b73d50ece263"
+  },
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "models_verified_from_prior_success": true,
+    "schema_unchanged": true,
+    "transport_unchanged": true,
+    "paths_unique": true,
+    "counts_reconciled": true,
+    "blind_label_maps_unchanged": true
+  }
+}

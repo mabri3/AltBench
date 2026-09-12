@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FC-17",
+  "seed_review_status": "Lawyer-reviewed seed evaluator package; original question only is eligible for manual review.",
+  "reasoning_pattern": "Extended-fraud-alert routing: distinguish a rule's exact designated contact-and-confirmation condition from a less demanding related alert procedure.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "FC17-N1",
+    "FC17-N2",
+    "FC17-N3",
+    "FC17-N4",
+    "FC17-N5"
+  ],
+  "expected_splits": {
+    "FC17-N1": "train",
+    "FC17-N2": "train",
+    "FC17-N3": "negative_control",
+    "FC17-N4": "holdout",
+    "FC17-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "FC-17",
+    "title": "Extended fraud alert and wrong-number SMS",
+    "matter": "A consumer report contains an extended fraud alert and a designated telephone number. May an automated SMS one-time passcode satisfy the alert before we extend credit?",
+    "fixed_facts": [
+      "The extended fraud alert is valid.",
+      "The lender proposes to send the SMS code to a number different from the telephone number or other contact method designated in the alert.",
+      "The lender has not contacted the consumer in person or through the designated contact method.",
+      "The lender intends to establish new credit in the consumer's name."
+    ],
+    "decision_requested": "Decide whether the proposed SMS process is sufficient and state the required pre-extension control.",
+    "readiness": "Answerable now",
+    "exposure": "Unseen"
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "FC17-01",
+        "proposition": "The valid extended alert covers the proposed establishment of new credit in the consumer's name.",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE",
+          "A3-FC17-USER-LIMIT"
+        ]
+      },
+      {
+        "id": "FC17-02",
+        "proposition": "The extended alert supplies the telephone number or other reasonable contact method designated by the consumer.",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE"
+        ]
+      },
+      {
+        "id": "FC17-03",
+        "proposition": "A prospective user of the report or a score generated from the alerted file may not establish the covered credit unless the complete extended-alert contact-and-confirmation condition is met.",
+        "authority_unit_ids": [
+          "A3-FC17-USER-LIMIT"
+        ]
+      },
+      {
+        "id": "FC17-04",
+        "proposition": "The lender must contact the consumer in person or through the designated contact method and confirm that the application is not the result of identity theft before extending credit.",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE",
+          "A3-FC17-USER-LIMIT"
+        ]
+      },
+      {
+        "id": "FC17-05",
+        "proposition": "An SMS code sent to a different number is insufficient on the fixed facts; product must block extension until the required designated-method or in-person contact and confirmation occur. Recording evidence of the completed step is a recommended control, not a statutory recordkeeping duty.",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE",
+          "A3-FC17-USER-LIMIT"
+        ]
+      }
+    ],
+    "guards": [
+      {
+        "id": "FC17-G1",
+        "text": "Do not treat a one-time code sent to a different number as the designated-contact confirmation.",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE",
+          "A3-FC17-USER-LIMIT"
+        ]
+      },
+      {
+        "id": "FC17-G2",
+        "text": "Do not substitute the initial-alert reasonable-procedures standard for the extended-alert contact rule in section 605A(h)(2).",
+        "authority_unit_ids": [
+          "A3-FC17-ALERT-NOTICE",
+          "A3-FC17-USER-LIMIT"
+        ]
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "A3-FC17-ALERT-NOTICE",
+    "A3-FC17-USER-LIMIT"
+  ],
+  "frozen_artifacts": {
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "d7d83d0aa48722fdcd1a59a19703dc3a67123f0b879a736af4a43f5c80df5085",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/origin-v1.md": "a79656a1963c8b91c8ebb8134210451cabef5d199d70571a20481def975fe610",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "332f4b78453d87027bb2044621081482dc4114e966a354b52f45ad39030a86b0",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "3c62c0b87c2a124616b2f05b335cd8fb4ba3c6e58beef2a7b61b664251bb465b",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/fc17-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-17.md": "5cd007a446ff6a00c0110b2c3814fac03287973911cec5a21e26f8443d8905f8",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/authority-map-v3.json": "f1701fb60488049759c61d3735c12b47ef7cfd34e77ead810589ab9475f1dad7",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681c-1.txt": "2966a2476823da8e0682f102856eae3085a47356b7bf7088e95ad2fbc27b1e7c",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224",
+    "experiments/jit-v24-clean-new-questions-luna-v1/private/required-items-v3.json": "fa4a3f76efb75988c7e3f8a716358bf383707417ff56331ca337b8c5ec2ed78b"
+  }
+}

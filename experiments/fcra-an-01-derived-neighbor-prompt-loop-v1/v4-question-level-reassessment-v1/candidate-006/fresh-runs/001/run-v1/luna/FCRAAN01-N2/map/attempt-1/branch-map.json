@@ -1,0 +1,119 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian report permitted?",
+      "branches": [
+        {
+          "test": "The communication is information furnished by a consumer reporting agency, bears on the consumer, and is used or expected to be used as a factor in eligibility for personal insurance.",
+          "rule": "This is a consumer report under 15 U.S.C. §1681a(d)(1)(A).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. Experian is a nationwide consumer reporting agency, and the report was obtained for personal automobile insurance underwriting.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer reporting agency furnishes the report to a person that intends to use it in connection with insurance underwriting involving the consumer.",
+          "rule": "A consumer reporting agency may furnish a report for insurance underwriting under 15 U.S.C. §1681b(a)(3)(C).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. The insurer obtained the report for insurance underwriting involving the applicant.",
+          "missing_information": []
+        },
+        {
+          "test": "The user obtains or uses the report for a purpose authorized under §1681b and certifies the purpose under §1681e.",
+          "rule": "A person may not use or obtain a consumer report unless the purpose is authorized under §1681b and certified under §1681e, as required by §1681b(f).",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The insurance purpose is authorized under §1681b(a)(3)(C). The supplied facts do not state whether the insurer made the required certification. Certification must be preserved before release.",
+          "missing_information": [
+            "Whether the insurer made a general or specific certification of the insurance-underwriting purpose under §1681b(f)(2)."
+          ]
+        },
+        {
+          "test": "The transaction is initiated by the consumer, or it is a non-initiated transaction qualifying under §1681b(c).",
+          "rule": "The special non-initiated transaction limits in §1681b(c) apply only to a credit or insurance transaction not initiated by the consumer.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The application establishes a consumer-initiated insurance transaction. The §1681b(c) firm-offer, opt-out, and limited-information branches do not control this obtaining of the report.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The insurance-underwriting permissible-purpose rule in §1681b(a)(3)(C) supports obtaining the report, while §1681b(f) separately requires purpose certification.",
+      "source_ids": [
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The higher premium is an adverse action under the insurance-specific definition and triggers the user notice duties in §1681m(a).",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The nationwide-agency status affects the required agency contact information, including a toll-free number if established by the agency.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not provide the insurer's §1681e certification record or a complete notice template beyond the required fields in §1681m(a).",
+      "source_ids": [
+        "FULL06",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority does not provide a mapping rule for converting report information into specific adverse-action reasons. The product team must use a validated method based on information actually considered and must not automatically copy Experian's component inputs.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Preserve evidence that the insurer certified the insurance-underwriting purpose before obtaining or using the report.",
+    "Treat the consumer's application as a consumer-initiated transaction. Do not use the prescreening or firm-offer notice branch.",
+    "Treat the higher premium as an adverse action because it increased the charge for applied-for insurance.",
+    "Require an oral, written, or electronic adverse-action notice now; no notice has yet been sent.",
+    "Include the adverse-action notice, the consumer's right to obtain a free report within the applicable 60-day period, and the right to dispute report accuracy or completeness.",
+    "Include Experian's name, address, and telephone number, including its nationwide-agency toll-free number if established.",
+    "State that Experian did not make the decision and cannot provide the specific reasons for the action.",
+    "Do not include a numerical credit-score disclosure because no numerical credit score was used. Do not copy report components as score factors.",
+    "Use a validated reason-selection method based on what the insurer actually considered. Do not automatically copy external aggregate-output components or treat Experian's independently used inputs as the insurer's own inputs.",
+    "Preserve the report, decision inputs, adverse-action classification, selected reasons, notice content, Experian contact details, delivery destination, delivery record, and purpose-certification evidence before release."
+  ]
+}

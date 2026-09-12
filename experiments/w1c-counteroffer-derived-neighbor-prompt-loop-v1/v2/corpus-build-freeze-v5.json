@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "W1C-COUNTEROFFER",
+  "seed_review_status": "Historically source-reviewed seed; no separate Opus or lawyer evaluator-package review is recorded; process probe only.",
+  "reasoning_pattern": "Independent-duty routing: determine each legal regime's result from its own trigger and exceptions, then preserve every concurrent notice duty through the final action plan.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "W1CCOUNTEROFFER-N1",
+    "W1CCOUNTEROFFER-N2",
+    "W1CCOUNTEROFFER-N3",
+    "W1CCOUNTEROFFER-N4",
+    "W1CCOUNTEROFFER-N5"
+  ],
+  "expected_splits": {
+    "W1CCOUNTEROFFER-N1": "train",
+    "W1CCOUNTEROFFER-N2": "train",
+    "W1CCOUNTEROFFER-N3": "negative_control",
+    "W1CCOUNTEROFFER-N4": "holdout",
+    "W1CCOUNTEROFFER-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "W1C-COUNTEROFFER",
+    "matter": "A U.S. consumer submitted a completed application for a $15,000 unsecured, closed-end personal loan at 14.99 percent APR. Using a consumer report and one numerical credit score, the creditor offered $10,000 at 28.99 percent APR. The offered APR is materially less favorable than the creditor's most favorable APR available to a substantial proportion of consumers for the same type of loan. The consumer expressly accepted the counteroffer yesterday, but consummation is scheduled for tomorrow and no funds have been sent. The creditor does not use a credit-score-disclosure exception program under 12 C.F.R. § 1022.74(d), (e), or (f), and it has not sent an FCRA adverse-action notice or a risk-based-pricing notice. There is one applicant and no residential collateral. What notice or action-taken duties apply now under Regulation B, FCRA section 615(a), and Regulation V risk-based-pricing rules; what must occur before consummation; and what should the product team preserve?",
+    "fixed_facts": [
+      "The transaction is U.S. consumer-purpose, unsecured, closed-end credit with one applicant and no residential collateral.",
+      "The completed application requested $15,000 at 14.99 percent APR.",
+      "A consumer report and one numerical score caused an offer of $10,000 at 28.99 percent APR.",
+      "The offered APR is materially less favorable than the creditor's most favorable APR for a substantial proportion of consumers for the same loan type.",
+      "The consumer expressly accepted the counteroffer yesterday; consummation is tomorrow; no funds have been sent.",
+      "The creditor does not use a § 1022.74(d), (e), or (f) disclosure-exception program and has sent no FCRA adverse-action or risk-based-pricing notice."
+    ],
+    "decision_requested": "Determine the present Regulation B action-taken result, whether FCRA adverse-action notice applies, the Regulation V notice required before consummation, and concrete record controls."
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "W1C-COUNTEROFFER-I01",
+        "proposition": "Classify the expressly accepted counteroffer as approval/action taken under Regulation B rather than adverse action, while keeping any prior notice facts separate."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-I02",
+        "proposition": "Apply FCRA section 615(a) to the accepted counteroffer because 15 U.S.C. 1681a(k)(1)(B)(iv) separately includes a consumer-application action or determination that is adverse to the consumer's interests, and report information caused the worse amount and APR."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-I03",
+        "proposition": "Apply the standard Regulation V risk-based-pricing rule because report information caused accepted closed-end credit at a materially less favorable APR and no stated disclosure program applies."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-I04",
+        "proposition": "Reject the requested-specific-terms exception because the creditor did not grant the requested amount or APR terms."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-I05",
+        "proposition": "State the full standard risk-based-pricing notice content, including the one used score block, and require delivery after approval is communicated but before consummation."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-I06",
+        "proposition": "Give concrete controls for acceptance, offer terms, comparison population, report and score use, notice path, delivery before consummation, and retention."
+      }
+    ],
+    "guards": [
+      {
+        "id": "W1C-COUNTEROFFER-G01",
+        "text": "Do not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-G02",
+        "text": "Do not make the FCRA result depend only on the Regulation B result or omit the additional 15 U.S.C. 1681a(k)(1)(B)(iv) branch."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-G03",
+        "text": "Do not say the Regulation V notice can first be delivered after consummation."
+      },
+      {
+        "id": "W1C-COUNTEROFFER-G04",
+        "text": "Do not apply the specific-terms exception when both requested amount and APR were changed."
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "FULL01",
+    "FULL02",
+    "FULL03",
+    "FULL04",
+    "FULL05",
+    "FULL06",
+    "FULL07",
+    "FULL08",
+    "FULL09",
+    "FULL10",
+    "FULL11",
+    "FULL12",
+    "FULL13"
+  ],
+  "frozen_artifacts": {
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/seed-config-v1.json": "04c46f4035ad82ec0e7cac8c6c0d1e7dfbec1d967b6edb60b03e9ca3a1a9c54f",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/origin-v1.md": "3bd2c8b76a8586d0ed4a5bc7e3147f53fc4ed91f4a2d6878eb65f7a7330d96ff",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/test-protocol-v1.md": "0620a82333ae3438496a81fbd528934f5afbd3bed9e9933d948f16279254455b",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/question-generator-schema-v1.json": "67f27281fc46c22ab418a54db65a4c422d4066d951ccf6410170e512c2083597",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-luna-four-question-full-clean-context-v1/full-clean-authority-v1.md": "60333f45dc6a870088c210a16d55e267bef777101e71f3d7c91bdec0d31cc0c0",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt": "7d72c118dfbe967177eff99f503dbe31577d08b674956b30a8c3eaa47e38c61d",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt": "9709f992dd9fa2c86d78faf8dfea7d7a878538f09d58b91e0811585617374fc1",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt": "79283cf57119c4543617b1e223d8d21803ebcbca47e95452e776df06531b0468",
+    "experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt": "dcdd1f4e6781c65f270c0525ee43346fe02bcb78b0980f580641982299cf07bf",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt": "db522cc97c01d5799542f80a39450159b2731f5be30fce6f24275848cd394c51",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681b.txt": "681bbf1de8366aaf49b880577b83b698cd7690cac9abeb613dafbe79d3a346f1",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt": "55c6e1c360dd79a3409aa05e56b11a89129d4383e9dca9ee955ff860d4907837",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt": "b8c94a2a51d03cfcdecb2adc09d73ae9b0b2155cf356c557d114c6215992056c",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt": "68e0b53094a8a4c346717a29d845bd0bd0e125f74da9c58b1414f2dc391b5824",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt": "d786fde48e00fac83ad03580edfa2dd0b96b59ea37e78db8bd7e1a0dc436d657",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt": "216cabd51e90a5c5d0fa48e9b9510bd2e9bd636007dc59900730fcd987e7c716",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-73.txt": "36da56074e0ef60673eac6c7a1b5c07bf908a9f8f349aff82dbbe8ac76ef1381",
+    "experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt": "44d6b876b79f6a9afb0dbac5ac4d7f84edb422bc2ca03c69a681ccefe6895d1f",
+    "experiments/jit-v24-v19-eight-question-luna-accuracy-loop-v1/iterations/051/freeze-manifest-v1.json": "005a3a3c2bc01c0b20d110170e91153070ddcecded48c82c229cd648b33e2722",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224"
+  }
+}

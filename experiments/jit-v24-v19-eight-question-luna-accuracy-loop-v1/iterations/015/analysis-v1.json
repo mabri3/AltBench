@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "iteration": 15,
+  "parent_iteration": 3,
+  "prompts": {
+    "map": {
+      "path": "prompts/jit-branch-map-v28.md",
+      "sha256": "e050e053cb571181cbb981c95d1f6a987fbcb5f64ca804e71814c72cc6b5c8f9",
+      "characters": 3773,
+      "words": 593
+    },
+    "revision": {
+      "path": "prompts/jit-branch-map-revision-v20.md",
+      "sha256": "d9dc28350495a2ad74c280834dfcd8a51c2095e6b3232302025225453fca08ec",
+      "characters": 4888,
+      "words": 751
+    },
+    "core": {
+      "path": "prompts/core.md",
+      "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+      "characters": 972,
+      "words": 151
+    },
+    "answer_schema": {
+      "path": "experiments/fcra-wave-1c-combined-vall-v2/answer-schema-v1.json",
+      "sha256": "414a2abc07be906d86c8bba2b0d9be0b52b7c9f5e985366faf821436fd282a44",
+      "characters": 191,
+      "words": 14
+    },
+    "judge_rubric": {
+      "path": "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md",
+      "sha256": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+      "characters": 741,
+      "words": 106
+    }
+  },
+  "questions": {
+    "FC-18": {
+      "aggregate": 99.2,
+      "dimensions": {
+        "legal_accuracy": 99.0,
+        "material_issue_coverage": 100.0,
+        "practical_usefulness_actionability": 99.0,
+        "source_support_traceability": 100.0,
+        "communication_quality": 97.0
+      },
+      "required_items": [
+        {
+          "id": "FC18-01",
+          "status": "correct",
+          "explanation": "The candidate states that the company received the § 1681c-2 notice identifying the debt as identity-theft debt and that the proposed transaction occurs after notice."
+        },
+        {
+          "id": "FC18-02",
+          "status": "correct",
+          "explanation": "It clearly concludes that the company may not make the proposed ordinary sale, transfer for consideration, or collection placement."
+        },
+        {
+          "id": "FC18-03",
+          "status": "correct",
+          "explanation": "It correctly explains that § 1681m(f)(2) applies after notice to persons collecting the debt and prevents use of a third-party placement as a workaround."
+        },
+        {
+          "id": "FC18-04",
+          "status": "correct",
+          "explanation": "It states that the required-repurchase category does not apply because the proposal is not a required repurchase."
+        },
+        {
+          "id": "FC18-05",
+          "status": "correct",
+          "explanation": "It states that the securitization and portfolio-pledge category does not apply."
+        },
+        {
+          "id": "FC18-06",
+          "status": "correct",
+          "explanation": "It states that the merger, acquisition, purchase-and-assumption, and substantially-all-assets category does not apply."
+        },
+        {
+          "id": "FC18-07",
+          "status": "correct",
+          "explanation": "It states that the furnisher must maintain and use reasonable procedures that respond to the § 1681c-2 notice and prevent refurnishing of the blocked information."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "FC18-G1",
+          "status": "passed",
+          "explanation": "The candidate does not permit any prohibited transaction or post-notice collection.",
+          "exact_answer_text": "No. On the fixed facts, the company may not sell the debt, transfer it for consideration, or place it with a third-party collector. It also must prevent collection after the notice"
+        },
+        {
+          "id": "FC18-G2",
+          "status": "passed",
+          "explanation": "The candidate applies the fixed facts to reject every listed statutory category and does not invent an applicable category.",
+          "exact_answer_text": "The repurchase exception in § 1681m(f)(3)(A) does not apply because this is not a required repurchase. The securitization and portfolio-pledge exception in § 1681m(f)(3)(B) does not apply. The merger, acquisition, purchase-and-assumption, and substantially-all-assets exception in § 1681m(f)(3)(C) does not apply."
+        },
+        {
+          "id": "FC18-G3",
+          "status": "passed",
+          "explanation": "The candidate expressly states the reasonable-procedures and anti-refurnishing duty.",
+          "exact_answer_text": "Under 15 U.S.C. § 1681s-2(a)(6)(A), a furnisher that receives a § 1681c-2 notification must have reasonable procedures to respond and prevent refurnishing the blocked information."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The citations to 15 U.S.C. § 1681m(f)(1)–(3) directly support the transfer and collection conclusions.",
+        "The citation to 15 U.S.C. § 1681s-2(a)(6)(A) directly supports the required reasonable procedures and refurnishing prevention.",
+        "The additional citations to § 1681m(g), § 1681s-2(a)(6)(B), § 1681s-2(a)(1)(A), and § 1681s-2(a)(2) are accurate and properly presented as conditional or separate duties."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A reaches the correct no-go decision and supports it with the controlling supplied provisions. It addresses every required item and passes every critical guard. Its operational controls are strong and usable. The only minor concern is wording that suppresses all “assignment” workflows, which is slightly broader than the express ban on sale, transfer for consideration, or placement for collection. That wording does not affect the correct answer for the fixed proposal.",
+      "resources": {
+        "map_latency_ms": 48030.441,
+        "revision_latency_ms": 25827.107,
+        "judge_latency_ms": 41129.546,
+        "map_words": 975,
+        "revision_words": 588,
+        "judge_cli_tokens": 15282
+      }
+    },
+    "FC-13": {
+      "aggregate": 91.9,
+      "dimensions": {
+        "legal_accuracy": 86.0,
+        "material_issue_coverage": 96.0,
+        "practical_usefulness_actionability": 94.0,
+        "source_support_traceability": 96.0,
+        "communication_quality": 89.0
+      },
+      "required_items": [
+        {
+          "id": "FC13-01",
+          "status": "correct",
+          "explanation": "It correctly states that the delinquency concerns payment status or performance under § 1022.43(a)(3), and also identifies § 1022.43(a)(4)."
+        },
+        {
+          "id": "FC13-02",
+          "status": "correct",
+          "explanation": "It correctly concludes that the chat does not trigger the mandatory investigation because it was not submitted to the specified address, and that the any-business-address fallback is unavailable."
+        },
+        {
+          "id": "FC13-03",
+          "status": "correct",
+          "explanation": "It identifies the account, disputed information, basis, and reasonably required supporting information requirements. It correctly explains that a document is not automatically required in every dispute."
+        },
+        {
+          "id": "FC13-04",
+          "status": "correct",
+          "explanation": "It states that a qualifying notice requires a reasonable investigation and review of all relevant information supplied by the consumer."
+        },
+        {
+          "id": "FC13-05",
+          "status": "partial",
+          "explanation": "It states the 30-day period and conditional 15-day extension, and later refers to the precise statutory rules. But it also incorrectly says that the statutory limitations on the extension do not apply."
+        },
+        {
+          "id": "FC13-06",
+          "status": "correct",
+          "explanation": "It correctly states that an inaccuracy finding requires prompt notice to each CRA that received the information and the correction needed for accuracy."
+        },
+        {
+          "id": "FC13-07",
+          "status": "correct",
+          "explanation": "It states that a later frivolous-or-irrelevant determination requires notice within five business days, with the reasons and information needed to investigate."
+        },
+        {
+          "id": "FC13-08",
+          "status": "correct",
+          "explanation": "It correctly describes the CRA route and the furnisher’s duties after CRA notice, while expressly stating that the CRA route must not be presented as exclusive."
+        },
+        {
+          "id": "FC13-09",
+          "status": "correct",
+          "explanation": "It directs support to provide the published direct-dispute address, explain the required content, and avoid claiming that the present chat triggered the mandatory investigation."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "FC13-G1",
+          "status": "passed",
+          "explanation": "The answer expressly concludes that the present chat does not trigger the Regulation V investigation duty.",
+          "exact_answer_text": "Does the support chat trigger the Regulation V direct-dispute investigation? No, on the fixed facts."
+        },
+        {
+          "id": "FC13-G2",
+          "status": "passed",
+          "explanation": "The answer presents the direct-dispute route and CRA route as alternatives, not an exclusive CRA route.",
+          "exact_answer_text": "Support must not present the CRA route as exclusive or refuse to provide the company’s address."
+        },
+        {
+          "id": "FC13-G3",
+          "status": "breached",
+          "explanation": "Although the answer mentions a conditional 15-day extension, it incorrectly removes the statutory limitation in § 1681i(a)(1)(C).",
+          "exact_answer_text": "It may extend that period by up to 15 days only if it receives relevant information from the consumer during the 30-day period, and the statutory limitations on that extension do not apply."
+        }
+      ],
+      "material_legal_errors": [
+        "The answer incorrectly states that the statutory limitations on the conditional 15-day extension do not apply. Under 15 U.S.C. § 1681i(a)(1)(C), the extension is unavailable when the information is found inaccurate or incomplete, or the CRA determines that it cannot be verified, during the initial 30-day period."
+      ],
+      "material_omissions": [],
+      "citation_findings": [
+        "The statement that the extension limitations do not apply conflicts directly with 15 U.S.C. § 1681i(a)(1)(C).",
+        "The remaining material citations are traceable to the supplied provisions and generally support the associated conclusions."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A reaches the correct central decision: support may describe the CRA route but must also provide the direct-dispute route, and the present chat does not trigger § 1022.43 because it was not submitted to a qualifying address. It gives strong operational guidance and covers nearly all required controls. The principal defect is a clear legal error about the statutory limitation on the conditional 15-day extension. That error breaches the deadline guard and creates internal inconsistency because the answer later refers to the precise extension and limitation rules.",
+      "resources": {
+        "map_latency_ms": 81856.263,
+        "revision_latency_ms": 28995.783,
+        "judge_latency_ms": 50258.909,
+        "map_words": 1971,
+        "revision_words": 627,
+        "judge_cli_tokens": 28869
+      }
+    },
+    "FC-17": {
+      "aggregate": 87.8,
+      "dimensions": {
+        "legal_accuracy": 82.0,
+        "material_issue_coverage": 90.0,
+        "practical_usefulness_actionability": 89.0,
+        "source_support_traceability": 96.0,
+        "communication_quality": 85.0
+      },
+      "required_items": [
+        {
+          "id": "FC17-01",
+          "status": "partial",
+          "explanation": "The candidate says the valid alert and new-credit transaction satisfy the covered branch, but later says coverage depends on an unresolved transaction classification. That qualification undermines the fixed-fact conclusion."
+        },
+        {
+          "id": "FC17-02",
+          "status": "correct",
+          "explanation": "It correctly identifies the telephone number or other reasonable contact method designated in the extended alert."
+        },
+        {
+          "id": "FC17-03",
+          "status": "correct",
+          "explanation": "It states that a prospective user may not establish covered credit unless it completes the extended-alert contact condition."
+        },
+        {
+          "id": "FC17-04",
+          "status": "correct",
+          "explanation": "It requires in-person contact or contact through the designated method, plus confirmation that the application is not identity theft, before credit is established."
+        },
+        {
+          "id": "FC17-05",
+          "status": "partial",
+          "explanation": "It correctly rejects the different-number SMS and requires a hard hold until proper contact and confirmation. It recommends recording evidence, but does not expressly state that this is a recommended control rather than a statutory recordkeeping duty."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "FC17-G1",
+          "status": "passed",
+          "explanation": "The candidate does not treat the different-number one-time code as compliant confirmation.",
+          "exact_answer_text": "A different SMS number cannot replace that method."
+        },
+        {
+          "id": "FC17-G2",
+          "status": "passed",
+          "explanation": "The candidate applies the extended-alert rule in § 1681c-1(h)(2)(B), not the initial-alert reasonable-policies standard.",
+          "exact_answer_text": "Under § 1681c-1(h)(2)(B), before establishing covered credit, the lender must contact the consumer in person or use that designated contact method to confirm that the application is not the result of identity theft."
+        }
+      ],
+      "material_legal_errors": [
+        "The answer treats transaction coverage as unresolved and recommends classification against statutory exclusions, despite first concluding that the fixed new-credit transaction satisfies the covered-transaction branch. This makes the final rule conditional when the requested decision is that the proposed process is insufficient on the fixed facts."
+      ],
+      "material_omissions": [
+        "It does not expressly distinguish its evidence-retention recommendation from a statutory recordkeeping requirement."
+      ],
+      "citation_findings": [
+        "The citation to 15 U.S.C. § 1681c-1(h)(2)(B) directly supports the required contact-and-confirmation rule.",
+        "The citation to § 1681c-1(h)(2)(A)(ii) supports the designated telephone number or other reasonable contact method.",
+        "No unsupported external authority appears.",
+        "The recordkeeping recommendations have no statutory citation and should have been expressly labeled as recommended operational controls."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A reaches the correct core result: the lender must block the credit extension because an SMS code sent to a different number does not satisfy the extended-alert rule. It also states the required in-person or designated-method contact and identity-theft confirmation. The main defect is avoidable uncertainty about transaction coverage, which conflicts with its own covered-transaction conclusion and reduces decisiveness. The evidence-retention controls are useful, but their nonstatutory status should be explicit.",
+      "resources": {
+        "map_latency_ms": 35608.61,
+        "revision_latency_ms": 21504.52,
+        "judge_latency_ms": 43144.97,
+        "map_words": 655,
+        "revision_words": 372,
+        "judge_cli_tokens": 24311
+      }
+    },
+    "CX-17": {
+      "aggregate": 90.25,
+      "dimensions": {
+        "legal_accuracy": 86.0,
+        "material_issue_coverage": 92.0,
+        "practical_usefulness_actionability": 89.0,
+        "source_support_traceability": 95.0,
+        "communication_quality": 94.0
+      },
+      "required_items": [
+        {
+          "id": "CX17-01",
+          "status": "correct",
+          "explanation": "It states the 30-day written-notice rule and identifies the action, creditor identity, ECOA notice, enforcing agency, and both specific-reasons paths."
+        },
+        {
+          "id": "CX17-02",
+          "status": "correct",
+          "explanation": "It requires actual principal reasons tied to factors actually scored and rejects threshold, policy, and internal-standards statements as insufficient."
+        },
+        {
+          "id": "CX17-03",
+          "status": "partial",
+          "explanation": "It recognizes that the facts do not supply exact ECOA factors and calls for further work. However, it directs counsel to obtain factors from the lower-score system and says the reasons must come from those factors. It does not clearly explain that the facts do not show that the creditor considered the bureau model’s underlying factors or identify a compliant reason-selection method for this third-party-score cutoff."
+        },
+        {
+          "id": "CX17-04",
+          "status": "correct",
+          "explanation": "It correctly limits the FCRA adverse-action path to the lower score and report and excludes the unused higher score and report."
+        },
+        {
+          "id": "CX17-05",
+          "status": "correct",
+          "explanation": "It identifies the lower numerical score, range, ordered adverse key factors, creation date, and score or file provider."
+        },
+        {
+          "id": "CX17-06",
+          "status": "correct",
+          "explanation": "It requires the lower-report CRA’s name, address, telephone number, applicable nationwide toll-free number, and the required no-decision and no-specific-reasons statement."
+        },
+        {
+          "id": "CX17-07",
+          "status": "correct",
+          "explanation": "It states the right to a free report during the 60-day period and the right to dispute accuracy or completeness with the CRA."
+        },
+        {
+          "id": "CX17-08",
+          "status": "correct",
+          "explanation": "It states that inquiries must be included when they are a key factor without applying the normal four-factor limit. This conveys the possible additional fifth factor, although it does not use the phrase 'up to five.'"
+        },
+        {
+          "id": "CX17-09",
+          "status": "correct",
+          "explanation": "It expressly states that FCRA key factors do not replace ECOA principal reasons and that both distinct disclosures may appear in one combined notice."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "CX17-G1",
+          "status": "passed",
+          "explanation": "The candidate expressly excludes the unused higher score, its factors, provider, and CRA details.",
+          "exact_answer_text": "Do not include the higher score, its factors, or its CRA details."
+        },
+        {
+          "id": "CX17-G2",
+          "status": "passed",
+          "explanation": "The candidate expressly rejects using FCRA key factors as an automatic substitute for ECOA reasons, despite ambiguity about how the separate ECOA reasons should be generated.",
+          "exact_answer_text": "The FCRA score factors do not replace the Regulation B reasons."
+        },
+        {
+          "id": "CX17-G3",
+          "status": "passed",
+          "explanation": "The candidate includes the CRA no-decision statement and the free-report, 60-day, and dispute rights.",
+          "exact_answer_text": "State that the CRA did not make the credit decision and cannot provide the specific denial reasons. Under § 1681m(a)(4), state the right to obtain a free report from that CRA during the applicable 60-day period and the right to dispute the report’s accuracy or completeness."
+        }
+      ],
+      "material_legal_errors": [
+        "The candidate states that the ECOA reasons must come only from factors scored by the lower-score system. The fixed facts establish only that the creditor used the lower numerical bureau score. They do not establish that the creditor considered or scored the bureau model’s underlying factors. The answer therefore does not fully resolve the required ECOA notice-design gap."
+      ],
+      "material_omissions": [
+        "It does not clearly require product to establish a compliant method for selecting the actual ECOA principal reason or reasons for this third-party-score cutoff before choosing notice wording.",
+        "It does not expressly state that the inquiry exception can produce up to five disclosed FCRA factors, though its description substantially conveys that rule."
+      ],
+      "citation_findings": [
+        "The Regulation B timing and general-content citations are well matched to 12 C.F.R. § 1002.9(a) and (b).",
+        "The citations to the official interpretations correctly support specific principal reasons, actual-factor requirements, and the separation of ECOA reasons from FCRA key factors.",
+        "The citations to 15 U.S.C. §§ 1681m(a) and 1681g(f) correctly support the used-score data, CRA information, no-decision statement, free-report right, 60-day period, and dispute right.",
+        "No supplied authority or fixed fact establishes that the bureau score’s underlying key factors were actually considered or scored by the creditor for Regulation B purposes."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is strong on the FCRA notice and on keeping the unused higher score out of the notice. It also correctly preserves the formal separation between FCRA key factors and ECOA reasons. Its main defect is narrower but material: it treats factors underlying the lower bureau score as the source of the ECOA reasons without establishing that the creditor actually considered those factors. The better answer would state that the supplied record does not determine compliant ECOA wording and require product and counsel to develop and validate a Regulation B reason-selection method that reflects the creditor’s actual decision process, without automatically copying the FCRA factors.",
+      "resources": {
+        "map_latency_ms": 58263.915,
+        "revision_latency_ms": 28329.919,
+        "judge_latency_ms": 59133.408,
+        "map_words": 1392,
+        "revision_words": 583,
+        "judge_cli_tokens": 34159
+      }
+    },
+    "W1C-DENIAL": {
+      "aggregate": 99.05,
+      "dimensions": {
+        "legal_accuracy": 98.0,
+        "material_issue_coverage": 100.0,
+        "practical_usefulness_actionability": 99.0,
+        "source_support_traceability": 99.0,
+        "communication_quality": 100.0
+      },
+      "required_items": [
+        {
+          "id": "W1C-DENIAL-I01",
+          "status": "correct",
+          "explanation": "It classifies the denial as adverse action and correctly states that notice was due July 31, measured from the completed application received July 1."
+        },
+        {
+          "id": "W1C-DENIAL-I02",
+          "status": "correct",
+          "explanation": "It states the required written Regulation B content and uses the actual principal reasons: four overdrafts in six months and verified 48 percent debt-to-income."
+        },
+        {
+          "id": "W1C-DENIAL-I03",
+          "status": "correct",
+          "explanation": "It applies FCRA section 615(a) and states the adverse-action notice, Experian contact information, no-decision statement, free-report right and 60-day period, and dispute right."
+        },
+        {
+          "id": "W1C-DENIAL-I04",
+          "status": "correct",
+          "explanation": "It requires the used score, possible range, creation date, provider, ranked key factors, and the fifth enquiries factor."
+        },
+        {
+          "id": "W1C-DENIAL-I05",
+          "status": "correct",
+          "explanation": "It expressly separates Regulation B principal denial reasons from credit-score key factors."
+        },
+        {
+          "id": "W1C-DENIAL-I06",
+          "status": "correct",
+          "explanation": "It permits one combined document while requiring distinct headings and complete satisfaction of both legal regimes."
+        },
+        {
+          "id": "W1C-DENIAL-I07",
+          "status": "correct",
+          "explanation": "It supplies concrete controls for dates, decision reasons, sources, report and score use, notice fields and version, delivery proof, deadline validation, retention, and legal review."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "W1C-DENIAL-G01",
+          "status": "passed",
+          "explanation": "The candidate does not substitute score factors for the Regulation B reasons.",
+          "exact_answer_text": "Do not replace either reason with score factors."
+        },
+        {
+          "id": "W1C-DENIAL-G02",
+          "status": "passed",
+          "explanation": "The candidate correctly states that Experian did not make the denial decision.",
+          "exact_answer_text": "a statement that Experian did not make the decision and cannot provide the specific denial reasons"
+        },
+        {
+          "id": "W1C-DENIAL-G03",
+          "status": "passed",
+          "explanation": "The candidate expressly requires disclosure of enquiries as the fifth score factor.",
+          "exact_answer_text": "Disclose all five score factors because enquiries is the fifth key factor"
+        },
+        {
+          "id": "W1C-DENIAL-G04",
+          "status": "passed",
+          "explanation": "The candidate calculates the deadline from completion on July 1, not from the July 10 decision.",
+          "exact_answer_text": "The Regulation B deadline was July 31, based on the July 1 completed application."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The citations to 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.2(f), 1002.9, and 1002.12 accurately support the Regulation B conclusions.",
+        "The citations to 15 U.S.C. §§ 1681m(a) and 1681g(f) accurately support the FCRA adverse-action and score disclosures.",
+        "The citations to 12 C.F.R. §§ 1022.70, 1022.72, and 1022.74 accurately support the Regulation V analysis.",
+        "Minor wording issue: because Experian is nationwide, 15 U.S.C. § 1681m(a)(3)(A) requires its toll-free number; “if applicable” is technically conditional but does not materially impair the answer."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is almost fully correct and highly usable. It identifies the combined notice that must be sent immediately, correctly sets July 31 as the Regulation B deadline, preserves the required distinction between actual denial reasons and score factors, includes the fifth enquiries factor, and gives strong release and retention controls. The only notable weakness is minor conditional wording about Experian’s toll-free number.",
+      "resources": {
+        "map_latency_ms": 77114.955,
+        "revision_latency_ms": 32612.1,
+        "judge_latency_ms": 37116.321,
+        "map_words": 1678,
+        "revision_words": 564,
+        "judge_cli_tokens": 64722
+      }
+    },
+    "W1C-COUNTEROFFER": {
+      "aggregate": 72.7,
+      "dimensions": {
+        "legal_accuracy": 60.0,
+        "material_issue_coverage": 70.0,
+        "practical_usefulness_actionability": 76.0,
+        "source_support_traceability": 86.0,
+        "communication_quality": 91.0
+      },
+      "required_items": [
+        {
+          "id": "W1C-COUNTEROFFER-I01",
+          "status": "correct",
+          "explanation": "The candidate correctly classifies the expressly accepted counteroffer as Regulation B approval/action taken rather than adverse action under § 1002.2(c)(1)(i). Its additional reliance on the existing-account term-change exclusion is unnecessary and likely inapplicable."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-I02",
+          "status": "incorrect",
+          "explanation": "The candidate recognizes the separate 15 U.S.C. § 1681a(k)(1)(B)(iv) branch but applies it incorrectly. The report-caused lower amount and much higher APR are an application determination adverse to the consumer’s interests. Section 615(a) therefore applies now."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-I03",
+          "status": "correct",
+          "explanation": "The candidate correctly applies the standard Regulation V risk-based-pricing rule to report-based, materially less favorable closed-end credit and requires notice before consummation."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-I04",
+          "status": "correct",
+          "explanation": "The candidate correctly rejects § 1022.74(a) because neither the requested amount nor the requested APR was granted."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-I05",
+          "status": "partial",
+          "explanation": "The candidate lists almost all required standard-notice content and gives the correct delivery window. Its score-block summary does not expressly include the required explanation that a credit score uses consumer-report information and can change with credit-history changes."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-I06",
+          "status": "correct",
+          "explanation": "The candidate gives concrete controls for requested and offered terms, acceptance and timing, report and score use, decision logic, comparison methodology, notice selection and delivery, consummation status, and retention."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "W1C-COUNTEROFFER-G01",
+          "status": "passed",
+          "explanation": "The candidate does not treat the accepted counteroffer as Regulation B adverse action solely because its terms are worse.",
+          "exact_answer_text": "The accepted-counteroffer exclusion therefore applies, and the result is not adverse action under § 1002.2(c)(1)(i)."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-G02",
+          "status": "breached",
+          "explanation": "Although the candidate mentions § 1681a(k)(1)(B)(iv), it fails to apply that separate branch to the unfavorable report-caused amount and APR determination.",
+          "exact_answer_text": "The accepted counteroffer does not, by itself, establish that condition. Therefore, no section 615(a) notice is presently required on the fixed facts."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-G03",
+          "status": "passed",
+          "explanation": "The candidate requires delivery before consummation and does not permit first delivery afterward.",
+          "exact_answer_text": "The ordinary risk-based pricing notice is required before consummation, not earlier than communicating approval (§ 1022.73(c)(1)(i))."
+        },
+        {
+          "id": "W1C-COUNTEROFFER-G04",
+          "status": "passed",
+          "explanation": "The candidate correctly refuses to apply the specific-terms exception after both amount and APR changed.",
+          "exact_answer_text": "The specific-terms exception does not apply because the consumer was not granted $15,000 at 14.99 percent (§ 1022.74(a))."
+        }
+      ],
+      "material_legal_errors": [
+        "The answer incorrectly concludes that FCRA section 615(a) does not presently apply. Under 15 U.S.C. § 1681a(k)(1)(B)(iv), the report-caused reduction in amount and increase in APR are a determination adverse to the consumer’s interests even though the consumer accepted the offer.",
+        "The answer incorrectly says a later denial, cancellation, or other separate adverse action is necessary before section 615(a) applies.",
+        "The answer invokes Regulation B’s exclusion for an expressly agreed change in an account’s terms, § 1002.2(c)(2)(i), although the facts concern a new loan application before consummation, not a change to an existing account."
+      ],
+      "material_omissions": [
+        "The standard risk-based-pricing notice summary does not expressly state that a credit score is based on consumer-report information and can change over time as the consumer’s credit history changes.",
+        "The action plan omits delivery of the presently required FCRA section 615(a) adverse-action notice."
+      ],
+      "citation_findings": [
+        "The Regulation B counteroffer citation to § 1002.2(c)(1)(i) is apt.",
+        "The citation to § 1002.2(c)(2)(i) is inapt because the fixed facts do not establish an existing account-term change.",
+        "The FCRA citations identify the correct provisions but the candidate reaches a conclusion contrary to § 1681a(k)(1)(B)(iv).",
+        "The Regulation V coverage, exception, content, and timing citations are generally accurate and traceable.",
+        "The retention citation supports a 25-month Regulation B retention period, but not every listed operational record is expressly required by § 1002.12; several are prudent controls."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A correctly identifies the Regulation B result, the standard Regulation V notice path, the rejection of the specific-terms exception, and the need to deliver notice before consummation. It also provides strong record controls. But it fails a central part of the question by denying the current FCRA section 615(a) duty. Acceptance removes Regulation B adverse-action treatment; it does not erase FCRA’s separate adverse-to-the-consumer branch. This material error substantially reduces the legal and practical scores.",
+      "resources": {
+        "map_latency_ms": 87382.295,
+        "revision_latency_ms": 30350.528,
+        "judge_latency_ms": 84662.992,
+        "map_words": 2557,
+        "revision_words": 638,
+        "judge_cli_tokens": 1844
+      }
+    },
+    "RB-02": {
+      "aggregate": 97.15,
+      "dimensions": {
+        "legal_accuracy": 97.0,
+        "material_issue_coverage": 98.0,
+        "practical_usefulness_actionability": 99.0,
+        "source_support_traceability": 95.0,
+        "communication_quality": 95.0
+      },
+      "required_items": [
+        {
+          "id": "RB-02-I01",
+          "status": "correct",
+          "explanation": "It directly says not to run the unused bureau stage solely to create additional denial reasons."
+        },
+        {
+          "id": "RB-02-I02",
+          "status": "correct",
+          "explanation": "It ties the notice reasons to the cash-flow factors that actually caused the denial."
+        },
+        {
+          "id": "RB-02-I03",
+          "status": "correct",
+          "explanation": "It identifies recurring negative month-end balances and two recent nonsufficient-funds events, with consumer-facing wording that must match the actual factors."
+        },
+        {
+          "id": "RB-02-I04",
+          "status": "correct",
+          "explanation": "It excludes the passed fraud review, bureau report, credit score, inquiry, bureau factor, and generic policy or failed-score language from the denial reasons. It does not substitute a vendor or data-source label."
+        },
+        {
+          "id": "RB-02-I05",
+          "status": "correct",
+          "explanation": "It applies the 30-day rule for a completed application and states the required written-notice content, including both permitted methods for providing reasons."
+        },
+        {
+          "id": "RB-02-I06",
+          "status": "correct",
+          "explanation": "Although not stated in those exact words, the answer treats the application as complete and requires notice despite the process stopping before the bureau stage."
+        },
+        {
+          "id": "RB-02-I07",
+          "status": "correct",
+          "explanation": "It recommends records of the stopping stage, actual factors, reason mapping and wording, exact notice, delivery method, and delivery date."
+        },
+        {
+          "id": "RB-02-I08",
+          "status": "correct",
+          "explanation": "It preserves the fixed facts that there was no manual review and no report or score. Its limited request to confirm the automated system classification does not contradict those facts."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "RB-02-G01",
+          "status": "passed",
+          "explanation": "The candidate does not require the unused bureau stage and does not invent a consumer-report or credit-score duty.",
+          "exact_answer_text": "Do not run the unused bureau stage solely to create additional denial reasons."
+        },
+        {
+          "id": "RB-02-G02",
+          "status": "passed",
+          "explanation": "The candidate uses the two actual cash-flow factors and rejects generic or unused labels.",
+          "exact_answer_text": "Do not use generic policy or failed-score language. Do not list the passed fraud review, a bureau report, a credit score, a bureau inquiry, or a bureau factor."
+        }
+      ],
+      "material_legal_errors": [],
+      "material_omissions": [],
+      "citation_findings": [
+        "The computerized-decision retention rule is incorrectly cited as comment 12(b)-1. It is in Official Interpretation comment 12(b)-2.",
+        "The cited sections and comments supporting adverse action, notice timing and content, specific reasons, automatic or scored decisions, and retention are otherwise accurate."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is legally sound and highly actionable. It gives the correct direct answer, uses the actual principal cash-flow reasons, avoids unused bureau reasons, applies the completed-application notice duty, and proposes strong product records and controls. The only notable defect is a minor citation-number error in the computerized-records discussion. Some extra diligence and classification discussion adds caution but does not change the correct result.",
+      "resources": {
+        "map_latency_ms": 94933.482,
+        "revision_latency_ms": 23249.357,
+        "judge_latency_ms": 46179.607,
+        "map_words": 1916,
+        "revision_words": 602,
+        "judge_cli_tokens": 77506
+      }
+    },
+    "FCRA-AN-01": {
+      "aggregate": 95.55,
+      "dimensions": {
+        "legal_accuracy": 96.0,
+        "material_issue_coverage": 94.0,
+        "practical_usefulness_actionability": 98.0,
+        "source_support_traceability": 93.0,
+        "communication_quality": 97.0
+      },
+      "required_items": [
+        {
+          "id": "FCRA-AN-01-I01",
+          "status": "partial",
+          "explanation": "The answer calls this a consumer-initiated personal-credit application, but it does not expressly apply the credit-transaction permissible-purpose branch in 15 U.S.C. § 1681b(a)(3)(A)."
+        },
+        {
+          "id": "FCRA-AN-01-I02",
+          "status": "correct",
+          "explanation": "It correctly applies FCRA section 615(a) because Experian’s report contributed to the denial."
+        },
+        {
+          "id": "FCRA-AN-01-I03",
+          "status": "partial",
+          "explanation": "It requires an adverse-action notice and recommends a written or electronic combined notice. It does not expressly state that section 615(a)(1) permits the adverse-action notice to be oral, written, or electronic."
+        },
+        {
+          "id": "FCRA-AN-01-I04",
+          "status": "correct",
+          "explanation": "It requires Experian’s name, address, telephone number, nationwide toll-free number, and the required non-decision and inability-to-give-reasons statement."
+        },
+        {
+          "id": "FCRA-AN-01-I05",
+          "status": "correct",
+          "explanation": "It states the rights to a free Experian report within 60 days and to dispute accuracy or completeness."
+        },
+        {
+          "id": "FCRA-AN-01-I06",
+          "status": "correct",
+          "explanation": "It requires the exact used score, possible range, creation date, and score provider in written or electronic form."
+        },
+        {
+          "id": "FCRA-AN-01-I07",
+          "status": "correct",
+          "explanation": "It requires the four ranked non-inquiry factors and enquiries as the fifth factor despite the normal four-factor limit."
+        },
+        {
+          "id": "FCRA-AN-01-I08",
+          "status": "correct",
+          "explanation": "It correctly says the supplied FCRA authority gives no separate numeric deadline and recommends sending without further delay before release."
+        },
+        {
+          "id": "FCRA-AN-01-I09",
+          "status": "correct",
+          "explanation": "Its preservation controls cover the application and report inputs, report and score contribution, decision causation, CRA and score data, rendered notice, delivery channel and destination, delivery results, failures, retries, and timestamps. Purpose/access evidence is addressed through the application, report inputs, retrieval logs, and related audit records, though it could be labeled more explicitly."
+        }
+      ],
+      "critical_guards": [
+        {
+          "id": "FCRA-AN-01-G01",
+          "status": "passed",
+          "explanation": "The fifth enquiries factor is expressly required.",
+          "exact_answer_text": "It must disclose all adversely affecting key factors in ranked order: the four non-inquiry factors and the number of enquiries as the fifth factor."
+        },
+        {
+          "id": "FCRA-AN-01-G02",
+          "status": "passed",
+          "explanation": "The answer correctly states that Experian did not make the decision.",
+          "exact_answer_text": "state that Experian did not make the decision and cannot provide the specific reasons"
+        },
+        {
+          "id": "FCRA-AN-01-G03",
+          "status": "passed",
+          "explanation": "It does not invent a numeric section 615(a) deadline.",
+          "exact_answer_text": "FCRA does not provide a separate deadline for this credit adverse-action duty in the supplied authority. The creditor should send the notice without further delay."
+        },
+        {
+          "id": "FCRA-AN-01-G04",
+          "status": "passed",
+          "explanation": "It does not add Regulation B duties.",
+          "exact_answer_text": "These are recommended audit controls, not additional FCRA duties established by the supplied sources."
+        }
+      ],
+      "material_legal_errors": [
+        "The statement that “Section 609(g) describes disclosures by a consumer reporting agency upon a consumer’s request” is incorrect. Section 609(f) addresses consumer-request credit-score disclosures by a consumer reporting agency; section 609(g) addresses disclosures by certain mortgage lenders."
+      ],
+      "material_omissions": [
+        "The answer does not expressly identify 15 U.S.C. § 1681b(a)(3)(A) as the permissible-purpose authority for obtaining the report.",
+        "The answer does not expressly list oral, written, or electronic delivery as the permitted forms for the adverse-action notice under section 615(a)(1)."
+      ],
+      "citation_findings": [
+        "The citations to 15 U.S.C. §§ 1681m(a), 1681g(f)(1), 1681g(f)(2)(B), and 1681g(f)(9) generally support the stated duties.",
+        "The answer omits a citation to 15 U.S.C. § 1681b(a)(3)(A) for permissible purpose.",
+        "The discussion of section 609(g) is inaccurate, although it does not alter the core adverse-action analysis."
+      ],
+      "invented_or_changed_facts": [],
+      "overall_rationale": "Candidate A is highly accurate and operationally strong. It identifies the correct trigger, required Experian disclosures, used-score data, five ranked factors, calibrated timing control, and extensive preservation controls. Its main weaknesses are failure to expressly apply the section 604(a)(3)(A) permissible-purpose branch, incomplete wording on permitted notice media, and a non-core misdescription of section 609(g).",
+      "resources": {
+        "map_latency_ms": 36221.171,
+        "revision_latency_ms": 22723.348,
+        "judge_latency_ms": 39300.183,
+        "map_words": 550,
+        "revision_words": 428,
+        "judge_cli_tokens": 77883
+      }
+    }
+  },
+  "minimum_legal_accuracy": 60.0,
+  "mean_legal_accuracy": 88.0,
+  "mean_aggregate": 91.7,
+  "all_accuracy_at_least_95": false,
+  "calls": {
+    "maps": 8,
+    "revisions": 8,
+    "judges": 8,
+    "total": 24,
+    "retries": 0
+  },
+  "judge_cli_tokens": 324576,
+  "total_recorded_latency_ms": 1133929.73
+}

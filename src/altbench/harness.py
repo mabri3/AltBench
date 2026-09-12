@@ -311,6 +311,7 @@ class ExperimentHarness:
         plugin_prompts: Mapping[str, str] | None = None,
         on_arm_complete: Callable[[ArmResult], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
+        reasoning_skill: Mapping[str, Any] | None = None,
     ):
         self.config = config or HarnessConfig(memory_strategy=getattr(memory, "name", "lexical_tools"))
         self.memory = memory or build_memory_strategy(self.config)
@@ -335,6 +336,11 @@ class ExperimentHarness:
             self.staged_model = _ObservedModel(model, shared_lock)
             self._shared_model_serialized = True
         self.prompts = dict(prompts)
+        # Resolve once per conversation. Both arms and all follow-ups retain the
+        # same copied content even if an operator later activates another version.
+        self.reasoning_skill = dict(reasoning_skill) if reasoning_skill else None
+        if self.reasoning_skill:
+            self.prompts["core"] = self.prompts.get("core", "") + "\n\n" + str(self.reasoning_skill["text"])
         self.plugin_prompts = dict(plugin_prompts or {})
         self.on_arm_complete = on_arm_complete
         self.cancel_check = cancel_check

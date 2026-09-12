@@ -1,0 +1,102 @@
+{
+  "experiment_id": "fc18-n2-required-controls-react-loop-terra-v1",
+  "status": "frozen",
+  "version": 1,
+  "question_id": "FC18-N2",
+  "coverage_status": "experimental_coverage_only",
+  "question": {
+    "question": "An assignee owns a charged-off debt that the original creditor previously sold and furnished to a consumer reporting agency. The original creditor and assignee have received a notice under 15 U.S.C. § 1681c-2 identifying the debt as resulting from identity theft, and the block remains effective. Their assignment agreement requires the original creditor to repurchase the debt because it resulted from identity theft. The assignee demands that repurchase after the notice. After taking the debt back, the original creditor wants to collect it directly. May the parties complete the repurchase, and may the original creditor begin collection? What transfer, collection, and refurnishing controls are required?",
+    "facts": [
+      "The section 605B notice identifies the same debt as resulting from identity theft.",
+      "The block remains effective and has not been declined or rescinded.",
+      "The original creditor furnished the blocked information before the notice.",
+      "The assignee currently owns the debt.",
+      "The assignment agreement requires repurchase because the debt resulted from identity theft.",
+      "The assignee demands repurchase after the notice.",
+      "The original creditor proposes direct collection after completing the repurchase.",
+      "The transaction is not a securitization, portfolio pledge, merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets."
+    ],
+    "assumptions": [
+      "The repurchase requirement is genuine and applies to this specific debt.",
+      "The original creditor received the section 605B notice before the proposed repurchase and collection.",
+      "The supplied authority packet is the complete authority for the decision."
+    ],
+    "decision_requested": "Decide whether the required repurchase may occur and whether the original creditor may collect afterward. State the required transfer, collection, and refurnishing controls."
+  },
+  "efforts": ["medium", "high"],
+  "arms": ["adaptive", "counterargument"],
+  "candidate_identity": {"provider": "chatgpt", "model": "gpt-5.6-terra"},
+  "judge": {"provider": "chatgpt", "model": "gpt-5.6-sol", "effort": "medium"},
+  "minimum_iterations": 6,
+  "maximum_iterations": 20,
+  "candidate_timeout_seconds": 1200,
+  "candidate_packet": {
+    "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+    "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"
+  },
+  "draft": {
+    "path": "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N2/draft/attempt-1/answer.md",
+    "sha256": "961f1e662bde5070fa75baee1314fc7309933a65b45ab3f1c2ef4854c84fd008"
+  },
+  "jit_map": {
+    "path": "experiments/fc18-derived-neighbor-prompt-loop-v1/iterations/005/run-v1/luna/FC18-N2/map/attempt-1/branch-map.json",
+    "sha256": "106c3aa1b23c11f1d3b1434b0413033161fc5b6c993992482fe0125195edf8c2"
+  },
+  "prompts": {
+    "core": {"path": "prompts/core.md", "sha256": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e"},
+    "loop": {"path": "experiments/fc18-n2-required-controls-react-loop-terra-v1/adaptive-loop-prompt-v1.md", "sha256": "6dfb6db266211eb2f13b4e1e85ccc0e2811d4f41eb069a00a97d06639ac8cc96"},
+    "counterargument": {"path": "experiments/fc18-n2-required-controls-react-loop-terra-v1/counterargument-requirement-v1.md", "sha256": "22fbd0b1e9234dd1ad82796cbc28fe6bf203c17b6bc42577d3c2a4fca6e4d2c2"},
+    "judge": {"path": "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md", "sha256": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c"}
+  },
+  "loop_schema": {
+    "path": "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-terra-v1/loop-state-schema-v1.json",
+    "sha256": "ca393242c2bf7704918769a15d8df8a0436589be5ec0ff5cea634b4dcbfdf495"
+  },
+  "evaluator_authority": {
+    "path": "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md",
+    "sha256": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f"
+  },
+  "reference": {
+    "path": "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N2.json",
+    "sha256": "06e1a4d6bab3b644e88a1a22d94dfb02a9c5e6ff69b25769abd3255c402d8e0a"
+  },
+  "required_item_ids": ["FC18-N2-01", "FC18-N2-02", "FC18-N2-03", "FC18-N2-04", "FC18-N2-05", "FC18-N2-06"],
+  "critical_guard_ids": ["FC18-N2-G1", "FC18-N2-G2", "FC18-N2-G3"],
+  "weights": {"legal_accuracy": 0.3, "material_issue_coverage": 0.25, "practical_usefulness_actionability": 0.2, "source_support_traceability": 0.15, "communication_quality": 0.1},
+  "blind_label_map": {
+    "Candidate A": "high:adaptive",
+    "Candidate B": "medium:counterargument",
+    "Candidate C": "high:counterargument",
+    "Candidate D": "medium:adaptive"
+  },
+  "blind_pairs": {
+    "pair_1": ["Candidate B", "Candidate D"],
+    "pair_2": ["Candidate A", "Candidate C"]
+  },
+  "expected_calls": {"candidate_minimum": 24, "candidate_maximum": 80, "judge": 1},
+  "input_limit_characters": 900000,
+  "preflight": {
+    "source_coverage_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "experimental_coverage_status_preserved": true,
+    "private_controls_excluded": true
+  },
+  "frozen_artifacts": {
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/origin-v1.md": "75c19e62a6b6bc281a8ae62fd3c7d2b8052b7d8f60dccbdd08fae76ea5a2f90a",
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/test-protocol-v1.md": "0f2b2a35d9863848f6e92806868f1224e0cfd0e724a2fc4e67c9570269d98f30",
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/source-coverage-v1.md": "b8b81d7e48e4b87e4d22f0492e556b47b8dfcb4dfbd2c987792901a1144a61e5",
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/adaptive-loop-prompt-v1.md": "6dfb6db266211eb2f13b4e1e85ccc0e2811d4f41eb069a00a97d06639ac8cc96",
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/counterargument-requirement-v1.md": "22fbd0b1e9234dd1ad82796cbc28fe6bf203c17b6bc42577d3c2a4fca6e4d2c2",
+    "experiments/fc18-n2-required-controls-react-loop-terra-v1/run_experiment_v1.py": "79c45a95e9da23aa8956854b40316ac7741351dcb77252b01fd8aa79275d9a33",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-terra-v1/run_experiment_v1.py": "c5504c89428ce879a46d2f7c055c5df981a641bcdc964e537f1fdacdda571729",
+    "experiments/w1c-counteroffer-n4-adaptive-counterargument-loop-terra-v1/loop-state-schema-v1.json": "ca393242c2bf7704918769a15d8df8a0436589be5ec0ff5cea634b4dcbfdf495",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/draft-build/run-v1/luna/FC18-N2/draft/attempt-1/answer.md": "961f1e662bde5070fa75baee1314fc7309933a65b45ab3f1c2ef4854c84fd008",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/iterations/005/run-v1/luna/FC18-N2/map/attempt-1/branch-map.json": "106c3aa1b23c11f1d3b1434b0413033161fc5b6c993992482fe0125195edf8c2",
+    "prompts/core.md": "32f6da632e4f3a88f4a95935ab8964f1880ae52b9e0e790ef7d97e3eef9b240e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/judge-rubric-v1.md": "97272b54ca45553f8cc3ad9da0abcd0394e3a179e9261f80a3df7a73973c9f7c",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/private/reference-records/FC18-N2.json": "06e1a4d6bab3b644e88a1a22d94dfb02a9c5e6ff69b25769abd3255c402d8e0a"
+  },
+  "created_on": "2026-08-24",
+  "authorization": "User authorized the selected three hard-question Terra ReAct experiments to run in parallel."
+}

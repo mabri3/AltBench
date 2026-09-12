@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "experiment_id": "sqlite-law-level-retrieval-v1",
+  "title": "Swappable SQLite law-level retrieval probe",
+  "created_on": "2026-08-24",
+  "status": "frozen; not run",
+  "authorization": "User authorized sqlite-law-level-retrieval-experiment.handoff-prompt.md in full.",
+  "plugin": {
+    "id": "sqlite-law-retrieval",
+    "version": "0.1.0",
+    "slot": "retriever",
+    "protocol_version": 1,
+    "host_contract": "1",
+    "settings": {
+      "max_results": 10,
+      "max_chunk_chars": 1800
+    },
+    "ready": true,
+    "starter_harness_enabled": false,
+    "entrypoint_executable": true
+  },
+  "arms": [
+    "L0-current-lexical-global",
+    "S0-sqlite-plugin-global",
+    "S1-sqlite-plugin-known-law"
+  ],
+  "questions": [
+    "W1C-DENIAL",
+    "W1C-COUNTEROFFER",
+    "RB-02",
+    "FCRA-AN-01"
+  ],
+  "source_ids": [
+    "FULL01",
+    "FULL02",
+    "FULL03",
+    "FULL04",
+    "FULL05",
+    "FULL06",
+    "FULL07",
+    "FULL08",
+    "FULL09",
+    "FULL10",
+    "FULL11",
+    "FULL12",
+    "FULL13"
+  ],
+  "primary_endpoint": "mean binary required-authority-unit recall within first 8000 returned source characters",
+  "scoring": {
+    "authority_coverage_threshold": 0.8,
+    "precision_intersection": "min(200 characters, 50% of qrel length)",
+    "cutoffs": [
+      1,
+      3,
+      5,
+      10
+    ]
+  },
+  "expected_result_sets": 12,
+  "expected_plugin_processes": 8,
+  "expected_model_calls": 0,
+  "expected_network_calls": 0,
+  "outputs": [
+    "experiments/sqlite-law-level-retrieval-v1/raw-results-v1.json",
+    "experiments/sqlite-law-level-retrieval-v1/host-trace-v1.json",
+    "experiments/sqlite-law-level-retrieval-v1/analysis-v1.json"
+  ],
+  "frozen_files": {
+    "config/harness.toml": "5b367e02a2bbaaf1fbb17f704410f6545c18ed82d37e2b70921912a21b31c623",
+    "experiments/jit-luna-four-question-full-clean-context-v1/freeze-manifest-v1.json": "c6cf2d67d21685bf11b48514f0c23dc8432609e6be93f0df60827bd7b7c60414",
+    "plugins/sqlite-law-retrieval/plugin.toml": "951cf890ef4c21299d0e66b28c3f54a321afd882a06299a15a33a4549e91b767",
+    "plugins/sqlite-law-retrieval/README.md": "061b2023cc075c85c42f907ce87a5972173cfc3b9200e540373f8ba2886f7156",
+    "plugins/sqlite-law-retrieval/src/plugin.py": "ac33b0ef7e3147a1c5d1c3b5787d542f261c603a9511ec20843493dc52da7e82",
+    "plugins/sqlite-law-retrieval/tests/test_plugin.py": "fbdbed766c62f0e1d3c077a1a4d6d806b58c6c1da273d5718078153d4bf7e1f4",
+    "experiments/sqlite-law-level-retrieval-v1/origin-v1.md": "bbdb35acc95550c9d81b2bdd0357e5694985e1b2d2f50ce86bc04a2fef3c2063",
+    "experiments/sqlite-law-level-retrieval-v1/test-protocol-v1.md": "f30e330aa5bd8ca0255e102d759788b880237c045c22ed0d3a61f42adf83341c",
+    "experiments/sqlite-law-level-retrieval-v1/source-coverage-v1.md": "3b71905f2f2347be083b884cfe8d9d7bc6283890da73ef49c06e8a1d91569f9c",
+    "experiments/sqlite-law-level-retrieval-v1/questions-v1.json": "b9b172e30174b787addaaee3591f8a960db14ee7cdf651176ca619002a827604",
+    "experiments/sqlite-law-level-retrieval-v1/sources-v1.json": "4934a82c977892b1185c4e656a6da5ac8835a93a5a86b023b312ea6ef6c3fc70",
+    "experiments/sqlite-law-level-retrieval-v1/routes-v1.json": "c85bfc24543a0dc9cf7cc143c9f48c762d7b60ee7d45dbeaae4acd5737e3bce6",
+    "experiments/sqlite-law-level-retrieval-v1/schedule-v1.json": "3c84121609149972d7fd569204e0ad9f4640b7cff7894de60586cd4497d009e6",
+    "experiments/sqlite-law-level-retrieval-v1/private/qrels-v1.json": "01e4d6086f3a7ab7f24bc7b4f68d7ed2404674f8b5c7acdde70d7259e239290d",
+    "experiments/sqlite-law-level-retrieval-v1/build_qrels_v1.py": "22c9fabe87c22f1dd8c800f39c4792078603ab2543d7995d38ba020ba8d30a6c",
+    "experiments/sqlite-law-level-retrieval-v1/run_retrieval_v1.py": "dbefbaecc4149cf5aade0bf9245a9354fcde9a3a8f1fabad6c7183cd47db216f",
+    "experiments/sqlite-law-level-retrieval-v1/analyze_retrieval_v1.py": "2e034a12c995795f36385fe683320f0fe6c22b559e705a4e659801128053868a",
+    "experiments/sqlite-law-level-retrieval-v1/test_sqlite_retrieval_v1.py": "5ba108477c24f25a96b524756ab96ad0701eea2da63a553368b114c8cec63460"
+  },
+  "preflight": {
+    "fts5_passed": true,
+    "source_hashes_passed": true,
+    "question_copies_passed": true,
+    "qrel_exact_spans_passed": true,
+    "candidate_evaluator_separation_passed": true,
+    "host_contract_passed": true,
+    "paths_verified": true,
+    "counts_verified": true,
+    "no_model_or_network_call": true,
+    "starter_harness_sha256": "5b367e02a2bbaaf1fbb17f704410f6545c18ed82d37e2b70921912a21b31c623"
+  }
+}

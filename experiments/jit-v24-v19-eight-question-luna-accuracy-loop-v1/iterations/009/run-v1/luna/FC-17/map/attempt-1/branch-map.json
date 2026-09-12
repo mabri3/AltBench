@@ -1,0 +1,116 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Whether the lender may establish new credit while the consumer report contains a valid extended fraud alert.",
+      "branches": [
+        {
+          "test": "The proposed transaction is a new credit plan or extension of credit in the consumer's name, and it is not under an open-end credit plan. Locator: 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "rule": "A prospective user of a report containing an extended fraud alert may not establish the covered new credit unless the user contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "F1 establishes that the extended alert is valid. F4 establishes proposed new credit in the consumer's name. The prohibition and required contact control therefore apply if the transaction is not open-end credit.",
+          "missing_information": [
+            "Whether the proposed new credit is under an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The extended alert includes a telephone number designated by the consumer. Locator: 15 U.S.C. § 1681c-1(h)(2)(A)(ii).",
+          "rule": "An extended alert must provide prospective users with a telephone number or other reasonable contact method designated by the consumer.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "The facts state that the alert designates a telephone number or other contact method. The lender's proposed different number is not the designated contact method.",
+          "missing_information": []
+        },
+        {
+          "test": "The extended alert includes another reasonable contact method designated by the consumer instead of a telephone number. Locator: 15 U.S.C. § 1681c-1(h)(2)(A)(ii).",
+          "rule": "An extended alert may designate a reasonable contact method other than a telephone number, and the user must use the contact method described in the alert.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "If the alert designates another reasonable contact method, the lender must use that method. The proposed SMS code sent to a different number does not use the designated method.",
+          "missing_information": []
+        },
+        {
+          "test": "Before authorizing covered new credit, the lender contacts the consumer in person. Locator: 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "rule": "In-person contact is one permitted method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "F3 states that the lender has not contacted the consumer in person. This branch is not currently satisfied, but it remains an available control path before extension.",
+          "missing_information": []
+        },
+        {
+          "test": "Before authorizing covered new credit, the lender uses the telephone number or other reasonable contact method designated in the alert. Locator: 15 U.S.C. § 1681c-1(h)(2)(B), incorporating § 1681c-1(h)(2)(A)(ii).",
+          "rule": "The lender must contact the consumer using the designated contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "F2 states that the proposed SMS goes to a different number, and F3 states that the designated method has not been used. This branch is not currently satisfied. The proposed SMS process is insufficient.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an open-end credit plan. Locator: 15 U.S.C. § 1681c-1(h)(2)(A)(i) and (B).",
+          "rule": "The extended-alert limitation described in § 1681c-1(h)(2) excludes an open-end credit plan from the stated new-credit prohibition.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "F4 does not state whether the proposed credit is open-end. This exception may affect whether the cited extended-alert limitation applies, but it does not make the proposed SMS a designated-contact confirmation.",
+          "missing_information": [
+            "Whether the proposed credit is an open-end credit plan."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The extended-alert notification supplies the designated telephone number or other reasonable contact method, and the limitation on users requires in-person contact or use of that designated method before covered new credit is established.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not identify whether the proposed new credit is an open-end credit plan, which is excluded from the stated extended-alert limitation.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that an SMS sent to a different number does not satisfy the extended-alert control.",
+    "State that, before covered credit is extended, the lender must contact the consumer in person or through the telephone number or other reasonable contact method designated in the alert.",
+    "Preserve the open-end-credit exception without assuming that the proposed credit is open-end or closed-end."
+  ]
+}

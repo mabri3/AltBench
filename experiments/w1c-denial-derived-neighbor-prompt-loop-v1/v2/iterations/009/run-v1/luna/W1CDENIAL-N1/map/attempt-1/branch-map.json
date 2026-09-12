@@ -1,0 +1,225 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the account termination trigger a Regulation B existing-account adverse-action notice?",
+      "branches": [
+        {
+          "test": "The action is a termination of an account that does not affect all or substantially all of a class of the creditor's accounts.",
+          "rule": "A termination meeting this test is adverse action under §1002.2(c)(1)(ii).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4",
+            "F7"
+          ],
+          "assessment": "Satisfied. The account was terminated, and the termination applied only to this consumer.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a refusal to grant requested credit under §1002.2(c)(1)(i).",
+          "rule": "A refusal to grant requested credit is an alternative adverse-action category unless there is an accepted counteroffer.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "Not the operative category on the fixed facts. The facts state an existing-account termination, not an application refusal.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a refusal to increase available credit under §1002.2(c)(1)(iii).",
+          "rule": "A refusal to increase available credit is an alternative adverse-action category.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "Not the operative category on the fixed facts. No credit-increase request is stated.",
+          "missing_information": []
+        },
+        {
+          "test": "The action relates to inactivity, default, or delinquency as to the account.",
+          "rule": "An action taken in connection with inactivity, default, or delinquency as to that account is excluded from adverse action under §1002.2(c)(2)(ii).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The exception is unproven and does not remove the established result. The account is current and is not in default or delinquent. Delinquent obligations shown in the report are not stated to be delinquency on this account.",
+          "missing_information": []
+        },
+        {
+          "test": "The action falls within both an adverse-action category and an exclusion.",
+          "rule": "An action falling within both paragraphs (c)(1) and (c)(2) is governed by paragraph (c)(2).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4"
+          ],
+          "assessment": "No conflict is established because the account-specific default or delinquency exclusion is not satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor received more than 150 applications in the preceding calendar year.",
+          "rule": "A small-volume creditor may satisfy Regulation B notification requirements orally; otherwise the notice must be written.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F9"
+          ],
+          "assessment": "The creditor received more than 150 applications. The adverse-action notice must therefore be written.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor takes adverse action on an existing account.",
+          "rule": "The creditor must notify the applicant within 30 days after taking adverse action on an existing account.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F10"
+          ],
+          "assessment": "The notice deadline is October 6 of the same year, 30 days after September 6. No notice had been sent by September 10, so the deadline had not yet passed on that date.",
+          "missing_information": []
+        },
+        {
+          "test": "The written notice states the action, creditor name and address, ECOA notice, enforcing Federal agency name and address, and either specific principal reasons or the right to request them.",
+          "rule": "A written adverse-action notice must contain the listed content. Specific reasons must be principal, specific, and related to factors actually considered or scored.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F5",
+            "F9"
+          ],
+          "assessment": "The product team should provide a written termination notice with specific principal reasons rather than only a right-to-request disclosure. The supplied sources do not provide the creditor's details or the applicable Federal agency details.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Applicable Federal agency name and address.",
+            "Final notice wording and delivery method."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B notice deadline runs from the September 6 termination, not from the September 4 report review.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The Regulation B notice must state the actual principal reasons, while the FCRA notice separately identifies the consumer reporting agency and supplies score information.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The FCRA section 615(a) adverse-action notice removes any separate risk-based-pricing notice requirement under the supplied Regulation V exception.",
+      "source_ids": [
+        "FULL13"
+      ]
+    },
+    {
+      "description": "The report-based reasons and the creditor-record reasons remain separate source categories. One source does not prove the other source.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA section 615(a) authority requires the notice but gives no deadline for sending it. The deadline is unresolved from the frozen sources and requires source verification before release.",
+      "source_ids": [
+        "FULL08",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4",
+        "F7"
+      ]
+    },
+    {
+      "description": "The TransUnion address and telephone number, including any required toll-free number, are not supplied.",
+      "source_ids": [
+        "FULL04",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3",
+        "F8"
+      ]
+    },
+    {
+      "description": "The numerical score, score range, score creation date, and names and contact details of the score provider are not supplied.",
+      "source_ids": [
+        "FULL04",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F3"
+      ]
+    },
+    {
+      "description": "The names of the ranked score factors are not supplied, although their source and order are fixed.",
+      "source_ids": [
+        "FULL04",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The creditor's name and address and the applicable Federal enforcement agency name and address are not supplied.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    },
+    {
+      "description": "The supplied sources do not state a separate FCRA retention period for this creditor's adverse-action notice. Regulation B supplies a 25-month retention period after notice for an existing account.",
+      "source_ids": [
+        "FULL03",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F4",
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "The actual principal reasons were two delinquent obligations shown in the report and three returned payments shown in the creditor’s own deposit-account records.",
+    "The ranked score factors differed from the principal reasons, and enquiries were the fifth factor.",
+    "Keep the two delinquent obligations shown in the TransUnion report and the three returned payments shown in the creditor’s own deposit-account records as separate reason categories.",
+    "Do not substitute the ranked score factors for the actual Regulation B principal reasons.",
+    "Because enquiries were the fifth factor, include the number of enquiries as the fifth score-factor disclosure when it is a key factor.",
+    "Verify each material source separately before release: TransUnion report, TransUnion score, report-based reasons, and creditor-record reasons.",
+    "Record the validated score, score range, creation date, score provider, ranked key factors, CRA contact details, notice content, delivery date, and retention end date.",
+    "Use a validated method based on what the creditor actually considered. Do not automatically copy external score components into the creditor's own reasons.",
+    "A single document may combine the Regulation B adverse-action content and the FCRA section 615(a) content, but it must preserve their separate purposes and disclosures."
+  ]
+}

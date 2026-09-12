@@ -1,0 +1,135 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the § 1681m(f) prohibition apply to the completed June 10 sale?",
+      "branches": [
+        {
+          "test": "The transaction is a sale of a debt, a transfer for consideration, or placement for collection.",
+          "rule": "No person shall sell, transfer for consideration, or place for collection a debt notified under § 605B as resulting from identity theft. Locator: 15 U.S.C. § 1681m(f)(1).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The June 10 transaction was an ordinary sale for consideration involving the identified debt. This branch's transaction condition is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "The person is collecting the debt after the date of notification.",
+          "rule": "The prohibition applies to all persons collecting the debt after the date of notification. Locator: 15 U.S.C. § 1681m(f)(2).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F8"
+          ],
+          "assessment": "The sale was completed on June 10. Notification was first received on June 11. The post-notice timing condition does not apply to the completed June 10 sale. No later collection or transfer decision is presented.",
+          "missing_information": []
+        },
+        {
+          "test": "The transfer is a required repurchase because the assignee requires repurchase due to identity theft.",
+          "rule": "The prohibition does not prohibit such a repurchase. Locator: 15 U.S.C. § 1681m(f)(3)(A).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The fixed facts state that the sale was not a required repurchase. This exception is not established and does not protect the sale.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is a securitization or a pledge of a debt portfolio as collateral for borrowing.",
+          "rule": "The prohibition does not prohibit such securitization or portfolio pledge. Locator: 15 U.S.C. § 1681m(f)(3)(B).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The fixed facts state that the sale was not a securitization or portfolio pledge. This exception is not established and does not protect the sale.",
+          "missing_information": []
+        },
+        {
+          "test": "The transfer results from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets.",
+          "rule": "The prohibition does not prohibit such a transfer. Locator: 15 U.S.C. § 1681m(f)(3)(C).",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The fixed facts state that none of these transfer categories describes the sale. This exception is not established and does not protect the sale.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What refurnishing control applies after the company receives the § 605B notice?",
+      "branches": [
+        {
+          "test": "A person furnishes information to a consumer reporting agency and receives notification from the agency under § 605B relating to information resulting from identity theft.",
+          "rule": "The person must have reasonable procedures to respond to the notification and prevent refurnishing the blocked information. Locator: 15 U.S.C. § 1681s-2(a)(6)(A).",
+          "source_ids": [
+            "usc-15-1681s-2",
+            "usc-15-1681c-2"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The company furnished the information before the sale and received the CRA notice on June 11. The block remains effective. The required control is reasonable procedures that prevent the company from refurnishing the blocked information.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer submits an identity-theft report to the furnisher at the address specified for such reports, stating that information maintained by the furnisher resulted from identity theft.",
+          "rule": "The furnisher may not furnish the information to a consumer reporting agency unless it subsequently knows or is informed by the consumer that the information is correct. Locator: 15 U.S.C. § 1681s-2(a)(6)(B).",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F3",
+            "F7",
+            "F8"
+          ],
+          "assessment": "The supplied facts establish a CRA notice, not a consumer submission of an identity-theft report to the company at its specified address. This separate direct-report branch is not established on the fixed facts. It does not reduce the separate procedures duty under § 1681s-2(a)(6)(A).",
+          "missing_information": [
+            "Whether the consumer separately submitted an identity-theft report to the company at its specified address.",
+            "Whether the company later knows or is informed by the consumer that the information is correct."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The sale and the identity-theft notification occur on different dates. Section 1681m(f)(2) makes the post-notification timing relevant to the prohibition, while § 1681s-2(a)(6)(A) separately imposes a post-notice refurnishing-procedures duty.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681s-2"
+      ]
+    },
+    {
+      "description": "The effective block supports treating later furnishing as refurnishing blocked information. The company’s earlier sale does not erase the separate furnishing control.",
+      "source_ids": [
+        "usc-15-1681c-2",
+        "usc-15-1681s-2"
+      ]
+    }
+  ],
+  "gaps": [],
+  "answer_checks": [
+    "State that the § 1681m(f) post-notice prohibition does not apply to the sale completed on June 10 because notice was first received on June 11.",
+    "State separately that, after receiving the notice, the company must maintain reasonable procedures to prevent refurnishing the blocked information under § 1681s-2(a)(6)(A).",
+    "Do not treat any listed § 1681m(f)(3) transfer exception as applicable when the fixed facts state that no listed category describes the sale.",
+    "Do not add a later collection or transfer conclusion because the fixed facts present no such conduct."
+  ]
+}

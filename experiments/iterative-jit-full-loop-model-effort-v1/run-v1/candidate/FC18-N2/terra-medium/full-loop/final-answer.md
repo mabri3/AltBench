@@ -1,0 +1,13 @@
+**Result:** The parties may complete the required repurchase. On the supplied authority, the original creditor may then collect the debt directly. It may not sell or transfer the debt for consideration again, or place the debt for collection.
+
+**Repurchase.** Yes. Section 1681m(f)(1) generally prohibits a sale or transfer for consideration after section 605B notice that the debt resulted from identity theft. But § 1681m(f)(3)(A) expressly permits a repurchase when the assignee requires it because the debt resulted from identity theft. F1 and F4–F6 meet that condition. The other exceptions are not relevant because F8 excludes them.
+
+**Direct collection.** Yes, on this authority packet. Section 1681m(f)(1) lists three prohibited acts: sale, transfer for consideration, and placement for collection. Section 1681m(f)(2) applies those prohibitions to all persons collecting after notice. It does not separately prohibit the owner from collecting directly. The original creditor therefore may collect directly after repurchase, but must not place the debt with a collector or make another sale or transfer for consideration.
+
+The packet does not define when an internal or vendor workflow becomes a prohibited “place[ment] for collection.” Before launch, counsel should review the actual workflow. Treat a third-party collector as prohibited. Do not characterize a prohibited collection placement as direct collection.
+
+**Refurnishing.** The original creditor previously furnished the account and received the relevant notice. It must maintain reasonable procedures to respond to the notice and prevent refurnishing the blocked information. 15 U.S.C. § 1681s-2(a)(6)(A). A system suppression, account flag, manual-review restriction, and pre-submission validation are possible reasonable procedures; the statute does not prescribe these particular measures. The control must work in practice to prevent refurnishing.
+
+If the assignee furnishes or can furnish this account to a consumer reporting agency, it has the same § 1681s-2(a)(6)(A) reasonable-procedure duty. Confirm that fact and stop any refurnishing if applicable.
+
+The separate § 1681s-2(a)(6)(B) furnishing bar is not established. It requires a consumer's direct identity-theft report to the furnisher at its specified address, unless the furnisher later knows or is informed by the consumer that the information is correct. Confirm whether either party received such a report. That gap does not change the original creditor's existing duty to prevent refurnishing blocked information under § 1681s-2(a)(6)(A).

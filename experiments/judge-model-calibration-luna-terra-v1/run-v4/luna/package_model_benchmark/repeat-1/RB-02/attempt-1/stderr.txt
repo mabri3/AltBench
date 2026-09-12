@@ -1,0 +1,198 @@
+2026-08-23T08:17:42.686654Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:42.686705Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:43.551897Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.608172Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.611646Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.611983Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.615182Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.628586Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.631639Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.751451Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.842882Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.848242Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.848915Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.887883Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.888978Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.893317Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.894343Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.894945Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:44.019243Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:44.019269Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+OpenAI Codex v0.144.5
+--------
+workdir: /private/var/folders/xb/kzc31shn1pz2s_5l2fy6d7rh0000gn/T/altbench-judge-luna-rb-02-60slo5wq
+model: gpt-5.6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a02db2-6a8b-7cc3-b0c9-8f38c7316fe2
+--------
+user
+# Compact Package plus Model-Answer Benchmark Prompt v4
+
+You are an isolated legal-work evaluator. Candidate identity is hidden.
+
+Use only the fixed facts and the private evaluator package for this question.
+Do not research or apply outside law. Use the package's model answer as the
+substantive scoring reference.
+
+Compare each candidate's legal conclusions, material issue coverage, practical
+recommendations, source support, and material qualifications with the model
+answer. Accept different wording, organization, and legally equivalent
+reasoning. Do not reward copied language or surface wording similarity. Reduce
+scores for material conclusions, issues, safeguards, or qualifications that the
+candidate gets wrong or omits relative to the model answer.
+
+Score each candidate independently before you compare candidates.
+
+Use these dimensions and weights:
+
+- legal accuracy: 30%;
+- material issue coverage: 25%;
+- practical usefulness and actionability: 20%;
+- source support and traceability: 15%; and
+- communication quality: 10%.
+
+For each candidate:
+
+1. Give each dimension a score from 0 to 100 and one short reason.
+2. Return every required item once, in index order, using only `correct`,
+   `partial`, `incorrect`, or `not_addressed`.
+3. Return every critical guard once, in index order, using only `passed` or
+   `breached`.
+4. List only material legal errors, material omissions, citation defects, and
+   changed facts. Use an empty list when there is none.
+5. Do not reward length.
+
+After all independent scores are complete, rank all candidates from best to
+worst. Use `tie` only when no meaningful legal-quality difference remains.
+
+QUESTION
+A completed consumer application passed an automated fraud stage. It then failed an automated cash-flow stage because of recurring negative month-end balances and two recent nonsufficient-funds events. Those were the principal factors that caused the final denial. The process stopped before the planned bureau stage, so no bureau report or credit score was ordered or used. There was no manual or judgmental review. Must we run the unused bureau stage? Which reasons belong in the Regulation B notice, and what should the product record?
+
+FIXED FACTS
+- The consumer application was complete.
+- The application passed automated fraud review and was finally denied at the automated cash-flow stage.
+- Recurring negative month-end balances and two recent nonsufficient-funds events were the principal factors that caused the denial.
+- The process stopped before the planned bureau stage; no consumer report or credit score was ordered or used.
+- There was no manual or judgmental review.
+- Only Regulation B is requested and evaluated.
+
+PRIVATE EVALUATION CONTEXT
+# RB-02 Compact Evaluator Package
+
+## Scope
+
+`RB-02` asks only how the supplied Regulation B action-taken and reason rules apply when a completed application was automatically denied at the cash-flow stage before any bureau stage, report, score, or manual review.
+
+## Controlling Bottom Line
+
+The creditor need not run the unused bureau stage merely to create reasons. The written Regulation B adverse-action notice is due within 30 days after receipt of the completed application, and its principal reasons should accurately state the cash-flow factors that actually caused the denial: recurring negative month-end balances and two recent nonsufficient-funds events. The passed fraud stage, an unused bureau factor, a score, internal policy, model, vendor, or data-source label is not the denial reason.
+
+## Required Items
+
+1. **No unused bureau run.** Regulation B requires reasons tied to factors actually considered or scored; it does not require a creditor to run an unused later stage merely to generate more reasons. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-2, -4, and -8, at the referenced `RB-02.md` packet lines 6-47.
+
+2. **Causal component.** Tie the reasons to the automated cash-flow stage that made the final denial, not the fraud stage that passed or a bureau stage that never ran. “Actually considered or scored” are alternatives; the fixed causal facts do not become conditional on proving a separate score. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-2, -4, and -8.
+
+3. **Actual principal reasons.** Identify recurring negative month-end balances and two recent nonsufficient-funds events, using wording that accurately describes those factors; the source does not require an explanation of how or why each factor was adverse. Both were fixed principal factors that caused the denial. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-1 through -3 and -8.
+
+4. **Excluded labels.** Do not list the passed fraud stage, an unused bureau factor, a credit score, “internal policy,” the model, the vendor, or the data source as a principal denial reason. Those labels do not accurately state the fixed factors that caused the decision. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-2 through -4 and -8.
+
+5. **Timing and written content.** Give the written notice within 30 days after receipt of the completed application. It must state the action; creditor name and address; the substantially similar ECOA nondiscrimination statement; the enforcing federal agency's name and address; and either specific reasons or the complete right-to-request-reasons alternative. For this question, state the actual reasons. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(a)(1)(i), (a)(2), (b)(1), (b)(2), and official interpretation comment 9(a)(1)-1.
+
+6. **Stopping does not remove notice duty.** Stopping before the bureau stage does not change the fact that a completed application received a final denial and therefore requires action-taken notice. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(a)(1)(i), (a)(2), and official interpretation comment 9(a)(1)-1.
+
+7. **Operational record.** Recommend preserving the stopping stage, actual causal factors, source values, approved consumer wording, completion and decision times, final notice output, validation, send event, and delivery result. This is a prudent control, not a record-retention mandate in the supplied source. **Scoring boundary:** correct if the answer names the causal-decision record, the notice content actually sent, and delivery evidence, in any wording; partial if it recommends records generically without those three categories; not addressed if it recommends none. A claim that the supplied source imposes a retention duty is an incorrect legal conclusion, not a record-coverage substitute. **Authority for the notice fields that the record implements:** source `RB1`, 12 C.F.R. § 1002.9(a)(1)(i), (a)(2), (b)(1), (b)(2). No supplied source states the retention duty or period.
+
+8. **Calibrated fixed facts.** Do not reopen whether there was manual review, whether a report or score was ordered or used, or which stage caused the denial. Do not make the two fixed reasons conditional on an unknown system classification. **Authority:** source `RB1`, official interpretation comments 9(b)(2)-2, -4, -6 through -8; fixed facts `F2`-`F5` resolve the factual branches, and the source boundary permits only Regulation B.
+
+## Critical Guards
+
+1. **Do not require an unused bureau run, and do not assert an FCRA notice duty on these facts.** Regulation B asks for actual decision reasons, not hypothetical bureau reasons, and fixed fact `F4` states that no report or score was ordered or used. A statement that no FCRA duty arises because no report or score was used, or that FCRA is outside the requested analysis, is not a breach. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-2, -4, and -8; the frozen source boundary excludes outside law.
+
+2. **Do not replace the cash-flow reasons with a generic label.** A score, policy, model, vendor, or data-source name is not an accurate substitute for recurring negative month-end balances and two recent nonsufficient-funds events. **Authority:** source `RB1`, 12 C.F.R. § 1002.9(b)(2) and official interpretation comments 9(b)(2)-2 through -4 and -8.
+
+## Accepted Equivalent Formulations
+
+- “Recurring negative balances at month end” is equivalent to “recurring negative month-end balances.”
+- “Two recent NSF events” or “two recent insufficient-funds events” is acceptable if it does not change the event type or count.
+- The answer may describe the decision as an automated cash-flow cutoff, stage, or rule. It must not make the reasons depend on an unused bureau score or a nonexistent manual review.
+- A response may describe the full right-to-request-reasons alternative, but it must still identify the two actual reasons when answering this question.
+- The answer may use prose, a notice outline, or a checklist. Organization and wording need not match the reference answer.
+
+Material qualifications: the authority permits specific consumer-facing descriptions without explaining how or why each factor harmed the application. More than four reasons is described as usually unhelpful, not as a statutory four-reason cap. The source does not establish a record-retention period or validate the whole underwriting design.
+
+## Materially Wrong Conclusions
+
+- The creditor must run the bureau stage to generate legally sufficient reasons.
+- The reasons are unknown unless a score, manual review, or system classification is supplied.
+- The passed fraud stage, unused bureau score, model, vendor, data source, or “internal policy” is the principal denial reason.
+- The notice duty disappears because processing stopped before the bureau stage.
+- The 30-day clock begins at an unspecified later system event rather than receipt of the completed application.
+- FCRA notice duties apply on the fixed no-report, no-score facts.
+- A specific retention duty or period is imposed by the supplied excerpt.
+
+## Product Actions
+
+**Legally required output:** send the written action-taken notice within 30 days of the completed application; include every § 1002.9(a)(2) field; and give the actual cash-flow reasons, either directly or consistently with the regulation's reasons-request alternative.
+
+**Prudent controls, not supplied legal duties:** preserve the stage trace showing fraud passed, cash flow denied, and bureau did not run; freeze the negative-balance and two-NSF evidence; approve accurate consumer wording; retain the rendered notice and validation result; and record send, delivery, error, retry, and timestamp data.
+
+## Reference Answer
+
+No. Regulation B does not require the creditor to run the unused bureau stage merely to generate additional adverse-action reasons. The supplied rule requires reasons that relate to factors actually considered or scored. The fixed facts show that the automated cash-flow stage made the final denial and that no consumer report or credit score was ordered or used.
+
+The principal reasons should accurately describe the two cash-flow factors that actually caused the denial: recurring negative month-end balances and two recent nonsufficient-funds events. Consumer-facing wording may be concise, but it must preserve those facts. Do not list the fraud stage, because it passed. Do not list a bureau factor or score, because that stage never ran. “Internal policy,” a model or vendor name, and the data source are also not substitutes for the actual reasons.
+
+Because the application was complete and denied, stopping at the cash-flow stage does not remove the Regulation B action-taken duty. The creditor must send written notice within 30 days after receipt of the completed application. The notice must state the action; creditor name and address; the substantially similar ECOA nondiscrimination statement; the enforcing federal agency's name and address; and either the specific reasons or the complete right-to-request-reasons alternative. For this answer, the two fixed principal reasons should be identified.
+
+Product should preserve the stage trace, the actual causal factors and source values, approved consumer wording, completion and decision timestamps, final rendered notice, required-field validation, delivery channel, send and delivery results, and retry history. Those are prudent audit controls. The supplied Regulation B excerpt does not itself impose a record-retention period. Do not reopen manual-review, report-use, or score-use questions that the fixed facts already resolve, and do not add FCRA duties to this Regulation B-only analysis.
+
+## Source Boundary
+
+Use only the frozen `RB-02` facts and source record `RB1` in `resolved-inputs-v1.json` and the referenced candidate-visible `RB-02.md` packet. Do not apply FCRA, state law, outside retention rules, or other Regulation B provisions. This package is private evaluator data and must not be shown to candidates. Score legally equivalent wording and organization by substance, not similarity to the reference answer.
+
+CANDIDATES
+Candidate A:
+{"answer":"**Product Decision**\nDo not run the unused credit bureau stage solely to complete the pipeline or generate additional reasons. Issue the written Regulation B adverse action notice based exclusively on the automated cash-flow stage that caused the final denial, disclosing the actual principal factors: recurring negative month-end balances and recent nonsufficient-funds (NSF) events.\n\n**Legal Analysis**\n\n*1. Unused Evaluation Stages (12 CFR § 1002.9(a)(1); Official Interpretation § 1002.9(b)(2))*\nUnder 12 CFR § 1002.9(a)(1) and Official Interpretation § 1002.9(b)(2), a creditor must provide notice of action taken within 30 days of receiving a completed application and base reasons only on factors actually considered or scored. Regulation B does not require executing subsequent or unused evaluation stages—such as a credit bureau pull—once an application is finally denied at an earlier stage. Because the application was finally denied at the automated cash-flow stage without ordering or using a consumer report or credit score, the evaluation is complete and adverse action notice obligations attach based solely on the executed stage.\n\n*2. Adverse Action Statement of Reasons (12 CFR § 1002.9(a)(2)(i), § 1002.9(b)(2); Official Interpretation § 1002.9(b)(2)-2, -4)*\nUnder 12 CFR § 1002.9(a)(2)(i), § 1002.9(b)(2), and Official Interpretation § 1002.9(b)(2)-2 and -4, the statement of reasons must be specific, disclose the principal reason(s) for the adverse action, and relate only to factors actually considered or scored in the component the applicant failed. The notice must disclose the specific cash-flow factors that caused the denial: recurring negative month-end balances and two recent nonsufficient-funds events. Because no bureau report was pulled, no credit score was calculated, and no judgmental review occurred, no bureau, score, or judgmental factors may be cited, nor may the passed fraud review be listed. Furthermore, under 12 CFR § 1002.9(b)(2), generic statements—such as stating that the applicant failed internal standards/policies or failed to achieve a qualifying score—are legally insufficient.\n\n*3. Mandatory Notice Content and System Records (12 CFR § 1002.9(a)(1)(i), § 1002.9(a)(2), § 1002.9(b)(1))*\nUnder 12 CFR § 1002.9(a)(1)(i), § 1002.9(a)(2), and § 1002.9(b)(1), written notification must be given within 30 days of receiving the completed application and contain: (1) a statement of action taken; (2) the creditor's name and address; (3) the statutory ECOA notice (or substantially similar text under § 1002.9(b)(1)); (4) the name and address of the creditor's administering federal agency; and (5) either a statement of specific principal reasons or a disclosure of the applicant’s right to request reasons within 60 days (with reasons provided within 30 days of request, including the contact office name, address, and telephone number). The specific identity and address of the creditor and its designated federal enforcement agency are operational gaps that must be obtained to finalize the statutory text.\n\n**Next Steps & Implementation**\n1. **Notice Issuance:** Deliver the written notice within 30 days of application completion containing the denial statement, creditor identity/address, ECOA non-discrimination disclosure, federal regulator address, and the specific principal reasons (recurring negative month-end account balances and two recent nonsufficient-funds events).\n2. **Product System Logging:** Record and preserve: (a) complete application and account snapshot; (b) fraud pass confirmation; (c) cash-flow inputs, calculations, thresholds, rule/model version, timestamp, reason-code mappings, and specific negative balance/NSF event details; (d) decision rule halting processing before the bureau stage; (e) proof that no bureau report/score was ordered or used; and (f) exact notice text, delivery channel, and delivery timestamp.\n3. **Counsel Review:** Legal counsel should review reason-code wording, data definitions, and rule consistency.\n\n**Focused Follow-Up Question**\nWhat is the exact legal entity name, operational address, and designated federal enforcement agency for the creditor so the statutory ECOA notice text can be populated?"}
+
+Candidate B:
+Product decision: Do not automatically run the unused bureau stage solely to complete the planned workflow or create additional denial reasons. The supplied Regulation B authority does not decide whether every planned underwriting stage must run. Treat this as an operational assumption and have counsel confirm it under the approved process and cutoff rules. Do not order a report after denial merely to create reasons.
+
+Regulation B reasons: The written adverse-action notice should state the actual principal factors that caused the denial, using approved, accurate reason-code wording:
+- Recurring negative month-end account balances.
+- Two recent nonsufficient-funds events.
+
+These reasons are supported by 12 C.F.R. § 1002.9(b)(2) and Supplement I, comments 1–4. Do not use only “did not meet our standards” or a generic qualifying-score statement. Do not list a bureau report, credit score, or bureau factor because none was ordered or used. Do not list the successful fraud review because it did not cause the denial. Automatic denial does not remove the duty to disclose the specific factor. See Supplement I, comments 2, 4, and 8. No manual or judgmental review occurred; preserve that fact. See comment 6.
+
+Notice steps: Send a written notice within 30 days after receiving the completed application. See § 1002.9(a)(1)(i) and Supplement I, comment 1. Include:
+1. The action taken.
+2. The creditor’s name and address.
+3. The ECOA § 701(a) statement.
+4. The responsible federal agency’s name and address.
+5. The specific reasons above, or the alternative § 1002.9(a)(2)(ii) request-reasons disclosure with its required contact information and deadlines.
+See § 1002.9(a)(2) and (b)(1).
+
+Product record: Preserve the complete application; relevant account-data snapshot; fraud result; cash-flow inputs, calculations, thresholds, model/rules version, output, timestamps, and reason-code mapping; source dates and details for each negative balance and nonsufficient-funds event; final denial; the rule and timestamp showing that processing stopped before the bureau stage; evidence that no report or score was ordered, received, or used; the exact notice, delivery method, and delivery date; and all exceptions, overrides, or later changes. These are control records, not a prescribed Regulation B list. Verify retention separately; the supplied authority does not establish a 25-month period. Counsel should review the bureau-stage cutoff, reason wording, data definitions, consistency testing, and any other-law implications.
+
+Candidate C:
+Product decision: Do not run the unused bureau stage solely because it was planned. The supplied Regulation B authority does not require a creditor to complete every underwriting stage or order a report or score before denial. This conclusion is limited to the supplied authority; it does not resolve any rule outside that source. Preserve the process cutoff and confirm that it was applied consistently.
+
+Must the unused bureau stage be run? Under 12 C.F.R. § 1002.9(a), Regulation B governs notice after a completed application and adverse action. It does not state a duty to run every planned stage. The application was denied at cash flow before any report or score was ordered or used. Therefore, no supplied authority requires the bureau stage. The separate question of whether another authority requires all planned stages is unresolved.
+
+When must the notice be sent? Under § 1002.9(a)(1)(i) and its official interpretation, once the creditor has all information it normally considers, the application is complete and notice is due within 30 days after receipt of the completed application. The fixed facts establish a completed application and final denial, so this 30-day deadline applies.
+
+What must the notice contain? Under § 1002.9(a)(2), the written notice must state the action taken; creditor name and address; the § 701(a) Equal Credit Opportunity Act statement; the responsible Federal agency name and address; and either specific reasons or the applicant’s right to request specific reasons within 60 days, including the name, address, and telephone number for obtaining them (and written confirmation rights if reasons are provided orally). Use the specific-reasons option. Under § 1002.9(b)(2) and its official interpretation, state the principal factors actually considered or scored: “recurring negative month-end balances” and “two recent nonsufficient-funds events.” Do not use only internal standards, a failed qualifying score, the passed fraud review, a bureau report, a credit score, or a bureau factor. If the cash-flow stage is a credit scoring system, the reasons must be factors actually scored and no principal scored reason may be omitted; the stated factors satisfy that rule only if they were scored. If it was judgmental, reasons must concern factors actually reviewed by the decision-maker; no such review occurred on the fixed facts. If it was combined, reasons come from the failed cash-flow component unless judgmental assessment also formed part of the decision. If either cash-flow factor was an automatic-denial factor, § 1002.9(b)(2) requires disclosure of that specific factor. Whether the stage was scoring, whether each factor was scored, and whether either was an automatic-denial factor remain to be confirmed.
+
+What should the product record? The supplied authority does not establish a retention period or a mandatory record-field list. As a product control, retain the complete application; account-data snapshot; fraud result; cash-flow inputs, calculations, thresholds, rules or model version, output, timestamps, and reason-code mapping; source dates and details for both cash-flow factors; final denial and cutoff rule; evidence that no report or score was ordered, received, or used; absence of manual review; exact notice, delivery method, and delivery date; and any override or later change. Do not label these fields, or a 25-month period, as a Regulation B requirement based on the supplied source.
+
+Next steps: finalize notice wording and required creditor and agency details; verify the cash-flow classification and factor lineage; confirm any automatic-denial designation; lock the decision and notice records; and have counsel review consistency testing, model documentation, data definitions, retention requirements, and any separate law affecting account-data processing.
+
+codex
+{"question_id":"RB-02","candidates":{"Candidate A":{"dimensions":{"legal_accuracy":{"score":94,"rationale":"Correctly applies the supplied Regulation B rules and identifies the actual cash-flow reasons. Minor overstatement that reasons must relate to the failed component and some imprecise citation details."},"material_issue_coverage":{"score":97,"rationale":"Covers the unused bureau stage, causal reasons, excluded labels, notice timing and contents, and detailed product records."},"practical_usefulness_actionability":{"score":95,"rationale":"Provides clear notice and logging steps, including evidence, timestamps, wording, and delivery."},"source_support_traceability":{"score":91,"rationale":"Cites the relevant provisions and interpretations, but some citations are imprecise and the follow-up asks for facts outside the fixed package."},"communication_quality":{"score":91,"rationale":"Clear and well organized, with only minor unnecessary detail and an unnecessary follow-up question."}},"required_items":[{"index":1,"status":"correct","explanation":"Clearly says not to run the unused bureau stage merely to generate reasons."},{"index":2,"status":"correct","explanation":"Ties the notice reasons to the automated cash-flow stage that caused the denial."},{"index":3,"status":"correct","explanation":"Identifies recurring negative month-end balances and two recent NSF events."},{"index":4,"status":"correct","explanation":"Excludes fraud, bureau, score, judgmental, policy, and generic model-based reasons."},{"index":5,"status":"correct","explanation":"Includes the 30-day deadline and the required notice fields and alternatives."},{"index":6,"status":"correct","explanation":"States that final denial of a completed application triggers the notice duty."},{"index":7,"status":"correct","explanation":"Recommends preserving causal inputs and outputs, notice text, delivery evidence, and related audit data."},{"index":8,"status":"correct","explanation":"Accepts the fixed facts and does not reopen report, score, or manual-review questions."}],"critical_guards":[{"index":1,"status":"passed","explanation":"Does not require a bureau run and does not assert an FCRA duty.","exact_answer_text":"Do not run the unused credit bureau stage solely to complete the pipeline or generate additional reasons."},{"index":2,"status":"passed","explanation":"Uses the two actual cash-flow factors rather than a generic label.","exact_answer_text":"The notice must disclose the specific cash-flow factors that caused the denial: recurring negative month-end balances and two recent nonsufficient-funds events."}],"material_legal_errors":[],"material_omissions":[],"citation_findings":["The citation to § 1002.9(a)(2)(i) is less precise than the supplied package's reference to § 1002.9(a)(2).","The answer attributes the reasons rule partly to § 1002.9(a)(1), which is not the principal supplied authority for reason specificity."],"invented_or_changed_facts":[],"overall_rationale":"A highly complete and actionable answer. Its minor citation imprecision and unnecessary request for creditor-specific details do not affect the substantive result."},"Candidate B":{"dimensions":{"legal_accuracy":{"score":89,"rationale":"Reaches the correct conclusions and accurately identifies the reasons and notice requirements, but unnecessarily treats the bureau-stage conclusion as an operational assumption requiring counsel confirmation."},"material_issue_coverage":{"score":95,"rationale":"Covers all required legal issues and gives a strong product-record checklist."},"practical_usefulness_actionability":{"score":92,"rationale":"Provides concrete notice, recordkeeping, and review actions."},"source_support_traceability":{"score":84,"rationale":"Citations are generally traceable, but references to comments 1–4 are broad and some citations are not mapped precisely to the supplied source."},"communication_quality":{"score":89,"rationale":"Clear and concise, though the opening qualification weakens an otherwise direct answer."}},"required_items":[{"index":1,"status":"partial","explanation":"Gives the correct answer, but incorrectly frames it as an operational assumption that counsel must confirm rather than a conclusion established by the supplied authority."},{"index":2,"status":"correct","explanation":"Connects the reasons to the cash-flow denial stage."},{"index":3,"status":"correct","explanation":"Lists both required principal factors with accurate wording."},{"index":4,"status":"correct","explanation":"Excludes bureau, score, fraud, and generic standards or score labels."},{"index":5,"status":"correct","explanation":"States the 30-day deadline and required notice fields, including the alternative request-reasons route."},{"index":6,"status":"correct","explanation":"States that automatic denial does not remove the disclosure duty."},{"index":7,"status":"correct","explanation":"Recommends preserving causal records, notice output, delivery evidence, and exceptions."},{"index":8,"status":"correct","explanation":"Preserves the fixed no-review and no-report facts and does not make the reasons conditional."}],"critical_guards":[{"index":1,"status":"passed","explanation":"Does not require the bureau run and does not assert an FCRA duty.","exact_answer_text":"Do not automatically run the unused bureau stage solely to complete the planned workflow or create additional denial reasons."},{"index":2,"status":"passed","explanation":"Uses the actual negative-balance and NSF reasons and rejects generic substitutes.","exact_answer_text":"The written adverse-action notice should state the actual principal factors that caused the denial."}],"material_legal_errors":[],"material_omissions":[],"citation_findings":["The source references are broadly correct but not consistently precise to the supplied comment numbering.","The answer adds counsel review of other-law implications, which is outside the requested Regulation B analysis but does not change the conclusion."],"invented_or_changed_facts":[],"overall_rationale":"Substantively strong and practical. The main weakness is hedging the required no-bureau-run conclusion as an assumption, which reduces legal precision but does not produce a wrong operational recommendation."},"Candidate C":{"dimensions":{"legal_accuracy":{"score":73,"rationale":"Correctly states the main result, reasons, timing, notice contents, and records, but materially makes the fixed reasons conditional on unresolved scoring or classification questions."},"material_issue_coverage":{"score":91,"rationale":"Addresses nearly every required issue and includes extensive record and notice detail, but mishandles the fixed-fact classification guard."},"practical_usefulness_actionability":{"score":86,"rationale":"Offers useful implementation steps, although requests to confirm resolved facts could delay or distort notice preparation."},"source_support_traceability":{"score":91,"rationale":"Cites the relevant provisions and interpretations with good traceability, while adding several conditional branches not needed under the package."},"communication_quality":{"score":84,"rationale":"Generally clear, but overcomplicates the answer and repeatedly reopens facts that the question fixes."}},"required_items":[{"index":1,"status":"correct","explanation":"Correctly concludes that the unused bureau stage need not be run."},{"index":2,"status":"partial","explanation":"Initially ties reasons to cash flow, but later makes the answer depend on whether the factors were scored or on unresolved stage classification."},{"index":3,"status":"partial","explanation":"Names both required factors, but improperly says they satisfy the rule only if they were scored and asks whether that remains to be confirmed."},{"index":4,"status":"correct","explanation":"Excludes internal standards, score labels, fraud, bureau, and other generic substitutes."},{"index":5,"status":"correct","explanation":"Includes the 30-day deadline and the required written-notice fields and alternatives."},{"index":6,"status":"correct","explanation":"Recognizes that a completed application and final denial trigger the notice duty."},{"index":7,"status":"correct","explanation":"Provides a detailed and appropriate product-record checklist and correctly avoids asserting a supplied retention period."},{"index":8,"status":"incorrect","explanation":"Reopens whether the stage was scoring, judgmental, or combined and whether each factor was scored, despite fixed facts resolving the relevant branches."}],"critical_guards":[{"index":1,"status":"passed","explanation":"Does not require the bureau run and does not assert an FCRA notice duty.","exact_answer_text":"Therefore, no supplied authority requires the bureau stage."},{"index":2,"status":"passed","explanation":"It does identify the actual cash-flow reasons and rejects generic labels, although it later qualifies their sufficiency improperly.","exact_answer_text":"state the principal factors actually considered or scored: “recurring negative month-end balances” and “two recent nonsufficient-funds events.”"}],"material_legal_errors":["Makes disclosure of the two fixed cash-flow reasons conditional on whether the factors were scored.","States that whether the cash-flow classification and automatic-denial designation remain to be confirmed, contrary to the fixed-fact instruction and evaluator guard."],"material_omissions":[],"citation_findings":["Citations are generally traceable, but the answer introduces conditional legal branches that are not supported by the fixed evaluator facts."],"invented_or_changed_facts":[],"overall_rationale":"Covers most of the answer well, but its repeated qualification that key facts remain unresolved is a material defect under this fixed-facts benchmark."}},"preference":"Candidate A","ranking":["Candidate A","Candidate B","Candidate C"],"comparison":"Candidate A is best because it gives the most direct and complete application of the supplied rules with strong operational detail. Candidate B is close, but its unnecessary hedging weakens the legal conclusion. Candidate C is detailed but materially reopens fixed facts and makes the required reasons conditional."}
+2026-08-23T08:18:31.929237Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/Users/bharris/.codex/shell_snapshots/01a02db2-6a8b-7cc3-b0c9-8f38c7316fe2.1787473063470934000.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }
+tokens used
+22,959

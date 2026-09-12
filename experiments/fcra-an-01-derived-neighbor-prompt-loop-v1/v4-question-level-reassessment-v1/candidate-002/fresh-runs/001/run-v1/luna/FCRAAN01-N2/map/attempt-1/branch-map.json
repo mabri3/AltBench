@@ -1,0 +1,477 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was the Experian report a consumer report for the insurance application?",
+      "branches": [
+        {
+          "test": "The communication is information by a consumer reporting agency bearing on the consumer's creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, and is used or expected to be used or collected in whole or in part to establish eligibility for credit or insurance primarily for personal, family, or household purposes.",
+          "rule": "15 U.S.C. §1681a(d)(1)(A) defines a consumer report using this credit-or-personal-insurance alternative.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. The consumer applied for personal automobile insurance, and the insurer obtained the Experian report for insurance underwriting.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is information used for employment purposes.",
+          "rule": "15 U.S.C. §1681a(d)(1)(B) separately includes the employment-purpose alternative.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Not satisfied. The fixed facts describe personal automobile insurance underwriting, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is information used for any other purpose authorized under 15 U.S.C. §1681b.",
+          "rule": "15 U.S.C. §1681a(d)(1)(C) separately includes the other-authorized-purpose alternative.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "Not currently necessary to resolve the classification because the independent insurance alternative in §1681a(d)(1)(A) is satisfied. The supplied facts do not identify another §1681b purpose.",
+          "missing_information": [
+            "The specific other §1681b purpose, if the insurer relies on this alternative."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Was obtaining the report permitted for insurance underwriting?",
+      "branches": [
+        {
+          "test": "The consumer reporting agency has reason to believe that the recipient intends to use the information in connection with the underwriting of insurance involving the consumer.",
+          "rule": "15 U.S.C. §1681b(a)(3)(C) permits furnishing for insurance underwriting.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "Satisfied. The insurer obtained the report for insurance underwriting.",
+          "missing_information": []
+        },
+        {
+          "test": "The report is obtained for a purpose authorized for furnishing under §1681b and the purpose is certified through a general or specific certification under §1681e.",
+          "rule": "15 U.S.C. §1681b(f) prohibits using or obtaining a consumer report unless both conditions are met.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The insurance-underwriting purpose is authorized under §1681b(a)(3)(C). The supplied facts do not establish the required certification, so the separate certification condition is unresolved.",
+          "missing_information": [
+            "Whether the insurer made the required general or specific certification under §1681e."
+          ]
+        },
+        {
+          "test": "The transaction is not initiated by the consumer and is supported by consumer authorization or a firm offer, with the additional prescreening conditions.",
+          "rule": "15 U.S.C. §1681b(c)(1) governs non-consumer-initiated credit or insurance transactions.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Not applicable on the fixed facts. The consumer applied for the insurance. The supplied facts do not describe prescreening or a non-consumer-initiated transaction.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Did the higher premium constitute an adverse action requiring notice?",
+      "branches": [
+        {
+          "test": "The action is a denial or cancellation of, an increase in any charge for, or a reduction or other adverse or unfavorable change in the terms of coverage or amount of insurance, existing or applied for, in connection with insurance underwriting.",
+          "rule": "15 U.S.C. §1681a(k)(1)(A) incorporates the adverse-action meaning in §1691(d)(6). Section 1681a(k)(1)(B)(i) separately includes an increase in an insurance charge in connection with underwriting.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Satisfied under the independent insurance branch. The higher premium is fixed as an increase in the charge for applied-for insurance, and report information contributed to it.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a denial or cancellation of, an increase in any charge for, or a reduction or other adverse or unfavorable change in the terms of coverage or amount of insurance, existing or applied for, in connection with insurance underwriting.",
+          "rule": "15 U.S.C. §1681a(k)(1)(B)(i) expressly defines this insurance action as adverse action.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Satisfied. The fixed facts directly meet this independent statutory alternative.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a denial of employment or another employment decision adversely affecting a current or prospective employee.",
+          "rule": "15 U.S.C. §1681a(k)(1)(B)(ii) is a separate employment alternative.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Not satisfied. The action concerns personal automobile insurance, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a denial or cancellation of, an increase in any charge for, or another adverse or unfavorable change in a license or benefit described in §1681b(a)(3)(D).",
+          "rule": "15 U.S.C. §1681a(k)(1)(B)(iii) is a separate license-or-benefit alternative.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Not satisfied on the fixed facts. The action concerns applied-for insurance, not a governmental license or benefit.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is connected to a consumer application or transaction, or an account review under §1681b(a)(3)(F)(ii), and is adverse to the consumer's interests.",
+          "rule": "15 U.S.C. §1681a(k)(1)(B)(iv) is a separate application-or-account-review alternative.",
+          "source_ids": [
+            "FULL05",
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Satisfied. The action was connected to the consumer's application and a higher premium is adverse to the consumer's interests.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What adverse-action duties apply now?",
+      "branches": [
+        {
+          "test": "A person takes adverse action based in whole or in part on information contained in a consumer report.",
+          "rule": "15 U.S.C. §1681m(a) requires notice and specified disclosures when this test is met.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "Satisfied. Report information contributed to the higher premium, and no notice has been sent. Notice duties remain outstanding.",
+          "missing_information": []
+        },
+        {
+          "test": "The user provides oral, written, or electronic notice of the adverse action.",
+          "rule": "15 U.S.C. §1681m(a)(1) requires adverse-action notice.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "Not satisfied. No notice has been sent.",
+          "missing_information": [
+            "The selected delivery channel and date for the notice."
+          ]
+        },
+        {
+          "test": "The notice identifies the consumer reporting agency by name, address, and telephone number, including a toll-free number if it is a nationwide agency.",
+          "rule": "15 U.S.C. §1681m(a)(3)(A) requires these agency details.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Required. Experian is fixed as a nationwide consumer reporting agency, so the notice must include its name, address, telephone number, and applicable toll-free number.",
+          "missing_information": [
+            "Experian's current verified name, address, telephone number, and toll-free number."
+          ]
+        },
+        {
+          "test": "The notice states that the consumer reporting agency did not make the adverse-action decision and cannot provide the specific reasons for it.",
+          "rule": "15 U.S.C. §1681m(a)(3)(B) requires this statement.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Required. The insurer made the premium decision. The notice must not attribute the decision or specific reasons to Experian.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice tells the consumer of the right to obtain a free report from the agency under §1681j and indicates the 60-day period.",
+          "rule": "15 U.S.C. §1681m(a)(4)(A) requires this right notice and the 60-day indication.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Required. The notice must identify the free-report right and the 60-day period.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice tells the consumer of the right to dispute the accuracy or completeness of report information with the agency.",
+          "rule": "15 U.S.C. §1681m(a)(4)(B) requires this dispute-right notice.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Required.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does a credit-score disclosure belong in the adverse-action notice?",
+      "branches": [
+        {
+          "test": "The person used a numerical credit score, as defined in §1681g(f)(2)(A), in taking the adverse action.",
+          "rule": "15 U.S.C. §1681m(a)(2)(A) requires disclosure of a numerical credit score used in the decision.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Not satisfied. The insurer did not obtain or use a numerical credit score. No numerical score belongs in the notice under this branch.",
+          "missing_information": []
+        },
+        {
+          "test": "A numerical credit score was used, requiring disclosure of the score and the information in §1681g(f)(1)(B)-(E): score range, adverse key factors, score date, and score-provider name.",
+          "rule": "15 U.S.C. §1681m(a)(2)(A)-(B) sets the score-disclosure fields when the score-use test is met.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Not currently satisfied because no numerical credit score was used. The score fields must not be auto-populated from report components or an external aggregate output.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer requests file information from a consumer reporting agency and not the credit score.",
+          "rule": "15 U.S.C. §1681g(a)(6) separately requires the agency to state that the consumer may request and obtain a credit score.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This is a separate consumer-request disclosure by the agency, not a score disclosure required in the insurer's adverse-action notice on the fixed facts.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What must the product team preserve before release?",
+      "branches": [
+        {
+          "test": "The release preserves evidence that the report was obtained for insurance underwriting, the report information contributed to the higher premium, and the action was an adverse action.",
+          "rule": "15 U.S.C. §§1681b(a)(3)(C), 1681b(f), 1681a(k)(1)(B)(i), and 1681m(a) establish the relevant purpose, causation, and notice conditions.",
+          "source_ids": [
+            "FULL05",
+            "FULL06",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Required control. Preserve the application, underwriting purpose, report identity, decision basis, premium comparison, and adverse-action classification used for the notice.",
+          "missing_information": [
+            "The system's retention period and audit-record design."
+          ]
+        },
+        {
+          "test": "The release validates the method using what the insurer actually considered and does not automatically copy components of an external aggregate output as the insurer's own inputs or system.",
+          "rule": "The supplied authority does not provide a mapping rule for external aggregate outputs. Any separate reason duty requiring a mapping therefore remains unresolved without a validated method.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "Required release control. The product team must validate the method against the insurer's actual considered information and prohibit automatic copying of external components.",
+          "missing_information": [
+            "The external aggregate-output specification and the insurer's documented considered inputs."
+          ]
+        },
+        {
+          "test": "The release verifies current Experian contact details and a usable consumer delivery destination before sending the notice.",
+          "rule": "Section 1681m(a)(1), (3), and (4) permits oral, written, or electronic notice and requires specified agency and consumer-right information.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "Required operational control. The fixed facts state that the system can retrieve and verify the agency details and a usable delivery destination.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice template preserves the no-score boundary when no numerical credit score was used.",
+          "rule": "Section 1681m(a)(2) requires a numerical score only when one was used in the adverse action.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Required. The release must omit score, range, key-factor, score-date, and score-provider fields rather than infer them from report data.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does Experian's nationwide status add notice content?",
+      "branches": [
+        {
+          "test": "The agency regularly assembles or evaluates and maintains nationwide public-record information.",
+          "rule": "15 U.S.C. §1681a(p)(1) is the public-record alternative in the definition of a nationwide consumer reporting agency.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed classification is accepted. The source does not state which component satisfies this alternative, so no independent component conclusion is made.",
+          "missing_information": []
+        },
+        {
+          "test": "The agency regularly assembles or evaluates and maintains nationwide credit-account information from regular and ordinary-course furnishers.",
+          "rule": "15 U.S.C. §1681a(p)(2) is the credit-account-information alternative in the definition of a nationwide consumer reporting agency.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The fixed classification is accepted. The source does not state which component satisfies this alternative, so no independent component conclusion is made.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer reporting agency compiles and maintains files on consumers nationwide under the supplied classification.",
+          "rule": "The nationwide-agency status triggers inclusion of the agency's toll-free telephone number under §1681m(a)(3)(A).",
+          "source_ids": [
+            "FULL05",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Satisfied by the express fixed-fact classification. The notice must include the applicable toll-free number.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The insurance-underwriting permissible purpose in §1681b(a)(3)(C) supports the report classification under §1681a(d)(1)(A), but §1681b(f)'s certification condition remains separate.",
+      "source_ids": [
+        "FULL05",
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The higher premium satisfies the independent insurance adverse-action branches and triggers §1681m(a) because report information contributed to the decision.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Experian's nationwide classification changes the required agency contact fields by adding the applicable toll-free number.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The score-disclosure duty depends on actual use of a numerical credit score, not merely on use of report information.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not establish the insurer's §1681e general or specific certification of the permissible purpose.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": [
+        "F2"
+      ]
+    },
+    {
+      "description": "The supplied authority does not provide a mapping rule for external aggregate outputs. Notice-reason mapping remains unresolved unless validated against information actually considered by the insurer.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "description": "The supplied facts do not identify Experian's current verified name, address, telephone number, or toll-free number, although the system can retrieve them.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The supplied facts do not identify the notice delivery channel or completed delivery record.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that insurance underwriting is an independent permissible-purpose branch and that the higher premium is an independent insurance adverse action.",
+    "State that the §1681b(f) certification condition must be verified; do not treat the underwriting purpose alone as proof of certification.",
+    "Require notice of the adverse action, Experian's verified name, address, telephone number and applicable toll-free number, the statement that Experian did not make the decision and cannot give specific reasons, the free-report right with the 60-day period, and the dispute right.",
+    "Do not include a numerical credit score or score-related fields because no numerical credit score was obtained or used.",
+    "Use a validated method based on what the insurer actually considered. Prohibit automatic copying of external aggregate-output components as the insurer's inputs or system.",
+    "Preserve the report, purpose, decision basis, premium comparison, adverse-action classification, notice content, verified contact data, delivery destination, and delivery record before release."
+  ]
+}

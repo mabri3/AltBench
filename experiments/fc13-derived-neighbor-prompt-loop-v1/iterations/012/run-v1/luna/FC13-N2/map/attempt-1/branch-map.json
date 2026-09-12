@@ -1,0 +1,354 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What event triggers the furnisher’s dispute duties?",
+      "branches": [
+        {
+          "test": "The furnisher receives notice from a consumer reporting agency under 15 U.S.C. § 1681i(a)(2) about disputed completeness or accuracy of information it furnished.",
+          "rule": "After receiving that notice, the furnisher must perform the duties in § 1681s-2(b). The notice must include relevant dispute information received by the agency.",
+          "source_ids": [
+            "usc-15-1681s-2",
+            "usc-15-1681i"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F6",
+            "F7"
+          ],
+          "assessment": "The agency notice, not a direct consumer notice, triggers the furnisher’s § 1681s-2(b) duties. F3 and F7 establish receipt through the applicable agency-notice process.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer submits a direct dispute notice to the furnisher at an address permitted by 12 C.F.R. § 1022.43(c).",
+          "rule": "The direct-dispute duties in § 1022.43(e) apply only after the furnisher receives a qualifying direct-dispute notice under paragraphs (c) and (d).",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This branch is not currently satisfied because the furnisher has not received a direct-dispute notice. It remains an available action path if the consumer later submits a qualifying notice; it is not unavailable on the supplied facts.",
+          "missing_information": [
+            "Whether a later direct-dispute notice would satisfy the applicable address and contents requirements."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What investigation, review, and reporting duties apply after the agency notice?",
+      "branches": [
+        {
+          "test": "The agency notice concerns completeness or accuracy of information furnished by the company.",
+          "rule": "The furnisher must investigate the disputed information.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6",
+            "F7"
+          ],
+          "assessment": "This test is satisfied. The furnisher must conduct an investigation.",
+          "missing_information": []
+        },
+        {
+          "test": "The agency provides relevant information received from the consumer about the dispute.",
+          "rule": "The furnisher must review all relevant information provided by the agency under § 1681i(a)(2).",
+          "source_ids": [
+            "usc-15-1681s-2",
+            "usc-15-1681i"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6",
+            "F7"
+          ],
+          "assessment": "F3 states that the agency included all relevant information it had received. The furnisher must review that information.",
+          "missing_information": []
+        },
+        {
+          "test": "The furnisher completes its investigation under § 1681s-2(b)(1).",
+          "rule": "The furnisher must report the investigation results to the consumer reporting agency.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "assessment": "The reporting duty applies after the agency notice and investigation. F5 establishes the investigation result that must be reported.",
+          "missing_information": []
+        },
+        {
+          "test": "The investigation finds the information incomplete or inaccurate.",
+          "rule": "The furnisher must report those results to all other nationwide consumer reporting agencies to which it furnished the information.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F1",
+            "F5"
+          ],
+          "assessment": "F5 establishes that the delinquency cannot be verified. Under the supplied text, the furnisher must take the applicable item action under § 1681s-2(b)(1)(E). The supplied facts do not separately establish whether the information is incomplete or inaccurate, so the additional all-other-agencies reporting branch is unresolved on that element.",
+          "missing_information": [
+            "Whether the investigation found the information incomplete or inaccurate, rather than only unverifiable."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What deadline applies to the furnisher’s investigation, review, and reports?",
+      "branches": [
+        {
+          "test": "The furnisher’s duties are triggered by receipt of the agency notice.",
+          "rule": "The furnisher must complete all required investigations, reviews, and reports before the expiration of the period under § 1681i(a)(1) applicable to the agency’s action.",
+          "source_ids": [
+            "usc-15-1681s-2",
+            "usc-15-1681i"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6",
+            "F7"
+          ],
+          "assessment": "The incorporated period is measured from the agency’s receipt of the consumer’s dispute notice, because § 1681i(a)(1)(A) begins the period on that event. The furnisher’s deadline is therefore before the agency’s applicable deadline, not from the furnisher’s receipt or a third party’s later action.",
+          "missing_information": [
+            "The date on which the agency received the consumer’s dispute notice."
+          ]
+        },
+        {
+          "test": "The agency receives relevant information from the consumer during the 30-day period, and no limitation in § 1681i(a)(1)(C) applies.",
+          "rule": "The agency’s 30-day period may be extended by not more than 15 additional days.",
+          "source_ids": [
+            "usc-15-1681i"
+          ],
+          "fact_ids": [],
+          "assessment": "This is a conditional duration, not a fixed extension. The furnisher’s incorporated deadline could be up to 45 days from the agency’s receipt if the extension conditions are met.",
+          "missing_information": [
+            "Whether the agency received relevant additional information from the consumer during the 30-day period."
+          ]
+        },
+        {
+          "test": "During the 30-day period, the disputed information is found inaccurate or incomplete, or the agency determines it cannot be verified.",
+          "rule": "The 15-day extension does not apply.",
+          "source_ids": [
+            "usc-15-1681i"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "F5 states that the delinquency cannot be verified after reinvestigation. If that determination occurred during the agency’s 30-day period, the extension is unavailable and the incorporated period is 30 days. The timing of the determination is not supplied.",
+          "missing_information": [
+            "Whether the agency’s cannot-verify determination occurred during the initial 30-day period."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What must happen to the disputed item that cannot be verified?",
+      "branches": [
+        {
+          "test": "After reinvestigation, the item cannot be verified.",
+          "rule": "For reporting to a consumer reporting agency, the furnisher must promptly modify, delete, or permanently block reporting of the item, as appropriate based on the reinvestigation results.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This branch is definitely satisfied. The furnisher must take one of the three listed item actions. The supplied authority does not select which action is appropriate on these facts.",
+          "missing_information": [
+            "Which of modification, deletion, or permanent blocking is appropriate based on the reinvestigation results."
+          ]
+        },
+        {
+          "test": "The investigation finds that the information reported was inaccurate.",
+          "rule": "The furnisher must promptly notify each consumer reporting agency to which it provided inaccurate information and provide any necessary correction.",
+          "source_ids": [
+            "cfr-12-1022-43",
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F1"
+          ],
+          "assessment": "The supplied facts establish cannot-verify status, but do not expressly establish inaccuracy. This branch therefore remains unresolved and must not be treated as established solely from the cannot-verify result.",
+          "missing_information": [
+            "Whether the investigation found the delinquency inaccurate."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Do the direct-dispute investigation duties and their exceptions apply to the current event?",
+      "branches": [
+        {
+          "test": "The dispute is a direct dispute concerning liability for the account or debt.",
+          "rule": "A qualifying direct dispute includes liability disputes.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "No direct dispute was received. This independent definition does not trigger a current duty.",
+          "missing_information": []
+        },
+        {
+          "test": "The dispute is a direct dispute concerning account terms or debt terms.",
+          "rule": "A qualifying direct dispute includes disputes about account type, balance, scheduled payment, or credit limit.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "No direct dispute was received. This independent definition does not trigger a current duty.",
+          "missing_information": []
+        },
+        {
+          "test": "The dispute is a direct dispute concerning the consumer’s performance or conduct, including current payment status or payment date.",
+          "rule": "A qualifying direct dispute includes disputes concerning performance or conduct regarding the account or relationship.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "A 30-day delinquency concerns payment status or performance, but the required direct notice was not received. This branch does not trigger current § 1022.43(e) duties.",
+          "missing_information": []
+        },
+        {
+          "test": "The dispute concerns other account information in a consumer report that bears on the listed creditworthiness-related matters.",
+          "rule": "A qualifying direct dispute also includes other such information concerning the account or relationship.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "No direct dispute was received. This independent alternative does not trigger a current duty.",
+          "missing_information": []
+        },
+        {
+          "test": "A direct dispute concerns identifying information, employers, inquiries, public records, fraud or active-duty alerts, or information supplied by another furnisher.",
+          "rule": "These are exceptions to the direct-dispute investigation requirement, subject to the stated account-liability qualification for identifying information.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The current event is an agency notice about the company’s furnished delinquency, not a direct dispute. These exceptions do not alter the § 1681s-2(b) agency-notice duties.",
+          "missing_information": []
+        },
+        {
+          "test": "The furnisher reasonably believes a direct dispute was submitted by, prepared by, or supplied on a form from a credit repair organization.",
+          "rule": "The direct-dispute requirements do not apply when this exception is satisfied.",
+          "source_ids": [
+            "cfr-12-1022-43",
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "No direct dispute was received, and no credit-repair determination is supplied. The exception is unproven and does not qualify the established agency-notice result.",
+          "missing_information": []
+        },
+        {
+          "test": "The furnisher reasonably determines a direct dispute is frivolous or irrelevant because of insufficient information, substantial repetition, or a direct-dispute exception.",
+          "rule": "The furnisher need not investigate that direct dispute, but must notify the consumer within five business days after making the determination, stating reasons and needed information.",
+          "source_ids": [
+            "cfr-12-1022-43"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "This branch is not currently satisfied because no direct dispute was received and no determination is stated. It does not excuse the separate duties triggered by the agency notice.",
+          "missing_information": [
+            "Whether any later direct dispute is frivolous or irrelevant under the listed grounds."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The agency notice under § 1681i(a)(2) independently triggers § 1681s-2(b), while the direct-dispute process in 12 C.F.R. § 1022.43 applies only to a consumer notice received directly by the furnisher.",
+      "source_ids": [
+        "usc-15-1681s-2",
+        "usc-15-1681i",
+        "cfr-12-1022-43"
+      ]
+    },
+    {
+      "description": "The furnisher’s deadline borrows the consumer reporting agency’s § 1681i(a)(1) period. The triggering event remains the agency’s receipt of the consumer dispute, not the furnisher’s receipt of notice.",
+      "source_ids": [
+        "usc-15-1681s-2",
+        "usc-15-1681i"
+      ]
+    },
+    {
+      "description": "The cannot-verify result independently requires the furnisher to modify, delete, or permanently block the item for reporting. It does not by itself establish the separate inaccurate-or-incomplete result required for the all-other-nationwide-agencies reporting branch.",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The date on which the consumer reporting agency received the dispute is not supplied, so no calendar deadline can be calculated.",
+      "source_ids": [
+        "usc-15-1681i",
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "description": "The facts do not state whether relevant additional information was received from the consumer during the initial 30-day period, or whether the cannot-verify determination occurred during that period. The deadline is therefore a conditional 30-day or up-to-45-day range.",
+      "source_ids": [
+        "usc-15-1681i"
+      ],
+      "fact_ids": [
+        "F5"
+      ]
+    },
+    {
+      "description": "The facts do not identify whether the investigation found the item inaccurate or incomplete, as distinct from unverifiable. That element controls the separate duty to report the result to all other nationwide consumer reporting agencies.",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F5"
+      ]
+    },
+    {
+      "description": "The facts do not establish whether modification, deletion, or permanent blocking is the appropriate item action. The authority requires one appropriate action but does not select it from the supplied facts.",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the agency’s receipt of the consumer dispute and subsequent notice to the furnisher trigger § 1681s-2(b); do not substitute receipt of a direct-dispute notice.",
+    "Require a validated investigation and review method based on the information the furnisher actually considered. Do not automatically copy the external agency’s components or treat the agency’s aggregate output as the furnisher’s own system or inputs.",
+    "State the deadline as before expiration of the agency’s § 1681i(a)(1) period, measured from the agency’s receipt of the dispute. Use 30 days unless the supplied extension conditions apply; if applicable, state up to 45 days and account for the limitation when the item cannot be verified during the initial period.",
+    "State that the furnisher must report the investigation result to the agency and, if the result is inaccurate or incomplete, to all other nationwide agencies to which it furnished the information.",
+    "State that an item that cannot be verified must promptly be modified, deleted, or permanently blocked for reporting, as appropriate.",
+    "Do not treat the absence of a direct-dispute notice as eliminating the separate agency-notice duties.",
+    "Do not treat cannot-verify status alone as proof of inaccuracy or incompleteness."
+  ]
+}

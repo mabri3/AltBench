@@ -1,0 +1,353 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the final denial require a Regulation B adverse-action notice?",
+      "branches": [
+        {
+          "test": "The creditor refuses to grant credit in substantially the amount or on substantially the terms requested, without an accepted counteroffer.",
+          "rule": "This is adverse action under § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The final denial is a refusal to grant the requested credit. No accepted counteroffer is stated. The result is adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is a change to an existing account, a point-of-sale refusal, legally prohibited credit, or credit type the creditor does not offer.",
+          "rule": "These are separate adverse-action definitions or exclusions under § 1002.2(c)(1)(ii)-(iii) and (c)(2)(iii)-(v).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "These alternatives do not describe the completed application denial. The application-denial rule independently resolves the issue.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Which system component supplies the notice reasons?",
+      "branches": [
+        {
+          "test": "The application passes the credit-scoring component and is then denied after a judgmental assessment.",
+          "rule": "For a combined scoring and judgmental system, reasons must come from the component that the applicant failed. If scoring is passed and judgmental review causes denial, reasons must relate to factors reviewed judgmentally, even if also considered in scoring.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The notice reasons must come from the judgmental component. The principal reasons are unable to verify income and insufficient collateral value.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant is denied as a result of scoring.",
+          "rule": "If scoring causes the denial, disclosed reasons must relate only to factors actually scored, and no principal scoring reason may be omitted.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F5"
+          ],
+          "assessment": "This branch is not satisfied because the application passed scoring and the judgmental review caused the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The application falls into a scoring gray band and is denied after judgmental review.",
+          "rule": "Reasons must come from both components.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "This branch is not satisfied. The fixed facts state that the application passed the scoring component, not that it entered a gray band.",
+          "missing_information": []
+        },
+        {
+          "test": "A judgmental system relies on factors in the applicant record actually reviewed by the decision maker.",
+          "rule": "Judgmental reasons must relate to factors in the record actually reviewed by the person making the decision.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F8"
+          ],
+          "assessment": "The two stated judgmental factors satisfy this test because the reviewer actually reviewed and relied on them, and the assumption states they were not post-decision labels.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What reasons must appear in the notice?",
+      "branches": [
+        {
+          "test": "The notice gives specific reasons that relate to and accurately describe factors actually considered or scored, and states the principal reasons.",
+          "rule": "The notice must state the principal reasons for adverse action. More than four reasons is generally not helpful. Reasons must accurately describe factors actually considered or scored.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7",
+            "F8"
+          ],
+          "assessment": "The notice should state: unable to verify income; insufficient collateral value. These are the principal factors actually relied on in the judgmental component.",
+          "missing_information": []
+        },
+        {
+          "test": "A factor affected the score but did not cause failure of the scoring component, while a later judgmental component caused denial.",
+          "rule": "In this sequence, reasons must relate to the judgmentally reviewed factors, not the scoring factors.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Length of residence and number of credit references should not be included as Regulation B denial reasons on these facts. Their scoring effect does not control because scoring did not cause the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses a checklist or sample reason that does not match the factor actually used.",
+          "rule": "Checking the closest listed factor does not satisfy the notice requirement when it is not the factor actually used.",
+          "source_ids": [
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F8"
+          ],
+          "assessment": "The product must use accurate wording for the two actual factors. It must not substitute a nearby label such as insufficient credit references for insufficient collateral value.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "When must the notice be sent?",
+      "branches": [
+        {
+          "test": "The application is complete and the creditor takes adverse action.",
+          "rule": "The creditor must notify the applicant within 30 days after receiving a completed application.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The notice must be sent within 30 days after receipt of the completed application.",
+          "missing_information": []
+        },
+        {
+          "test": "Notification is delivered, mailed to the last known address, or communicated orally.",
+          "rule": "Notification occurs on delivery or mailing to the last known address, or on oral communication of the decision.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F7"
+          ],
+          "assessment": "Because the assumed notice is written, the record should capture the delivery or mailing event and date. The fixed facts do not establish the actual mailing or delivery date.",
+          "missing_information": [
+            "Actual notice mailing or delivery date"
+          ]
+        },
+        {
+          "test": "The creditor uses the right-to-request-reasons option instead of giving reasons in the initial notice.",
+          "rule": "The notice may disclose the right to receive specific reasons within 30 days after a request made within 60 days, with the required contact details.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "This alternative is not currently satisfied because the fixed assumption requires specific reasons in the initial written notice.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What written notice content is required?",
+      "branches": [
+        {
+          "test": "Written adverse-action notice gives specific reasons in the initial notice.",
+          "rule": "The notice must state the action taken, creditor name and address, the § 701(a) provisions, the responsible Federal agency name and address, and specific reasons.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "The notice must include the denial, creditor identity and address, the substantially similar ECOA notice, the responsible Federal agency, and the two specific principal reasons.",
+          "missing_information": [
+            "Creditor name and address",
+            "Responsible Federal agency name and address"
+          ]
+        },
+        {
+          "test": "The creditor provides reasons in the initial notice rather than the right-to-request-reasons disclosure.",
+          "rule": "The initial notice may provide the statement of specific reasons under § 1002.9(a)(2)(i).",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Use the specific-reasons format, not the request-reasons-only format. The stated reasons are unable to verify income and insufficient collateral value.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor provides only a general statement such as failure to meet internal standards or failure to achieve a qualifying score.",
+          "rule": "General policy statements and failure-to-score statements are insufficient specific reasons.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F7"
+          ],
+          "assessment": "The notice must not use those general statements. It must identify the actual principal factors.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What records must the product retain and control?",
+      "branches": [
+        {
+          "test": "A creditor notifies an applicant of action taken on an application.",
+          "rule": "For 25 months after notification, retain the application, required applicant-characteristic information, and other written or recorded information used to evaluate the application.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Retain the completed application, the scoring-stage information actually entered or retained, the judgmental review record, the factors actually relied on, and other evaluation records.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor furnishes a written action notice or statement of specific reasons.",
+          "rule": "Retain a copy of the notification of action taken and the statement of specific reasons for adverse action for the same period.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F7"
+          ],
+          "assessment": "Retain the exact notice version sent, the exact reasons shown, and the notice event needed to calculate the retention period.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor uses a computerized or mechanized system.",
+          "rule": "The creditor may retain records in an accurate retrieval system if it can regenerate all pertinent information in a timely manner.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The product should preserve reproducible records of the component path, inputs or retained information, decision outcome, judgmental review, reasons, notice content, and notice date.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor has actual notice of an investigation, enforcement proceeding, or civil action.",
+          "rule": "Records must be retained beyond 25 months until final disposition, unless an earlier time is allowed by an agency or court order.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [],
+          "assessment": "This is a conditional preservation control. No such notice is stated, so the extended period is not triggered on the fixed facts.",
+          "missing_information": [
+            "Whether an investigation, enforcement proceeding, or civil action exists"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application status activates the 30-day action-notice period, while the adverse-action classification activates the written notice and specific-reasons requirements.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The scoring pass and later judgmental denial determine the reason source: the notice reasons come from the judgmental component, not the non-failing scoring component.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The notice record and evaluation records must be retained together so the product can reproduce the actual decision path and the reasons sent to the applicant.",
+      "source_ids": [
+        "FULL03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not provide the creditor's name, address, or responsible Federal agency information needed to populate the notice.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied facts do not provide the actual date the completed application was received or the date the notice was mailed or delivered.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F1",
+        "F7"
+      ]
+    },
+    {
+      "description": "The supplied facts do not state whether outside-source information was used. Any separate disclosure required by another law is outside the requested Regulation B analysis and supplied source boundary.",
+      "source_ids": [
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Require a validated reason-selection method based on the factors the creditor actually considered in the judgmental review; do not copy scoring components automatically.",
+    "Do not include length of residence or number of credit references as denial reasons unless the facts show that the judgmental reviewer actually considered and relied on them as principal reasons.",
+    "Preserve the exact two principal reasons: unable to verify income and insufficient collateral value.",
+    "Confirm that the written notice is sent within 30 days after receipt of the complete application.",
+    "Confirm that the notice contains the action taken, creditor name and address, ECOA notice, responsible Federal agency, and specific principal reasons.",
+    "Retain the application, evaluation records, decision-path data, exact notice, specific reasons, and notice date for 25 months after notification, subject to any applicable extended-preservation trigger."
+  ]
+}

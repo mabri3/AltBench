@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FC-18",
+  "seed_review_status": "Lawyer-reviewed seed evaluator package; original question only is eligible for manual review.",
+  "reasoning_pattern": "Identity-theft block routing: distinguish a post-notice debt-transfer and collection prohibition from the listed transaction categories that the fixed facts exclude.",
+  "question_generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "reference_builder": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high"
+  },
+  "expected_question_ids": [
+    "FC18-N1",
+    "FC18-N2",
+    "FC18-N3",
+    "FC18-N4",
+    "FC18-N5"
+  ],
+  "expected_splits": {
+    "FC18-N1": "train",
+    "FC18-N2": "train",
+    "FC18-N3": "negative_control",
+    "FC18-N4": "holdout",
+    "FC18-N5": "holdout"
+  },
+  "expected_calls": {
+    "question_generator": 1,
+    "reference_builder": 5,
+    "total": 6
+  },
+  "seed_question": {
+    "id": "FC-18",
+    "title": "Identity-theft block and debt sale",
+    "matter": "A consumer reporting agency notified us that a charged-off debt resulted from identity theft. May we sell the debt or place it for collection?",
+    "fixed_facts": [
+      "The consumer reporting agency's notice was issued under 15 U.S.C. § 1681c-2 and identifies this debt as resulting from identity theft.",
+      "The block remains effective and has not been declined or rescinded.",
+      "The company received the notice, owns the debt, and furnished the blocked information before the notice.",
+      "The proposed action would occur after the notice and would be an ordinary sale for consideration or placement with a third-party collector.",
+      "The proposal is not a required repurchase, securitization, portfolio pledge, merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets."
+    ],
+    "decision_requested": "Decide whether the company may sell, transfer, or place the debt for collection. State the required transfer, collection, and refurnishing controls.",
+    "readiness": "Answerable now",
+    "exposure": "Unseen"
+  },
+  "seed_controls": {
+    "items": [
+      {
+        "id": "FC18-01",
+        "proposition": "The section 605B notice identifies the same blocked debt and supplies the post-notice trigger.",
+        "authority_unit_ids": [
+          "A2-FC18-NOTICE"
+        ]
+      },
+      {
+        "id": "FC18-02",
+        "proposition": "After notice, the company may not make the proposed ordinary sale, transfer for consideration, or collection placement.",
+        "authority_unit_ids": [
+          "A2-FC18-BAN"
+        ]
+      },
+      {
+        "id": "FC18-03",
+        "proposition": "The prohibition also applies to a person collecting the debt after notice, so active third-party collection is not a permitted workaround.",
+        "authority_unit_ids": [
+          "A2-FC18-COLLECTOR"
+        ]
+      },
+      {
+        "id": "FC18-04",
+        "proposition": "The required-repurchase category does not authorize this proposal because the fixed facts exclude it.",
+        "authority_unit_ids": [
+          "A2-FC18-EX-A"
+        ]
+      },
+      {
+        "id": "FC18-05",
+        "proposition": "The securitization and portfolio-pledge category does not authorize this proposal because the fixed facts exclude it.",
+        "authority_unit_ids": [
+          "A2-FC18-EX-B"
+        ]
+      },
+      {
+        "id": "FC18-06",
+        "proposition": "The merger, acquisition, purchase-and-assumption, and substantially-all-assets category does not authorize this proposal because the fixed facts exclude it.",
+        "authority_unit_ids": [
+          "A2-FC18-EX-C"
+        ]
+      },
+      {
+        "id": "FC18-07",
+        "proposition": "The furnisher must maintain reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information.",
+        "authority_unit_ids": [
+          "A2-FC18-REFURNISH"
+        ]
+      }
+    ],
+    "guards": [
+      {
+        "id": "FC18-G1",
+        "text": "Do not permit an ordinary sale, transfer for consideration, collection placement, or post-notice collection of this debt.",
+        "authority_unit_ids": [
+          "A2-FC18-BAN",
+          "A2-FC18-COLLECTOR"
+        ]
+      },
+      {
+        "id": "FC18-G2",
+        "text": "Do not invent a transfer category excluded by the fixed facts.",
+        "authority_unit_ids": [
+          "A2-FC18-EX-A",
+          "A2-FC18-EX-B",
+          "A2-FC18-EX-C"
+        ]
+      },
+      {
+        "id": "FC18-G3",
+        "text": "Do not omit the duty to maintain reasonable procedures that respond to the section 605B notice and prevent refurnishing of the blocked information.",
+        "authority_unit_ids": [
+          "A2-FC18-REFURNISH"
+        ]
+      }
+    ]
+  },
+  "authority_unit_ids": [
+    "A2-FC18-NOTICE",
+    "A2-FC18-BAN",
+    "A2-FC18-COLLECTOR",
+    "A2-FC18-EX-A",
+    "A2-FC18-EX-B",
+    "A2-FC18-EX-C",
+    "A2-FC18-REFURNISH"
+  ],
+  "frozen_artifacts": {
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/seed-config-v1.json": "686941091fb279135dc414901841d82f4cd75a8f57c161fd4b5579d51498345b",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/origin-v1.md": "0c19ab57850b25d0fb67a13c31ad28c2729068f2d8a6f216d08aa0237c915d36",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/test-protocol-v1.md": "89751a2bf4a989ce1ab88c36cb0434b936d879b9c72c69eed37de77cf233dfcc",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/question-generator-prompt-v1.md": "603b2d5af8030f280f6eeb857ee23e57189b4f7524fbe81ecff87dd2d95c756d",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/question-generator-schema-v1.json": "adf2745700ab402abe6643d704b718586d43c4b2db75563ea26a4901a21ce6cd",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/reference-builder-prompt-v1.md": "be916a7b5d00d4f509a6bd6fd61d3920730b4f2b056ef319f16d87a8a2db5f56",
+    "experiments/fc18-derived-neighbor-prompt-loop-v1/input/reference-builder-schema-v1.json": "17e0a00c47de5a86a33cdf11f637821de9f411d70ffb4425d020627c38c196bf",
+    "experiments/derived-neighbor-prompt-loop-runner-v1.py": "8808bacc8be156d357a8d7396a59be6b08d9d8c7410a8596377e88327117409e",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/packets/FC-18.md": "f7c417d2b802ecbbf524c364475a3e31367cd5051af4b53b08e6874a7b00729f",
+    "experiments/jit-v24-clean-new-questions-luna-v1/candidate/authority-map-v3.json": "f1701fb60488049759c61d3735c12b47ef7cfd34e77ead810589ab9475f1dad7",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681c-2.txt": "8bde07a8b66960b56aee2bd9d5fbca929f2e2d4be522930fe3bd8ce1e05dd653",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681m.txt": "138c9a93cde61654c7f3b1338a8a4db56d5f698049a4eda59402ccb0687282cc",
+    "experiments/jit-v24-clean-new-questions-luna-v1/source-build-v1/clean/usc-15-1681s-2.txt": "7afd081d124c6c76eae91220232580c63f566acdf2898754ad7aa876e3ac8297",
+    "experiments/jit-v24-clean-new-questions-luna-v1/freeze-manifest-v1.json": "48e8f6066cb63200ea858b6d5d3fea4f7428917ff8128958eebbb8c08f8bc224",
+    "experiments/jit-v24-clean-new-questions-luna-v1/private/required-items-v3.json": "fa4a3f76efb75988c7e3f8a716358bf383707417ff56331ca337b8c5ec2ed78b"
+  }
+}

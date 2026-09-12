@@ -1,0 +1,82 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage after the completed application is denied at the automated cash-flow stage?",
+      "branches": [
+        {
+          "test": "The creditor has received all information it regularly obtains and considers for the requested credit, and must exercise reasonable diligence to obtain information needed to complete the application.",
+          "rule": "A completed application is one for which the creditor received all regularly obtained and considered information. The creditor must use reasonable diligence to obtain information needed to complete the application. The official interpretation says a creditor should request third-party information promptly when needed.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "The application is fixed as complete. The supplied Regulation B text does not require a creditor to run every planned stage after it has made a final denial using another completed decision process. The unused bureau stage is not a required notice reason or decision factor merely because it was planned.",
+          "missing_information": []
+        },
+        {
+          "test": "The bureau information is needed to complete the application under the creditor's actual information requirements and the creditor has not yet obtained it.",
+          "rule": "The creditor must exercise reasonable diligence to obtain information needed to complete the application.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "Not currently satisfied because the fixed fact states that the application was complete. The supplied facts do not establish that the bureau stage was needed to complete this application.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The completed-application determination supports the 30-day Regulation B notice deadline and does not independently require completion of an unused planned stage.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The notice-reason rule requires reasons tied to factors actually considered or scored. The absence of a bureau report or score therefore excludes bureau-based reasons from the Regulation B reasons.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a general requirement to complete every planned underwriting stage before a final denial.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    },
+    {
+      "description": "The notice date and whether the creditor is subject to any small-volume oral-notice option are not supplied.",
+      "source_ids": [
+        "FULL02"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "State that the creditor need not run the unused bureau stage on these fixed facts under the supplied Regulation B sources.",
+    "Do not list a bureau report, credit score, bureau inquiry, or bureau-derived reason in the Regulation B denial reasons.",
+    "Use a written adverse-action notice within 30 days after the completed application was received.",
+    "State the principal actual reasons: recurring negative month-end balances and two recent nonsufficient-funds events.",
+    "Include the action taken, creditor name and address, ECOA notice, and either the specific reasons or the right-to-request-reasons disclosure.",
+    "Record the application, the information actually entered and used by the automated decision, the cash-flow outputs, the two nonsufficient-funds events, the final decision, the stage sequence, the fact that the bureau stage was not run, and the notice and reasons.",
+    "Retain the application records and written or recorded evaluation information for 25 months after notice, subject to the supplied investigation or enforcement exception.",
+    "Add product controls that block bureau ordering after a final denial, require reason codes to come from actual scored factors, preserve reason-to-factor lineage, and generate a notice from the final decision record."
+  ]
+}

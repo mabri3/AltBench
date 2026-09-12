@@ -1,0 +1,170 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the extended fraud alert require a designated contact method before new credit is established?",
+      "branches": [
+        {
+          "test": "The report includes an extended fraud alert and the proposed transaction is a new credit plan or extension of credit in the consumer's name.",
+          "rule": "An extended alert must notify prospective users that the consumer does not authorize covered new credit except in accordance with the limitation on users, and must provide a telephone number or other reasonable contact method designated by the consumer. 15 U.S.C. § 1681c-1(h)(2)(A)(i)-(ii).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "Satisfied. The valid extended alert and proposed new credit place the transaction within the covered control.",
+          "missing_information": []
+        },
+        {
+          "test": "The designated method is a telephone number.",
+          "rule": "The user must contact the consumer using the telephone number designated in the extended alert. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed SMS code uses a different number and therefore does not use the designated telephone number. The required contact has not occurred.",
+          "missing_information": []
+        },
+        {
+          "test": "The designated method is another reasonable contact method designated by the consumer.",
+          "rule": "The user must contact the consumer using the contact method designated in the extended alert. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed SMS code uses a different number and is not the designated contact method. The required contact has not occurred.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May the lender establish the proposed new credit without contacting the consumer through the required method?",
+      "branches": [
+        {
+          "test": "A prospective user of a consumer report containing an extended fraud alert seeks to establish covered new credit.",
+          "rule": "The user may not establish the new credit unless it contacts the consumer in person or uses the contact method designated in the alert to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The restriction applies. A pre-extension confirmation is required.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer in person.",
+          "rule": "In-person contact is one independent permitted method to satisfy the extended-alert limitation. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Not currently satisfied. The lender has not contacted the consumer in person.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender uses the telephone number or other contact method designated in the alert and confirms that the application is not the result of identity theft.",
+          "rule": "Contact through the designated method is an independent permitted method, and the contact must confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "Not currently satisfied. The lender has not used the designated method and has not made the required confirmation.",
+          "missing_information": []
+        },
+        {
+          "test": "The proposed new credit is under an open-end credit plan.",
+          "rule": "The extended-alert limitation quoted here excludes an open-end credit plan from the covered prohibition. 15 U.S.C. § 1681c-1(h)(2)(A)(i), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Unresolved. The facts state only that the lender intends to establish new credit. They do not classify the credit as open-end or otherwise.",
+          "missing_information": [
+            "Whether the proposed credit is under an open-end credit plan."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Is the proposed automated SMS one-time passcode sufficient?",
+      "branches": [
+        {
+          "test": "The SMS is sent to the designated telephone number or designated other reasonable contact method, and the process confirms that the application is not the result of identity theft.",
+          "rule": "The supplied text requires contact using the designated method; it does not state that an automated SMS one-time passcode sent to a different number satisfies that requirement. 15 U.S.C. § 1681c-1(h)(2)(A)(ii), (B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3"
+          ],
+          "assessment": "The proposed process is insufficient on the fixed facts because the SMS is sent to a different number and no in-person or designated-method contact has occurred.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer in person or through the designated contact method before authorizing the covered new credit.",
+          "rule": "The required pre-extension control is in-person contact or contact through the designated method to confirm that the application is not the result of identity theft. 15 U.S.C. § 1681c-1(h)(2)(B).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Required. The lender must complete one of these independent methods before extending the covered credit. The proposed different-number SMS does not satisfy either method.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The designated contact disclosure in § 1681c-1(h)(2)(A)(ii) identifies the method required by the user limitation in § 1681c-1(h)(2)(B).",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The in-person method and the designated-contact-method are alternative independent paths under § 1681c-1(h)(2)(B). Failure of one does not make the other uncertain.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not state whether the proposed new credit is under an open-end credit plan, which the supplied text excludes from the covered limitation.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is insufficient on the fixed facts.",
+    "State that the lender must contact the consumer in person or through the telephone number or other contact method designated in the extended alert.",
+    "State that the contact must confirm the application is not the result of identity theft before covered credit is established.",
+    "Do not treat the different-number SMS as equivalent to the designated contact method.",
+    "Preserve the open-end-credit-plan qualification because the facts do not classify the proposed credit."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does 15 U.S.C. § 1681m(f) prohibit the completed June 10 sale?",
+      "branches": [
+        {
+          "test": "Was the company notified under section 605B before the sale or transfer occurred?",
+          "rule": "No person may sell, transfer for consideration, or place for collection a debt notified under section 605B as resulting from identity theft. The prohibition applies to all persons collecting the debt after the notification date.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F7"
+          ],
+          "assessment": "The sale was completed on June 10. The first notice was received on June 11. Therefore, the cited post-notice prohibition does not apply to the completed June 10 sale.",
+          "missing_information": []
+        },
+        {
+          "test": "Does a listed rule-of-construction category describe the transfer?",
+          "rule": "The prohibition does not prohibit: repurchase required by the assignee; securitization or pledging of a debt portfolio as collateral; or transfer resulting from a merger, acquisition, purchase-and-assumption transaction, or transfer of substantially all assets.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "No listed category describes the sale. This does not change the timing result because the sale occurred before notice.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What refurnishing control applies after the company receives the section 605B notice?",
+      "branches": [
+        {
+          "test": "Does the person furnish information to any consumer reporting agency and receive a section 605B notification concerning information resulting from identity theft?",
+          "rule": "The furnisher must have reasonable procedures to respond to the notification and prevent refurnishing the blocked information.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "The company furnished the information before the sale and received the notice on June 11 while the block remained effective. It must maintain and use reasonable procedures to prevent refurnishing the blocked information.",
+          "missing_information": [
+            "The supplied facts do not identify the company’s existing procedures or the operational method used to prevent refurnishing."
+          ]
+        },
+        {
+          "test": "Has the consumer submitted an identity theft report to the furnisher at the address specified for receiving such reports, stating that information maintained by the furnisher purports to relate to the consumer and resulted from identity theft?",
+          "rule": "The furnisher may not furnish that information to a consumer reporting agency unless it subsequently knows or is informed by the consumer that the information is correct.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The fixed facts establish a notice from a consumer reporting agency, not a consumer submission of an identity theft report to the company at its specified address. This separate condition is not currently established. The definite reasonable-procedures duty under subsection (a)(6)(A) remains applicable.",
+          "missing_information": [
+            "Whether the consumer also submitted an identity theft report directly to the company.",
+            "Whether the submission, if any, was sent to the company’s specified address.",
+            "Whether the company subsequently knows or was informed by the consumer that the information is correct."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The transfer prohibition is expressly limited by its notification-date applicability rule. The pre-notice timing result is independent of the listed transfer categories.",
+      "source_ids": [
+        "usc-15-1681m"
+      ]
+    },
+    {
+      "description": "The completed sale is not prohibited by section 1681m(f), but the company’s prior furnishing and later notice trigger the separate reasonable-procedures control against refurnishing under section 1681s-2(a)(6)(A).",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681s-2"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority does not prescribe the detailed design of the reasonable procedures required to prevent refurnishing. The answer should state the legal duty without inventing a specific system or process.",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    },
+    {
+      "description": "The facts do not establish a direct consumer submission of an identity theft report to the company, which is required for the separate restriction in section 1681s-2(a)(6)(B).",
+      "source_ids": [
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the section 1681m(f) prohibition does not apply retroactively to the June 10 sale completed before the June 11 notice.",
+    "State the definite post-notice control: reasonable procedures must prevent refurnishing the blocked information.",
+    "Do not treat the sale’s omission from the listed exceptions as changing the separate pre-notice timing result.",
+    "Keep the section 1681s-2(a)(6)(B) restriction separate and do not assume its direct-consumer-report conditions from the CRA notice alone.",
+    "Require any validation method to be based on what the company actually considered; prohibit automatic copying of components from an external aggregate output unless the supplied facts or authority establish that equivalence.",
+    "Label every implementation step not expressly prescribed by the supplied authority as a recommendation, not as a legal requirement."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "seed_question_id": "FC-18",
+  "reasoning_pattern": "Identity-theft block routing: distinguish a post-notice debt-transfer and collection prohibition from the listed transaction categories that the fixed facts exclude.",
+  "generator": {
+    "provider": "chatgpt",
+    "model": "gpt-5.6-sol",
+    "effort": "high",
+    "prompt_sha256": "d016ab12fc43be5c3a2100921b009095b807ceeab2e0b4befa28760efec0b787",
+    "output_sha256": "a4296cff77155932ef8645488d6a7eec726852938bcbc9d2c63d4b39e502320e"
+  },
+  "questions": [
+    {
+      "id": "FC18-N1",
+      "split": "train",
+      "relationship": "same_result",
+      "preserved_features": [
+        "A valid section 605B notice concerns the same identity-theft debt.",
+        "The block remains effective.",
+        "The company received the notice and was a furnisher before the notice.",
+        "The proposed sale is for consideration and would occur after notice.",
+        "No listed transfer category applies to the proposed sale."
+      ],
+      "changed_facts": [
+        "The collection placement occurred before the notice, while active collection under that placement would continue after the notice.",
+        "The proposed buyer is the collector already holding the account."
+      ],
+      "authority_ids": [
+        "A2-FC18-NOTICE",
+        "A2-FC18-BAN",
+        "A2-FC18-COLLECTOR",
+        "A2-FC18-EX-A",
+        "A2-FC18-EX-B",
+        "A2-FC18-EX-C",
+        "A2-FC18-REFURNISH"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC18-N2",
+      "split": "train",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A valid section 605B notice concerns the same identity-theft debt.",
+        "The block remains effective.",
+        "The relevant actions would occur after notice.",
+        "The original creditor furnished the blocked information."
+      ],
+      "changed_facts": [
+        "The debt is owned by an assignee rather than by the original creditor before the proposed transfer.",
+        "The proposed transfer is a repurchase required by the assignee because the debt resulted from identity theft.",
+        "The original creditor proposes direct collection after the repurchase."
+      ],
+      "authority_ids": [
+        "A2-FC18-NOTICE",
+        "A2-FC18-BAN",
+        "A2-FC18-COLLECTOR",
+        "A2-FC18-EX-A",
+        "A2-FC18-REFURNISH"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC18-N3",
+      "split": "negative_control",
+      "relationship": "changed_result",
+      "preserved_features": [
+        "The transaction is an ordinary sale for consideration.",
+        "The notice concerns the same debt and identifies it as resulting from identity theft.",
+        "The block remains effective.",
+        "The company owned the debt and furnished the blocked information before the transaction.",
+        "No listed transfer category applies."
+      ],
+      "changed_facts": [
+        "The ordinary sale was completed before the company received the section 605B notice, rather than after the notice."
+      ],
+      "authority_ids": [
+        "A2-FC18-NOTICE",
+        "A2-FC18-BAN",
+        "A2-FC18-REFURNISH"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC18-N4",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A valid section 605B notice concerns the same identity-theft debt.",
+        "The block remains effective.",
+        "The company owns the debt and furnished the blocked information before notice.",
+        "The proposed actions would occur after notice."
+      ],
+      "changed_facts": [
+        "The proposed transaction is a pledge of a full debt portfolio as collateral for a borrowing rather than an ordinary sale or collection placement.",
+        "The company would retain ownership and proposes to collect the debt directly after the pledge."
+      ],
+      "authority_ids": [
+        "A2-FC18-NOTICE",
+        "A2-FC18-BAN",
+        "A2-FC18-COLLECTOR",
+        "A2-FC18-EX-B",
+        "A2-FC18-REFURNISH"
+      ],
+      "review_status": "experimental_coverage_only"
+    },
+    {
+      "id": "FC18-N5",
+      "split": "holdout",
+      "relationship": "boundary_shift",
+      "preserved_features": [
+        "A valid section 605B notice concerns the same identity-theft debt.",
+        "The block remains effective.",
+        "The relevant transfer decisions occur after notice.",
+        "The blocked information was furnished before the first notice."
+      ],
+      "changed_facts": [
+        "The first transfer occurs through a purchase-and-assumption transaction rather than an ordinary sale.",
+        "The recipient receives its own section 605B notice and then proposes a separate ordinary sale of the individual debt."
+      ],
+      "authority_ids": [
+        "A2-FC18-NOTICE",
+        "A2-FC18-BAN",
+        "A2-FC18-COLLECTOR",
+        "A2-FC18-EX-C",
+        "A2-FC18-REFURNISH"
+      ],
+      "review_status": "experimental_coverage_only"
+    }
+  ]
+}

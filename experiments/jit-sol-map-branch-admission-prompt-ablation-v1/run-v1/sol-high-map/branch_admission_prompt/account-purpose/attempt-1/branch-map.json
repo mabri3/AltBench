@@ -1,0 +1,522 @@
+{
+  "schema_version": "jit_branch_map.v2",
+  "issues": [
+    {
+      "legal_question": "Is the credit-line decrease adverse action under Regulation B?",
+      "branches": [
+        {
+          "test": "Was the account terminated?",
+          "rule": "Termination of an account is adverse action unless a stated exclusion applies.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This branch is not satisfied because the issuer did not terminate the account.",
+          "missing_information": []
+        },
+        {
+          "test": "Was there an unfavorable change to one account or fewer than substantially all accounts in a class?",
+          "rule": "An unfavorable change in account terms is adverse action when it does not affect all or substantially all of a class of the creditor's accounts.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The reduction from $5,000 to $500 is an unfavorable change. It did not apply to substantially all accounts in a class. This branch is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "Was the action connected with inactivity?",
+          "rule": "An account action connected with inactivity is excluded from Regulation B adverse action.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "The exclusion does not apply because inactivity did not cause the action.",
+          "missing_information": []
+        },
+        {
+          "test": "Was the action connected with current default or delinquency?",
+          "rule": "An account action connected with default or delinquency is excluded from Regulation B adverse action.",
+          "source_ids": [
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The exclusion does not apply because the account was current and the consumer was not delinquent or in default.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What Regulation B notice duties apply?",
+      "branches": [
+        {
+          "test": "When must notice be given after adverse action on an existing account?",
+          "rule": "The creditor must notify the applicant no later than 30 days after taking adverse action on an existing account.",
+          "source_ids": [
+            "RB3"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "The action occurred yesterday. No notice has been sent, but the supplied rule's 30-day period has not expired.",
+          "missing_information": []
+        },
+        {
+          "test": "What form and core content are required?",
+          "rule": "The notice must be in writing. It must state the action, give the creditor's name and address, include the section 701(a) statement and the applicable federal agency's name and address, and use one of the two permitted reason methods.",
+          "source_ids": [
+            "RB3",
+            "RB4"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "A written notice is required. The notice should accurately identify the credit-line decrease. The supplied facts do not contain all creditor and agency details needed to complete it.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Name and address of the federal agency that administers compliance for this creditor."
+          ]
+        },
+        {
+          "test": "Does the creditor give the specific reasons in the initial notice?",
+          "rule": "The first permitted method is to state the specific principal reason or reasons for the action. The reasons must accurately describe factors actually considered. A statement that the consumer failed to meet internal standards or a qualifying score is insufficient.",
+          "source_ids": [
+            "RB3",
+            "RB4"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The score below 580 caused the action. The notice cannot replace the actual Regulation B reason with a generic internal-policy or qualifying-score statement. The supplied sources do not establish the exact compliant wording when the decision considered only the reported score.",
+          "missing_information": [
+            "The issuer's selected Regulation B reason method and proposed reason text.",
+            "The decision-system record showing each factor actually considered."
+          ]
+        },
+        {
+          "test": "Does the creditor instead offer the right to request reasons?",
+          "rule": "The second permitted method is to disclose the right to request specific reasons within 60 days after the notice. The disclosure must identify the office that provides reasons. If reasons are given orally, it must also disclose the right to written confirmation within 30 days after a written confirmation request.",
+          "source_ids": [
+            "RB3"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "This is an alternative to placing specific reasons in the first notice. The facts do not state which method the issuer will use.",
+          "missing_information": [
+            "Which reason method the issuer will use.",
+            "Name, address, and telephone number of the office that will provide reasons if the request method is used."
+          ]
+        },
+        {
+          "test": "What Equal Credit Opportunity Act statement is required?",
+          "rule": "The notice must contain an Equal Credit Opportunity Act statement substantially similar to the text in § 1002.9(b)(1), including the applicable enforcement agency.",
+          "source_ids": [
+            "RB4"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The written Regulation B adverse-action notice must include the required statement.",
+          "missing_information": [
+            "The applicable federal enforcement agency information."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Is the credit-line decrease adverse action under FCRA section 615(a)?",
+      "branches": [
+        {
+          "test": "Does the FCRA's incorporated credit adverse-action meaning cover the change?",
+          "rule": "FCRA adverse action includes the credit adverse-action meaning incorporated by 15 U.S.C. § 1681a(k)(1)(A). Regulation B treats a non-class-wide unfavorable change in account terms as adverse action.",
+          "source_ids": [
+            "A1",
+            "RB1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "The non-class-wide credit-line decrease is an unfavorable change. The inactivity, default, and delinquency exclusions do not apply. This route supports FCRA adverse-action status.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the separate FCRA account-review branch apply?",
+          "rule": "An action is adverse action if it is made in connection with a qualifying account review and is adverse to the consumer's interests.",
+          "source_ids": [
+            "A2",
+            "A26"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The issuer obtained the report during account review and then reduced available credit. The reduction is adverse to the consumer's interests. This branch is satisfied on the fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "Was the adverse action based in whole or in part on consumer-report information?",
+          "rule": "Section 615(a) applies when a person takes adverse action based in whole or in part on information in a consumer report.",
+          "source_ids": [
+            "A3"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The score obtained during the consumer-report review caused the credit-line decrease. Section 615(a) applies.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What FCRA section 615(a) notice duties apply?",
+      "branches": [
+        {
+          "test": "What basic adverse-action notice is required?",
+          "rule": "The person must give oral, written, or electronic notice of the adverse action.",
+          "source_ids": [
+            "A3"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "The issuer must notify the consumer of the credit-line decrease. No such notice has been sent.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the numerical score qualify as a statutory credit score?",
+          "rule": "A credit score is a numerical value or category derived from a statistical tool or model and used by a lender to predict specified credit behavior. It excludes specified mortgage-system ratings and other elements of an underwriting decision.",
+          "source_ids": [
+            "A8"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The question calls the value a numerical credit score and states that it was used in the decision. This supports coverage. The underlying model details are not supplied, so the statutory definition should be verified before finalizing the score disclosure.",
+          "missing_information": [
+            "Whether the value was derived from a statistical tool or model used to predict credit behavior.",
+            "Confirmation that the value was not merely another element of the underwriting decision."
+          ]
+        },
+        {
+          "test": "If the used value is a statutory credit score, what score information must be disclosed?",
+          "rule": "The notice must disclose the score used, the model's possible score range, the key factors that adversely affected the score, the score-creation date, and the name of the score or credit-file provider. Key factors must be ordered by their effect on the score and generally must not exceed four.",
+          "source_ids": [
+            "A4",
+            "A7",
+            "A9"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "Because the score caused the action, these written or electronic disclosures are required if it meets the statutory definition. The needed score data are not supplied.",
+          "missing_information": [
+            "The score value used.",
+            "The model's possible score range.",
+            "The ordered key factors that adversely affected the score.",
+            "The date the score was created.",
+            "The name of the score or credit-file provider."
+          ]
+        },
+        {
+          "test": "Was the number of consumer-report enquiries a key factor?",
+          "rule": "If enquiries are a key factor, that factor must be disclosed despite the general four-factor limit. The supplied interpretation describes this as permitting up to five factors.",
+          "source_ids": [
+            "A10",
+            "RB4"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "The facts do not state whether enquiries were a key factor. This must be checked when the score data are obtained.",
+          "missing_information": [
+            "Whether the number of enquiries was a key factor adversely affecting the score."
+          ]
+        },
+        {
+          "test": "What consumer reporting agency information must be given?",
+          "rule": "The notice must give the reporting agency's name, address, and telephone number, including its nationwide toll-free number when applicable. It must state that the agency did not make the decision and cannot give the specific reasons for it.",
+          "source_ids": [
+            "A5"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "These disclosures apply because the report information caused the action.",
+          "missing_information": [
+            "The reporting agency's name, address, telephone number, and applicable toll-free number."
+          ]
+        },
+        {
+          "test": "What report-access and dispute rights must be given?",
+          "rule": "The notice must state the consumer's right to obtain a free report from the identified reporting agency within 60 days and the right to dispute the report's accuracy or completeness with that agency.",
+          "source_ids": [
+            "A6"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The notice must contain both rights.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Does the Regulation V account-review risk-based pricing rule apply?",
+      "branches": [
+        {
+          "test": "Was a consumer report used in connection with review of existing credit?",
+          "rule": "The first account-review condition is use of a consumer report in connection with review of credit already extended to the consumer.",
+          "source_ids": [
+            "A22"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "This condition is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "Did the issuer increase the applicable APR based in whole or in part on the report?",
+          "rule": "The second account-review condition is an increase in the applicable annual percentage rate based in whole or in part on the consumer report.",
+          "source_ids": [
+            "A22"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "This condition is not satisfied because the APR did not change. A credit-line decrease alone does not trigger the supplied account-review pricing rule.",
+          "missing_information": []
+        },
+        {
+          "test": "Does the FCRA adverse-action-notice exception remove a risk-based pricing notice duty?",
+          "rule": "A person need not give an account-review risk-based pricing notice if it gives the consumer an FCRA section 615(a) adverse-action notice.",
+          "source_ids": [
+            "A20"
+          ],
+          "fact_ids": [
+            "F6"
+          ],
+          "assessment": "No section 615(a) notice has yet been given, so this exception has not yet been completed. The pricing rule is still inapplicable because there was no APR increase. Once the required section 615(a) notice is given, this exception also supports no risk-based pricing notice.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May the Regulation B and FCRA notices be combined?",
+      "branches": [
+        {
+          "test": "Can one document contain both sets of disclosures?",
+          "rule": "The Regulation B interpretation identifies combined ECOA-FCRA disclosures and states that sample forms provide for both. Each law's distinct disclosures must still be included.",
+          "source_ids": [
+            "RB4"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The sources support one combined notice. Combining does not reduce either law's content requirements.",
+          "missing_information": []
+        },
+        {
+          "test": "What form should a combined notice use?",
+          "rule": "Regulation B requires a written notice. FCRA permits the adverse-action notice orally, in writing, or electronically, but its credit-score disclosure must be written or electronic.",
+          "source_ids": [
+            "RB3",
+            "A3",
+            "A4"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "A written combined notice can satisfy the stated form rules for both laws. The supplied sources do not establish that an electronic notice alone counts as Regulation B's required writing.",
+          "missing_information": [
+            "The intended delivery form if the issuer plans to use electronic delivery only."
+          ]
+        },
+        {
+          "test": "Can FCRA score factors replace Regulation B reasons?",
+          "rule": "FCRA score key factors do not satisfy Regulation B's requirement for specific principal reasons. A statement that a credit report was used also does not satisfy that requirement.",
+          "source_ids": [
+            "RB4"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The combined notice must keep the Regulation B reasons and the FCRA score factors separate and accurate. The product team must not copy score key factors into the Regulation B reason section unless those factors were actually considered in the credit decision.",
+          "missing_information": [
+            "The actual Regulation B decision reasons and the separate score key factors."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What should the product team do next under the supplied authorities?",
+      "branches": [
+        {
+          "test": "What notice action is required now?",
+          "rule": "A Regulation B notice is due within 30 days after the existing-account adverse action, and section 615(a) requires an adverse-action notice and its applicable disclosures.",
+          "source_ids": [
+            "RB3",
+            "A3",
+            "A4",
+            "A5",
+            "A6"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "Prepare and send one complete written combined notice. Do this within the Regulation B 30-day period. The supplied FCRA sources do not state a separate section 615(a) deadline.",
+          "missing_information": [
+            "Any FCRA timing rule beyond the supplied sources."
+          ]
+        },
+        {
+          "test": "What information must be validated before sending?",
+          "rule": "Regulation B reasons must match factors actually considered. FCRA score and reporting-agency disclosures must contain the specified score, factor, provider, date, range, agency, and rights information.",
+          "source_ids": [
+            "RB4",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A9",
+            "A10"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The team should retrieve the decision record, confirm the Regulation B reason text, verify that the numerical value meets the statutory score definition, and obtain all required score and reporting-agency fields before sending the notice.",
+          "missing_information": [
+            "The decision record and final Regulation B reason text.",
+            "All score fields required by A4 and A7.",
+            "Whether enquiries require an additional key factor.",
+            "All reporting-agency contact fields."
+          ]
+        },
+        {
+          "test": "Should the team send a Regulation V account-review risk-based pricing notice?",
+          "rule": "The account-review rule requires a report-based APR increase, and an FCRA adverse-action notice also provides an exception from that notice duty.",
+          "source_ids": [
+            "A22",
+            "A20"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "Do not treat the credit-line decrease as an APR increase. On these facts, the supplied Regulation V rule does not require a risk-based pricing notice. The team should send the required section 615(a) adverse-action notice instead.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The same credit-line decrease is a non-class-wide unfavorable account-term change under Regulation B and an account-review action adverse to the consumer under FCRA.",
+      "source_ids": [
+        "RB1",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "description": "The consumer report and score connect the action to section 615(a), but an APR increase is separately required for the Regulation V account-review pricing rule.",
+      "source_ids": [
+        "A3",
+        "A22"
+      ]
+    },
+    {
+      "description": "Giving the required section 615(a) adverse-action notice also activates the Regulation V exception, although the no-APR-increase fact already prevents the pricing rule from applying.",
+      "source_ids": [
+        "A20",
+        "A22"
+      ]
+    },
+    {
+      "description": "A combined document is supported, but Regulation B principal reasons and FCRA score key factors perform different functions and cannot replace each other.",
+      "source_ids": [
+        "RB4"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a separate deadline for giving the FCRA section 615(a) notice.",
+      "source_ids": [
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "description": "The fixed facts do not supply the creditor, federal agency, reporting-agency, score-model, score-factor, score-date, score-provider, or final Regulation B reason data needed to complete the notice.",
+      "source_ids": [
+        "RB3",
+        "RB4",
+        "A4",
+        "A5",
+        "A7",
+        "A9",
+        "A10"
+      ]
+    },
+    {
+      "description": "The model details needed to confirm that the numerical value meets the statutory credit-score definition are not supplied.",
+      "source_ids": [
+        "A8"
+      ]
+    },
+    {
+      "description": "The supplied sources do not establish whether electronic delivery alone satisfies Regulation B's requirement that the notice be in writing.",
+      "source_ids": [
+        "RB3",
+        "A4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the credit-line decrease is Regulation B adverse action even though the APR did not change and the account remained open.",
+    "State that the inactivity, default, and delinquency exclusions do not apply.",
+    "Do not state that the Regulation B 30-day period has expired; the action occurred yesterday.",
+    "Do not state an FCRA notice deadline that is absent from the supplied sources.",
+    "State that section 615(a) applies because consumer-report information caused the adverse action.",
+    "Condition the detailed score disclosure on verification that the numerical value meets the supplied statutory credit-score definition.",
+    "Do not use FCRA score key factors as substitutes for Regulation B principal reasons.",
+    "State that the Regulation V account-review pricing rule does not apply because the APR did not increase.",
+    "State that the section 615(a) notice exception is additional support after that notice is given, not the primary reason the pricing rule is inapplicable now.",
+    "State that one combined written notice is supported only if it contains every required Regulation B and FCRA disclosure.",
+    "Do not invent final reason language, score factors, agency information, or notice timing rules."
+  ]
+}

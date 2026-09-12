@@ -1,0 +1,21 @@
+Product decision: Proceed with consummation without an FCRA section 615(a) notice or a Regulation V risk-based-pricing notice, assuming the fixed facts and assumptions are complete. Send written confirmation of the accepted $10,000 loan at 28.99% APR and complete all other applicable disclosures and controls.
+
+Under Regulation B, the requested $15,000 at 14.99% APR was not approved, but the creditor made a counteroffer that the consumer expressly accepted. Under 12 C.F.R. § 1002.2(c)(1)(i), an expressly accepted counteroffer is not adverse action. The completed application still requires notification of action taken within 30 days under § 1002.9(a)(1)(i). The creditor should document and communicate the accepted terms. The adverse-action notice contents in § 1002.9(a)(2)—action, creditor information, ECOA notice, and specific reasons or the right to request reasons—are not triggered by the accepted counteroffer. If the creditor later denies, withdraws, or materially changes the accepted terms, reassess that result immediately.
+
+FCRA section 615(a), implemented through 15 U.S.C. § 1681m(a), requires notice when adverse action is based in whole or in part on consumer-report information. FCRA's adverse-action definition is broader than Regulation B's definition. 15 U.S.C. § 1681a(k)(1)(B). Nevertheless, the required report-based causation is absent: income alone set the amount and APR, and the report and score affected no other adverse determination. Therefore, no § 1681m(a) notice or related agency, report, score, and dispute disclosures are required. Obtaining the report was permissible for a consumer credit transaction under § 1681b(a)(3)(A), but that fact does not create a notice duty.
+
+Regulation V does not apply on these facts. Consumer-purpose credit is covered only when the creditor both uses a consumer report and, based in whole or in part on that report, provides materially less favorable terms. 12 C.F.R. §§ 1022.70(a), 1022.72(a). The APR is the applicable material term for this closed-end loan, and the less-favorable comparison is satisfied, but report causation is not. The creditor has not established that it uses direct comparison, a credit-score proxy, or tiered pricing; none can create causation absent report-based term setting. The specific-terms exception in § 1022.74(a) is not satisfied because the consumer received neither requested term. The nonmortgage credit-score alternative in § 1022.74(e) was not provided and is not currently satisfied; it is unnecessary because coverage is independently absent. If used, that written, keepable, segregated notice must include § 1022.74(e)(1)(ii)(A)–(L), including the score, range, distribution, date, provider, dispute rights, annual-report information, centralized-source contact information, and Bureau website.
+
+Consummation may proceed tomorrow without either FCRA notice on the stated facts. If Regulation V were triggered, its notice would be required before consummation and not before approval was communicated under § 1022.73(c)(1)(i). That timing rule is not independently applicable here.
+
+Preserve an immutable decision file. Under 12 C.F.R. § 1002.12(b)(1), retain records for 25 months after action-taken notification, including:
+- the completed application and requested and offered terms;
+- income information, verification, source, and timestamps;
+- report and score requests, received data, access logs, and permissible-purpose records;
+- underwriting, pricing, eligibility, fraud, model, rule, override, and configuration records showing income was the sole decision factor;
+- the offer, counteroffer, acceptance, delivery evidence, and timestamps;
+- action-taken confirmation, notice-generation and delivery logs, and proof that neither FCRA notice was generated or sent;
+- records showing the report and score were not considered in any adverse determination; and
+- policies, approvals, exceptions, and any changes before consummation.
+
+If any external aggregate output exists, preserve it, its source, calculation, transmission, and mapping separately. Validate the record against factors the creditor actually considered; do not automatically copy the external generator's component inputs into the decision record.

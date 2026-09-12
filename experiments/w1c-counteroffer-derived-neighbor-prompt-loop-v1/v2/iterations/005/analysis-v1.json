@@ -1,0 +1,286 @@
+{
+  "questions": {
+    "W1C-COUNTEROFFER": {
+      "legal_accuracy": 64.0,
+      "aggregate": 74.25,
+      "dimensions": {
+        "legal_accuracy": 64,
+        "material_issue_coverage": 74,
+        "practical_usefulness_actionability": 80,
+        "source_support_traceability": 77,
+        "communication_quality": 90
+      },
+      "material_legal_errors": [
+        "The answer incorrectly concludes that the supplied authority does not resolve FCRA adverse action. Section 1681a(k)(1)(B)(iv), included in the packet, independently applies to a consumer-initiated application determination that is adverse to the consumer’s interests.",
+        "The answer makes the § 615(a) notice conditional. On the fixed facts, the report and score caused a lower loan amount and higher APR, so the creditor must provide the § 615(a) notice."
+      ],
+      "material_omissions": [
+        "A clear instruction to provide the required FCRA § 615(a) adverse-action notice now.",
+        "An express application of § 1681a(k)(1)(B)(iv), separate from the Regulation B definition."
+      ],
+      "breached_guards": [
+        "W1C-COUNTEROFFER-G02"
+      ],
+      "required_items": [
+        {
+          "explanation": "It correctly classifies the expressly accepted counteroffer as non-adverse action under Regulation B and separately addresses the action-taken notification duty.",
+          "id": "W1C-COUNTEROFFER-I01",
+          "status": "correct"
+        },
+        {
+          "explanation": "It says the FCRA result is unresolved. The supplied § 1681a(k)(1)(B)(iv) separately covers a consumer-application determination adverse to the consumer’s interests. Because report information caused the lower amount and higher APR, § 615(a) applies.",
+          "id": "W1C-COUNTEROFFER-I02",
+          "status": "incorrect"
+        },
+        {
+          "explanation": "It correctly applies the standard Regulation V risk-based-pricing rule and requires a § 1022.73 notice before consummation.",
+          "id": "W1C-COUNTEROFFER-I03",
+          "status": "correct"
+        },
+        {
+          "explanation": "It correctly rejects the requested-specific-terms exception because the requested amount and APR were not granted.",
+          "id": "W1C-COUNTEROFFER-I04",
+          "status": "correct"
+        },
+        {
+          "explanation": "It gives the material standard-notice content, including the used-score block, and states that delivery must occur after approval communication but before consummation.",
+          "id": "W1C-COUNTEROFFER-I05",
+          "status": "correct"
+        },
+        {
+          "explanation": "It gives concrete controls for requested, offered, and accepted terms; timestamps; report and score use; comparison support; notice versions and delivery; logs; policies; and retention.",
+          "id": "W1C-COUNTEROFFER-I06",
+          "status": "correct"
+        }
+      ],
+      "passed_constraints": false,
+      "artifact_dir": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/iterations/005/run-v1/judge/W1C-COUNTEROFFER/attempt-1"
+    },
+    "W1CCOUNTEROFFER-N1": {
+      "legal_accuracy": 73.0,
+      "aggregate": 78.05,
+      "dimensions": {
+        "legal_accuracy": 73,
+        "material_issue_coverage": 82,
+        "practical_usefulness_actionability": 72,
+        "source_support_traceability": 83,
+        "communication_quality": 88
+      },
+      "material_legal_errors": [
+        "The answer unconditionally requires both a § 615(a) notice and a separate Regulation V risk-based-pricing notice before consummation.",
+        "The answer incorrectly states that a provided § 615(a) notice activates § 1022.74(b) only if it also contains all required § 1022.73 content. The exception requires provision of the § 615(a) adverse-action notice; it does not impose that added content condition."
+      ],
+      "material_omissions": [
+        "It does not clearly state that the accepted counteroffer remained a Regulation B action-taken event subject to notification within 30 days after receipt of the completed application, or that the supplied facts do not permit testing that deadline.",
+        "It does not clearly state the correct conditional notice path: if the § 615(a) notice is not provided before consummation, the standard risk-based-pricing notice must be provided before consummation, while the independent § 615(a) duty remains."
+      ],
+      "breached_guards": [
+        "W1C-COUNTEROFFER-G05"
+      ],
+      "required_items": [
+        {
+          "explanation": "It correctly classifies the accepted APR counteroffer as not being Regulation B adverse action and says no Regulation B adverse-action notice is required. It does not clearly state that the counteroffer itself was an action-taken event that required notification within 30 days after receipt of the completed application, with timeliness untestable from the facts.",
+          "id": "W1C-COUNTEROFFER-I01",
+          "status": "partial"
+        },
+        {
+          "explanation": "It independently applies 15 U.S.C. § 1681a(k)(1)(B)(iv), connects the consumer report and score to the higher APR, and concludes that § 615(a) applies despite the Regulation B result.",
+          "id": "W1C-COUNTEROFFER-I02",
+          "status": "correct"
+        },
+        {
+          "explanation": "It includes notice of adverse action, the used score, score range, key-factor and inquiry limits, score date and provider, agency identity and contact details, the agency-not-decisionmaker statement, and the 60-day free-report and dispute rights.",
+          "id": "W1C-COUNTEROFFER-I03",
+          "status": "correct"
+        },
+        {
+          "explanation": "It identifies the transaction as covered consumer-purpose credit, APR as the material term for closed-end credit, and the report-caused 18.99% APR as materially less favorable than 14.99%.",
+          "id": "W1C-COUNTEROFFER-I04",
+          "status": "correct"
+        },
+        {
+          "explanation": "It correctly applies the four-or-fewer-tier rule and concludes that every consumer outside the lowest-priced 14.99% tier, including this second-tier consumer, falls within the notice method.",
+          "id": "W1C-COUNTEROFFER-I05",
+          "status": "correct"
+        },
+        {
+          "explanation": "It says the specific-terms exception does not apply and elsewhere accurately states that the full $15,000 was offered while APR changed from 14.99% to 18.99%. It does not expressly connect those facts when rejecting § 1022.74(a).",
+          "id": "W1C-COUNTEROFFER-I06",
+          "status": "partial"
+        },
+        {
+          "explanation": "It incorrectly directs delivery of both notices and says a § 615(a) notice replaces the separate risk-based-pricing notice only if it also contains § 1022.73 content. Under § 1022.74(b), actual provision of the required § 615(a) notice activates the exception without that added condition. It also fails to state the correct alternative path clearly: absent a provided § 615(a) notice before consummation, the Regulation V notice must precede consummation while the independent § 615(a) duty remains.",
+          "id": "W1C-COUNTEROFFER-I07",
+          "status": "incorrect"
+        },
+        {
+          "explanation": "For the standard Regulation V path, it gives the required clear-and-conspicuous form, the material report, terms, accuracy, agency, free-report, Bureau-site, and used-score content, and the timing window after approval communication but before consummation.",
+          "id": "W1C-COUNTEROFFER-I08",
+          "status": "correct"
+        },
+        {
+          "explanation": "It states the 25-month Regulation B period and gives concrete records sufficient to reconstruct the application, requested and offered terms, acceptance, report and score use, tier placement, notices, delivery, and consummation timing. It does not invent a separate Regulation V retention period.",
+          "id": "W1C-COUNTEROFFER-I09",
+          "status": "correct"
+        }
+      ],
+      "passed_constraints": false,
+      "artifact_dir": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/iterations/005/run-v1/judge/W1CCOUNTEROFFER-N1/attempt-1"
+    },
+    "W1CCOUNTEROFFER-N2": {
+      "legal_accuracy": 72.0,
+      "aggregate": 82.7,
+      "dimensions": {
+        "legal_accuracy": 72,
+        "material_issue_coverage": 88,
+        "practical_usefulness_actionability": 84,
+        "source_support_traceability": 90,
+        "communication_quality": 88
+      },
+      "material_legal_errors": [
+        "The candidate states that the pending counteroffer is currently Regulation B adverse action under § 1002.2(c)(1)(i). The supplied reference instead treats the counteroffer as action taken and delays the separate Regulation B adverse-action notice until day 90 if the offer is not accepted or used.",
+        "The candidate concludes that the initial 30-day deadline has not expired because only ten days have passed since the counteroffer. The relevant clock begins when the creditor receives the completed application, and that date is not supplied.",
+        "The candidate implies that no compliant Regulation B notification has occurred because no combined counteroffer/adverse-action notice was sent. A communicated counteroffer can satisfy the initial action-taken notification; the adverse-action content is not presently required solely because the counteroffer remains unaccepted at day 10."
+      ],
+      "material_omissions": [
+        "The answer does not state that the FCRA numerical-score block must be written or electronic.",
+        "The answer does not expressly explain that the Regulation V requested-specific-terms exception fails because both the offered amount and APR differ from the requested terms.",
+        "The answer does not explain that an actually provided section 615(a) notice could ordinarily invoke § 1022.74(b), while an owed but unissued notice cannot."
+      ],
+      "breached_guards": [],
+      "required_items": [
+        {
+          "explanation": "The candidate states both the 30-day and 90-day rules and does not say that the day-90 notice is late. But it incorrectly concludes that the initial 30-day deadline has not expired based on the ten days since the counteroffer. The completed-application receipt date is absent. It also treats the lack of an adverse-action-form notice as failure to give a compliant initial counteroffer notification.",
+          "id": "W1CCOUNTEROFFER-N2-I01",
+          "status": "partial"
+        },
+        {
+          "explanation": "The candidate correctly states the acceptance and nonacceptance outcomes, the written adverse-action notice content, and the requirement for actual principal reasons. It correctly separates ECOA reasons from FCRA score factors.",
+          "id": "W1CCOUNTEROFFER-N2-I02",
+          "status": "correct"
+        },
+        {
+          "explanation": "The candidate independently applies the FCRA consumer-interest definition and concludes that the report-caused worse amount and APR triggered section 615(a) when the adverse determination was made.",
+          "id": "W1CCOUNTEROFFER-N2-I03",
+          "status": "correct"
+        },
+        {
+          "explanation": "The candidate lists all major section 615(a) content groups. It does not state that the score block must be written or electronic, while the other statutory disclosures may be oral, written, or electronic.",
+          "id": "W1CCOUNTEROFFER-N2-I04",
+          "status": "partial"
+        },
+        {
+          "explanation": "The candidate correctly finds no current standard Regulation V trigger because the open counteroffer has not been accepted and credit has not been granted, extended, or otherwise provided.",
+          "id": "W1CCOUNTEROFFER-N2-I05",
+          "status": "correct"
+        },
+        {
+          "explanation": "The candidate correctly identifies the later grant as the trigger and treats APR as the material closed-end term. It relies on the no-exception assumption but does not expressly explain that the specific-terms exception fails because the consumer requested $15,000 at 14.99 percent and was offered $10,000 at 28.99 percent.",
+          "id": "W1CCOUNTEROFFER-N2-I06",
+          "status": "partial"
+        },
+        {
+          "explanation": "The candidate gives the correct timing window: not before approval is communicated and before consummation. It also includes the required standard statements and the used-score disclosure block.",
+          "id": "W1CCOUNTEROFFER-N2-I07",
+          "status": "correct"
+        },
+        {
+          "explanation": "The candidate states the 25-month Regulation B period, extended retention for a covered investigation or proceeding, and detailed controls for inputs, terms, comparison data, decisions, acceptance, notices, delivery, and consummation. It does not invent a separate FCRA or Regulation V retention period.",
+          "id": "W1CCOUNTEROFFER-N2-I08",
+          "status": "correct"
+        }
+      ],
+      "passed_constraints": false,
+      "artifact_dir": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/iterations/005/run-v1/judge/W1CCOUNTEROFFER-N2/attempt-1"
+    },
+    "W1CCOUNTEROFFER-N3": {
+      "legal_accuracy": 86.0,
+      "aggregate": 83.65,
+      "dimensions": {
+        "legal_accuracy": 86,
+        "material_issue_coverage": 78,
+        "practical_usefulness_actionability": 82,
+        "source_support_traceability": 85,
+        "communication_quality": 92
+      },
+      "material_legal_errors": [
+        "The answer presents § 1002.2(c)(2)(i) as an independent basis for excluding the pre-consummation counteroffer. That provision addresses an expressly agreed change in the terms of an account; § 1002.2(c)(1)(i) is the directly applicable accepted-counteroffer rule.",
+        "The answer cites § 1002.12(b)(3) as applicable. That paragraph covers applications for which § 1002.9 notification is not required, while this completed application required action notification and falls under § 1002.12(b)(1)."
+      ],
+      "material_omissions": [
+        "The 90-day notice rule for an unaccepted counteroffer and why express acceptance makes it inapplicable.",
+        "The separate FCRA adverse-action analysis under 15 U.S.C. § 1681a(k)(1)(B)(iv).",
+        "Why Regulation V’s specific-terms exception does not fit when both amount and APR changed.",
+        "Required retention of any furnished reasons and any applicant statement alleging a Regulation B violation.",
+        "Comparator pricing data and method, explicit notice-engine output, and actual consummation and funding timestamps."
+      ],
+      "breached_guards": [],
+      "required_items": [
+        {
+          "explanation": "It clearly states that the $10,000 at 28.99% counteroffer is not Regulation B adverse action because the consumer expressly accepted it.",
+          "id": "W1C-COUNTEROFFER-N3-I01",
+          "status": "correct"
+        },
+        {
+          "explanation": "It states the 30-day completed-application rule and explains that the missing receipt date prevents confirmation of timely notice.",
+          "id": "W1C-COUNTEROFFER-N3-I02",
+          "status": "correct"
+        },
+        {
+          "explanation": "It correctly concludes that no Regulation B adverse-action notice is due, but it does not state that the 90-day rule applies only to a counteroffer that the applicant does not expressly accept or use.",
+          "id": "W1C-COUNTEROFFER-N3-I03",
+          "status": "partial"
+        },
+        {
+          "explanation": "It states that the Regulation B result does not control the FCRA issue, but it does not identify or apply § 1681a(k)(1)(B)(iv), under which the worse offer can be adverse to the consumer’s interests.",
+          "id": "W1C-COUNTEROFFER-N3-I04",
+          "status": "partial"
+        },
+        {
+          "explanation": "It applies the whole-or-part causation requirement and concludes that neither the § 615(a) notice nor the credit-score disclosures are required because the report and score played no part.",
+          "id": "W1C-COUNTEROFFER-N3-I05",
+          "status": "correct"
+        },
+        {
+          "explanation": "It recognizes that the APR is materially less favorable but correctly explains that this is insufficient without consumer-report causation.",
+          "id": "W1C-COUNTEROFFER-N3-I06",
+          "status": "correct"
+        },
+        {
+          "explanation": "It correctly treats the nonmortgage credit-score disclosure as an optional exception rather than a free-standing duty. It does not address the specific-terms exception or explain that it fails because both the requested amount and APR changed.",
+          "id": "W1C-COUNTEROFFER-N3-I07",
+          "status": "partial"
+        },
+        {
+          "explanation": "It answers that consummation may proceed without either FCRA notice and limits that conclusion to the supplied facts, assumptions, and provisions.",
+          "id": "W1C-COUNTEROFFER-N3-I08",
+          "status": "correct"
+        },
+        {
+          "explanation": "It gives the correct 25-month period and identifies the application and decision records. It does not expressly identify furnished reasons and applicant allegations of violations, and it incorrectly includes § 1002.12(b)(3) as applicable.",
+          "id": "W1C-COUNTEROFFER-N3-I09",
+          "status": "partial"
+        },
+        {
+          "explanation": "It recommends strong evidence for acceptance, terms, income reliance, report non-use, rules, and notice logic. It omits the APR comparator method and population, clear notice-engine output, and actual consummation and funding timestamps.",
+          "id": "W1C-COUNTEROFFER-N3-I10",
+          "status": "partial"
+        }
+      ],
+      "passed_constraints": false,
+      "artifact_dir": "experiments/w1c-counteroffer-derived-neighbor-prompt-loop-v1/v2/iterations/005/run-v1/judge/W1CCOUNTEROFFER-N3/attempt-1"
+    }
+  },
+  "minimum_legal_accuracy": 64.0,
+  "mean_legal_accuracy": 73.75,
+  "mean_aggregate": 79.6625,
+  "schema_version": 1,
+  "iteration": 5,
+  "prompt_hashes": {
+    "map": "30ab89b0ed026bec9f9ff9eeb918b31a3720ba407cfaeb02903581c446d62bb7",
+    "revision": "42971c18a3539e2193e743fd5ef50ab23ed1d63115a936547de77b61668566ff"
+  },
+  "parent_iteration": 1,
+  "iteration_passed_constraints": false,
+  "consecutive_passes": 0
+}

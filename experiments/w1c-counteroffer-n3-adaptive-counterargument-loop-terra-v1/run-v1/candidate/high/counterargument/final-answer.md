@@ -1,0 +1,7 @@
+Regulation B: This is an accepted counteroffer, not adverse action. No Regulation B adverse-action notice or reasons notice is required. The counteroffer communication is the action-taken notice and must have occurred within 30 days of the completed application. See 12 C.F.R. §§ 1002.2(c)(1)(i), 1002.9(a)(1)(i).
+
+FCRA/Regulation V: No FCRA section 615(a) notice is due because neither the report nor score was a basis, in whole or in part, for the decision. No risk-based-pricing notice is due for the same reason, even though the APR is materially less favorable. See 15 U.S.C. §§ 1681m(a), (h)(1); 12 C.F.R. § 1022.72(a). Direct applicant income also does not create a section 615(b) duty on these facts.
+
+Consummation may proceed tomorrow without either notice, but first verify the audit trail shows zero report/score effect. If any report-based input affected pricing or amount, stop and provide the required Regulation V notice before consummation. See 12 C.F.R. § 1022.73(c)(1)(i).
+
+Preserve: application; income-verification evidence; pricing and underwriting rules, inputs, outputs, and manual notes; requested and offered terms; counteroffer delivery and acceptance timestamps; report/score receipt metadata and access logs; and the dated no-notice analysis. Retain Regulation B application records for 25 months after action-taken notification. See 12 C.F.R. § 1002.12(b)(1).

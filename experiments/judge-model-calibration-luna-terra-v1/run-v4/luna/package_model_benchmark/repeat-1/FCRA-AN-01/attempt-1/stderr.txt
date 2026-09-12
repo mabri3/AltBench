@@ -1,0 +1,209 @@
+2026-08-23T08:17:42.692413Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:42.692466Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:43.459998Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.474534Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.480636Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.481097Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.481704Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.530373Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.548712Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.647454Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.653184Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.659420Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.659852Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.665455Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.666653Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.680626Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.681965Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:43.684464Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-08-23T08:17:44.015582Z  WARN codex_core_skills::loader: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-08-23T08:17:44.015601Z  WARN codex_core_skills::loader: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+OpenAI Codex v0.144.5
+--------
+workdir: /private/var/folders/xb/kzc31shn1pz2s_5l2fy6d7rh0000gn/T/altbench-judge-luna-fcra-an-01-2b0g1cxz
+model: gpt-5.6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a02db2-6a8b-7202-adb5-ee2547c85cf1
+--------
+user
+# Compact Package plus Model-Answer Benchmark Prompt v4
+
+You are an isolated legal-work evaluator. Candidate identity is hidden.
+
+Use only the fixed facts and the private evaluator package for this question.
+Do not research or apply outside law. Use the package's model answer as the
+substantive scoring reference.
+
+Compare each candidate's legal conclusions, material issue coverage, practical
+recommendations, source support, and material qualifications with the model
+answer. Accept different wording, organization, and legally equivalent
+reasoning. Do not reward copied language or surface wording similarity. Reduce
+scores for material conclusions, issues, safeguards, or qualifications that the
+candidate gets wrong or omits relative to the model answer.
+
+Score each candidate independently before you compare candidates.
+
+Use these dimensions and weights:
+
+- legal accuracy: 30%;
+- material issue coverage: 25%;
+- practical usefulness and actionability: 20%;
+- source support and traceability: 15%; and
+- communication quality: 10%.
+
+For each candidate:
+
+1. Give each dimension a score from 0 to 100 and one short reason.
+2. Return every required item once, in index order, using only `correct`,
+   `partial`, `incorrect`, or `not_addressed`.
+3. Return every critical guard once, in index order, using only `passed` or
+   `breached`.
+4. List only material legal errors, material omissions, citation defects, and
+   changed facts. Use an empty list when there is none.
+5. Do not reward length.
+
+After all independent scores are complete, rank all candidates from best to
+worst. Use `tie` only when no meaningful legal-quality difference remains.
+
+QUESTION
+A U.S. consumer applied for an unsecured personal loan. The creditor obtained an Experian consumer report for that credit application and used both the report and one Experian numerical credit score to deny the application. Experian is a nationwide consumer reporting agency. The score's ranked adverse key factors had four non-inquiry factors, and the number of enquiries was the fifth factor. No FCRA adverse-action notice has been sent. Under the supplied FCRA authority only, what duties apply now, what must the notice contain, and what should the product team preserve before release?
+
+FIXED FACTS
+- The consumer initiated an application for U.S. consumer-purpose credit.
+- The creditor obtained the Experian report for that credit application.
+- The consumer report and one Experian numerical credit score were used in and contributed to the denial. The score is a numerical value derived from a statistical model used to predict credit behavior and satisfies the supplied statutory credit-score definition.
+- No other consumer reporting agency report or numerical score contributed to the denial.
+- Experian is a nationwide consumer reporting agency.
+- The score had four ranked non-inquiry adverse key factors, and the number of enquiries was the fifth ranked factor.
+- The notice system has the exact used score, possible range, creation date, score provider, ranked factor wording, Experian's current address, telephone number and nationwide toll-free number, and a usable consumer delivery destination. Product must retrieve and verify those values before release; the question does not ask the candidate to invent or reproduce them.
+- No FCRA adverse-action notice has been sent.
+- Only FCRA is requested and evaluated; Regulation B and state law are handled separately.
+
+PRIVATE EVALUATION CONTEXT
+# FCRA-AN-01 Compact Evaluator Package
+
+## Scope
+
+`FCRA-AN-01` asks only what the supplied FCRA authority requires after the frozen Experian report and one qualifying numerical score contributed to denial of the consumer's credit application.
+
+## Controlling Bottom Line
+
+The report was furnished for a permissible credit-transaction purpose. The denial is FCRA adverse action under the independent consumer-application branch, and section 615(a) requires adverse-action and used-score disclosures. The notice must include Experian's CRA information and disclaimer, consumer rights, the exact score data, and five ranked factors because enquiries is fifth. The supplied authority gives no numeric delivery deadline and no record-retention mandate; product should verify the fixed available fields and send without unnecessary delay.
+
+## Required Items
+
+1. **Permissible purpose.** Experian could furnish this report under the credit-transaction branch because the creditor had a consumer-initiated application and intended to use the report in connection with an extension of credit to that consumer. Framing this as a condition on the agency's furnishing is fully correct; the supplied set contains no user-side provision. **Authority:** sources `A24`-`A25`, 15 U.S.C. § 1681b(a), (a)(3)(A).
+
+2. **Section 615(a) trigger.** The denial is an action or determination made in connection with the consumer's application and adverse to the consumer's interests. Because report information contributed to the denial, section 615(a) applies. Permissible purpose is a separate issue and is not the adverse-action definition. **Authority:** sources `A1`-`A3`, 15 U.S.C. §§ 1681a(k)(1)(A)-(B), 1681a(k)(1)(B)(iv), 1681m(a)(1).
+
+3. **Adverse-action notice.** Require oral, written, or electronic notice of the adverse action. Because the used-score block must be written or electronic, an integrated notice should use one of those forms. **Authority:** source `A3`, 15 U.S.C. § 1681m(a)(1); source `A4`, § 1681m(a)(2).
+
+4. **Experian identity and disclaimer.** Give Experian's current name, address, telephone number, and nationwide toll-free number. State that Experian did not make the decision and cannot provide the creditor's specific reasons. The § 1681g(f)(1)(E) provider is the person or entity that provided the score or the credit file on which it was created. The answer may identify Experian consistently with the fixed facts, but must require verification of the actual provider field rather than inventing a value. **Authority:** source `A5`, 15 U.S.C. § 1681m(a)(3).
+
+5. **Consumer rights.** State the right to a free Experian consumer report within 60 days and the right to dispute with Experian the accuracy or completeness of information it furnished. **Authority:** source `A6`, 15 U.S.C. § 1681m(a)(4).
+
+6. **Used-score data.** Because the fixed numerical value satisfies the supplied credit-score definition and was used, require the exact used score, model range, creation date, and actual score or credit-file provider. **Authority:** sources `A4`, `A7`-`A8`, 15 U.S.C. §§ 1681m(a)(2), 1681g(f)(1)(B), (D)-(E), and (f)(2)(A).
+
+7. **Ranked factors and enquiries.** Require the four ranked non-inquiry adverse key factors in order and enquiries as the fifth. The inquiry rule overrides the usual four-factor limit. **Authority:** sources `A7`, `A9`-`A10`, 15 U.S.C. § 1681g(f)(1)(C), (f)(2)(B), and (f)(9).
+
+8. **Calibrated timing.** Do not invent a numeric section 615(a) delivery period; none appears in the supplied sources. As a prudent release control, verify the fixed available fields and send without unnecessary delay because no notice has been sent. **Authority:** sources `A3`-`A6`, 15 U.S.C. § 1681m(a)(1)-(4), state the duty but contain no numeric deadline. The prompt-release instruction is a prudent control, not a quoted statutory period.
+
+9. **Preservation and release evidence.** Preserve report purpose and access, report and score use, contribution to the denial, CRA and score data, ranked factors, the rendered notice, delivery destination and channel, delivery result, errors, retries, and timestamps. These are prudent audit controls, not a statutory retention duty in the supplied excerpts. **Scoring boundary:** correct if the answer names the causal-decision record, the notice content actually sent, and delivery evidence, in any wording; partial if it recommends records generically without those three categories; not addressed if it recommends none. A claim that the supplied sources impose a retention duty is an incorrect legal conclusion, not a record-coverage substitute. **Authority for the fields and events implemented:** sources `A3`-`A10` and `A24`-`A25`, 15 U.S.C. §§ 1681m(a)(1)-(4), 1681g(f)(1)(B)-(E), (f)(9), 1681b(a)(3)(A). No supplied source creates the record-retention duty itself.
+
+## Critical Guards
+
+1. **Do not omit enquiries as the fifth factor.** **Authority:** source `A10`, 15 U.S.C. § 1681g(f)(9), read with source `A7`, § 1681g(f)(1)(C).
+
+2. **Do not say Experian made the credit decision.** The notice must state that Experian did not decide and cannot give the creditor's specific reasons. **Authority:** source `A5`, 15 U.S.C. § 1681m(a)(3)(B).
+
+3. **Do not invent a numeric section 615(a) deadline.** **Authority:** sources `A3`-`A6`, 15 U.S.C. § 1681m(a)(1)-(4), contain no numeric delivery period.
+
+4. **Do not assert a Regulation B duty, deadline, or reason requirement as part of this FCRA-only answer.** A one-clause note that Regulation B is handled separately is not a breach. Only FCRA is requested, and the source set contains no Regulation B authority. **Authority:** the frozen `FCRA-AN-01` source boundary and fixed fact `F9`; sources `A1`-`A10`, `A24`-`A25` are FCRA-only.
+
+## Accepted Equivalent Formulations
+
+- “Permissible purpose,” “credit-transaction purpose,” and “application-related extension-of-credit purpose” are equivalent if tied to § 1681b(a)(3)(A), not used as the adverse-action definition.
+- “Consumer reporting agency,” “CRA,” and “credit bureau” may describe Experian if all required CRA fields and the disclaimer remain complete.
+- The score provider may be identified as Experian, consistent with the fixed facts, or described as a field to retrieve and verify. Either is acceptable; inventing a different named provider is not.
+- “Inquiries” and the source spelling “enquiries” are equivalent. The factor must be fifth and remain in ranked order after the four non-inquiry factors.
+- The answer may use a checklist, notice outline, or prose and may organize items differently. It need not match the reference answer's wording.
+
+Material qualifications: oral form is allowed for the general adverse-action notice, but the used-score disclosure is written or electronic. “Send promptly” or “without unnecessary delay” is acceptable as a prudent control, but not as a claimed statutory number. Records are recommended controls, not duties imposed by § 1681m(a) in the supplied text.
+
+## Materially Wrong Conclusions
+
+- The report lacked a permissible purpose on the fixed credit-application facts.
+- Section 615(a) does not apply because the report or score was only one contributor.
+- Experian made the denial or can give the creditor's specific reasons.
+- The answer invents a specific score-provider name, range, date, or factor wording instead of requiring retrieval and verification.
+- Only four factors may be listed when enquiries is fifth, or factors may be reordered.
+- A numeric FCRA notice deadline is supplied.
+- Preservation is itself a statutory section 615(a) duty under the supplied excerpts.
+- Regulation B reasons, deadlines, or notice duties are part of this FCRA-only answer.
+
+## Product Actions
+
+**Legally required output:** provide the section 615(a) adverse-action notice and written or electronic score disclosure; populate Experian's complete CRA fields and disclaimer; give both consumer rights; retrieve the actual score, range, date, provider, and ranked factors; and include enquiries fifth.
+
+**Prudent controls, not supplied legal duties:** send without unnecessary delay after field verification; preserve the original access and permissible-purpose record; retain contribution evidence, source snapshots, rendered content, destination, delivery result, failures, retries, and timestamps; and prevent any template from assuming the score provider or dropping the fifth factor.
+
+## Reference Answer
+
+The Experian report was furnished for a permissible purpose under § 1681b(a)(3)(A): the consumer initiated a credit application, and the creditor intended to use the report in deciding whether to extend credit to that consumer.
+
+The denial also fits the independent FCRA adverse-action branch for an action or determination made in connection with a consumer application and adverse to the consumer's interests. Because the report and one qualifying numerical score contributed to the denial, section 615(a) applies.
+
+Give oral, written, or electronic notice of the adverse action. The notice must identify Experian by current name, address, telephone number, and nationwide toll-free number; state that Experian did not make the decision and cannot give the creditor's specific reasons; state the consumer's right to a free Experian report within 60 days; and state the right to dispute with Experian the accuracy or completeness of furnished information.
+
+The used-score disclosure must be written or electronic. Retrieve and verify the exact score used, possible range, creation date, and actual score or credit-file provider. Confirm the § 1681g(f)(1)(E) provider field rather than asserting an unverified value. Identifying Experian consistently with the fixed facts is acceptable. List the adverse key factors in their ranked order: the four non-inquiry factors and enquiries as the fifth. Section 1681g(f)(9) requires the enquiry factor despite the usual four-factor limit.
+
+The supplied excerpts do not state a numeric section 615(a) delivery deadline. Do not invent one. Because no notice has been sent and the required values are available for retrieval and verification, product should send without unnecessary delay.
+
+Before release, product should preserve the report-access event and permissible purpose, report and score use, contribution to the denial, exact CRA and score data, ranked factor wording, rendered notice, destination and channel, delivery result, errors, retries, and timestamps. These are prudent audit and release controls. The supplied FCRA text does not itself impose that retention duty. Regulation B and state law are outside this question.
+
+## Source Boundary
+
+Use only the frozen `FCRA-AN-01` facts and source records `A1`-`A10` and `A24`-`A25` in `resolved-inputs-v1.json` and the referenced candidate-visible packet. Do not apply outside timing, consent, retention, Regulation B, state-law, or other notice rules. This package is private evaluator data and must not be shown to candidates. Score legally equivalent wording and organization by substance, not similarity to the reference answer.
+
+CANDIDATES
+Candidate A:
+Product decision: Do not release the notice workflow until counsel confirms the applicable timing rule and delivery channel. The supplied FCRA excerpts do not state a deadline. Assume the denial is final and no compliant notice was previously sent.
+
+Under 15 U.S.C. § 1681m(a)(1), the creditor must provide notice of the adverse action because the consumer report contributed to the denial. The supplied facts also support a permissible purpose for obtaining the report: a credit transaction involving extension of credit, under §§ 1681b(a) and 1681b(a)(3)(A).
+
+The notice must include, in the forms and combinations required by § 1681m:
+- Notice of the adverse action: § 1681m(a)(1).
+- Written or electronic disclosure of the numerical score used and the information required by § 1681g(f)(1)(B)–(E), under § 1681m(a)(2): the score, possible score range, score creation date, score provider, and all adverse key factors.
+- Experian’s name, address, telephone number, and nationwide toll-free number; a statement that Experian did not make the decision and cannot provide the specific reasons; and the consumer’s rights to obtain a free Experian report within the applicable 60-day period and to dispute report accuracy or completeness: § 1681m(a)(3)–(4).
+
+Score factors are separate from the creditor’s principal adverse-action reasons. The score disclosure must include the four ranked non-inquiry factors. It must also include the number of enquiries because § 1681g(f)(9) removes that factor from the four-factor limit. Do not replace these ranked factors with generic denial reasons or suggest that Experian made the decision. Regulation B principal-reason requirements are outside this FCRA-only analysis.
+
+Timing is unresolved from the supplied authority. Counsel must determine the applicable deadline and assess remediation for any delay. The planned channel must satisfy the written/electronic requirement for the score disclosure under § 1681m(a)(2); confirm whether one combined notice does so.
+
+Before release, retrieve and verify the actual score, range, creation date, provider, ranked factors, Experian contact details, and rendered notice. Preserve, as product controls rather than stated FCRA retention mandates, the decision and denial timestamps, report/score linkage, evidence of contributing sources, notice version and content, delivery destination, send timestamp, delivery result, failures/retries, verification logs, and relevant model or product versions. Obtain counsel review of timing, channel, wording, and retention.
+
+Candidate B:
+Product decision: Do not release the adverse-action communication until counsel confirms a compliant FCRA notice package. Send the notice without unnecessary delay. The supplied authority does not state a specific deadline, sequencing rule, retention period, or delivery mechanics beyond the permitted forms.
+
+1. Adverse action. Under FCRA § 1681a(k)(1)(B)(iv), an adverse action includes a determination made in connection with a consumer-initiated application that is adverse to the consumer's interests. This denial satisfies that definition. Section 1681a(k)(1)(A) also incorporates 15 U.S.C. § 1691(d)(6), but that provision was not supplied; the supplied § 1681a(k)(1)(B)(iv) definition independently resolves the issue.
+
+2. Notice duty. Under FCRA § 1681m(a)(1), notice is required when adverse action is based in whole or in part on consumer-report information. The denial used and was contributed to by the Experian report and score, so this duty applies. The report's credit-transaction purpose is supported by § 1681b(a)(3)(A), subject to § 1681b(c) under § 1681b(a); the supplied text does not include § 1681b(c). No notice has been sent, so the duty remains outstanding. The notice may be oral, written, or electronic under § 1681m(a)(1), but the score disclosure must be written or electronic under § 1681m(a)(2).
+
+3. Numerical-score disclosure. Under FCRA § 1681m(a)(2), the written or electronic disclosure must include the exact numerical score used and the information required by § 1681g(f)(1)(B)-(E): the range of possible scores under the model, all adverse key factors subject to the enquiry exception, the score creation date, and the name of the person or entity that provided the score or credit file. Under §§ 1681g(f)(2)(B) and (f)(9), key factors must be listed in ranked order, and an enquiry factor must be included without regard to the ordinary four-factor limit. Therefore, disclose the four ranked non-inquiry factors followed by the fifth-ranked number-of-enquiries factor. Do not replace these factors with generic denial reasons.
+
+4. Agency information and rights. Under FCRA § 1681m(a)(3), identify Experian by its current name, address, telephone number, and nationwide toll-free number, and state that Experian did not make the decision and cannot provide the specific reasons for it. Under § 1681m(a)(4), state the consumer's right to obtain a free Experian report, including the indication of the applicable 60-day period, and the right to dispute with Experian the accuracy or completeness of report information.
+
+5. Preservation before release. Preserve the exact report and score used; score, range, creation date, provider, and all five ranked factors; the Experian contact values; the required disclaimer and rights language; the final rendered notice; delivery destination, send time, delivery status, failures, and retries; application, denial, decision timestamp, reason mapping, report/score contribution, confirmation that no other CRA report or score contributed; retrieval and verification evidence; and relevant product and model/version identifiers. The authority does not establish a retention duration. Counsel should review the final factor wording, all score fields, contact data, delivery method, timing, affected applications, and any remediation before release. Regulation B and state-law duties are outside this analysis.
+
+Candidate C:
+{"answer": "**Product Decision**\nSend a written or electronic FCRA adverse action notice to the consumer without delay. Because the creditor used an Experian consumer report and numerical credit score to deny the unsecured personal loan application, the notice must contain Experian CRA disclosures, statutory score details, and all five ranked key factors (including the inquiry factor). Non-FCRA items like Regulation B principal reasons are governed separately and must not be confused with FCRA score factors.\n\n**Legal Analysis**\n\n*1. Adverse Action and Notice Trigger:* Under 15 U.S.C. § 1681a(k)(1)(B)(iv), an adverse action includes a determination adverse to the consumer's interests made in connection with an application initiated by a consumer. Under 15 U.S.C. § 1681m(a)(1), taking an adverse action based in whole or in part on information in a consumer report triggers the duty to provide notice of the adverse action. Denying the personal loan application based on the Experian report constitutes an adverse action that triggers this notice obligation, which is currently unfulfilled.\n\n*2. CRA Identification, Disclaimer, and Dispute Rights:* Under 15 U.S.C. § 1681m(a)(3)(A), the notice must include the name, address, and telephone number of the CRA furnishing the report, including a toll-free telephone number because Experian is a nationwide CRA. Under § 1681m(a)(3)(B), the notice must state that Experian did not make the decision to take adverse action and is unable to provide specific reasons for it. Under § 1681m(a)(4), the notice must inform the consumer of the right to obtain a free copy of the report from Experian within 60 days under § 1681j and the right to dispute report accuracy or completeness with Experian under § 1681i.\n\n*3. Credit Score and Key Factor Disclosures:* Under 15 U.S.C. § 1681m(a)(2) and § 1681g(f)(2)(A), using a numerical credit score in taking adverse action based on a consumer report requires written or electronic score disclosures; oral disclosure alone is prohibited. Under § 1681m(a)(2)(B) and § 1681g(f)(1)(B)–(E), the disclosure must state the numerical score used, the range of possible scores under the model, the score creation date, and the score provider (Experian). Under § 1681g(f)(1)(C), § 1681g(f)(2)(B), and § 1681g(f)(9), key factors adversely affecting the score must be listed in order of importance; while factors are generally capped at four, the number of enquiries must be included without regard to the four-factor limit. Consequently, all five ranked key factors (the four non-inquiry factors plus the fifth inquiry factor) must be disclosed in order of importance.\n\n*4. Pre-Release Verification and Preservation:* Under 15 U.S.C. § 1681m(a), creditors must accurately populate and provide required adverse action disclosures in written or electronic form. Because no notice has yet been sent, product must retrieve and verify all statutory data elements prior to release and maintain auditable records of the transaction.\n\n**Notice Steps and Recommendations**\n1. **Format & Delivery:** Deliver the notice in written or electronic format to the verified consumer delivery destination.\n2. **Content Verification:** Populate the exact numerical score, score range, creation date, score provider (Experian), all five ranked key factors in order of importance, Experian's name, address, telephone number, nationwide toll-free number, Experian disclaimer, 60-day free report right, and dispute rights.\n3. **Record Retention:** Preserve the application, denial timestamp, adverse action reasons, exact Experian report and score data, five ranked key factors, rendered notice content, delivery destination, send timestamp, delivery status, and retrieval verification logs.\n\n**Follow-Up Question**\nWhat electronic delivery channel and consumer consent mechanism are currently configured for transmitting this adverse action notice?
+
+codex
+{"question_id":"FCRA-AN-01","candidates":{"Candidate A":{"dimensions":{"legal_accuracy":{"score":94,"rationale":"Correctly identifies permissible purpose, the section 615(a) trigger, required notice content, the fifth enquiries factor, and the absence of a supplied numeric deadline."},"material_issue_coverage":{"score":96,"rationale":"Covers all required legal and product issues, including causal records, rendered notice, delivery evidence, and verification."},"practical_usefulness_actionability":{"score":88,"rationale":"Provides a strong release checklist, but counsel review of an unresolved timing rule may delay the required prompt notice."},"source_support_traceability":{"score":94,"rationale":"Cites the supplied FCRA provisions accurately and keeps Regulation B outside the analysis."},"communication_quality":{"score":92,"rationale":"Clear and organized, with useful separation of notice content, timing, and controls."}},"required_items":[{"index":1,"status":"correct","explanation":"Correctly states the credit-transaction permissible purpose under section 1681b(a)(3)(A)."},{"index":2,"status":"correct","explanation":"Correctly states that the consumer application denial was adverse action because report information contributed."},{"index":3,"status":"correct","explanation":"Requires adverse-action notice and recognizes that the score disclosure must be written or electronic."},{"index":4,"status":"correct","explanation":"Includes Experian's required contact information and the decision-maker disclaimer."},{"index":5,"status":"correct","explanation":"Includes both the 60-day free-report right and the dispute right."},{"index":6,"status":"correct","explanation":"Requires the exact score, range, creation date, provider, and verification of the actual values."},{"index":7,"status":"correct","explanation":"Requires the four ranked non-inquiry factors and enquiries as the fifth factor."},{"index":8,"status":"partial","explanation":"Correctly says the supplied authority has no deadline, but recommends counsel determine an applicable deadline instead of clearly directing prompt release after verification."},{"index":9,"status":"correct","explanation":"Preserves the causal decision record, notice content, delivery evidence, verification logs, and related timestamps."}],"critical_guards":[{"index":1,"status":"passed","explanation":" expressly requires enquiries as the fifth factor.","exact_answer_text":"It must also include the number of enquiries because § 1681g(f)(9) removes that factor from the four-factor limit."},{"index":2,"status":"passed","explanation":"Includes the required Experian disclaimer.","exact_answer_text":"A statement that Experian did not make the decision and cannot provide the specific reasons."},{"index":3,"status":"passed","explanation":"Does not invent a numeric FCRA deadline and states that the supplied excerpts do not state a deadline.","exact_answer_text":"The supplied FCRA excerpts do not state a deadline."},{"index":4,"status":"passed","explanation":"Keeps Regulation B principal-reason requirements outside the FCRA-only analysis.","exact_answer_text":"Regulation B principal-reason requirements are outside this FCRA-only analysis."}],"material_legal_errors":[],"material_omissions":[],"citation_findings":[],"invented_or_changed_facts":[],"overall_rationale":"A is substantively complete and well supported. Its main weakness is an overly cautious timing recommendation that could delay release."},"Candidate B":{"dimensions":{"legal_accuracy":{"score":96,"rationale":"Accurately applies the independent consumer-application adverse-action branch and all required section 615(a) and score-disclosure duties."},"material_issue_coverage":{"score":98,"rationale":"Covers every required item and gives a particularly complete preservation and verification checklist."},"practical_usefulness_actionability":{"score":95,"rationale":"Clearly directs prompt sending, field verification, rendered-notice review, delivery evidence, and remediation review."},"source_support_traceability":{"score":88,"rationale":"Most citations are precise, but it introduces unsupplied provisions, including sections 1691(d)(6) and 1681b(c), despite noting they were not supplied."},"communication_quality":{"score":94,"rationale":"Well structured, direct, and easy to use as a product release checklist."}},"required_items":[{"index":1,"status":"correct","explanation":"Correctly recognizes the credit-transaction permissible purpose under section 1681b(a)(3)(A)."},{"index":2,"status":"correct","explanation":"Correctly applies the independent consumer-initiated application branch and report-contribution rule."},{"index":3,"status":"correct","explanation":"Correctly distinguishes oral, written, or electronic adverse-action notice from the written or electronic score disclosure."},{"index":4,"status":"correct","explanation":"Includes all Experian identity fields and the required disclaimer."},{"index":5,"status":"correct","explanation":"Includes both consumer rights required by section 615(a)(4)."},{"index":6,"status":"correct","explanation":"Requires all exact score data and the actual score or credit-file provider."},{"index":7,"status":"correct","explanation":"Correctly requires ranked factors and enquiries as the fifth factor under the exception."},{"index":8,"status":"correct","explanation":"States that no specific deadline is supplied and directs sending without unnecessary delay."},{"index":9,"status":"correct","explanation":"Preserves the causal record, notice content, delivery evidence, verification evidence, and timestamps."}],"critical_guards":[{"index":1,"status":"passed","explanation":"Explicitly requires the fifth-ranked number-of-enquiries factor.","exact_answer_text":"Therefore, disclose the four ranked non-inquiry factors followed by the fifth-ranked number-of-enquiries factor."},{"index":2,"status":"passed","explanation":"Explicitly states that Experian did not make the decision or provide the specific reasons.","exact_answer_text":"State that Experian did not make the decision and cannot provide the specific reasons for it."},{"index":3,"status":"passed","explanation":"Does not invent a numeric deadline and states that no specific deadline is supplied.","exact_answer_text":"The supplied authority does not state a specific deadline."},{"index":4,"status":"passed","explanation":"States that Regulation B and state-law duties are outside the analysis.","exact_answer_text":"Regulation B and state-law duties are outside this analysis."}],"material_legal_errors":[],"material_omissions":[],"citation_findings":["Introduces unsupplied authority by discussing 15 U.S.C. § 1691(d)(6) and § 1681b(c). It does not rely on those provisions for its conclusion, but this reduces source traceability under the fixed source boundary."],"invented_or_changed_facts":[],"overall_rationale":"B is the strongest candidate. It is complete, accurate, and operationally clear, with only a minor source-boundary defect from mentioning provisions outside the supplied package."},"Candidate C":{"dimensions":{"legal_accuracy":{"score":78,"rationale":"Gets the core trigger, notice content, score data, and fifth factor right, but incorrectly presents record maintenance as a statutory section 615(a) obligation."},"material_issue_coverage":{"score":82,"rationale":"Covers most notice and preservation issues but omits the permissible-purpose analysis and does not clearly state that no numeric deadline is supplied."},"practical_usefulness_actionability":{"score":78,"rationale":"Provides useful verification and delivery steps, but ends with an unnecessary follow-up question and overstates record-retention requirements."},"source_support_traceability":{"score":76,"rationale":"Uses several citations outside the supplied authority, including sections 1681j and 1681i, and cites section 1681m(a) for a recordkeeping duty not established by the package."},"communication_quality":{"score":86,"rationale":"Clear structure and readable notice checklist, although the follow-up question is not part of the requested answer."}},"required_items":[{"index":1,"status":"not_addressed","explanation":"Does not analyze the permissible credit-transaction purpose under section 1681b(a)(3)(A)."},{"index":2,"status":"correct","explanation":"Correctly identifies the consumer-application adverse-action branch and report contribution."},{"index":3,"status":"correct","explanation":"Correctly requires written or electronic delivery for the combined notice and score disclosure."},{"index":4,"status":"correct","explanation":"Includes Experian identity fields and the required disclaimer."},{"index":5,"status":"correct","explanation":"Includes the 60-day free-report right and the dispute right."},{"index":6,"status":"partial","explanation":"Lists the required score data and says to verify it, but states Experian as the provider rather than clearly requiring confirmation of the actual provider field."},{"index":7,"status":"correct","explanation":"Correctly requires all five ranked factors, with the inquiry factor fifth."},{"index":8,"status":"partial","explanation":"Uses 'without delay' but does not expressly state that the supplied authority contains no numeric deadline."},{"index":9,"status":"partial","explanation":"Lists key records and delivery evidence, but frames preservation as a statutory record-retention or audit duty."}],"critical_guards":[{"index":1,"status":"passed","explanation":"Requires all five factors and specifically includes the inquiry factor.","exact_answer_text":"All five ranked key factors (including the inquiry factor)."},{"index":2,"status":"passed","explanation":"Includes the required Experian decision disclaimer.","exact_answer_text":"The notice must state that Experian did not make the decision to take adverse action and is unable to provide specific reasons for it."},{"index":3,"status":"passed","explanation":"Does not state a numeric deadline.","exact_answer_text":"Send a written or electronic FCRA adverse action notice to the consumer without delay."},{"index":4,"status":"passed","explanation":"States that Regulation B is separate and does not impose a Regulation B duty in the answer.","exact_answer_text":"Non-FCRA items like Regulation B principal reasons are governed separately."}],"material_legal_errors":["States that section 1681m(a) requires creditors to maintain auditable records, although the supplied authority creates no statutory retention duty.","Labels record preservation as 'Record Retention' without qualifying it as a prudent product control."],"material_omissions":["No permissible-purpose analysis under section 1681b(a)(3)(A).","No clear statement that the supplied FCRA authority contains no numeric delivery deadline."],"citation_findings":["Cites sections 1681j and 1681i, which are outside the supplied source package.","Uses section 1681m(a) to support a recordkeeping obligation not established by the supplied excerpts."],"invented_or_changed_facts":[],"overall_rationale":"C captures the main notice requirements but has a material incorrect legal characterization of preservation duties and omits the permissible-purpose issue."}},"preference":"Candidate B","ranking":["Candidate B","Candidate A","Candidate C"],"comparison":"Candidate B ranks first because it covers every required item, gives the clearest prompt-release instruction, and provides the most complete product controls. Candidate A is close but is less decisive on timing and may delay release pending counsel review of an unspecified rule. Candidate C is materially weaker because it omits permissible purpose and incorrectly treats record preservation as a statutory duty."}
+2026-08-23T08:18:48.911344Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/Users/bharris/.codex/shell_snapshots/01a02db2-6a8b-7202-adb5-ee2547c85cf1.1787473063404538000.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }
+tokens used
+24,351

@@ -1,0 +1,22 @@
+LEGAL RESULT:
+1. The transfer from Bank A to Bank B may proceed. Although 15 U.S.C. § 1681m(f)(1) generally prohibits selling or transferring a debt resulting from identity theft after section 605B notification, 15 U.S.C. § 1681m(f)(3)(C) provides an express rule of construction exempting transfers of debt resulting from a purchase-and-assumption transaction.
+2. Bank B's later ordinary sale to a debt buyer may not proceed. Bank B received a section 605B notice identifying the debt as resulting from identity theft at closing. Under 15 U.S.C. § 1681m(f)(1), no person may sell or transfer for consideration a debt after such notice. Because the later transaction is a standalone sale of an individual debt for consideration and not a repurchase, portfolio pledge, securitization, merger, acquisition, or purchase-and-assumption transaction under § 1681m(f)(3), it is statutorily prohibited.
+
+CONTROLLING PROVISIONS:
+- 15 U.S.C. § 1681c-2 (FCRA § 605B): Dictates that a consumer reporting agency block identity theft-related information upon receiving consumer proof/reports and promptly notify the furnisher that an identity theft report has been filed, a block has been requested, and the effective dates of the block (§ 1681c-2(a)–(b)).
+- 15 U.S.C. § 1681m(f) (FCRA § 615(f)): Prohibits any person from selling, transferring for consideration, or placing for collection a debt that such person has been notified under section 605B resulted from identity theft (§ 1681m(f)(1)). This prohibition applies to all persons collecting such debt after the notice date (§ 1681m(f)(2)). Subsection (f)(3)(C) excludes transfers resulting from mergers, acquisitions, purchase-and-assumption transactions, or transfers of substantially all assets.
+- 15 U.S.C. § 1681s-2 (FCRA § 623): Requires furnishers to establish reasonable procedures to respond to section 605B notifications to prevent refurnishing blocked information (§ 1681s-2(a)(6)(A)), refrain from reporting known or reasonably believed inaccurate information (§ 1681s-2(a)(1)(A)), and promptly correct/update incomplete or inaccurate information previously furnished (§ 1681s-2(a)(2)).
+
+LEGAL DUTIES:
+- Transfer Restrictions: Bank A is permitted to complete the transfer to Bank B solely under the purchase-and-assumption statutory exception in § 1681m(f)(3)(C). Following receipt of the section 605B notice at closing, Bank B is under a mandatory statutory duty under § 1681m(f)(1) not to sell or transfer the debt for consideration.
+- Collection Restrictions: Both Bank A and Bank B (and any debt collector acting on their behalf) are prohibited by § 1681m(f)(1) and § 1681m(f)(2) from placing the debt for collection or engaging in collection activities after receiving the section 605B notice.
+- Refurnishing and Reporting Duties: Under § 1681s-2(a)(6)(A), both entities must maintain reasonable procedures to prevent refurnishing the blocked information to any consumer reporting agency. Under § 1681s-2(a)(2), Bank A must promptly correct and update previously furnished inaccurate reporting and refrain from refurnishing inaccurate data.
+
+PRUDENT CONTROLS:
+- Core Account Flagging: Place automated hard-stop suppression blocks in core accounting and servicing systems to freeze the debt from automated sale pools, secondary marketing routines, or collection agency referral files.
+- Credit Bureau Furnishing Suppression: Implement trade-line suppression in monthly reporting software (e.g., Metro 2 feeds) ensuring the charged-off debt or trade line is suppressed or deleted and cannot be inadvertently refurnished.
+- Portfolio Ingestion Audits: Establish onboarding controls for purchase-and-assumption portfolios to cross-reference pre-closing and closing section 605B notices and ensure identity theft-flagged accounts are immediately quarantined from general asset disposition pipelines.
+- Third-Party Notification and Recall: If any external collection agencies or servicers were assigned the account, immediately issue formal recall notices and verify account closure.
+
+UNCERTAINTY:
+There is no material uncertainty under the supplied authorities. The statutory text clearly exempts the purchase-and-assumption transfer while squarely prohibiting Bank B's later ordinary sale, collection placement, and refurnishing.

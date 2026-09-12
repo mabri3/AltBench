@@ -1,0 +1,103 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor run the unused bureau stage?",
+      "branches": [
+        {
+          "test": "The application is complete when the creditor has received all information it regularly obtains and considers for the requested credit.",
+          "rule": "A creditor may establish its own application process and information requirements. A completed application does not require every planned step if the creditor has enough information for its decision.",
+          "source_ids": [
+            "FULL01",
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "The application is fixed as complete, and the creditor made a final denial using the cash-flow stage. The supplied sources do not require running a planned bureau stage after a complete denial decision.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor needs information from a third party to complete the application or normally considers that information in making the credit decision.",
+          "rule": "The creditor must exercise reasonable diligence to obtain information needed to complete the application. The official interpretation says the creditor should request a credit report promptly after receiving the application.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F4"
+          ],
+          "assessment": "The source supports a diligence control for a credit report when the report is information normally required or considered. It does not establish that the unused bureau stage must be run after the application was decided and denied on sufficient cash-flow information.",
+          "missing_information": [
+            "Whether the creditor's actual application process normally requires or considers a bureau report before a cash-flow denial."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The complete-application rule and the diligence interpretation must be applied separately. A complete application does not by itself require the planned bureau stage, but a process that normally requires a credit report should request it promptly.",
+      "source_ids": [
+        "FULL01",
+        "FULL02"
+      ]
+    },
+    {
+      "description": "The denial reason must come from the component that caused the denial. The application passed fraud and failed cash flow, so the notice reason must come from the cash-flow component, not the unused bureau component.",
+      "source_ids": [
+        "FULL02"
+      ]
+    },
+    {
+      "description": "An adverse-action notice under Regulation B is separate from any disclosure based on a consumer report. No report or score was ordered or used here.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state whether this product's normal process requires a bureau report before any denial.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F1",
+        "F4"
+      ]
+    },
+    {
+      "description": "The supplied facts do not establish whether the automated cash-flow stage satisfies every criterion for an empirically derived, demonstrably and statistically sound credit scoring system.",
+      "source_ids": [
+        "FULL01"
+      ],
+      "fact_ids": [
+        "F2",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied facts do not state the creditor identity, address, applicable Federal enforcement agency, notice date, or notice-delivery method needed to populate the notice.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "Do not require the unused bureau stage solely because it was planned; validate the conclusion against the creditor's actual information requirements and diligence process.",
+    "Record what the creditor actually considered. Do not automatically copy bureau-stage components or score factors into the notice or decision record.",
+    "Use the cash-flow factors that actually caused the denial: recurring negative month-end balances and two recent nonsufficient-funds events.",
+    "Do not state that a consumer report or credit score was obtained or used.",
+    "If the cash-flow system is an empirical credit scoring system, disclose only factors actually scored and do not omit a principal scored factor. If that classification is not established, do not use a generic failed-score reason.",
+    "Preserve the separate result that the fraud stage was passed and the bureau stage was not run.",
+    "Use a validated reason-selection method based on the factors actually considered and scored; prohibit automatic copying of external bureau components.",
+    "Send a written adverse-action notice within 30 days after the complete application, unless a supplied fact establishes a different applicable timing rule.",
+    "Retain the application record, information used in evaluation, action notice, and specific reasons for 25 months after notice; a computerized decision may retain the information actually entered if it can regenerate all pertinent information."
+  ]
+}

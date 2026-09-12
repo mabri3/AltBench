@@ -1,0 +1,5 @@
+Build one source-only legal rule graph from the supplied official source hierarchy and exact text. You receive no question, facts, evaluator package, answer, required item, guard, or expected result.
+
+Preserve the source hierarchy and exact subsection locators. Create atomic rule nodes with exactly these fields: node_id, source_id, exact_locator, exact_source_text, actor, modality, regulated_action, object, trigger_conditions, legal_result, timing, exceptions, support_type. Use support_type express_source_text or source_grounded_interpretation.
+
+Create typed edges with exactly these fields: edge_id, edge_type, from_node_id, to_node_id, scope, source_id, exact_locator, exact_source_text, justification, support_type. Allowed edge types are DEFINES, REQUIRES, ALTERNATIVE_TO, EXCEPTION_TO, APPLIES_TO, INDEPENDENT_OF, SUBSTITUTES_FOR, DOES_NOT_OVERRIDE, and CROSS_REFERENCES. An EXCEPTION_TO edge must point to the exact rule or regulated action it modifies. Do not encode any question-specific conclusion or evaluator wording. Return only the graph JSON.

@@ -1,0 +1,93 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the company sell, transfer for consideration, place the debt for collection, or continue collecting after the § 605B notice?",
+      "branches": [
+        {
+          "test": "The company received notice under § 605B that the debt resulted from identity theft, and the proposed action is an ordinary sale, transfer for consideration, collection placement, or collection after notice.",
+          "rule": "15 U.S.C. § 1681m(f)(1)-(2) prohibits selling, transferring for consideration, or placing the debt for collection, and applies to persons collecting the debt after notification.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The proposed ordinary sale and third-party collection placement are prohibited. The company and downstream parties must not collect the debt after notification.",
+          "missing_information": []
+        },
+        {
+          "test": "A specific statutory exception applies.",
+          "rule": "Section 1681m(f)(3) preserves only required repurchase, securitization, portfolio pledging as collateral, and specified merger, acquisition, purchase-and-assumption, or substantially-all-assets transfers.",
+          "source_ids": [
+            "usc-15-1681m"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "No listed exception applies. F5 excludes each exception. A later CRA decline or rescission does not itself create an exception or authorize the prohibited activity.",
+          "missing_information": []
+        },
+        {
+          "test": "The company refurnishes the blocked information.",
+          "rule": "A furnisher must maintain reasonable procedures responding to a CRA notification under § 605B to prevent refurnishing blocked information. If the consumer separately submits an identity-theft report to the furnisher at its designated address, the furnisher may not furnish unless it later knows or is informed by the consumer that the information is correct.",
+          "source_ids": [
+            "usc-15-1681s-2"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "The company must suppress the account from refurnishing and prevent manual or automated re-reporting. The fixed facts do not establish whether the consumer separately submitted a report directly to the company or whether post-notice furnishing occurred.",
+          "missing_information": [
+            "Whether the consumer separately submitted an identity-theft report to the company's designated address",
+            "Whether the company or a downstream party furnished the information after notice"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The § 1681m(f) prohibition is separate from the § 1681s-2(a)(6) refurnishing duties. Even a transfer within a statutory exception would not by itself eliminate refurnishing controls.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681s-2"
+      ]
+    },
+    {
+      "description": "A third-party collector or intermediary cannot be used to avoid the prohibition against placing the debt for collection or collecting after notification.",
+      "source_ids": [
+        "usc-15-1681m"
+      ]
+    },
+    {
+      "description": "A later CRA decline or rescission does not independently authorize ordinary sale, transfer for consideration, collection placement, or post-notification collection.",
+      "source_ids": [
+        "usc-15-1681m"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied facts do not establish whether the company or downstream parties collected or furnished the debt after notification.",
+      "source_ids": [
+        "usc-15-1681m",
+        "usc-15-1681s-2"
+      ],
+      "fact_ids": [
+        "F1",
+        "F3"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that ordinary sale, transfer for consideration, collection placement, and post-notification collection are prohibited.",
+    "State that F5 excludes all listed statutory exceptions.",
+    "State that a CRA decline or rescission does not itself authorize the prohibited activity.",
+    "State separate collection, transfer, and refurnishing controls.",
+    "Do not imply that the block's continued effectiveness is the sole duration of the prohibition."
+  ]
+}

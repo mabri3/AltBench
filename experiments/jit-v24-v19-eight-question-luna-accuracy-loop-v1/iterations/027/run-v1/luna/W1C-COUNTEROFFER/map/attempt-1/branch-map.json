@@ -1,0 +1,370 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "What is the present Regulation B action-taken result?",
+      "branches": [
+        {
+          "test": "The creditor refused substantially the amount or terms requested, but made a counteroffer that the applicant used or expressly accepted.",
+          "rule": "Adverse action includes the refusal unless the creditor makes a counteroffer and the applicant uses or expressly accepts the offered credit. Locator: FULL01, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt, § 1002.2(c)(1)(i).",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The creditor offered a different amount and APR. The consumer expressly accepted the counteroffer. The fixed facts satisfy the exception. The present result is not adverse action under Regulation B § 1002.2(c)(1)(i).",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must notify an applicant within 30 days after receiving a completed application of approval, counteroffer, or adverse action.",
+          "rule": "For a completed application, notification is required within 30 days after receipt. Locator: FULL02, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(1)(i).",
+          "source_ids": [
+            "FULL02",
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The application was completed, and the creditor communicated a counteroffer that the consumer accepted. The 30-day action-taken period applies. On the supplied facts, no additional Regulation B adverse-action notice is required now because the accepted counteroffer is excluded from adverse action.",
+          "missing_information": [
+            "The date the completed application was received, if exact 30-day deadline tracking is required.",
+            "Whether the counteroffer communication itself contained all required adverse-action content if the applicant had not accepted it."
+          ]
+        },
+        {
+          "test": "If adverse action is taken, the notice must be written and include the action, creditor identity, ECOA notice, enforcement agency, and specific reasons or the right to request them.",
+          "rule": "An adverse-action notice must contain the listed content. Specific reasons must state the principal reasons and cannot be replaced by internal standards or a failed score statement. Locator: FULL02, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt, § 1002.9(a)(2), (b)(1)-(2).",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "This branch is not currently triggered under the Regulation B classification because the accepted counteroffer is not adverse action. If acceptance were absent, the counteroffer could require a compliant notice under the supplied counteroffer rule.",
+          "missing_information": [
+            "Whether the original counteroffer notice included the required combined counteroffer and adverse-action content."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Does FCRA section 615(a) adverse-action notice apply?",
+      "branches": [
+        {
+          "test": "The person takes adverse action with respect to a consumer, based in whole or in part on information in a consumer report.",
+          "rule": "The user must give adverse-action notice, disclose the numerical score used and related score information, identify the consumer reporting agency, state that it did not make the decision, and state the rights to obtain and dispute the report. Locator: FULL08, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, § 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The credit decision used a consumer report and one numerical score. The trigger therefore applies if the offered transaction is an FCRA adverse action. No notice has been sent.",
+          "missing_information": [
+            "The supplied sources do not include the text of 15 U.S.C. § 1691(d)(6), which § 1681a(k)(1)(A) incorporates."
+          ]
+        },
+        {
+          "test": "For FCRA purposes, adverse action has the same meaning as 15 U.S.C. § 1691(d)(6).",
+          "rule": "The FCRA definition expressly incorporates § 1691(d)(6). Locator: FULL05, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt, § 1681a(k)(1)(A).",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "The supplied FCRA source does not provide the incorporated § 1691(d)(6) text. Therefore the FCRA adverse-action result cannot be determined conclusively from the frozen source boundary. The Regulation B accepted-counteroffer result must not be treated as independently resolving this FCRA branch.",
+          "missing_information": [
+            "The text of 15 U.S.C. § 1691(d)(6), or supplied authority stating whether an accepted counteroffer is excluded from FCRA adverse action."
+          ]
+        },
+        {
+          "test": "If the accepted counteroffer is an FCRA adverse action, the notice must be provided and must include the used numerical score, score range, key factors, score date, score provider, reporting-agency information, and dispute and free-report rights.",
+          "rule": "Section 615(a) requires the listed disclosures when adverse action is based in whole or in part on a consumer report. Locator: FULL08, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, § 1681m(a)(1)-(4).",
+          "source_ids": [
+            "FULL08",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "This duty is conditional on the unresolved FCRA adverse-action classification. If that classification is adverse action, the missing notice must be supplied; if not, § 615(a) notice is not triggered on the supplied facts.",
+          "missing_information": [
+            "The numerical score, scoring range, score date, key factors, score provider, reporting-agency identity and contact information, and the 60-day free-report information needed to prepare the notice."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What Regulation V notice or action must occur before consummation?",
+      "branches": [
+        {
+          "test": "The person uses a consumer report for primarily personal credit and, based in whole or in part on it, provides credit on materially less favorable material terms than the most favorable terms available to a substantial proportion of consumers.",
+          "rule": "The subpart applies when both coverage conditions are met. Locator: FULL09, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt, § 1022.70(a)(1); FULL11, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt, § 1022.72(a).",
+          "source_ids": [
+            "FULL09",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The transaction is consumer-purpose credit, the creditor used a consumer report, and the offered APR is materially less favorable than the favorable APR available to a substantial proportion of consumers. Regulation V coverage is satisfied.",
+          "missing_information": []
+        },
+        {
+          "test": "For closed-end credit, material terms are the APR required to be disclosed under Regulation Z §§ 1026.17(c) and 1026.18(e).",
+          "rule": "Closed-end material terms are defined by the APR required under those provisions. Locator: FULL10, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-71.txt, § 1022.71(n)(2).",
+          "source_ids": [
+            "FULL10"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4"
+          ],
+          "assessment": "The offered 28.99 percent APR is the stated material term for this closed-end loan. The supplied facts expressly establish the required unfavorable comparison.",
+          "missing_information": []
+        },
+        {
+          "test": "Risk-based pricing notice is required unless an exception applies.",
+          "rule": "A person meeting the coverage test must provide a risk-based pricing notice unless the subpart provides otherwise. Locator: FULL11, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt, § 1022.72(a).",
+          "source_ids": [
+            "FULL11",
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F4",
+            "F6"
+          ],
+          "assessment": "The general notice duty applies. The supplied facts state that no § 1022.74(d), (e), or (f) exception program is used. The remaining exceptions do not fit the supplied facts: the consumer was not granted the requested specific terms, the transaction was not a prescreened firm offer, and the loan is not residentially secured. No FCRA adverse-action notice has been provided, so § 1022.74(b) does not presently remove the duty.",
+          "missing_information": [
+            "Whether the creditor used a prescreened list or firm-offer process, although the completed consumer-initiated application facts point away from that exception.",
+            "Whether a § 615(a) adverse-action notice will be provided before consummation, which could create the § 1022.74(b) exception."
+          ]
+        },
+        {
+          "test": "The consumer requests non-residential credit, and the person uses a consumer report and provides credit.",
+          "rule": "For other extensions of credit, the person may avoid the risk-based pricing notice only by providing the prescribed credit-score disclosure notice. Locator: FULL13, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt, § 1022.74(e)(1).",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The loan is unsecured and has no residential collateral. It is therefore other than credit secured by one to four units of residential real property. Because the creditor uses a score and does not use an exception program, the required action is the § 1022.74(e) credit-score disclosure notice.",
+          "missing_information": []
+        },
+        {
+          "test": "The § 1022.74(e) notice must be clear and conspicuous, segregated, written, and retainable by the consumer.",
+          "rule": "The notice must include the required credit-history, score, score-distribution, score-date, score-provider, dispute-rights, free-report, contact, and Bureau-website information. Locator: FULL13, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt, § 1022.74(e)(1)-(2).",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The notice must disclose the one score used, its possible range, score distribution or a clear comparison statement, creation date, and provider, plus the required report and dispute statements. The supplied facts do not provide the values needed to populate the notice.",
+          "missing_information": [
+            "The numerical score and score range.",
+            "The score distribution or clear comparison statement.",
+            "The score creation date and provider identity.",
+            "The consumer reporting agency identity and contact information for annual reports and report access.",
+            "The applicable Bureau website and required notice text used by the creditor."
+          ]
+        },
+        {
+          "test": "For closed-end credit, the § 1022.74(e) notice must be provided as soon as reasonably practicable after obtaining the score and no later than consummation.",
+          "rule": "The timing rule requires delivery as soon as reasonably practicable and, for closed-end credit, at or before consummation. Locator: FULL13, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt, § 1022.74(e)(3).",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "Consummation is scheduled for tomorrow and no notice has been sent. The creditor must deliver the § 1022.74(e) notice before or at consummation; delivery before consummation is the required control point for this transaction.",
+          "missing_information": [
+            "The exact scheduled consummation time and the notice delivery channel needed to prove timely delivery."
+          ]
+        },
+        {
+          "test": "The general Regulation V notice for closed-end credit must be before consummation and not earlier than communication of the approval decision.",
+          "rule": "A general risk-based pricing notice for closed-end credit is delivered before consummation, but not before the approval decision is communicated. Locator: FULL12, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-73.txt, § 1022.73(c)(1)(i).",
+          "source_ids": [
+            "FULL12"
+          ],
+          "fact_ids": [
+            "F5",
+            "F6"
+          ],
+          "assessment": "The approval or counteroffer decision was communicated before the consumer accepted it. If the creditor does not use § 1022.74(e), the general notice would be due before consummation. Here, the § 1022.74(e) disclosure is the available exception path and required substitute.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What concrete records and controls should the product team preserve?",
+      "branches": [
+        {
+          "test": "The creditor receives a consumer application and later notifies the applicant of action taken.",
+          "rule": "For 25 months after notification of action taken, the creditor must retain the application, compliance information, other written or recorded information used in evaluating it, and copies or accurate regenerable records of action-taken and adverse-action documents. Locator: FULL03, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b)(1).",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F5",
+            "F6"
+          ],
+          "assessment": "Preserve the completed application, requested terms, report and score inputs, underwriting and pricing outputs, counteroffer, acceptance, action-taken record, and every notice actually furnished. The retention period runs from the action-taken notification date.",
+          "missing_information": [
+            "The date of the Regulation B action-taken notification.",
+            "Whether any investigation or enforcement matter requires retention beyond 25 months."
+          ]
+        },
+        {
+          "test": "The decision is made by a computerized or mechanized system using entered information.",
+          "rule": "The creditor may retain the information actually entered into the system, but must retain the pertinent information needed for examination or accurate regeneration. Locator: FULL03, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt, § 1002.12(b), Supplement I interpretation 1-2.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F3"
+          ],
+          "assessment": "Preserve the exact report version, score, score date, score provider, pricing tier or calculation, requested and offered terms, decision timestamp, and system inputs and outputs. Do not preserve only a later summary that cannot regenerate the decision record.",
+          "missing_information": [
+            "Whether the decision was fully automated or included human judgment.",
+            "The system fields and decision-log format needed to reproduce the decision."
+          ]
+        },
+        {
+          "test": "The creditor claims compliance through reasonable procedures.",
+          "rule": "FCRA section 1681m provides protection when reasonable procedures assure compliance, and section 615(h) provides the same type of protection for reasonable policies and procedures. Locator: FULL08, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt, § 1681m(c), (h)(7).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F6"
+          ],
+          "assessment": "Preserve evidence of notice-selection logic, exception checks, delivery controls, escalation for missing notices, and testing that prevents consummation without the required Regulation V disclosure. The supplied sources do not specify a separate retention period for these procedure records.",
+          "missing_information": [
+            "The creditor's written notice procedures, exception configuration, delivery logs, and testing evidence.",
+            "Whether the creditor will rely on a reasonable-procedures defense."
+          ]
+        },
+        {
+          "test": "The creditor provides a written § 1022.74(e) notice before consummation.",
+          "rule": "The notice must be written and in a form the consumer may keep. Locator: FULL13, experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-74.txt, § 1022.74(e)(2)-(3).",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F5",
+            "F6"
+          ],
+          "assessment": "Preserve the exact notice version, populated score fields, delivery timestamp, delivery method, recipient, and proof that the consumer could keep the notice. Place a hard consummation control on successful notice delivery.",
+          "missing_information": [
+            "The selected notice template and delivery system.",
+            "Proof-of-delivery fields supported by the creditor's delivery channel."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The accepted counteroffer resolves the Regulation B adverse-action definition, but the supplied FCRA definition independently incorporates missing § 1691(d)(6) text. Do not use the Regulation B result as a conclusive FCRA result.",
+      "source_ids": [
+        "FULL01",
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "Regulation V coverage is independently satisfied by consumer purpose, consumer-report use, and the materially less favorable APR. The § 1022.74(e) credit-score disclosure is an exception to the general risk-based pricing notice, not an additional notice required with it.",
+      "source_ids": [
+        "FULL09",
+        "FULL11",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "If a valid FCRA section 615(a) adverse-action notice is provided, § 1022.74(b) can remove the Regulation V risk-based pricing notice duty. The fixed facts state that no such notice has yet been sent.",
+      "source_ids": [
+        "FULL08",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "The unsecured, non-residential nature of the loan makes the residential § 1022.74(d) path unavailable on the fixed facts. The non-residential § 1022.74(e) path remains the applicable action path.",
+      "source_ids": [
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA materials omit 15 U.S.C. § 1691(d)(6), which is incorporated by § 1681a(k)(1)(A). This prevents a conclusive independent FCRA adverse-action classification.",
+      "source_ids": [
+        "FULL05"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied facts do not provide the score, score range, distribution comparison, score date, score provider, or report-contact information needed to populate the § 1022.74(e) notice.",
+      "source_ids": [
+        "FULL13"
+      ],
+      "fact_ids": [
+        "F3",
+        "F6"
+      ]
+    },
+    {
+      "description": "The supplied sources do not provide a general FCRA or Regulation V retention period for the risk-based-pricing notice and related procedure evidence. Regulation B supplies a 25-month period for application and action-taken records.",
+      "source_ids": [
+        "FULL03",
+        "FULL08",
+        "FULL13"
+      ],
+      "fact_ids": [
+        "F2",
+        "F3",
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the present Regulation B result is no adverse action because the consumer expressly accepted the counteroffer.",
+    "Do not state a conclusive FCRA section 615(a) result without addressing the missing incorporated § 1691(d)(6) text.",
+    "State that Regulation V coverage is satisfied and that the § 1022.74(e) written credit-score disclosure must occur as soon as reasonably practicable and no later than consummation.",
+    "Preserve the exact application, report, score, pricing inputs, decision output, counteroffer, acceptance, notice version, delivery proof, and Regulation B records for 25 months after action-taken notification.",
+    "Do not assume a § 1022.74(d), (e), or (f) program exists; the fixed facts say the creditor does not use one."
+  ]
+}

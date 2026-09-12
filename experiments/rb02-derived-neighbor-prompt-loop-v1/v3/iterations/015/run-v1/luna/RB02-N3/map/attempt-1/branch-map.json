@@ -1,0 +1,72 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Must the creditor complete cash-flow or bureau review after withdrawal?",
+      "branches": [
+        {
+          "test": "The application is complete when submitted.",
+          "rule": "A completed application has all information the creditor regularly obtains and considers for the requested credit.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1"
+          ],
+          "assessment": "The application is complete. The definition does not require the creditor to finish every planned review after the applicant withdraws.",
+          "missing_information": []
+        },
+        {
+          "test": "The applicant expressly withdraws before any credit decision is made or communicated.",
+          "rule": "The supplied Regulation B provisions do not require continued evaluation after an express withdrawal. The creditor must comply with record-retention duties.",
+          "source_ids": [
+            "FULL02",
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F7",
+            "F8"
+          ],
+          "assessment": "The creditor may stop review. It is not required by the supplied sources to complete cash-flow review or order or use the bureau report.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The express-withdrawal notification exception removes the action-taken notice duty, while § 1002.12(b)(3) independently preserves a record-retention duty.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ]
+    },
+    {
+      "description": "The completed-application 30-day notification rule does not override the specific express-withdrawal exception.",
+      "source_ids": [
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not state a separate duty to complete planned underwriting stages after an applicant's express withdrawal.",
+      "source_ids": [
+        "FULL02",
+        "FULL03"
+      ],
+      "fact_ids": [
+        "F3",
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "Do not treat entering cash-flow review as a credit decision.",
+    "Do not treat the planned bureau report as ordered, obtained, used, or as an independently used input.",
+    "State that the creditor may stop review and need not complete the cash-flow or bureau stages under the supplied sources."
+  ]
+}

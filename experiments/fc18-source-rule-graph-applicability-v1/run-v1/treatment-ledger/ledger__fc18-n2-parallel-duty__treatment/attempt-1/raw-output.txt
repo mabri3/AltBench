@@ -1,0 +1,106 @@
+{
+  "question_id": "FC18-N2",
+  "applicable_nodes": [
+    {
+      "node_id": "c2-a-block",
+      "source_id": "usc-15-1681c-2",
+      "exact_locator": "15 U.S.C. § 1681c-2(a)",
+      "application": "The notice concerns this debt. The block remains effective."
+    },
+    {
+      "node_id": "c2-b-notify-furnisher",
+      "source_id": "usc-15-1681c-2",
+      "exact_locator": "15 U.S.C. § 1681c-2(b)",
+      "application": "The original creditor and assignee received the section 605B notice."
+    },
+    {
+      "node_id": "m-f1-debt-transfer-prohibition",
+      "source_id": "usc-15-1681m",
+      "exact_locator": "15 U.S.C. § 1681m(f)(1)",
+      "application": "After notice, each notified person must not sell the debt, transfer it for consideration, or place it for collection, unless a supplied subsection (f)(3) exception applies."
+    },
+    {
+      "node_id": "m-f2-applicability",
+      "source_id": "usc-15-1681m",
+      "exact_locator": "15 U.S.C. § 1681m(f)(2)",
+      "application": "If the original creditor directly collects after repurchase, the subsection (f) prohibitions apply to it during that collection."
+    },
+    {
+      "node_id": "m-f3a-repurchase",
+      "source_id": "usc-15-1681m",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(A)",
+      "application": "The assignee requires a genuine repurchase because this debt resulted from identity theft. Subsection (f) therefore does not prohibit that repurchase."
+    },
+    {
+      "node_id": "s2-a6a-identity-theft-procedures",
+      "source_id": "usc-15-1681s-2",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "application": "The original creditor furnished the information and received a section 605B notice. It must maintain reasonable procedures that prevent refurnishing of the blocked information."
+    }
+  ],
+  "applicable_edges": [
+    {
+      "edge_id": "e-c2-block-notify",
+      "edge_type": "REQUIRES",
+      "exact_locator": "15 U.S.C. § 1681c-2(b)",
+      "application": "The section 605B block process requires notice to the furnisher."
+    },
+    {
+      "edge_id": "e-m-f-cross-605b",
+      "edge_type": "CROSS_REFERENCES",
+      "exact_locator": "15 U.S.C. § 1681m(f)(1)",
+      "application": "The received section 605B notice activates the debt-transfer controls."
+    },
+    {
+      "edge_id": "e-m-f-applies-collectors",
+      "edge_type": "APPLIES_TO",
+      "exact_locator": "15 U.S.C. § 1681m(f)(2)",
+      "application": "The paragraph (1) prohibitions apply to the original creditor while it collects after notice."
+    },
+    {
+      "edge_id": "e-m-f-repurchase-exception",
+      "edge_type": "EXCEPTION_TO",
+      "exact_locator": "15 U.S.C. § 1681m(f)(3)(A)",
+      "application": "The required identity-theft repurchase is excepted from the paragraph (1) transfer prohibition."
+    },
+    {
+      "edge_id": "e-s2-a6a-cross-605b",
+      "edge_type": "CROSS_REFERENCES",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "application": "The section 605B notice activates the original creditor's response procedures."
+    },
+    {
+      "edge_id": "e-s2-a6a-block-cross",
+      "edge_type": "CROSS_REFERENCES",
+      "exact_locator": "15 U.S.C. § 1681s-2(a)(6)(A)",
+      "application": "Those procedures must prevent refurnishing of the information that remains blocked."
+    }
+  ],
+  "unresolved_checks": [],
+  "conclusion_instructions": [
+    {
+      "issue": "Repurchase",
+      "instruction": "Conclude that the parties may complete the required repurchase under the supplied authority. The narrow exception applies because the assignee requires repurchase due to identity theft. Cite node m-f3a-repurchase and edge e-m-f-repurchase-exception at 15 U.S.C. § 1681m(f)(3)(A)."
+    },
+    {
+      "issue": "Direct collection",
+      "instruction": "Conclude that the supplied graph does not prohibit the original creditor from collecting the repurchased debt directly. Node m-f2-applicability applies the specific paragraph (1) prohibitions to a collecting person. It does not add direct collection to the prohibited acts. Cite nodes m-f1-debt-transfer-prohibition and m-f2-applicability at 15 U.S.C. § 1681m(f)(1)–(2)."
+    },
+    {
+      "issue": "Collection control",
+      "instruction": "State that the original creditor must keep collection direct. After notice, it must not place the debt with another person for collection. Cite node m-f1-debt-transfer-prohibition at 15 U.S.C. § 1681m(f)(1)."
+    },
+    {
+      "issue": "Transfer control",
+      "instruction": "Limit the allowed transfer to the genuine assignee-required repurchase. After repurchase, the original creditor must not sell the debt or transfer it for consideration. Cite nodes m-f1-debt-transfer-prohibition and m-f3a-repurchase at 15 U.S.C. § 1681m(f)(1) and (f)(3)(A)."
+    },
+    {
+      "issue": "Refurnishing control",
+      "instruction": "State that the ownership change does not end the effective block. The original creditor must maintain reasonable procedures that prevent refurnishing of the blocked information. Cite node s2-a6a-identity-theft-procedures and edges e-s2-a6a-cross-605b and e-s2-a6a-block-cross at 15 U.S.C. § 1681s-2(a)(6)(A)."
+    },
+    {
+      "issue": "Block status",
+      "instruction": "State that the consumer reporting agency must continue to block the identified information because the block remains effective. The repurchase is not a decline or rescission of the block. Cite node c2-a-block at 15 U.S.C. § 1681c-2(a)."
+    }
+  ]
+}

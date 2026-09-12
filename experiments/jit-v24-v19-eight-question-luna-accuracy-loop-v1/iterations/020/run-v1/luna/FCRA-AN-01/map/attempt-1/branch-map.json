@@ -1,0 +1,110 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does FCRA classify the report as a consumer report and the transaction as a covered consumer credit transaction?",
+      "branches": [
+        {
+          "test": "The communication is information by a consumer reporting agency bearing on creditworthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living, and is used or expected to be used or collected in whole or in part as a factor in establishing eligibility for credit primarily for personal, family, or household purposes.",
+          "rule": "“Consumer report” means any written, oral, or other communication of any information by a consumer reporting agency bearing on a consumer's credit worthiness, credit standing, credit capacity, character, general reputation, personal characteristics, or mode of living which is used or expected to be used or collected in whole or in part for the purpose of serving as a factor in establishing the consumer's eligibility for—(A) credit or insurance to be used primarily for personal, family, or household purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "Satisfied. The Experian report was obtained and used for a U.S. consumer-purpose credit application.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used or expected to be used for employment purposes.",
+          "rule": "“Employment purposes” means a report used for the purpose of evaluating a consumer for employment, promotion, reassignment or retention as an employee.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Not satisfied. The fixed facts concern consumer-purpose credit, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used or expected to be used for another purpose authorized under 15 U.S.C. 1681b.",
+          "rule": "“Consumer report” includes information used or expected to be used or collected in whole or in part for the purpose of serving as a factor in establishing the consumer's eligibility for—“(C) any other purpose authorized under section 1681b of this title.”",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "Not needed for the result because the independent credit-purpose alternative is satisfied.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The credit-purpose consumer-report definition supports the user-duty trigger in 15 U.S.C. 1681m(a), which applies when adverse action is based in whole or in part on information in a consumer report.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The supplied Regulation V sources are outside the requested FCRA-only analysis and do not control the result.",
+      "source_ids": [
+        "FULL09",
+        "FULL10",
+        "FULL11",
+        "FULL12",
+        "FULL13"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "No supplied FCRA provision states a general record-retention period for this application. Any retention period stated by Regulation B is outside the requested FCRA-only boundary.",
+      "source_ids": [
+        "FULL03",
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    },
+    {
+      "description": "The supplied facts do not state when the denial occurred. Section 1681m(a) requires notice, but the supplied authority does not provide a separate deadline for that notice.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F8"
+      ]
+    },
+    {
+      "description": "The supplied facts do not provide the creditor's name, address, telephone number, or the applicable Federal enforcement agency information. Those items are not required by the supplied FCRA section 1681m(a) text, but may be needed for any separate notice regime outside this FCRA-only map.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the report was a consumer report under the independent credit-purpose alternative.",
+    "State that the denial was adverse action because it was an action made in connection with a consumer-initiated application and adverse to the consumer's interests.",
+    "Apply each independent 1681m(a) duty separately; do not treat the score disclosure as replacing the report-based adverse-action notice.",
+    "Require disclosure of the exact used numerical score, possible score range, all applicable key factors, score creation date, and score or file provider.",
+    "Because enquiries were a key factor, include the four ranked non-inquiry factors and the fifth ranked enquiries factor; do not truncate the disclosure to four factors.",
+    "Identify Experian, provide its address and nationwide toll-free telephone number, state that Experian did not make the decision and cannot provide the specific reasons, and state the consumer's 60-day free-report and dispute rights.",
+    "Preserve the exact notice payload, decision inputs, score details, factor ordering, source identifiers, delivery record, and applicable compliance procedures before release. Label this as a product-control recommendation, not as a supplied FCRA retention period."
+  ]
+}

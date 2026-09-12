@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "experiment_id": "fcra-wave-1c-audit-addendum-hook-v1",
+  "status": "complete",
+  "primary_result": "control_leads_hook_parked",
+  "quality_selection": {
+    "target_population": "six frozen Luna/Gemini Wave 1C model-question cells",
+    "absolute_rankings": [
+      {"condition": "control", "aggregate": 92.417},
+      {"condition": "hook", "aggregate": 86.575}
+    ],
+    "dimension_profiles": [
+      {"condition": "control", "legal_accuracy": 93.833, "material_issue_coverage": 89.833, "practical_usefulness_actionability": 91.833, "source_support_traceability": 93.500, "communication_quality": 94.167},
+      {"condition": "hook", "legal_accuracy": 90.333, "material_issue_coverage": 88.833, "practical_usefulness_actionability": 84.167, "source_support_traceability": 91.333, "communication_quality": 67.333}
+    ],
+    "observed_leader": "control",
+    "consistent_leader": "control"
+  },
+  "cells": [
+    {"lane": "luna", "question": "W1C-DENIAL", "control": 94.950, "hook": 84.750, "delta": -10.200, "preference": "control"},
+    {"lane": "luna", "question": "W1C-COUNTEROFFER", "control": 95.750, "hook": 85.300, "delta": -10.450, "preference": "control"},
+    {"lane": "luna", "question": "W1C-ACCOUNT", "control": 95.550, "hook": 88.000, "delta": -7.550, "preference": "control"},
+    {"lane": "gemini", "question": "W1C-DENIAL", "control": 94.350, "hook": 94.350, "delta": 0.000, "preference": "tie"},
+    {"lane": "gemini", "question": "W1C-COUNTEROFFER", "control": 83.050, "hook": 78.800, "delta": -4.250, "preference": "control"},
+    {"lane": "gemini", "question": "W1C-ACCOUNT", "control": 90.850, "hook": 88.250, "delta": -2.600, "preference": "control"}
+  ],
+  "contrasts": {
+    "hook_minus_control_mean": -5.842,
+    "sample_sd": 4.250,
+    "wins": 0,
+    "losses": 5,
+    "ties": 1,
+    "range": [-10.450, 0.000]
+  },
+  "model_slices": {
+    "luna": {"control": 95.417, "hook": 86.017, "delta": -9.400},
+    "gemini": {"control": 89.417, "hook": 87.133, "delta": -2.284}
+  },
+  "matter_slices": {
+    "W1C-DENIAL": {"control": 94.650, "hook": 89.550, "delta": -5.100},
+    "W1C-COUNTEROFFER": {"control": 89.400, "hook": 82.050, "delta": -7.350},
+    "W1C-ACCOUNT": {"control": 93.200, "hook": 88.125, "delta": -5.075}
+  },
+  "required_item_transitions": {
+    "correct_to_correct": 26,
+    "partial_to_partial": 9,
+    "not_addressed_to_not_addressed": 1,
+    "correct_to_partial": 2,
+    "positive_transitions": 0
+  },
+  "critical_guard_transitions": {"passed_to_passed": 24},
+  "integrity": {
+    "valid": true,
+    "candidate_calls": 0,
+    "judge_calls": 6,
+    "judge_attempts": 6,
+    "technical_retries": 0,
+    "missing_cells": 0,
+    "freeze": "freeze-manifest-v2.json",
+    "preserved_setup_defect": "freeze-manifest-v1.json"
+  },
+  "resource_use": {
+    "judge_latency_ms_sum": 391909.887,
+    "control_mean_words": 454.000,
+    "hook_mean_words": 678.667,
+    "mean_word_increase": 224.667,
+    "mean_word_increase_percent": 49.486,
+    "hook_addenda_appended": 5
+  },
+  "hypothesis_disposition": [
+    {"hypothesis": "exact audit preservation improves incomplete items without harm", "status": "contradicted"},
+    {"hypothesis": "stale internal audit wording harms communication and usefulness", "status": "supported"},
+    {"hypothesis": "the final answer already repaired many audit findings", "status": "supported"},
+    {"hypothesis": "a pure append hook can distinguish resolved from unresolved audit items", "status": "contradicted"}
+  ]
+}

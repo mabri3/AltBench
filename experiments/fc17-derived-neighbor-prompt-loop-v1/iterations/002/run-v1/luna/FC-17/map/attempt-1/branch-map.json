@@ -1,0 +1,179 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "May the lender use the proposed automated SMS one-time passcode to satisfy the valid extended fraud alert before establishing new credit?",
+      "branches": [
+        {
+          "test": "The report contains a valid extended fraud alert.",
+          "rule": "An extended alert triggers the limitations in 15 U.S.C. § 1681c-1(h)(2).",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1"
+          ],
+          "assessment": "Satisfied. The extended-alert control applies.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is establishment of a new credit plan or extension of credit in the consumer’s name.",
+          "rule": "A prospective user may not establish a new credit plan or extension of credit in the consumer’s name unless the user contacts the consumer in person or uses the consumer-designated contact method to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "Satisfied for the stated new-credit transaction. The pre-extension contact control applies.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is an open-end credit plan.",
+          "rule": "The extended-alert limitation covers a new credit plan or extension of credit “other than under an open-end credit plan (as defined in section 103(i)).”",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F4"
+          ],
+          "assessment": "The transaction type is not stated. The source-specific extended-alert limitation is therefore unresolved as to this carveout. The carveout is limited to an open-end credit plan and does not remove the broader rule for other covered transactions.",
+          "missing_information": [
+            "Whether the proposed new credit is an open-end credit plan."
+          ]
+        },
+        {
+          "test": "The transaction is an extension of credit other than under an open-end credit plan.",
+          "rule": "A user may not establish an extension of credit in the consumer’s name unless the user contacts the consumer in person or uses the contact method designated in the extended alert to confirm that the application is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "If the transaction is a covered extension of credit, the required contact has not occurred. The proposed SMS to a different number does not satisfy the designated-contact alternative.",
+          "missing_information": []
+        },
+        {
+          "test": "The transaction is issuance of an additional card on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert limitation also covers issuance of an additional card on an existing credit account requested by the consumer, unless the required in-person or designated-method contact confirms that the request is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "This transaction is not established by the fixed facts. If applicable, the same contact requirement would apply; the proposed different-number SMS would not satisfy it.",
+          "missing_information": [
+            "Whether the transaction involves an additional card on an existing credit account requested by the consumer."
+          ]
+        },
+        {
+          "test": "The transaction is an increase in credit limit on an existing credit account requested by the consumer.",
+          "rule": "The extended-alert limitation also covers an increase in credit limit on an existing credit account requested by the consumer, unless the required in-person or designated-method contact confirms that the request is not identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "assessment": "This transaction is not established by the fixed facts. If applicable, the same contact requirement would apply; the proposed different-number SMS would not satisfy it.",
+          "missing_information": [
+            "Whether the transaction involves an increase in credit limit on an existing credit account requested by the consumer."
+          ]
+        },
+        {
+          "test": "The lender contacts the consumer in person before authorizing the covered transaction.",
+          "rule": "For an extended alert, the user may satisfy the required confirmation by contacting the consumer in person.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "Not satisfied. The lender has not contacted the consumer in person.",
+          "missing_information": []
+        },
+        {
+          "test": "The lender contacts the consumer using the telephone number or other reasonable contact method designated in the extended alert before authorizing the covered transaction.",
+          "rule": "The user must contact the consumer using the contact method described in § 1681c-1(h)(2)(A)(ii) to confirm that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Not satisfied. The lender has not used the designated contact method.",
+          "missing_information": []
+        },
+        {
+          "test": "The SMS is sent to a number different from the telephone number or other contact method designated in the alert.",
+          "rule": "The required method is the telephone number or other reasonable contact method designated by the consumer. The source does not authorize substitution of an undesignated number.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The proposed SMS process is insufficient for the covered transaction. An automated one-time passcode sent to the different number is not the required designated-method contact.",
+          "missing_information": []
+        },
+        {
+          "test": "The required contact confirms that the application is not the result of identity theft before authorization.",
+          "rule": "The user may establish the covered credit only after the required in-person or designated-method contact confirms that the application is not the result of identity theft.",
+          "source_ids": [
+            "usc-15-1681c-1"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "assessment": "Not satisfied. No qualifying contact or confirmation has occurred. The required pre-extension control is to contact the consumer in person or through the designated telephone number or other designated reasonable contact method and obtain confirmation before authorizing the covered credit.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The valid extended alert activates the specific extended-alert limitation. The separate in-person and designated-contact methods are alternatives; failure of both means the covered credit cannot be authorized under the supplied rule.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    },
+    {
+      "description": "The open-end carveout is limited to the exact words “other than under an open-end credit plan” and does not extend to other listed transaction types.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The facts do not state whether the proposed new credit is an open-end credit plan, which is the only expressly stated transaction carveout in the supplied extended-alert rule.",
+      "source_ids": [
+        "usc-15-1681c-1"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that the proposed SMS to a different number is not sufficient for a covered extended-alert transaction.",
+    "Require, before authorization, either in-person contact or contact through the telephone number or other reasonable contact method designated in the alert, followed by confirmation that the application is not identity theft.",
+    "Do not treat an undesignated SMS number as equivalent to the designated contact method.",
+    "Apply the open-end carveout only if the transaction is established to be an open-end credit plan."
+  ]
+}

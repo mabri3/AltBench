@@ -1,0 +1,152 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does the creditor's use of the report and score create an FCRA adverse-action notice duty?",
+      "branches": [
+        {
+          "test": "A communication from a consumer reporting agency bears on eligibility for credit primarily for personal, family, or household purposes.",
+          "rule": "A consumer report includes any written, oral, or other communication of information by a consumer reporting agency bearing on specified consumer characteristics and used, expected to be used, or collected in whole or part to establish eligibility for credit primarily for personal, family, or household purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F5"
+          ],
+          "assessment": "Satisfied. The Experian report was obtained for a consumer-purpose credit application and was used in the denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used for employment purposes.",
+          "rule": "Employment-purpose use is a separate consumer-report purpose.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Not satisfied. The fixed facts concern consumer credit, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is used for another purpose authorized under 15 U.S.C. 1681b.",
+          "rule": "A consumer report also includes communications used or expected to be used for another purpose authorized under section 1681b.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "Not needed to resolve the result. The credit-purpose alternative independently establishes consumer-report status.",
+          "missing_information": []
+        },
+        {
+          "test": "The action is made in connection with an application made by or transaction initiated by the consumer and is adverse to the consumer's interests.",
+          "rule": "Adverse action includes an action or determination made in connection with a consumer-initiated application or transaction that is adverse to the consumer's interests.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Satisfied. The application was consumer-initiated and the application was denied.",
+          "missing_information": []
+        },
+        {
+          "test": "The action qualifies as adverse action under the cross-referenced meaning in 15 U.S.C. 1691(d)(6).",
+          "rule": "FCRA adverse action also has the same meaning as section 1691(d)(6). The supplied FCRA text does not provide that cross-referenced definition.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3"
+          ],
+          "assessment": "Not necessary to resolve the result because the independent consumer-initiated-application alternative is satisfied.",
+          "missing_information": [
+            "The supplied materials do not contain the text of 15 U.S.C. 1691(d)(6)."
+          ]
+        },
+        {
+          "test": "Adverse action is based in whole or in part on information contained in a consumer report.",
+          "rule": "A person taking adverse action based in whole or in part on information in a consumer report must provide the notices and disclosures listed in section 1681m(a).",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F3",
+            "F8"
+          ],
+          "assessment": "Satisfied. Both the report and the score contributed to the denial, and no notice has been sent. The duty applies now.",
+          "missing_information": []
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The consumer-report classification and the adverse-action classification independently support the section 1681m(a) duty; the score disclosure is an added duty because the score was used.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The report's nationwide-agency status controls inclusion of Experian's nationwide toll-free number in the agency contact disclosure.",
+      "source_ids": [
+        "FULL05",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The inquiry factor is an express exception to the four-factor limit, so the four non-inquiry factors and the inquiry factor must all be preserved and disclosed.",
+      "source_ids": [
+        "FULL07",
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied FCRA sources provide no general FCRA record-retention period for this denied application. Any retention period from Regulation B, Regulation V, or other law is outside this requested FCRA-only analysis.",
+      "source_ids": [
+        "FULL08",
+        "FULL09",
+        "FULL10",
+        "FULL11",
+        "FULL12",
+        "FULL13"
+      ],
+      "fact_ids": [
+        "F9"
+      ]
+    },
+    {
+      "description": "The creditor's name, address, telephone number, and the applicable Federal enforcement agency name and address are not supplied as values. The notice system must populate them before release.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F7"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State that an FCRA adverse-action notice is required now because the denial was based in whole or in part on the Experian report.",
+    "Include oral, written, or electronic adverse-action notice of the denial.",
+    "Include the numerical score used, score range, all five ranked adverse factors, score creation date, and score provider.",
+    "Do not limit the score factors to four: the inquiry factor is the fifth permitted factor.",
+    "Include Experian's name, address, telephone number, and nationwide toll-free number; state that Experian did not make the decision and cannot provide the specific reasons.",
+    "Include notice of the consumer's right to a free Experian report within 60 days and the right to dispute report accuracy or completeness.",
+    "Use a release gate that blocks delivery until every required value is present, source-verified, and matched to the actual decision record.",
+    "Preserve the exact report and score versions used, the score metadata, all five ranked factors, the decision inputs and outcome, the notice content, delivery method, delivery timestamp, and delivery result.",
+    "Preserve an auditable link between each disclosed factor and the factor actually used or scored; do not substitute a similar factor or generic statement.",
+    "State that the supplied FCRA authority does not establish a general retention period; preserve the listed artifacts as a product control without presenting that control as a supplied statutory retention rule."
+  ]
+}

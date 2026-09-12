@@ -1,0 +1,129 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Was obtaining the Experian report permitted?",
+      "branches": [
+        {
+          "test": "The communication is information from a consumer reporting agency bearing on a consumer's listed characteristics and used or expected to be used for eligibility for credit or insurance primarily for personal, family, or household purposes.",
+          "rule": "Consumer report definition alternative: eligibility for credit or insurance primarily for personal, family, or household purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied for personal automobile insurance underwriting. The report is a consumer report under this alternative.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is information used or expected to be used for employment purposes.",
+          "rule": "Consumer report definition alternative: employment purposes.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "assessment": "Not satisfied. The stated purpose is insurance underwriting, not employment.",
+          "missing_information": []
+        },
+        {
+          "test": "The communication is information used or expected to be used for another purpose authorized under 15 USC 1681b.",
+          "rule": "Consumer report definition alternative: any other purpose authorized under section 1681b.",
+          "source_ids": [
+            "FULL05"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "This alternative is independently available only if another section 1681b purpose applies. The supplied facts establish the insurance alternative below, so this alternative need not resolve the insurance result.",
+          "missing_information": [
+            "Whether any separate section 1681b purpose was intended."
+          ]
+        },
+        {
+          "test": "The consumer reporting agency has reason to believe the insurer intends to use the report in connection with underwriting insurance involving the consumer.",
+          "rule": "A consumer reporting agency may furnish a report to a person with reason to believe the person intends to use it for insurance underwriting.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2",
+            "F4"
+          ],
+          "assessment": "Satisfied. Obtaining the report for insurance underwriting was permitted under the insurance permissible-purpose branch.",
+          "missing_information": []
+        },
+        {
+          "test": "The user obtains or uses the report for a purpose authorized under section 1681b and certifies that purpose under section 1681e.",
+          "rule": "A person must not use or obtain a report unless the purpose is authorized and certified through a general or specific certification.",
+          "source_ids": [
+            "FULL06"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The insurance purpose is authorized. The supplied facts do not state whether the insurer made the required certification. Authorization is therefore established, but certification compliance is unresolved.",
+          "missing_information": [
+            "Whether the insurer provided the required general or specific certification under section 1681e."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The insurance-underwriting purpose supports both the consumer-report classification and the section 1681b(a)(3)(C) permissible-purpose branch.",
+      "source_ids": [
+        "FULL05",
+        "FULL06"
+      ]
+    },
+    {
+      "description": "The higher premium is an adverse action because the adverse-action definition expressly includes an increase in an insurance charge in underwriting.",
+      "source_ids": [
+        "FULL05"
+      ]
+    },
+    {
+      "description": "The adverse-action notice duties apply because section 1681m(a) covers adverse action based in whole or in part on consumer-report information.",
+      "source_ids": [
+        "FULL08"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied authority requires certification under section 1681e, but section 1681e is not supplied.",
+      "source_ids": [
+        "FULL06"
+      ],
+      "fact_ids": []
+    },
+    {
+      "description": "The supplied authority does not state a specific delivery method, timing rule, or retention period for this insurance adverse-action notice beyond permitting oral, written, or electronic notice and requiring the listed disclosures.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The supplied authority does not provide a separate rule for an external aggregate output. The product team must not infer that external components were independently used by the insurer.",
+      "source_ids": [],
+      "fact_ids": []
+    }
+  ],
+  "answer_checks": [
+    "Treat the report as a consumer report and the insurance-underwriting purpose as permitted under section 1681b(a)(3)(C), subject to the separate certification requirement.",
+    "Treat the higher premium as an adverse action under the insurance branch, without reopening the fixed classification.",
+    "Require a validated notice method based on information the insurer actually considered. Do not automatically copy components, factors, or reasons from an external aggregate output.",
+    "If no numerical credit score was obtained or used, do not add a score disclosure or score factors to the adverse-action notice.",
+    "Preserve evidence of the report used, the information actually considered, the adverse-action basis, the CRA contact details, the notice content, and the delivery event only to the extent needed for reasonable compliance procedures; do not state a statutory retention period not supplied."
+  ]
+}

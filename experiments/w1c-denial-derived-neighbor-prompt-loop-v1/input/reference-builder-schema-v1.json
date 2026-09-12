@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "question_id": {"type": "string"},
+    "response_type": {"type": "string", "enum": ["direct_conclusion", "qualified_conclusion"]},
+    "reference_answer": {"type": "string"},
+    "items": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "proposition": {"type": "string"},
+          "authority_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "boundaries": {
+            "type": "object",
+            "properties": {
+              "correct": {"type": "string"},
+              "partial": {"type": "string"},
+              "incorrect": {"type": "string"},
+              "not_addressed": {"type": "string"}
+            },
+            "required": ["correct", "partial", "incorrect", "not_addressed"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "proposition", "authority_ids", "boundaries"],
+        "additionalProperties": false
+      }
+    },
+    "guards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string"},
+          "authority_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "breach": {"type": "string"}
+        },
+        "required": ["id", "text", "authority_ids", "breach"],
+        "additionalProperties": false
+      }
+    },
+    "source_coverage": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "control_id": {"type": "string"},
+          "authority_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "rationale": {"type": "string"}
+        },
+        "required": ["control_id", "authority_ids", "rationale"],
+        "additionalProperties": false
+      }
+    },
+    "source_gaps": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"type": "string", "enum": ["experimental_coverage_only"]}
+  },
+  "required": ["question_id", "response_type", "reference_answer", "items", "guards", "source_coverage", "source_gaps", "review_status"],
+  "additionalProperties": false
+}

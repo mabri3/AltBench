@@ -1,0 +1,404 @@
+{
+  "schema_version": "jit_branch_map.v3",
+  "issues": [
+    {
+      "legal_question": "Does Regulation B require an adverse-action notice?",
+      "branches": [
+        {
+          "test": "The transaction is consumer credit, the application is complete, and the creditor refuses the requested credit.",
+          "rule": "Adverse action includes a refusal to grant credit in substantially the amount or on substantially the terms requested unless an accepted counteroffer is made. Source locator: FULL01, §1002.2(c)(1)(i), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.2.txt.",
+          "source_ids": [
+            "FULL01"
+          ],
+          "fact_ids": [
+            "F1",
+            "F2",
+            "F6"
+          ],
+          "assessment": "The completed unsecured personal-loan application was denied. This is adverse action.",
+          "missing_information": []
+        },
+        {
+          "test": "The creditor must notify an applicant after receiving a completed application.",
+          "rule": "The creditor must notify the applicant of approval, counteroffer, or adverse action within 30 days after receiving a completed application. Source locator: FULL02, §1002.9(a)(1)(i), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F2"
+          ],
+          "assessment": "The application was complete on July 1. The Regulation B deadline is July 31. No notice has been sent, so the duty remains outstanding.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice is an adverse-action notice under §1002.9(a)(2).",
+          "rule": "The written notice must state the action, creditor name and address, the ECOA §701(a) notice, the responsible Federal agency name and address, and either specific reasons or the right to request reasons within 60 days, with the required contact details. Source locator: FULL02, §1002.9(a)(2), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F6"
+          ],
+          "assessment": "The creditor should provide specific reasons. The principal reasons are four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+          "missing_information": [
+            "Creditor name and address.",
+            "Responsible Federal agency name and address.",
+            "Final notice delivery method and last known address."
+          ]
+        },
+        {
+          "test": "The stated reasons are the principal reasons actually used in the denial.",
+          "rule": "Specific reasons must be specific, principal, accurate, and tied to factors actually considered or scored. Internal standards, policies, or a failed qualifying score alone are insufficient. Source locator: FULL02, official interpretation of §1002.9(b)(2), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The notice must state the overdrafts and the 48 percent debt-to-income ratio, using accurate descriptions. It must not replace them with the score factors merely because a score was used.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "What FCRA adverse-action disclosures are required because the creditor used an Experian report and score?",
+      "branches": [
+        {
+          "test": "The creditor takes adverse action based in whole or in part on information in a consumer report.",
+          "rule": "The user must give adverse-action notice; disclose in writing or electronically the numerical credit score used and the information required by 15 U.S.C. 1681g(f)(1)(B)-(E); identify the consumer reporting agency and state that it did not make the decision; and give the free-report and dispute rights. Source locator: FULL08, §1681m(a)(1)-(4), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt.",
+          "source_ids": [
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "This branch is satisfied. The creditor must provide the Experian report-based adverse-action disclosures and the score disclosures.",
+          "missing_information": [
+            "Experian address and telephone number, including a toll-free number if applicable.",
+            "The exact score, score range, score creation date, and score provider details.",
+            "The exact notice delivery date and method."
+          ]
+        },
+        {
+          "test": "The creditor used a numerical credit score in the adverse-action decision.",
+          "rule": "The disclosure must include the numerical score used, the score range, all key factors adversely affecting that score subject to the inquiry exception, the score creation date, and the score or file provider. Source locator: FULL07, §1681g(f)(1)(A)-(E), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt; FULL08, §1681m(a)(2), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt.",
+          "source_ids": [
+            "FULL07",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F5"
+          ],
+          "assessment": "The creditor must disclose the one numerical Experian score used and its related score information.",
+          "missing_information": [
+            "Numerical score.",
+            "Model score range.",
+            "Score creation date.",
+            "Name of the score provider, if different from Experian."
+          ]
+        },
+        {
+          "test": "The number of enquiries is a key factor adversely affecting the score.",
+          "rule": "If the number of enquiries is a key factor, it must be included without regard to the four-factor numerical limit. Source locator: FULL07, §1681g(f)(9), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt.",
+          "source_ids": [
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F5"
+          ],
+          "assessment": "Enquiries must appear as a score key factor. Because it is the fifth factor, the disclosure may contain five score factors, not only four.",
+          "missing_information": [
+            "The other four exact score key factors."
+          ]
+        },
+        {
+          "test": "The creditor's deposit-account data came from the creditor's own files rather than a consumer reporting agency or another outside person.",
+          "rule": "The supplied FCRA outside-source disclosure rule applies when adverse action is based on information from a person other than a consumer reporting agency. Source locator: FULL08, §1681m(b)(1), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt; FULL05, §1681a(d)(2)(A)(i), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681a.txt.",
+          "source_ids": [
+            "FULL05",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4"
+          ],
+          "assessment": "The fixed facts identify the overdraft data as the creditor's own deposit-account data. On that stated basis, the outside-person §1681m(b)(1) request-right disclosure is not triggered by the overdraft reason. The Experian report disclosure remains required independently.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "Which Regulation B reasons and FCRA score factors must remain separate?",
+      "branches": [
+        {
+          "test": "A creditor uses a credit scoring system and also has actual principal denial reasons from its own judgmental or account-data review.",
+          "rule": "ECOA reasons must disclose the actual principal denial reasons. FCRA score disclosures must disclose score key factors. Neither disclosure satisfies the other. Source locator: FULL02, official interpretation of §1002.9(b)(2)-9, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt.",
+          "source_ids": [
+            "FULL02"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The ECOA section must identify four overdrafts in six months and the 48 percent debt-to-income ratio. The FCRA score section must identify the score's key factors, including enquiries as the fifth factor. The two sets must not be substituted for each other.",
+          "missing_information": []
+        },
+        {
+          "test": "The denial reason is a factor actually considered or scored, and the score factor is a factor that adversely affected the score.",
+          "rule": "A reason must relate to the factors actually considered or scored. A score key factor is a separate disclosure category. Source locator: FULL02, official interpretation of §1002.9(b)(2)-2, -4, and -9, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL07, §1681g(f)(2)(B) and (f)(9), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681g.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL07"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "The facts expressly make the two groups different. Both groups must be preserved in the final notice, with clear labels such as principal denial reasons and credit-score key factors.",
+          "missing_information": []
+        }
+      ]
+    },
+    {
+      "legal_question": "May the Regulation B and FCRA information appear in one document?",
+      "branches": [
+        {
+          "test": "The document contains both the Regulation B adverse-action requirements and the FCRA report and score disclosures.",
+          "rule": "Combined ECOA-FCRA disclosures are permitted. The Regulation B interpretation states that sample Forms C-1 through C-5 provide both disclosures. Source locator: FULL02, official interpretation of §1002.9(b)(2)-9, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL04, appendix C, interpretation 2 and Form C-1, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "assessment": "One clear written adverse-action document may contain all required Regulation B and FCRA information. Combination does not permit merging the principal denial reasons with the score factors.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice is delivered in a permitted form and within the applicable timing rule.",
+          "rule": "Regulation B adverse-action notice must be in writing. FCRA §1681m permits oral, written, or electronic delivery for several components, while the score disclosure must be written or electronic. Source locator: FULL02, §1002.9(a)(2), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL08, §1681m(a), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "A single written document is the safest combined format and satisfies the Regulation B writing requirement if it contains every required FCRA item.",
+          "missing_information": [
+            "Whether the creditor has communicated the decision electronically or orally.",
+            "Electronic-delivery consent and delivery controls, if electronic delivery is planned."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "Does a separate Regulation V risk-based pricing notice apply?",
+      "branches": [
+        {
+          "test": "The person uses a consumer report and grants, extends, or provides credit on materially less favorable material terms than those available to a substantial proportion of consumers.",
+          "rule": "A risk-based pricing notice applies only when both the consumer-report use and the grant, extension, or provision of credit on materially less favorable terms are present. Source locator: FULL09, §1022.70(a), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-70.txt; FULL11, §1022.72(a), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/ecfr-12-1022-72.txt.",
+          "source_ids": [
+            "FULL09",
+            "FULL11"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "The application was denied, not granted, extended, or provided. The grant-of-credit test is not currently satisfied. No separate risk-based pricing notice is required on these fixed facts.",
+          "missing_information": []
+        },
+        {
+          "test": "A person provides an adverse-action notice under FCRA §615(a).",
+          "rule": "A person is not required to provide a Regulation V risk-based pricing notice if it provides an adverse-action notice under FCRA §615(a). Source locator: FULL13, §1022.74(b), experiments/fcra-wave-1b-question-first-v5/sources-v1/clean/ecfr-12-1022-74.txt.",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F3",
+            "F6"
+          ],
+          "assessment": "The required Experian adverse-action notice under §1681m(a) is the stated exception. The product should not add a separate risk-based pricing notice for this denial.",
+          "missing_information": []
+        },
+        {
+          "test": "The consumer requests non-residential-real-property credit and the person grants credit, using a score.",
+          "rule": "For other extensions of credit, a person may avoid a risk-based pricing notice by providing a separate written, keepable, segregated score disclosure with the listed score, range, distribution, date, provider, and other required statements, generally as soon as reasonably practicable and no later than consummation. Source locator: FULL13, §1022.74(e), experiments/fcra-wave-1b-question-first-v5/sources/clean/ecfr-12-1022-74.txt.",
+          "source_ids": [
+            "FULL13"
+          ],
+          "fact_ids": [
+            "F1",
+            "F3",
+            "F6"
+          ],
+          "assessment": "This alternative is not currently satisfied because no credit was granted. It is not the controlling path for the fixed denial.",
+          "missing_information": [
+            "If the product is later used for approvals, the applicable score-disclosure and risk-based-pricing implementation method."
+          ]
+        }
+      ]
+    },
+    {
+      "legal_question": "What records and release controls should the product team maintain?",
+      "branches": [
+        {
+          "test": "The creditor releases the combined notice after the fixed denial.",
+          "rule": "For 25 months after notifying the applicant, retain the application, written or recorded information used in evaluating it, the action notice, and the statement of specific reasons. A computerized system may retain records that can regenerate all pertinent information timely. Source locator: FULL03, §1002.12(b)(1) and official interpretation 1, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.12.txt.",
+          "source_ids": [
+            "FULL03"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "The release process should create an immutable or reproducible record of the application, decision inputs, principal reasons, score data, final notice, and delivery evidence, with a 25-month retention clock starting when notice is sent.",
+          "missing_information": []
+        },
+        {
+          "test": "The product generates the notice from decision-time data.",
+          "rule": "The notice reasons must accurately describe the factors actually considered or scored, and sample-form checklists cannot replace the actual factors if they differ. Source locator: FULL02, official interpretation of §1002.9(b)(2)-2 and -4, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL04, appendix C, interpretation 3-4, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F4",
+            "F5"
+          ],
+          "assessment": "Before release, the system should snapshot the two principal ECOA reasons separately from all score factors, reject generic reasons, and verify that enquiries is included as the fifth score factor.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice is released as one document.",
+          "rule": "A combined notice may include the Regulation B and FCRA disclosures, but the required content must remain complete and distinguishable. Source locator: FULL02, official interpretation of §1002.9(b)(2)-9, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL04, Form C-1, experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/appendix-c.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL04"
+          ],
+          "fact_ids": [
+            "F3",
+            "F4",
+            "F5"
+          ],
+          "assessment": "Use separate labeled sections for action and ECOA reasons, Experian report rights, and score information. Test that no score factor is used as a substitute for a denial reason.",
+          "missing_information": []
+        },
+        {
+          "test": "The notice must be sent now after the July 10 decision.",
+          "rule": "Regulation B requires notice within 30 days after the July 1 completed application. FCRA §1681m requires the adverse-action and related disclosures when adverse action is taken, but the supplied text does not state a separate numeric deadline for §1681m(a). Source locator: FULL02, §1002.9(a)(1)(i), experiments/answerable-now-verifier-aids-transfer-v1/sources-v1/clean/1002.9.txt; FULL08, §1681m(a), experiments/fcra-wave-1b-question-first-v5/forward-run-v1/clean/usc-15-1681m.txt.",
+          "source_ids": [
+            "FULL02",
+            "FULL08"
+          ],
+          "fact_ids": [
+            "F2",
+            "F6"
+          ],
+          "assessment": "The notice is due no later than July 31 under Regulation B and should be released without further delay to satisfy the FCRA adverse-action duty.",
+          "missing_information": [
+            "The supplied FCRA authority does not provide a separate numerical deadline for §1681m(a)."
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "description": "The Regulation B adverse-action duty and FCRA consumer-report adverse-action duty are independent. One combined document may satisfy both, but the ECOA principal reasons and FCRA score factors remain separate.",
+      "source_ids": [
+        "FULL02",
+        "FULL04",
+        "FULL08"
+      ]
+    },
+    {
+      "description": "The FCRA adverse-action notice under §1681m(a) also invokes the Regulation V exception to a separate risk-based pricing notice.",
+      "source_ids": [
+        "FULL08",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "The absence of residential collateral independently removes the residential-real-property risk-based-pricing score-disclosure path; the fixed denial independently prevents the grant-of-credit risk-based-pricing test.",
+      "source_ids": [
+        "FULL11",
+        "FULL13"
+      ]
+    },
+    {
+      "description": "The consumer-report source and the score source are Experian, while the overdraft data are stated to be the creditor's own deposit-account data. The report-based FCRA disclosure therefore does not convert the own-file denial reason into a score factor.",
+      "source_ids": [
+        "FULL05",
+        "FULL08",
+        "FULL02"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "The supplied sources do not identify the creditor's responsible Federal enforcement agency, so the required agency name and address cannot be completed from the boundary.",
+      "source_ids": [
+        "FULL02",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F6"
+      ]
+    },
+    {
+      "description": "The supplied FCRA text requires score and Experian details but the facts do not provide the numerical score, score range, score creation date, exact five factors, or contact details.",
+      "source_ids": [
+        "FULL07",
+        "FULL08",
+        "FULL04"
+      ],
+      "fact_ids": [
+        "F3",
+        "F5"
+      ]
+    },
+    {
+      "description": "The supplied FCRA text states the adverse-action disclosure duty but does not provide a separate numerical delivery deadline for §1681m(a).",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F2",
+        "F6"
+      ]
+    },
+    {
+      "description": "The facts do not state whether the creditor obtained any additional information from an outside person or affiliate. The analysis treats the overdraft data as the creditor's own files as expressly stated.",
+      "source_ids": [
+        "FULL08"
+      ],
+      "fact_ids": [
+        "F4"
+      ]
+    }
+  ],
+  "answer_checks": [
+    "State July 31 as the Regulation B deadline, measured from the July 1 completed application.",
+    "State that the creditor must send the notice without further delay because no notice has been sent after the July 10 denial.",
+    "List the actual ECOA principal reasons: four overdrafts in six months and a verified 48 percent debt-to-income ratio.",
+    "List the score's separate key factors, including enquiries as the fifth factor because the inquiry exception applies.",
+    "Include the Experian report notice, agency identity and contact details, no-decision statement, 60-day free-report right, and dispute right.",
+    "Include the numerical score, score range, score creation date, score provider, and all required score factors.",
+    "Explain that one combined written document is permitted, but the two reason sets must remain clearly separate.",
+    "Do not add a separate Regulation V risk-based pricing notice for this fixed denial; the FCRA adverse-action notice exception applies.",
+    "Record the decision inputs, reason provenance, score snapshot, notice version, delivery evidence, and 25-month Regulation B retention clock."
+  ]
+}

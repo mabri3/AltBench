@@ -1,0 +1,11 @@
+Decision: No. The issuer may not issue the additional card on these facts. It must first contact the consumer in person or at the telephone number designated in the extended fraud alert and confirm that the request is not the result of identity theft.
+
+Does the alert restrict issuance? Yes. Section 605A(h)(2)(B), 15 U.S.C. § 1681c-1(h)(2)(B), expressly covers issuing an additional card on an existing credit account requested by a consumer. A prospective user of the report may not issue the card unless it makes the required contact and confirmation. The existing-account status does not remove this duty.
+
+Does the email link satisfy the contact? The in-person branch is not satisfied because no in-person contact occurred. The designated-contact branch is not satisfied because the alert designates a telephone number and the issuer did not use it. The associated email address is not shown to be the alert-designated contact method. The link click is not an independent alternative under § 605A(h)(2)(B), and it does not establish the required confirmation on the supplied facts.
+
+What control is required? Before authorizing the additional card, the issuer must contact the consumer in person or use the contact method described in the alert, here the designated telephone number, and confirm that the request is not the result of identity theft. The control is incomplete, so issuance must remain paused.
+
+Does the general identity-belief rule provide another route? No. Section 605A(h)(1)(B) permits a reasonable-belief process for initial and active duty alerts, with a separate telephone-verification rule when applicable. The specific extended-alert rule in § 605A(h)(2)(B) independently requires in-person contact or use of the designated contact method. The reasonable-belief process does not replace it.
+
+Product actions: block issuance until the required contact and confirmation are completed. Record the alert, its designated telephone number, the contact attempt or completed contact, the consumer’s confirmation, the date and time, and the decision. Do not treat the emailed link or click as satisfying the extended-alert control. Counsel should confirm the workflow, contact-record standards, and the treatment of the request under the applicable FCRA process.
